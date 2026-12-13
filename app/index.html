@@ -1510,6 +1510,23 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
 .au-go[disabled]{opacity:.6}
 .au-sw{display:block;margin:16px auto 0;border:0;background:none;color:#6f6c65;font-size:14.5px}.au-sw b{color:#b5520f}
 .au-fg{margin-top:8px;font-size:13px;color:#a5a29a}
+
+/* first day tour */
+.tw-steps{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;width:100%;text-align:left}
+.tw-steps li{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e7e5df;border-radius:14px;padding:11px 14px}
+.tw-steps li>span{width:28px;height:28px;border-radius:50%;background:#fdf1e8;color:#b5520f;border:1px solid #f6d9c4;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+.tw-steps b{display:block;font-size:15.5px}.tw-steps small{color:#77746d;font-size:13px}
+.ti-dots{display:flex;gap:6px;margin:4px 0 12px}
+.ti-dots span{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;color:#a5a29a;background:#f1efea}
+.ti-dots span.cur{background:var(--c);color:#fff}.ti-dots span.dn{background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c)}
+.ti-card{background:#fff;border:1px solid #e7e5df;border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.ti-top{display:flex;gap:12px;align-items:center;margin-bottom:8px}.ti-top small{display:block;font-size:12px;color:#8a877f;font-weight:600}.ti-top b{font-size:19px}
+.ti-card p{margin:0 0 12px;color:#5d5a54;font-size:15px;line-height:1.45}
+.ti-card .ri-in{width:100%;box-sizing:border-box}
+.ti-err{color:#c45a4a!important;font-size:13px!important;margin:8px 0 0!important;min-height:0}
+.td-note{margin-top:14px!important}
+.tf-go{font-weight:650;color:#b5520f!important}
+#list li.tour-hi{box-shadow:0 0 0 2px #f2a476,0 8px 24px rgba(242,107,29,.18);border-radius:12px;transition:box-shadow .3s}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23141414%22/%3E%3Cg%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2250%22%20r%3D%2226%22%20fill%3D%22%23f26b1d%22%20opacity%3D%22.18%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2250%22%20r%3D%2219%22%20fill%3D%22%23f26b1d%22%20opacity%3D%22.35%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2250%22%20r%3D%2212%22%20fill%3D%22%23f26b1d%22/%3E%3C/g%3E%3Crect%20y%3D%2250%22%20width%3D%2264%22%20height%3D%2214%22%20fill%3D%22%23141414%22/%3E%3C/svg%3E">
 </head>
@@ -2306,7 +2323,7 @@ function obShow(n){['ob1','ob2','obV','ob3'].forEach((id,k)=>$(id).hidden=k!==n-
 function openOnb(){const keep=U&&U.email?{email:U.email,name:U.name}:{};U=U&&U.start?U:keep;$('onb').hidden=false;document.body.style.overflow='hidden';if(U.email&&!U.start){if(U.name)$('obNm').value=U.name;obShow(2)}else obShow(1)}
 $('ob1').addEventListener('submit',e=>{e.preventDefault();const v=$('obEm').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){$('obE1').textContent='Enter a valid email so I can send your book.';$('obEm').focus();return}$('obE1').textContent='';U.email=v;saveU();obShow(2)});
 $('ob2').addEventListener('submit',e=>{e.preventDefault();const n=$('obNm').value.trim();if(!n){$('obE2').textContent='Add your first name.';$('obNm').focus();return}if(!$('obSrc').value){$('obE2').textContent='Let me know how you found me.';$('obSrc').focus();return}
- $('obE2').textContent='';U.name=n.slice(0,40);U.wake=$('obWk').value||'05:30';U.src=$('obSrc').value;saveU();obShow(3)});
+ $('obE2').textContent='';U.name=n.slice(0,40);U.wake=$('obWk').value||'05:30';U.src=$('obSrc').value;U.start=U.start||TK.split('-').map((x,i)=>i?String(x).padStart(2,'0'):x).join('-');U.joined=U.joined||new Date().toISOString();saveU();$('onb').hidden=true;document.body.style.overflow='';greet();renderChal();go('today');setTimeout(()=>{try{openTour()}catch(e){}},200)});
 $('obV').addEventListener('submit',e=>{e.preventDefault();const v=VIS();for(let k=v.length-1;k>=0;k--){if(!v[k].t||!v[k].t.trim()){v.splice(k,1);VOX.splice(k,1)}}save();saveVox();obShow(4)});
 $('obVskip').addEventListener('click',()=>obShow(4));
 $('obGo').addEventListener('click',()=>{U.start=U.start||TK.split('-').map((x,i)=>i?String(x).padStart(2,'0'):x).join('-');U.joined=U.joined||new Date().toISOString();saveU();$('onb').hidden=true;document.body.style.overflow='';greet();renderChal();go('today');setTimeout(()=>{try{openRit('am',0)}catch(e){}},250)});
@@ -2327,7 +2344,7 @@ if((!U||!U.start)&&canStore)openOnb();else if(U&&U.start&&chalDay()>7&&!U.plan&&
 
 /* ===== close out yesterday ===== */
 const YD=new Date(T0);YD.setDate(YD.getDate()-1);const YK=dKey(YD);
-function yHandled(){S.scores=S.scores||{};return !!S.scores[YK]||(S.close&&S.close.day===YK&&S.close.done)}
+function yHandled(){S.scores=S.scores||{};if(U&&U.start&&U.start>YK)return true;return !!S.scores[YK]||(S.close&&S.close.day===YK&&S.close.done)}
 function needY(){return !yHandled()}
 function yInfo(){const d=data(YD)||{done:[],acts:[]};return{d,n:(d.done||[]).length,name:YD.toLocaleDateString(undefined,{weekday:'long'})}}
 
@@ -2449,6 +2466,9 @@ const ritHome=()=>{const nb=document.getElementById('wcNb'),sb=document.getEleme
 const amDone=()=>S.ritDay===TK;
 const pmDone=()=>!!(S.close&&S.close.day===TK&&S.close.done);
 const nm=()=>U&&U.name?', '+esc(U.name):'';
+const TTIPS=[["Move your body. A raised heart rate sharpens your mind for the whole day.", "30 minute run"], ["Fuel decides your energy. Pick one choice that keeps you strong today. You can plan every meal inside the app later.", "Protein breakfast"], ["Feed your mind. Ten pages or one podcast episode a day adds up fast.", "10 pages of Every Damn Day"], ["The one move that pushes your money goal forward. The thing you would be proud to finish by noon.", "Call 5 prospects"], ["Make someone’s day. It comes right back to you.", "Text a friend to say thanks"]];
+function tourHi(){const li=document.querySelector('#list li');if(!li)return;li.scrollIntoView({block:'center',behavior:'smooth'});li.classList.add('tour-hi');toast('Start here. Check it off when it’s done.');setTimeout(()=>li.classList.remove('tour-hi'),6000)}
+function openTour(){openRit('am',0);R.steps=['twel','tw','ti','plan','td','tfin'];R.tour=true;R.k=0;R.ti=0;drawRit()}
 function openRit(mode,k){R={mode,k:k||0,steps:mode==='am'&&needY()?['intro','yday','wait','acts','plan','ready']:mode==='yd'?['yday']:null,ys:0,yt:'win',ydone:null,ysT:false};if(typeof k==='string')R.k=Math.max(0,(R.steps||stepsOf(mode)).indexOf(k));rit.hidden=false;document.body.classList.add('ritopen');if(['am','wt','pm','yd'].includes(mode)&&BR.snd&&!(U&&U.pr&&U.pr.music===false))droneOn();drawRit()}
 function endRit(done){
   if(!R)return;stopBreath();droneOff();if(activeH!==null)commitSlot();pendPick=null;
@@ -2517,9 +2537,9 @@ function amScore(){const items=calItems(),oh=openHours(),fl=oh.filter(hr=>covere
 function drawRit(){
   {const s0=(R.steps||stepsOf(R.mode))[R.k];if(s0!=='wait')stopBreath()}const steps=R.steps||stepsOf(R.mode),st=steps[R.k],B=$('ritB'),F=$('ritF');ritHome();B.scrollTop=0;
   rit.className='rit '+R.mode+' st-'+st;
-  const L=(R.mode==='wt'||R.mode==='rank'||R.mode==='vis'||R.mode==='pp'||R.mode==='me')?[]:R.mode==='am'?[['W',['wait']],['I',['acts']],['N',['plan']]]:[['Score',['score']],['Wins',['wins']],['Fixes',['fixes']]];
-  $('ritDots').innerHTML=st==='intro'?'':L.map(([l,ks])=>{const cur=ks.includes(st),dn=st==='ready'?ks.length>0:ks.length&&ks.every(x=>steps.indexOf(x)<R.k);return `<span class="${cur?'cur':dn?'done':''}${!ks.length?' later':''}">${l}</span>`}).join('');
-  $('ritX').textContent=st==='intro'?'':R.mode==='wt'||R.mode==='yd'?'Close':'Exit';$('ritX').hidden=st==='intro';
+  const L=R.tour?[['1',['tw']],['2',['ti']],['3',['plan']],['4',['td']]]:(R.mode==='wt'||R.mode==='rank'||R.mode==='vis'||R.mode==='pp'||R.mode==='me')?[]:R.mode==='am'?[['W',['wait']],['I',['acts']],['N',['plan']]]:[['Score',['score']],['Wins',['wins']],['Fixes',['fixes']]];
+  $('ritDots').innerHTML=(st==='intro'||st==='twel'||st==='tfin')?'':L.map(([l,ks])=>{const cur=ks.includes(st),dn=st==='ready'?ks.length>0:ks.length&&ks.every(x=>steps.indexOf(x)<R.k);return `<span class="${cur?'cur':dn?'done':''}${!ks.length?' later':''}">${l}</span>`}).join('');
+  $('ritX').textContent=st==='intro'?'':R.mode==='wt'||R.mode==='yd'?'Close':'Exit';$('ritX').hidden=st==='intro'||st==='twel';
   const nav=(next,label)=>`<button type="button" class="rf-back" data-r="back">Back</button><button type="button" class="rf-next" data-r="${next||'next'}">${label||'Next'}</button>`;
   let b='',f='';
   if(st==='yday'){const y=yInfo();if(!R.ydone)R.ydone=(y.d.done||[]).slice();const N=R.ydone.length;R.ys=N;if(!R.ywins)R.ywins=[''];if(!R.yfix)R.yfix=[''];
@@ -2590,6 +2610,38 @@ function drawRit(){
   else if(st==='vis'){
       b=`<div class="ri-k">Your vision</div><h2>Vision statements</h2><p class="ri-p">Write your biggest goals as if they’ve already happened. “I have closed $1 million this year.” The longer you live in that feeling, the more you move toward it every day.</p><div data-vzbox="1">${visionHTML()}</div>`;
       f=`<button type="button" class="rf-next" data-r="visdone">Done</button>`}
+  else if(R.mode==='am'&&R.tour&&['twel','tw','ti','td','tfin'].includes(st)){
+    if(st==='twel'){
+      b=`<div class="ri-hero tw-hero"><div class="ri-rise"><svg class="mh-sun big" width="150" height="80" viewBox="0 0 60 32" aria-hidden="true"><defs><clipPath id="hztw"><rect width="60" height="32"/></clipPath></defs><g clip-path="url(#hztw)"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></g></svg></div><h2>Welcome${nm()}</h2><p>Here’s how a Morning Hero wins every day. Four steps, about 4 minutes. Everything you set here becomes your real plan for today.</p>
+      <ol class="tw-steps">${[['Wants','Write it, see it, believe it'],['Intentions','Your top 5 for today'],['No blank space','Give each one a time'],['Win the day','Check them off and earn your stars']].map((x,i)=>`<li><span>${i+1}</span><div><b>${x[0]}</b><small>${x[1]}</small></div></li>`).join('')}</ol></div>`;
+      f=`<button type="button" class="rf-next" data-r="next">Let’s go</button>`}
+    else if(st==='tw'){const vs=VIS().filter(x=>x.t&&x.t.trim());const rows=vs.length?vs:[{t:''}];
+      b=`<div class="ri-k">Step 1 · Wants</div><h2>Write it. See it. Believe it.</h2><p class="ri-p">Every morning starts here. Write what you want as if it’s already yours. Then close your eyes, say “thank you,” and see it happening. Each morning a 3 minute timer starts on its own, with music.</p>
+      <div class="ri-sec"><b>Write your first wants</b><small>Big or small. Write them like they already happened.</small></div>
+      <ol class="wn-list" id="wnList">${rows.map((x,i)=>wantRow(x.t,i)).join('')}</ol>
+      <button type="button" class="wn-add" data-r="wadd">+ Add a want</button>
+      <div class="ri-sec"><b>Try it for 20 seconds</b><small>Press play, close your eyes, and see one of your wants happening.</small></div>
+      <div class="wn-tm" id="brBox"><span id="brOrb" hidden></span><button type="button" class="br-spk" data-r="snd" aria-pressed="${BR.snd}" aria-label="${BR.snd?'Music on':'Music off'}">${SPK(BR.snd)}</button>
+        <div class="wn-c"><span class="br-time" id="brTime">0:20</span><span id="brTx" class="wn-tx"></span></div>
+        <button type="button" class="wn-pp" data-r="breath" aria-label="Play or pause"><svg class="ip" viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg><svg class="ipz" viewBox="0 0 24 24"><path d="M8 6h3v12H8zM13 6h3v12h-3z" fill="currentColor"/></svg></button></div>`;
+      f=nav()}
+    else if(st==='ti'){const i=R.ti||0,h=H[i],T=TTIPS[i];
+      b=`<div class="ri-k">Step 2 · Intentions</div><h2>Your top 5 for today</h2><p class="ri-p">Every day you choose five intentions, one for each HERO’S habit. Together they make a five star day.</p>
+      <div class="ti-dots">${H.map((x,k)=>`<span class="${k<i?'dn':k===i?'cur':''}" style="--c:${HC[k][0]}">${x.L}</span>`).join('')}</div>
+      <div class="ti-card" style="--c:${HC[i][0]};--cb:${HC[i][1]}"><div class="ti-top"><span class="ri-tag">${h.L}</span><span><small>Intention ${i+1} of 5</small><b>${h.t}</b></span></div><p>${T[0]}</p>
+      <input class="ri-in" id="tAct" data-tact="${i}" value="${esc(S.acts[i]||'')}" placeholder="Example: ${T[1]}" maxlength="80" autocomplete="off" enterkeyhint="next"><p class="ti-err" id="tErr"></p></div>`;
+      f=`<button type="button" class="rf-back" data-r="tiback">Back</button><button type="button" class="rf-next" data-r="tinext">${i<4?'Next habit':'Next'}</button>`}
+    else if(st==='td'){const T=R.tchk||(R.tchk=new Set()),N=T.size;
+      b=`<div class="ri-k">Step 4 · Win the day</div><h2>Now go win the day</h2><p class="ri-p">Your 5 intentions are your checklist. Each one you finish, check it off and earn a star. Five stars is a five star day, and five star days build a five star life.</p>
+      <div class="ri-sec"><b>Try it: tap one</b><small>This is just practice. It resets, so your first real star is earned today.</small></div>
+      <ul class="ri-yl">${H.map((h,i)=>{const on=T.has(i);return `<li><button type="button" class="ri-yi${on?' on':''}" data-tchk="${i}" aria-pressed="${on}" style="--c:${HC[i][0]};--cb:${HC[i][1]}"><span class="ri-yc">${on?'✓':''}</span><span class="ri-tag sm">${h.L}</span><span class="ri-yx">${esc(S.acts[i]||h.t)}</span></button></li>`}).join('')}</ul>
+      <div class="sc-row" aria-label="${N} star${N===1?'':'s'}">${[1,2,3,4,5].map(k=>`<span class="${k<=N?'on':''}">${CSTAR}</span>`).join('')}<b>${N===5?'Five star day':N+' of 5'}</b></div>
+      <p class="ri-p td-note">${N?'That’s the feeling. ':''}In the evening you close out the day with your score, your wins and your fixes.</p>`;
+      f=nav('next',N?'Finish':'Skip practice')}
+    else if(st==='tfin'){
+      b=`<div class="ri-hero"><div class="ri-orb ok">✓</div><h2>You’re ready${nm()}.</h2><p>Your Wants are written, your 5 intentions are set, and your day has a plan. Tomorrow morning, the ritual walks you through it in about 5 minutes.</p><p class="tf-go">Now go check off your first intention.</p></div>`;
+      f=`<button type="button" class="rf-back" data-r="back">Back</button><button type="button" class="rf-next" data-r="go">Go win the day</button>`}
+  }
   else if(R.mode==='am'){
     if(st==='intro'){const h=new Date().getHours();
       b=`<div class="ri-hero"><div class="ri-rise"><svg class="mh-sun big" width="150" height="80" viewBox="0 0 60 32" aria-hidden="true"><defs><clipPath id="hzbig"><rect width="60" height="32"/></clipPath></defs><g clip-path="url(#hzbig)"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></g></svg></div><h2>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}${nm()}</h2><p>Let’s win the morning.<br>3 steps. About 3 minutes.</p><div class="ri-wins"><span><b>W</b>Wait</span><span><b>I</b>Intentions</span><span><b>N</b>No blank space</span></div><button type="button" class="ri-go" data-r="next">Start your morning</button><button type="button" class="ri-skip" data-r="skip">Skip to my day</button></div>`}
@@ -2598,7 +2650,7 @@ function drawRit(){
     else if(st==='acts'){const cy=(S.carry||[]);
       b=`<div class="ri-k">I · Set your intentions</div><h2>Your top 5 priorities</h2><p class="ri-p">One for each habit. Choose the 5 that make this the most productive day possible.</p>${cy.length?`<div class="chips ri-cy"><span class="ck2">From last night’s fixes</span>${cy.map((t,k)=>`<button type="button" class="sgc cy" data-rcarry="${k}">＋ ${esc(t)}</button>`).join('')}</div>`:''}<div class="ri-acts">${H.map((h,i)=>`<${i===1?'div':'label'} class="ri-row${i===1?' ri-e':''}" style="--c:${HC[i][0]};--cb:${HC[i][1]}"><span class="ri-tag">${h.L}</span><span class="ri-f"><small>${h.t}</small><input class="ri-in" data-ract="${i}" value="${esc(S.acts[i])}" placeholder="${i===1&&(MEALS().length||mealsOpen)?'Optional: a discipline, like no sugar':IP[i]}" maxlength="80" autocomplete="off" enterkeyhint="next">${i===1?mealsHTML():''}</span></${i===1?'div':'label'}>`).join('')}</div>`;f=nav()}
     else if(st==='plan'){
-      b=`<div class="ri-k">N · No blank space</div><h2>Give every priority a time</h2><p class="ri-p">Tap a habit, then tap an hour. Fill the gaps with intention.</p><div id="ritCal"></div>`;
+      b=R.tour?`<div class="ri-k">Step 3 · No blank space</div><h2>Give every intention a time</h2><p class="ri-p">If it’s not on the calendar, it’s not real. Tap a habit below, then tap an hour to place it. Drag a block to move it, and drag its bottom edge to make it longer.</p><div id="ritCal"></div>`:`<div class="ri-k">N · No blank space</div><h2>Give every priority a time</h2><p class="ri-p">Tap a habit, then tap an hour. Fill the gaps with intention.</p><div id="ritCal"></div>`;
       const items=calItems(),oh=openHours(),full=oh.every(hr=>covered(hr,items));f=nav()}
     else if(st==='ready'){const sc=amScore();R.pts=sc;
       const y=new Date(T0);y.setDate(y.getDate()-1);const sY=streakFrom(y);const stk=sc.won?sY+1:0;const mult=multFor(stk);const earned=Math.round(sc.pts*mult);
@@ -2620,6 +2672,9 @@ function drawRit(){
   }
   B.innerHTML=b;F.innerHTML=f;F.hidden=!f;
   if(st==='wait'){const bx=$('brBox');if(BR.on){bx&&bx.classList.add('running')}else if(BR.done){const t=$('brTx');if(t)t.textContent='Open your eyes and say thank you'}else if(!BR.started){BR.started=1;setTimeout(startBreath,300)}}
+  if(st==='tw'&&!BR.on&&!BR.done){BR.len=20;BR.left=20}
+  if(st==='ti')setTimeout(()=>{const x=$('tAct');if(x&&!x.value)x.focus({preventScroll:true})},60);
+  if(st==='ti'||st==='plan'){if(VIS().some(x=>x.t&&x.t.trim())&&S.waited!==TK){S.waited=TK;save()}}
   if(st==='plan'){$('ritCal').replaceWith($('cal'));$('cal').hidden=false;renderCal()}
   if(R.mode==='pm'&&st!=='intro'){$('ritCls').replaceWith($('cls'));$('cls').dataset.rk=PM.indexOf(st);renderClose(true)}
   if(st==='goal')setTimeout(()=>{const g=$('rGoal');if(g)g.focus()},0);
@@ -2629,6 +2684,7 @@ function drawRit(){
     if(sc.won){setTimeout(()=>{try{shower();chime&&chime(4)}catch(_){}},500)}}
 }
 rit.addEventListener('click',e=>{
+  const tc=e.target.closest('[data-tchk]');if(tc&&R&&R.tchk){const i=+tc.dataset.tchk;R.tchk.has(i)?R.tchk.delete(i):(R.tchk.add(i),(()=>{try{chime(R.tchk.size,R.tchk.size===5)}catch(_){}})());const sc=$('ritB').scrollTop;drawRit();$('ritB').scrollTop=sc;if(R.tchk.size===5){try{shower()}catch(_){}}return}
   const mb=e.target.closest('[data-r=mopen],[data-r=madd],[data-r=mdel],[data-r=myest],[data-r=mrec]');if(mb){e.preventDefault();const r=mb.dataset.r,m=MEALS();
     if(r==='mopen'){mealsOpen=true;if(!m.length)m.push({t:'',time:'',done:false},{t:'',time:'',done:false},{t:'',time:'',done:false})}
     else if(r==='madd')m.push({t:'',time:'',done:false});
@@ -2641,6 +2697,10 @@ rit.addEventListener('click',e=>{
   const bl=e.target.closest('[data-blen]');if(bl){stopBreath();BR.len=+bl.dataset.blen*60;BR.left=BR.len;drawRit();return}
   const rc=e.target.closest('[data-rcarry]');if(rc){const k=+rc.dataset.rcarry,t=S.carry[k];const i=S.acts.findIndex((a,i)=>!a&&!mealOnly(i));if(i>=0){S.acts[i]=t;S.carry.splice(k,1);save();drawRit()}return}
   const a=e.target.closest('[data-r]');if(!a)return;const r=a.dataset.r;
+  if(r==='tinext'||r==='tiback'){const x=$('tAct');if(x){S.acts[R.ti]=x.value.trim();save()}
+    if(r==='tiback'){if(R.ti>0){R.ti--;drawRit()}else ritGo(-1);return}
+    if(x&&!x.value.trim()){$('tErr').textContent='Add one for '+H[R.ti].t+'. Use the example if you like.';x.focus();return}
+    if(R.ti<4){R.ti++;drawRit()}else ritGo(1);return}
   if(r==='next')ritGo(1);else if(r==='back')ritGo(-1);
   else if(r==='skip'){if(R.mode==='am')S.ritSkip=TK;else S.pmSkip=TK;endRit(false)}
   else if(r==='breath'){if(BR.done){BR.len=60;BR.left=60;BR.done=false;BR.fired=null;const t=$('brTx');if(t)t.textContent=''}BR.on?pauseBreath():startBreath()}
@@ -2659,7 +2719,7 @@ rit.addEventListener('click',e=>{
   else if(r==='phdel'){UP().p.photo=null;saveU();syncMe();redrawKeep()}
   else if(r==='rkdone'){endRit(false)}
   else if(r==='wtdone'){if(!S.waited||S.waited!==TK){S.waited=TK;save()}endRit(false)}
-  else if(r==='go'){endRit(true);setTimeout(()=>{banner('Go win the day','Morning won.');try{shower()}catch(_){}},200)}
+  else if(r==='go'){const wasTour=R&&R.tour;endRit(true);if(wasTour){setTimeout(tourHi,900)}setTimeout(()=>{banner('Go win the day','Morning won.');try{shower()}catch(_){}},200)}
   else if(r==='close'){const btn=$('cls').querySelector('[data-cl=close]');if(!btn||btn.disabled){toast('Give your day a score first');return}btn.click();endRit(true)}
 });
 $('ritX').addEventListener('click',()=>endRit(false));
@@ -2671,6 +2731,7 @@ rit.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('[data-wa
 rit.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;
   if(t.classList.contains('ri-li')){e.preventDefault();const all=[...rit.querySelectorAll('.ri-li')];const k=all.indexOf(t);if(all[k+1])all[k+1].focus();else t.blur();return}
   if(t.id==='rGoal'){e.preventDefault();ritGo(1);return}
+  if(t.dataset.tact!=null){e.preventDefault();const b=rit.querySelector('[data-r=tinext]');if(b)b.click();return}
   if(t.dataset.ract!=null){e.preventDefault();const n=+t.dataset.ract+1;const nx=rit.querySelector('[data-ract="'+n+'"]');if(nx)nx.focus();else{t.blur();ritGo(1)}}});
 rit.addEventListener('focusout',e=>{const t=e.target;if(t.dataset.ract!=null){S.acts[+t.dataset.ract]=t.value.trim();save()}if(t.id==='rGoal'){S.goal=t.value.trim();save()}});
 /* Today entry chip */
@@ -2746,7 +2807,7 @@ const monc=document.createElement('div');monc.id='monCel';monc.className='moncel
 function syncMon(){const show=dKey(sel)===TK&&new Date().getDay()===1&&S.monSeen!==TK;monc.hidden=!show;if(show)monc.innerHTML=`<span class="mc-crn"><svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/><rect x="5.2" y="18.6" width="13.6" height="2" rx="1" fill="currentColor"/></svg></span><div class="mc-t"><b>${esc(LASTW.n.split(' ')[0])} won last week</b><small>${LASTW.pts.toLocaleString()} points · You finished #${LASTW.myRank}. New race starts now.</small></div><button type="button" class="mc-x" aria-label="Dismiss">×</button>`}
 monc.addEventListener('click',e=>{if(e.target.closest('.mc-x')){S.monSeen=TK;save();syncMon()}else go('board')});
 const wkc=document.createElement('button');wkc.type='button';wkc.id='wkRecap';wkc.className='wkrecap';$('wcW').before(wkc);wkc.addEventListener('click',()=>openRit('rank',0));
-function syncWk(){const show=dKey(sel)===TK&&new Date().getDay()===0;wkc.hidden=!show;if(show){const w=weekStats();wkc.innerHTML=`<span class="wr-t"><b>Your week</b><small>${w.won} of 7 mornings won · ${w.pts.toLocaleString()} points · #${weekRank()} in your Tribe</small></span><span class="yl-go">View ›</span>`}}
+function syncWk(){const show=dKey(sel)===TK&&new Date().getDay()===0&&!(U&&U.start===TK);wkc.hidden=!show;if(show){const w=weekStats();wkc.innerHTML=`<span class="wr-t"><b>Your week</b><small>${w.won} of 7 mornings won · ${w.pts.toLocaleString()} points · #${weekRank()} in your Tribe</small></span><span class="yl-go">View ›</span>`}}
 const _render2=render;render=function(){_render2();try{syncPm();syncMon();syncUp();syncRank();syncWk();syncWC();syncY();syncFab()}catch(e){console.warn(e)}};
 render();
 }
