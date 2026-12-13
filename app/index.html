@@ -1527,6 +1527,18 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
 .td-note{margin-top:14px!important}
 .tf-go{font-weight:650;color:#b5520f!important}
 #list li.tour-hi{box-shadow:0 0 0 2px #f2a476,0 8px 24px rgba(242,107,29,.18);border-radius:12px;transition:box-shadow .3s}
+
+.hstk{cursor:pointer}
+.rc-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:16px 0 18px;font-size:12px;font-weight:600;color:#8a877f}
+.rc-days span{display:flex;flex-direction:column;align-items:center;gap:5px}
+.rc-days i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;background:#f1efea;color:#fff}
+.rc-days .won i{background:#f2a476}.rc-days .miss i{background:#fff;box-shadow:inset 0 0 0 1.5px #e0ddd6}.rc-days .fut i{background:none;box-shadow:inset 0 0 0 1.5px #ebe9e3}
+.rc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.rc-g div{background:#fff;border:1px solid #ece9e3;border-radius:14px;padding:12px 8px}
+.rc-g b{display:block;font:700 24px "Space Grotesk",sans-serif}.rc-g span{font-size:12px;color:#77746d}
+.rc-win{display:inline-flex;align-self:center;align-items:center;gap:8px;background:#fff8e6;border:1px solid #f1d48a;border-radius:99px;padding:7px 14px 7px 10px;font-size:14px;color:#6f6c65;margin:6px 0 14px}
+.rc-win .crn{width:18px;height:18px;margin:0;color:#d8a21a}.rc-win b{color:var(--ink)}
+.rc-next{color:#5d5a54;margin:0}.rc-next b{color:#b5520f}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23141414%22/%3E%3Cg%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2250%22%20r%3D%2226%22%20fill%3D%22%23f26b1d%22%20opacity%3D%22.18%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2250%22%20r%3D%2219%22%20fill%3D%22%23f26b1d%22%20opacity%3D%22.35%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2250%22%20r%3D%2212%22%20fill%3D%22%23f26b1d%22/%3E%3C/g%3E%3Crect%20y%3D%2250%22%20width%3D%2264%22%20height%3D%2214%22%20fill%3D%22%23141414%22/%3E%3C/svg%3E">
 </head>
@@ -1535,7 +1547,7 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
 <section class="screen" id="s-today">
   <div class="mtop">
     <span class="brandw"><svg class="mh-sun hd" width="30" height="16" viewBox="0 0 60 32" aria-hidden="true"><defs><clipPath id="hzhd"><rect width="60" height="32"/></clipPath></defs><g clip-path="url(#hzhd)"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></g></svg><span id="hello">Morning Hero</span></span>
-    <span class="meta"><button type="button" class="htr" id="hTribe" aria-label="Your Tribe"></button><span class="hstk" title="Day streak"><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg><b id="streak">12</b></span><button type="button" class="rank-badge" id="rankN" aria-label="Your rank">Riser</button><b id="lvl" hidden>7</b><button type="button" class="me-btn" id="meBtn" aria-label="Profile and settings"></button></span>
+    <span class="meta"><button type="button" class="htr" id="hTribe" aria-label="Your Tribe"></button><span class="hstk" title="Day streak" role="button" tabindex="0" id="hStk"><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg><b id="streak">12</b></span><button type="button" class="rank-badge" id="rankN" aria-label="Your rank">Riser</button><b id="lvl" hidden>7</b><button type="button" class="me-btn" id="meBtn" aria-label="Profile and settings"></button></span>
   </div>
 
   <div class="tRow"><h1 id="title">Today</h1><span id="chal" class="chal" hidden></span></div>
@@ -2159,7 +2171,7 @@ const PRAISE=['Beast mode.','That’s how heroes move.','Locked in.','Unstoppabl
 const GRAND=['Five star day!','Legendary.','Hero mode: complete.','Perfect day.','You won the day.'];
 let lastHit=0,combo=0;
 function reward(i,el){
-  const n=S.done.length;const col=HC[i][0],cols=[col,HC[i][1],'#ffffff','#f26b1d','#141414'];
+  const n=S.done.length;if(n===5&&dKey(sel)===TK){const w=fiveDays(weekStart(0),T0);setTimeout(()=>toast(w>1?'Five star day. That’s '+w+' this week.':'Five star day. Your first one this week.'),2600)}const col=HC[i][0],cols=[col,HC[i][1],'#ffffff','#f26b1d','#141414'];
   const r=el?(el.querySelector('.ck,.cc')||el).getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};
   const cxp=r.left+r.width/2,cyp=r.top+r.height/2;
   if(el){el.classList.remove('pop','glowing');void el.offsetWidth;el.classList.add('pop','glowing')}
@@ -2494,12 +2506,15 @@ function wonOn(d){const k=dKey(d);if(S.amPts&&S.amPts[k])return !!S.amPts[k].won
 function streakFrom(d0){let n=0;const d=new Date(d0);for(let g=0;g<400;g++){if(!wonOn(d))break;n++;d.setDate(d.getDate()-1)}return n}
 function streakNow(){const y=new Date(T0);y.setDate(y.getDate()-1);return (wonOn(T0)?1:0)+streakFrom(y)}
 function multFor(st){return st>=30?2:st>=7?1.5:1}
+function fiveDays(from,to){let n=0;const d=new Date(from);while(d<=to){const x=data(d);if(x&&(x.done||[]).length>=5)n++;d.setDate(d.getDate()+1)}return n}
+function weekStart(off){const d=new Date(T0);d.setDate(d.getDate()-((d.getDay()+6)%7)-7*(off||0));d.setHours(0,0,0,0);return d}
+function bestStreak(){let best=0,cur=0;const d=new Date(T0);d.setDate(d.getDate()-365);const st=U&&U.start?new Date(U.start+'T00:00'):null;while(d<=T0){if(!st||d>=st){if(wonOn(d)){cur++;best=Math.max(best,cur)}else if(dKey(d)!==TK)cur=0}d.setDate(d.getDate()+1)}return Math.max(best,streakNow())}
 function weekStats(){let won=0,pts=0;const d=new Date(T0);const nd=((T0.getDay()+6)%7)+1;for(let i=0;i<nd;i++){const k=dKey(d);const w=wonOn(d);if(w)won++;pts+=(S.xpLog&&S.xpLog[k]!=null)?S.xpLog[k]:(w&&k!==TK?300:0);d.setDate(d.getDate()-1)}return{won,pts}}
 function rankBox(tot){const r=rankOf(tot),nx=RANKS[r+1];const base=RANKS[r][1];const pct=nx?Math.min(100,(tot-base)/(nx[1]-base)*100):100;
   return{r,name:RANKS[r][0],next:nx?nx[0]:null,nextAt:nx?nx[1]:null,pct,toNext:nx?nx[1]-tot:0,reward:nx?nx[2]:''}}
 function syncRank(){try{const tot=xpTotal(),rb=rankBox(tot);$('rankN').innerHTML=badgeSVG(rb.r,26);$('rankN').setAttribute('aria-label','Rank: '+rb.name);$('rankN').title=rb.name;$('streak').textContent=streakNow();
   const ln=$('lvlName');const lb=$('lvlBadge');if(lb)lb.innerHTML=badgeSVG(rb.r,52);if(ln){ln.textContent=rb.name;$('lvlBar').style.width=rb.pct+'%';$('lvlNext').textContent=rb.next?(rb.toNext.toLocaleString()+' points to '+rb.next):'Top rank reached'}}catch(e){}}
-$('rankN').addEventListener('click',()=>openRit('rank',0));$('meBtn').addEventListener('click',()=>openRit('me',0));syncMe();applyTheme();
+$('rankN').addEventListener('click',()=>openRit('rank',0));$('hStk').addEventListener('click',()=>openRit('rank',0));$('meBtn').addEventListener('click',()=>openRit('me',0));syncMe();applyTheme();
 rit.addEventListener('change',e=>{const t=e.target;if(t.dataset.pf!=null&&t.tagName==='SELECT'){UP().p[t.dataset.pf]=t.value;saveU();return}if(t.matches('[data-photo]')&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),z=240;c.width=c.height=z;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);UP().p.photo=c.toDataURL('image/jpeg',.82);saveU();syncMe();redrawKeep();toast('Photo updated')};im.src=fr.result};fr.readAsDataURL(t.files[0])}});
 rit.addEventListener('click',e=>{if(e.target.closest('[data-replay]')){endRit(false);return}const i=e.target.closest('[data-int]');if(i){const q=UP().p;q.ints=q.ints||[];const t=i.dataset.int;q.ints=q.ints.includes(t)?q.ints.filter(x=>x!==t):q.ints.concat(t);saveU();i.setAttribute('aria-pressed',q.ints.includes(t));return}
   const th=e.target.closest('[data-theme]');if(th){UP().pr.theme=th.dataset.theme;saveU();applyTheme();rit.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',b===th));return}
@@ -2604,6 +2619,7 @@ function drawRit(){
       <div class="rk-box"><div class="rk-top"><span class="rk-nm">${tot.toLocaleString()} points</span><span class="rk-n">${rb.nextAt?rb.nextAt.toLocaleString():''}</span></div><div class="rk-bar"><i style="width:${rb.pct}%"></i></div><div class="rk-sub">${rb.next?rb.toNext.toLocaleString()+' to '+rb.next:'Top rank reached'}</div></div>
       <div class="st-row${stk?'':' off'}"><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg><b>${stk} day streak</b><small>${stk<7?'×1.5 points at 7 days':stk<30?'×1.5 now · ×2 at 30 days':'×2 points active'}</small></div>
       <div class="wk-card"><div class="wk-h">This week</div><div class="wk-g"><div><b>${wk.won}<i>/7</i></b><span>mornings won</span></div><div><b>${wk.pts.toLocaleString()}</b><span>points</span></div><div><b>#${weekRank()}</b><span>in your Tribe</span></div></div></div>
+      <div class="wk-card"><div class="wk-h">Highlights</div><div class="wk-g"><div><b>${bestStreak()}</b><span>best streak</span></div><div><b>${fiveDays(new Date(T0.getFullYear(),T0.getMonth(),1),T0)}</b><span>five star days this month</span></div><div><b>${fiveDays(weekStart(0),T0)}</b><span>five star days this week</span></div></div></div>
       <div class="ri-sec"><b>Ranks and rewards</b><small>Every morning you win moves you up</small></div>
       <ul class="rk-list">${RANKS.map((k,i)=>`<li class="${i<=rb.r?'got':''}${i===rb.r?' cur':''}"><span class="rk-dot2">${badgeSVG(i,30,i>rb.r)}</span><span class="rk-t"><b>${k[0]}</b><small>${k[2]}</small></span><span class="rk-at">${k[1]?k[1].toLocaleString():'Start'}</span></li>`).join('')}</ul>`;
       f=`<button type="button" class="rf-next" data-r="rkdone">Done</button>`}
@@ -2681,7 +2697,7 @@ function drawRit(){
   if(st==='ready'){const sc=R.pts,el=$('rpN');let v=0;const tgt=R.xp.earned,stp=Math.max(5,Math.round(tgt/30));const it=setInterval(()=>{v=Math.min(tgt,v+stp);if(el)el.textContent=v;if(v>=tgt)clearInterval(it)},28);
     S.amPts=S.amPts||{};S.amPts[TK]={pts:sc.pts,won:sc.won};S.xpLog=S.xpLog||{};S.xpLog[TK]=R.xp.earned;save();syncRank();
     {const X=R.xp;setTimeout(()=>{const b=$('rkBar');if(b)b.style.width=X.rb1.pct+'%'},400);{const C=R.climb,rk=()=>{if(X.up){banner('New rank: '+X.rb1.name,'Unlocked: '+RANKS[X.rb1.r][2]);try{cannons()}catch(_){}}};if(C&&C.passed.length&&S.climbDay!==TK)setTimeout(()=>showClimb(null,X.up?X.rb1:null),700);else if(X.up)setTimeout(rk,1300)}}
-    if(sc.won){setTimeout(()=>{try{shower();chime&&chime(4)}catch(_){}},500)}}
+    if(sc.won){setTimeout(()=>{try{shower();chime&&chime(4)}catch(_){}},500);const MS=[3,7,14,21,30,50,75,100,150,200,365],sk=R.xp.stk;if(MS.includes(sk)&&S.msDay!==TK){S.msDay=TK;save();setTimeout(()=>{banner(sk+' day streak','You’ve won '+sk+' mornings in a row.');try{cannons()}catch(_){}},(R.climb&&R.climb.passed.length&&S.climbDay===TK)?400:1600)}}}
 }
 rit.addEventListener('click',e=>{
   const tc=e.target.closest('[data-tchk]');if(tc&&R&&R.tchk){const i=+tc.dataset.tchk;R.tchk.has(i)?R.tchk.delete(i):(R.tchk.add(i),(()=>{try{chime(R.tchk.size,R.tchk.size===5)}catch(_){}})());const sc=$('ritB').scrollTop;drawRit();$('ritB').scrollTop=sc;if(R.tchk.size===5){try{shower()}catch(_){}}return}
@@ -2804,7 +2820,24 @@ function syncFab(){const mn=document.body.classList.contains('mini');const t=doc
   const c=CL();fab.classList.toggle('done',!!c.done);fab.innerHTML=c.done?`<span class="fb-m">${'★'.repeat(c.stars)}<i>${'★'.repeat(5-c.stars)}</i></span>Day closed`:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Close out the day'}
 new MutationObserver(()=>{try{syncFab()}catch(e){}}).observe($('s-today'),{attributes:true,attributeFilter:['hidden']});
 const monc=document.createElement('div');monc.id='monCel';monc.className='moncel';$('wcW').before(monc);
-function syncMon(){const show=dKey(sel)===TK&&new Date().getDay()===1&&S.monSeen!==TK;monc.hidden=!show;if(show)monc.innerHTML=`<span class="mc-crn"><svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/><rect x="5.2" y="18.6" width="13.6" height="2" rx="1" fill="currentColor"/></svg></span><div class="mc-t"><b>${esc(LASTW.n.split(' ')[0])} won last week</b><small>${LASTW.pts.toLocaleString()} points · You finished #${LASTW.myRank}. New race starts now.</small></div><button type="button" class="mc-x" aria-label="Dismiss">×</button>`}
+const CROWN_SVG='<svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/><rect x="5.2" y="18.6" width="13.6" height="2" rx="1" fill="currentColor"/></svg>';
+function recapDue(){const d=new Date(),dw=d.getDay(),h=d.getHours();if(!((dw===0&&h>=17)||(dw===1&&h<12)))return null;const ws=dw===0?weekStart(0):weekStart(1);const key=dKey(ws);if(S.recapSeen===key)return null;if(U&&U.start&&U.start>=dKey(T0)&&dw===0)return null;return ws}
+function showRecap(){const ws=recapDue();if(!ws||!$('rit').hidden||!$('onb').hidden||!$('upg').hidden)return;S.recapSeen=dKey(ws);save();
+  const we=new Date(ws);we.setDate(we.getDate()+6);const end=we>T0?T0:we;const days=[];let won=0,pts=0,five=0,best=null;
+  for(let i=0;i<7;i++){const d=new Date(ws);d.setDate(d.getDate()+i);const k=dKey(d),fut=d>T0,w=!fut&&wonOn(d),x=fut?null:data(d),n=x?(x.done||[]).length:0;if(w)won++;if(n>=5)five++;const p=(S.xpLog&&S.xpLog[k]!=null)?S.xpLog[k]:(w&&k!==TK?300:0);pts+=p;if(!fut&&(!best||n>best.n))best={n,d};days.push({w,fut,n,l:'MTWTFSS'[i]})}
+  const stk=streakNow(),ld=boardRows('tribe'),me=ld.find(r=>r.me),rk=ld.indexOf(me)+1;
+  const el=document.createElement('div');el.className='cfx rcp';el.setAttribute('role','dialog');el.setAttribute('aria-label','Your week');
+  el.innerHTML=`<div class="cf-in"><div class="cf-k">Your week</div><h2 class="cf-h" style="font-size:26px">${won} of 7 mornings won</h2>
+   <div class="rc-days">${days.map(x=>`<span class="${x.fut?'fut':x.w?'won':'miss'}"><i>${x.w?'✓':''}</i>${x.l}</span>`).join('')}</div>
+   <div class="rc-g"><div><b>${pts.toLocaleString()}</b><span>points</span></div><div><b>${five}</b><span>five star days</span></div><div><b>#${rk}</b><span>in your Tribe</span></div></div>
+   ${best&&best.n?`<p class="cf-s">Best day: ${best.d.toLocaleDateString(undefined,{weekday:'long'})} with ${best.n} of 5.</p>`:''}
+   <div class="rc-win">${CROWN_SVG}<span>${new Date().getDay()===0?(ld[0].me?'<b>You</b> lead the Tribe race. It ends at midnight.':`<b>${esc(ld[0].n.split(' ')[0])}</b> leads the Tribe race. It ends at midnight.`):`<b>${esc(LASTW.n.split(' ')[0])}</b> won the Tribe race with ${LASTW.pts.toLocaleString()} points`}</span></div>
+   <p class="rc-next">${stk?`Your streak is <b>${stk} days</b>. Keep it alive tomorrow.`:'New week, clean slate. Win tomorrow morning.'}</p></div>
+   <button type="button" class="cf-go">Start next week strong</button>`;
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));setTimeout(()=>{try{if(won>=5)shower()}catch(_){}},500);
+  el.querySelector('.cf-go').addEventListener('click',()=>{el.classList.remove('on');setTimeout(()=>el.remove(),350)})}
+setTimeout(showRecap,1500);
+function syncMon(){const show=false;monc.hidden=!show;if(show)monc.innerHTML=`<span class="mc-crn"><svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/><rect x="5.2" y="18.6" width="13.6" height="2" rx="1" fill="currentColor"/></svg></span><div class="mc-t"><b>${esc(LASTW.n.split(' ')[0])} won last week</b><small>${LASTW.pts.toLocaleString()} points · You finished #${LASTW.myRank}. New race starts now.</small></div><button type="button" class="mc-x" aria-label="Dismiss">×</button>`}
 monc.addEventListener('click',e=>{if(e.target.closest('.mc-x')){S.monSeen=TK;save();syncMon()}else go('board')});
 const wkc=document.createElement('button');wkc.type='button';wkc.id='wkRecap';wkc.className='wkrecap';$('wcW').before(wkc);wkc.addEventListener('click',()=>openRit('rank',0));
 function syncWk(){const show=false;wkc.hidden=!show;if(show){const w=weekStats();wkc.innerHTML=`<span class="wr-t"><b>Your week</b><small>${w.won} of 7 mornings won · ${w.pts.toLocaleString()} points · #${weekRank()} in your Tribe</small></span><span class="yl-go">View ›</span>`}}
