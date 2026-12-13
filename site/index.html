@@ -208,6 +208,24 @@ body{background:linear-gradient(180deg,light-dark(#ffe3cc,#3a1d0c) 0,light-dark(
 .dayc .fsd{font:700 20px "Space Grotesk",sans-serif;color:#ff9a55}
 .st.sdark{background:#262624;box-shadow:none;margin-top:4px}.st.sdark h3{color:#fff;margin:0 0 6px}.st.sdark p{color:#d6d6d0}
 #win .fs5{margin-top:10px;font:700 18px "Space Grotesk",sans-serif;color:var(--ortext)}
+
+/* So they can WIN every day */
+#results .rs-lede{color:#2a2a28;margin:12px 0 22px}
+.rs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rs{background:#fff;color:#111;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.rs.wide{grid-column:1/-1}
+.rs b{font:700 18px "Space Grotesk",sans-serif;color:#b84a0c}
+.rs span{font-size:15px;line-height:1.4;color:#3d3d3a}
+.rs-path{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px 0 14px;text-align:center}
+.rs-path div{background:#111;color:#fff;border-radius:16px;padding:14px 18px;flex:1}
+.rs-path small{display:block;font-size:13px;color:#ff9a55;font-weight:600}
+.rs-path b{font:700 20px "Space Grotesk",sans-serif}
+.rs-path i{font-style:normal;font:700 30px "Space Grotesk",sans-serif;color:#111}
+.rs-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.rs-out div{border:2px solid #111;border-radius:16px;padding:14px 8px}
+.rs-out b{display:block;font:700 19px "Space Grotesk",sans-serif;color:#111}
+.rs-out span{font-size:13.5px;color:#2a2a28}
+@media(max-width:480px){.rs-grid{grid-template-columns:1fr;gap:8px}.rs{padding:14px 16px;gap:3px}.rs.wide{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -251,13 +269,39 @@ body{background:linear-gradient(180deg,light-dark(#ffe3cc,#3a1d0c) 0,light-dark(
   <div class="wrap">
     <div class="kick">The framework</div>
     <h2>Morning Heroes <span class="win draw">WIN</span> every morning.</h2>
-    <p class="lede" style="margin:10px 0 0">So they win every day.</p>
+    <p class="lede" style="margin:10px 0 0">Three steps, every morning, before the world gets loud.</p>
     <div class="steps" style="margin-top:24px">
-      <div class="st"><b>W</b><div><div class="when">Win the morning</div><h3>Wake Up Early</h3><p class="soft">Buy back quiet time before the world gets loud. That hour is yours.</p></div></div>
+      <div class="st"><b>W</b><div><div class="when">Win the morning</div><h3>Write Your Wants</h3><p class="soft">Write what you want as if it’s already yours. Close your eyes, say “thank you,” and see it happening. Write it. See it. Believe it.</p></div></div>
       <div class="st"><b>I</b><div><div class="when">Win the morning</div><h3>Set Your Intentions</h3><p class="soft">Choose your top 5 priorities for the most productive day possible.</p></div></div>
       <div class="st"><b>N</b><div><div class="when">Win the morning</div><h3>No Blank Space</h3><p class="soft">Give every priority a time on your calendar. If it’s not scheduled, it’s not real.</p></div></div>
     </div>
-    <p class="fs5" style="text-align:center;margin-top:22px;font-family:inherit;font-weight:700">Win the morning. Win the day. Build a five star life.</p>
+  </div>
+</section>
+
+<section class="band bg-or" id="results">
+  <div class="wrap">
+    <div class="kick">The result</div>
+    <h2>So they can <span class="win draw">WIN</span> every day.</h2>
+    <p class="lede rs-lede">Win the morning and the rest of the day follows. Here’s what changes.</p>
+    <div class="rs-grid">
+      <div class="rs"><b>More time</b><span>Your most important work is handled before the world wakes up.</span></div>
+      <div class="rs"><b>More done</b><span>Five clear priorities, each with a time. No more busy days that go nowhere.</span></div>
+      <div class="rs"><b>More consistency</b><span>Same ritual, every morning. Momentum stacks day after day.</span></div>
+      <div class="rs"><b>More peace</b><span>You start calm and in control instead of rushed and reacting.</span></div>
+      <div class="rs"><b>More discipline</b><span>Small promises kept every morning build a person who follows through.</span></div>
+      <div class="rs"><b>Better decisions</b><span>A clear head and a clear plan make the hard calls easier.</span></div>
+      <div class="rs"><b>More energy</b><span>You move, you eat right, and your energy shows up all day.</span></div>
+      <div class="rs"><b>Brighter relationships</b><span>You show up present and patient for the people you love.</span></div>
+      <div class="rs wide"><b>Magnetism</b><span>People feel it. You carry an energy that pulls others in and lifts every room you walk into.</span></div>
+    </div>
+    <div class="rs-path" aria-label="Win the morning, then a five star day, then a five star life">
+      <div><small>Win the morning</small><b>Five star day</b></div><i aria-hidden="true">›</i><div><small>Day after day</small><b>Five star life</b></div>
+    </div>
+    <div class="rs-out">
+      <div><b>Better results</b><span>in your career</span></div>
+      <div><b>Healthier</b><span>in your body</span></div>
+      <div><b>Happier</b><span>in your life</span></div>
+    </div>
   </div>
 </section>
 
