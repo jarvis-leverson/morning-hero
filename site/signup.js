@@ -1,6 +1,6 @@
 /* Morning Hero: website signup that hands people straight into the app */
 (function(){
-var CFG={url:'https://avxwdbjzvwlzzswvihbx.supabase.co',key:'sb_publishable_wcb8BYzW4gzSJyazDWQ8ig_6FWz71Z9',app:'https://morning-hero-app.netlify.app'};
+var CFG={url:'https://avxwdbjzvwlzzswvihbx.supabase.co',key:'sb_publishable_wcb8BYzW4gzSJyazDWQ8ig_6FWz71Z9',app:'https://app.themorninghero.com'};
 var LIVE=!/^__/.test(CFG.url);
 var sb=null;function client(){if(!sb&&LIVE&&window.supabase)sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:false}});return sb}
 window.mhLead=function(name,email,source){var c=client();if(!c)return Promise.resolve();return c.from('leads').insert({name:name,email:email,source:source||'website'}).then(function(){},function(){})};
