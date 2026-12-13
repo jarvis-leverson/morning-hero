@@ -1,0 +1,17 @@
+name: Deploy to Netlify
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Netlify builds
+        env:
+          H1: ${{ secrets.NETLIFY_HOOK_1 }}
+          H2: ${{ secrets.NETLIFY_HOOK_2 }}
+        run: |
+          for h in "$H1" "$H2"; do
+            if [ -n "$h" ]; then curl -fsS -X POST -d '{}' "$h" && echo "triggered"; fi
+          done
