@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Hero Tribe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, direct coach; few words, big type
+   IDEA: a sunrise; the page moves from dawn (the idea) to daylight (your next step)
+   PICTURE: a rising sun over the horizon in the hero
+   COLOUR and TYPE: black, white, light grey, Morning Hero orange; Space Grotesk + Inter
+   LAYOUT: one column, one idea per screen, full width bands, thumb sized buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ef,#121110);--ink:light-dark(#141414,#f4f4f2);--soft:light-dark(#5d5d58,#bdbdb6);
+--grey:light-dark(#ffffff,#1c1c1b);--line:light-dark(#e4e3dd,#2c2c2a);
+--or:#f26b1d;--ortext:light-dark(#b84a0c,#ff9a55);--onor:#111111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;margin:0;line-height:1.05;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(44px,12vw,72px)}h2{font-size:clamp(32px,8vw,48px)}h3{font-size:22px}
+p{margin:0}
+.wrap{max-width:600px;margin:0 auto}
+.band{padding:64px max(6vw,22px)}
+.line{border-top:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px max(6vw,22px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font:700 18px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 22px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font:600 17px Inter,sans-serif;text-decoration:none;cursor:pointer;width:100%}
+.btn.or{background:var(--or);color:var(--onor)}
+.btn.sm{min-height:44px;width:auto;padding:0 16px;font-size:15px;border-radius:999px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.kick{font-weight:600;color:var(--ortext);font-size:15px;margin-bottom:10px}
+.soft{color:var(--soft)}
+.hero{padding-top:28px}
+.sky{position:relative;height:230px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#ffe9d6 0%,#ffc79a 55%,#f6a46b 100%);margin-bottom:28px}
+:root[data-theme=dark] .sky{background:linear-gradient(180deg,#1b1410 0%,#4a2511 60%,#8a3d12 100%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sky{background:linear-gradient(180deg,#1b1410 0%,#4a2511 60%,#8a3d12 100%)}}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.sun{animation:rise 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(90px)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.sun{animation:none}html{scroll-behavior:auto}}
+.lede{font-size:19px;color:var(--soft);margin:18px 0 28px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.story p+p{margin-top:16px}
+.story .big{font:700 26px/1.25 "Space Grotesk",sans-serif;margin-top:24px}
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.st{display:flex;gap:18px;padding:22px;border-radius:20px;background:var(--grey)}
+.st b{font:700 60px/.85 "Space Grotesk",sans-serif;color:var(--or);flex:none;width:44px}
+.st .when{font-size:14px;font-weight:600;color:var(--soft)}
+.st h3{margin:4px 0 8px}
+.stars{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.stars span{font-size:14px;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.loop{margin-top:22px;text-align:center;font:700 20px "Space Grotesk",sans-serif}
+.dark{background:#111;color:#f4f4f2}
+.dark .soft{color:#c9c9c4}.dark .kick{color:#ff9a55}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.t{display:flex;flex-direction:column;border-radius:18px;background:#1c1c1b;overflow:hidden;color:#f4f4f2;text-decoration:none}
+.thumb{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#3a2414,#f26b1d);display:flex;align-items:center;justify-content:center;font:700 44px "Space Grotesk",sans-serif;color:#fff}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.t .q{padding:14px;font-size:15px;line-height:1.4}
+.t .n{display:block;margin-top:8px;font-weight:600;color:#ff9a55;font-size:14px}
+@media(min-width:720px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.doors{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.door{display:flex;align-items:center;gap:16px;padding:18px;border-radius:18px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;min-height:76px;background:var(--bg);transition:border-color .2s}
+.door:hover{border-color:var(--or)}
+.door .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--grey);display:flex;align-items:center;justify-content:center}
+.door .ic svg{width:24px;height:24px;stroke:var(--ortext);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.door div{flex:1}
+.door b{display:block;font-size:17px}.door span{font-size:14px;color:var(--soft)}
+.door .ar{flex:none;color:var(--soft);font-size:20px}
+.door.main{background:var(--or);border-color:var(--or);color:var(--onor)}
+.door.main span,.door.main .ar{color:#2a2a28}.door.main .ic{background:#111}.door.main .ic svg{stroke:#ff9a55}
+.toast{font-size:14px;color:var(--ortext);margin-top:10px;min-height:20px;text-align:center}
+footer{padding:28px max(6vw,22px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer a{color:var(--soft)}
+
+.who{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:10px}
+.who li{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:var(--grey);font-weight:500}
+.who svg{flex:none;margin-top:2px}
+.flow{counter-reset:s;display:flex;flex-direction:column;gap:0;margin-top:24px}
+.flow div{position:relative;padding:0 0 26px 58px}
+.flow div:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--or);color:#111;font:700 18px "Space Grotesk",sans-serif;display:flex;align-items:center;justify-content:center}
+.flow div:not(:last-child):after{content:"";position:absolute;left:19px;top:44px;bottom:4px;width:2px;background:var(--line)}
+.flow b{display:block;font-size:18px;margin-bottom:4px}
+.quote{padding:22px;border-radius:20px;background:#1c1c1b;color:#f4f4f2}
+.quote p{font:700 21px/1.3 "Space Grotesk",sans-serif}
+.quote span{display:block;margin-top:10px;color:#ff9a55;font-weight:600;font-size:14px}
+.qs{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.cred{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cred span{font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line)}
+.bar{position:sticky;bottom:0;z-index:6;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.bar .btn{max-width:600px;margin:0 auto}
+
+.dawn{position:relative;border-radius:24px;overflow:hidden;background:#111;color:#f4f4f2;padding:28px 22px 0;margin-bottom:28px}
+.dawn .t{font:700 clamp(64px,20vw,96px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em}
+.dawn .lv{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:#ff9a55}
+.dawn .lv i{width:9px;height:9px;border-radius:50%;background:#ff9a55;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.dawn .lv i{animation:none}}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.tiles span{aspect-ratio:1;border-radius:12px;background:#262624;display:flex;align-items:center;justify-content:center}
+.tiles span:nth-child(1){background:#f26b1d}
+.tiles svg{width:46%;height:46%}
+.horizon{height:26px;margin:22px -22px 0;background:linear-gradient(180deg,transparent,#f26b1d55)}
+.price{border-radius:24px;border:2px solid var(--or);padding:28px 22px;text-align:center}
+.price .amt{font:700 64px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.price .amt small{font-size:20px;font-weight:600;color:var(--soft)}
+.inc{list-style:none;padding:0;margin:22px 0 24px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.inc li{display:flex;gap:12px;align-items:flex-start}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:20px}
+.vt{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#262624}
+.vt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.vt.host{outline:2.5px solid #f26b1d;outline-offset:-2.5px}
+.vt em{position:absolute;left:5px;bottom:5px;font-style:normal;font-size:10px;font-weight:600;color:#fff;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:5px;max-width:calc(100% - 10px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vt.host em{background:#f26b1d;color:#111}
+.vt i{position:absolute;right:5px;top:5px;width:8px;height:8px;border-radius:50%;background:#3ddc84}
+.vbar{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.vbar b{width:34px;height:34px;border-radius:50%;background:#2a2a28}
+.vbar b.end{width:50px;border-radius:17px;background:#e5484d}
+
+/* ===== Morning Hero design system alignment ===== */
+body{background:linear-gradient(180deg,light-dark(#ffe3cc,#3a1d0c) 0,light-dark(#fdf0e4,#1d1510) 260px,var(--bg) 520px) no-repeat,var(--bg)}
+.nav{background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.card,.st,.pill div,.ladder a,.door,.inside,.quote,.offer div,.who li,.bonus,.chips span{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.dark{background:#141414}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="6" fill="#f26b1d"/><g stroke="#f26b1d" stroke-width="2.2" stroke-linecap="round"><path d="M13 1.5v3M13 21.5v3M1.5 13h3M21.5 13h3M4.9 4.9l2.1 2.1M19 19l2.1 2.1M4.9 21.1L7 19M19 7l2.1-2.1"/></g></svg>Morning Hero</a>
+  <a class="btn sm ghost" href="index.html#start">All options</a>
+</nav>
+
+<header class="band" style="padding-top:28px">
+  <div class="wrap">
+    <div class="dawn" role="img" aria-label="A live 5 AM Morning Hero Tribe video call with Coach Jarvis and members">
+      <span class="lv"><i></i>Live every weekday</span>
+      <div class="t">5:00 AM</div>
+      <div class="vgrid" aria-hidden="true"><span class="vt host"><img src="jarvis-tile.jpg" alt=""><em>Coach Jarvis</em></span><span class="vt"><img src="t-nicole.jpg" alt=""><em>Nicole</em><i></i></span><span class="vt"><img src="t-alexio.jpg" alt=""><em>Alexio</em><i></i></span><span class="vt"><img src="t-crystal.jpg" alt=""><em>Crystal</em><i></i></span><span class="vt"><img src="t-michael.jpg" alt=""><em>Michael</em><i></i></span><span class="vt"><img src="t-zoraya.jpg" alt=""><em>Zoraya</em><i></i></span><span class="vt"><img src="t-elliot.jpg" alt=""><em>Elliot</em><i></i></span><span class="vt"><img src="t-alisha.jpg" alt=""><em>Alisha</em><i></i></span><span class="vt"><img src="t-valley.jpg" alt=""><em>Valley</em><i></i></span></div>
+      <div class="vbar" aria-hidden="true"><b></b><b></b><b></b><b class="end"></b></div>
+      <div class="horizon"></div>
+    </div>
+    <div class="kick">The Morning Hero Tribe</div>
+    <h1 style="font-size:clamp(40px,11vw,62px)">Accountability you can’t snooze.</h1>
+    <p class="lede">A live morning group call, led by a coach, that walks you through your intention ritual and holds you to your early mornings. Show up. Set your day. Go win it.</p>
+    <a class="btn or" href="#join">Join the Tribe · $97/mo</a>
+  </div>
+</header>
+
+<section class="band line">
+  <div class="wrap">
+    <div class="kick">The problem</div>
+    <h2>Willpower runs out. Your tribe doesn’t.</h2>
+    <p class="soft" style="margin-top:16px">You know waking up early works. You’ve tried it. But on your own, one bad night turns into a week off. The Tribe gives you a reason to get up: people who expect you there, and a coach who guides you through the ritual so your morning actually turns into a plan.</p>
+  </div>
+</section>
+
+<section class="band line">
+  <div class="wrap">
+    <div class="kick">What happens on a call</div>
+    <h2>Every morning, the same winning ritual.</h2>
+    <div class="flow">
+      <div><b>Show up</b><p class="soft">Log on with the Tribe. Showing up is the first win of the day.</p></div>
+      <div><b>See your vision</b><p class="soft">Your coach guides you to get clear on where you’re going and why.</p></div>
+      <div><b>Set your intentions</b><p class="soft">Write your goals and plan your five star day: your one big thing and your five hero habits.</p></div>
+      <div><b>Lock it in</b><p class="soft">Put the plan on your calendar and commit out loud. Then go win the day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <div class="kick">From the Tribe</div>
+    <h2>Clarity before breakfast.</h2>
+    <div class="qs">
+      <div class="quote"><p>“Every day I know exactly what I need to do, and I do it!”</p><span>Valley</span></div>
+      <div class="quote"><p>“I never realized how much time I was wasting each day.”</p><span>Ellis</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="join">
+  <div class="wrap">
+    <div class="price">
+      <div class="kick">Join the Tribe</div>
+      <div class="amt">$97<small>/month</small></div>
+      <ul class="inc">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Live 5 AM group calls every weekday</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A coach guiding you through the intention ritual</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Daily accountability to your early mornings</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A tribe of go getters who show up with you</span></li>
+      </ul>
+      <a class="btn or" href="#">Join the Tribe</a>
+    </div>
+    <div class="stack" style="margin-top:14px">
+      <a class="btn ghost" href="app.html">Not ready? Start with the app</a>
+    </div>
+  </div>
+</section>
+
+<footer><span>© Morning Hero</span><a href="index.html">Back to home</a></footer>
+<div class="bar"><a class="btn or" href="#join">Join the Tribe · $97/mo</a></div>
+<script src="supabase.js"></script>
+<script src="signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every Damn Day Audiobook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, direct coach; few words, big type
+   IDEA: a sunrise; the page moves from dawn (the idea) to daylight (your next step)
+   PICTURE: a rising sun over the horizon in the hero
+   COLOUR and TYPE: black, white, light grey, Morning Hero orange; Space Grotesk + Inter
+   LAYOUT: one column, one idea per screen, full width bands, thumb sized buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ef,#121110);--ink:light-dark(#141414,#f4f4f2);--soft:light-dark(#5d5d58,#bdbdb6);
+--grey:light-dark(#ffffff,#1c1c1b);--line:light-dark(#e4e3dd,#2c2c2a);
+--or:#f26b1d;--ortext:light-dark(#b84a0c,#ff9a55);--onor:#111111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;margin:0;line-height:1.05;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(44px,12vw,72px)}h2{font-size:clamp(32px,8vw,48px)}h3{font-size:22px}
+p{margin:0}
+.wrap{max-width:600px;margin:0 auto}
+.band{padding:64px max(6vw,22px)}
+.line{border-top:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px max(6vw,22px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font:700 18px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 22px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font:600 17px Inter,sans-serif;text-decoration:none;cursor:pointer;width:100%}
+.btn.or{background:var(--or);color:var(--onor)}
+.btn.sm{min-height:44px;width:auto;padding:0 16px;font-size:15px;border-radius:999px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.kick{font-weight:600;color:var(--ortext);font-size:15px;margin-bottom:10px}
+.soft{color:var(--soft)}
+.hero{padding-top:28px}
+.sky{position:relative;height:230px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#ffe9d6 0%,#ffc79a 55%,#f6a46b 100%);margin-bottom:28px}
+:root[data-theme=dark] .sky{background:linear-gradient(180deg,#1b1410 0%,#4a2511 60%,#8a3d12 100%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sky{background:linear-gradient(180deg,#1b1410 0%,#4a2511 60%,#8a3d12 100%)}}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.sun{animation:rise 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(90px)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.sun{animation:none}html{scroll-behavior:auto}}
+.lede{font-size:19px;color:var(--soft);margin:18px 0 28px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.story p+p{margin-top:16px}
+.story .big{font:700 26px/1.25 "Space Grotesk",sans-serif;margin-top:24px}
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.st{display:flex;gap:18px;padding:22px;border-radius:20px;background:var(--grey)}
+.st b{font:700 60px/.85 "Space Grotesk",sans-serif;color:var(--or);flex:none;width:44px}
+.st .when{font-size:14px;font-weight:600;color:var(--soft)}
+.st h3{margin:4px 0 8px}
+.stars{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.stars span{font-size:14px;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.loop{margin-top:22px;text-align:center;font:700 20px "Space Grotesk",sans-serif}
+.dark{background:#111;color:#f4f4f2}
+.dark .soft{color:#c9c9c4}.dark .kick{color:#ff9a55}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.t{display:flex;flex-direction:column;border-radius:18px;background:#1c1c1b;overflow:hidden;color:#f4f4f2;text-decoration:none}
+.thumb{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#3a2414,#f26b1d);display:flex;align-items:center;justify-content:center;font:700 44px "Space Grotesk",sans-serif;color:#fff}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.t .q{padding:14px;font-size:15px;line-height:1.4}
+.t .n{display:block;margin-top:8px;font-weight:600;color:#ff9a55;font-size:14px}
+@media(min-width:720px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.doors{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.door{display:flex;align-items:center;gap:16px;padding:18px;border-radius:18px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;min-height:76px;background:var(--bg);transition:border-color .2s}
+.door:hover{border-color:var(--or)}
+.door .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--grey);display:flex;align-items:center;justify-content:center}
+.door .ic svg{width:24px;height:24px;stroke:var(--ortext);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.door div{flex:1}
+.door b{display:block;font-size:17px}.door span{font-size:14px;color:var(--soft)}
+.door .ar{flex:none;color:var(--soft);font-size:20px}
+.door.main{background:var(--or);border-color:var(--or);color:var(--onor)}
+.door.main span,.door.main .ar{color:#2a2a28}.door.main .ic{background:#111}.door.main .ic svg{stroke:#ff9a55}
+.toast{font-size:14px;color:var(--ortext);margin-top:10px;min-height:20px;text-align:center}
+footer{padding:28px max(6vw,22px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer a{color:var(--soft)}
+
+.cover{width:min(240px,62vw);aspect-ratio:2/3;margin:0 auto 28px;border-radius:10px;background:#111;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:22px 18px;box-shadow:0 24px 50px -20px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06) inset;position:relative;overflow:hidden}
+.cover:after{content:"";position:absolute;left:50%;bottom:-70px;width:180px;height:180px;margin-left:-90px;border-radius:50%;background:#f26b1d;box-shadow:0 0 0 22px rgba(242,107,29,.25),0 0 0 44px rgba(242,107,29,.12)}
+.cover .ct{font:700 34px/.95 "Space Grotesk",sans-serif;letter-spacing:-.02em;position:relative;z-index:1}
+.cover .cs{font-size:12px;line-height:1.35;color:#d8d8d2;margin-top:10px;position:relative;z-index:1}
+.cover .ca{font:600 13px Inter,sans-serif;position:relative;z-index:1}
+.center{text-align:center}
+.meta{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.meta span{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--grey)}
+.part{margin-top:30px}
+.part h3{font-size:15px;font-weight:700;color:var(--ortext);font-family:Inter,sans-serif;letter-spacing:0;margin-bottom:8px}
+.ch{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 16px Inter,sans-serif;text-align:left;cursor:pointer}
+.ch .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--grey);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--soft)}
+.ch.on{color:var(--ortext);font-weight:600}.ch.fin .num{background:#2e7d32;color:#fff}.ch.on .num{background:var(--or);color:#111}
+.ch .lab{flex:1}.ch small{display:block;font-size:13px;color:var(--soft);font-weight:400}
+.player{position:sticky;bottom:0;z-index:6;background:#111;color:#f4f4f2;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;border-top:3px solid #f26b1d}
+.player .pp{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:#f26b1d;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.player .info{flex:1;min-width:0}
+.player .now{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .sub{font-size:13px;color:#c9c9c4}
+.player input[type=range]{width:100%;accent-color:#f26b1d;margin:4px 0 0;height:20px}
+.player .sk{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#2a2a28;color:#fff;font:600 12px Inter,sans-serif;cursor:pointer}
+.ch .lk{flex:none;color:var(--soft)}.unlocked .ch .lk{display:none}
+.gate{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.gate[hidden]{display:none}
+.sheet{width:100%;max-width:520px;background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;padding:28px 22px calc(28px + env(safe-area-inset-bottom));animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:600px){.gate{align-items:center}.sheet{border-radius:24px}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet h2{font-size:30px}
+.field{margin-top:14px}.field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.field input{width:100%;min-height:54px;font:16px Inter,sans-serif;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.field input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.err{color:#c62828;font-size:14px;min-height:20px;margin-top:8px}
+.fine{font-size:13px;color:var(--soft);margin-top:12px;text-align:center}
+.x{position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:var(--grey);color:var(--ink);font-size:20px;cursor:pointer}
+.next{margin-top:40px;padding:26px;border-radius:20px;background:var(--grey)}
+
+/* ===== Morning Hero design system alignment ===== */
+body{background:linear-gradient(180deg,light-dark(#ffe3cc,#3a1d0c) 0,light-dark(#fdf0e4,#1d1510) 260px,var(--bg) 520px) no-repeat,var(--bg)}
+.nav{background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.card,.st,.pill div,.ladder a,.door,.inside,.quote,.offer div,.who li,.bonus,.chips span{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.dark{background:#141414}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="6" fill="#f26b1d"/><g stroke="#f26b1d" stroke-width="2.2" stroke-linecap="round"><path d="M13 1.5v3M13 21.5v3M1.5 13h3M21.5 13h3M4.9 4.9l2.1 2.1M19 19l2.1 2.1M4.9 21.1L7 19M19 7l2.1-2.1"/></g></svg>Morning Hero</a>
+  <a class="btn sm ghost" href="index.html#start">All options</a>
+</nav>
+
+<header class="band center" style="padding-top:36px">
+  <div class="wrap">
+    <div class="cover" role="img" aria-label="Every Damn Day audiobook cover">
+      <div><div class="ct">EVERY<br>DAMN<br>DAY</div><div class="cs">The Morning Hero’s Guide to Building a Five Star Life</div></div>
+      <div class="ca">JARVIS LEVERSON</div>
+    </div>
+    <div class="kick">Free audiobook</div>
+    <h1 style="font-size:clamp(40px,11vw,60px)">Every Damn Day</h1>
+    <p class="lede" style="margin-bottom:0">The full Morning Hero system, read by Jarvis. How to win every morning, and every day, with WIN: Wake up early, set your Intentions, and leave No blank space.</p>
+    <div class="meta"><span>20 chapters</span><span>4 parts</span><span>First 2 chapters, no sign up</span></div>
+    <button class="btn or" id="startBtn" type="button">Start listening</button>
+    <a class="btn ghost" id="appCta" href="https://morning-hero-app.netlify.app/?signup" data-signup="audiobook" hidden style="margin-top:10px">Open your free Morning Hero app</a>
+  </div>
+</header>
+
+<section class="band line" style="padding-top:40px">
+  <div class="wrap" id="list"></div>
+  <div class="wrap next">
+    <div class="kick">Ready to live it?</div>
+    <h2 style="font-size:32px">Don’t just listen. Start winning.</h2>
+    <p class="soft" style="margin:12px 0 20px">The free Morning Hero app walks you through WIN every morning, one step at a time, and keeps the whole book in your pocket.</p>
+    <div class="stack"><a class="btn or" href="app.html">Get the free app</a><a class="btn ghost" href="tribe.html">Join a 5 AM Tribe call</a></div>
+  </div>
+</section>
+
+<div class="gate" id="gate" hidden>
+  <form class="sheet" id="gateForm" role="dialog" aria-modal="true" aria-labelledby="gTitle" style="position:relative" novalidate>
+    <button class="x" type="button" id="gClose" aria-label="Close">×</button>
+    <div class="kick">Enjoying it?</div>
+    <h2 id="gTitle">Get the rest of the book free.</h2>
+    <p class="soft" style="margin-top:10px">Tell us where to send it and every chapter unlocks right now. The same email creates your free Morning Hero app account, so the book will be waiting for you there too.</p>
+    <div class="field"><label for="gName">First name</label><input id="gName" autocomplete="given-name" required></div>
+    <div class="field"><label for="gEmail">Email</label><input id="gEmail" type="email" autocomplete="email" inputmode="email" required></div>
+    <div class="err" id="gErr" role="alert"></div>
+    <button class="btn or" type="submit" id="gBtn">Unlock the full audiobook</button>
+    <p class="fine">Free forever. Unsubscribe anytime.</p>
+  </form>
+</div>
+
+<footer><span>© Morning Hero</span><a href="index.html">Back to home</a></footer>
+
+<div class="player" aria-label="Audio player">
+  <button class="sk" id="back" type="button" aria-label="Back 15 seconds">−15</button>
+  <button class="pp" id="pp" type="button" aria-label="Play"><svg id="ppi" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4l12 7-12 7z" fill="#111"/></svg></button>
+  <div class="info">
+    <div class="now" id="now">Introduction</div>
+    <div class="sub" id="sub">Tap a chapter to start</div>
+    <input type="range" id="seek" min="0" max="100" value="0" aria-label="Position">
+  </div>
+  <button class="sk" id="fwd" type="button" aria-label="Forward 30 seconds">+30</button>
+  <audio id="au" preload="none"></audio>
+</div>
+
+<script>
+{
+/* Put each chapter's hosted audio URL in src when the files are online.
+   FORM_ENDPOINT: your email platform's form or webhook URL (ConvertKit, GoHighLevel, Mailchimp, Zapier). */
+const FORM_ENDPOINT='';
+const FREE=5; /* chapters up to index 5 (Introduction and Chapter 1) play without sign up */
+let unlocked=false,pending=null;
+try{unlocked=localStorage.getItem('mh_unlocked')==='1'}catch(e){}
+const C=[
+ ["Front matter",[["Opening Credits"],["Warning"],["Dedication"]]],
+ ["Part 1 · The Birth of a Hero",[["Part 1 intro"],["Introduction"],["Sleepwalking Through Life","Chapter 1"],["The Birth of a Hero","Chapter 2"]]],
+ ["Part 2 · The Winning Formula",[["Part 2 intro"],["The Battle of Your Life","Chapter 3"],["Taking Back Your Power","Chapter 4"],["The Cost of Comfort","Chapter 5"],["Power Down to Power Up","Chapter 6"],["Intentions"],["Vision","Chapter 7"],["Goals","Chapter 8"],["Level Three Intentions","Chapter 9"],["The Fourth Level of Intentions","Chapter 10"],["The Morning Practice","Chapter 11"],["No Days Off"],["Consistency","Chapter 12"],["Autopilot","Chapter 13"],["Accountability","Chapter 14"]]],
+ ["Part 3 · The Cheat Codes",[["Part 3 intro"],["Heart Rate","Chapter 15"],["Eat Right","Chapter 16"],["Read","Chapter 17"],["One Big Action","Chapter 18"],["Spread Joy","Chapter 19"]]],
+ ["Part 4 · Your Hero’s Journey",[["Part 4 intro"],["It’s Your Turn","Chapter 20"],["Closing Credits"]]]
+];
+const flat=[];
+document.getElementById('list').innerHTML=C.map(p=>`<div class="part"><h3>${p[0]}</h3>${p[1].map(c=>{const i=flat.push({t:c[0],s:c[1]||p[0].split(' · ')[0],src:c[2]||''})-1;return `<button class="ch" type="button" data-i="${i}"><span class="num">${i+1}</span><span class="lab">${c[0]}${c[1]?`<small>${c[1]}</small>`:''}</span>${i>FREE?'<svg class="lk" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Unlocks with sign up"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>':''}</button>`}).join('')}</div>`).join('');
+const au=document.getElementById('au'),now=document.getElementById('now'),sub=document.getElementById('sub'),seek=document.getElementById('seek'),ppi=document.getElementById('ppi'),pp=document.getElementById('pp');
+let cur=-1,startIdx=4,resume=null,lastSave=0,done=new Set();
+const savePos=(i,t)=>{try{localStorage.setItem('mh_pos',JSON.stringify({i,t:Math.floor(t||0)}))}catch(e){}};
+const icon=p=>{ppi.innerHTML=p?'<path d="M6 4h4v14H6zM12 4h4v14h-4z" fill="#111"/>':'<path d="M7 4l12 7-12 7z" fill="#111"/>';pp.setAttribute('aria-label',p?'Pause':'Play')};
+const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+const load=i=>{
+  if(i>FREE&&!unlocked){pending=i;openGate();return}
+  cur=i;const c=flat[i];
+  document.querySelectorAll('.ch').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  now.textContent=c.t;
+  if(!c.src){sub.textContent='Audio connects on the live site';icon(false);return}
+  au.src=c.src;if(resume&&resume.i===i&&resume.t>5){const t0=resume.t;au.addEventListener('loadedmetadata',()=>{au.currentTime=Math.min(t0,(au.duration||t0)-3)},{once:true})}
+  au.play().then(()=>icon(true)).catch(()=>{sub.textContent='Tap play to start'});
+  savePos(i,resume&&resume.i===i?resume.t:0);
+};
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.ch');if(b)load(+b.dataset.i)});
+document.getElementById('startBtn').addEventListener('click',()=>{load(startIdx);document.querySelector('.ch.on')?.scrollIntoView({block:'center',behavior:'smooth'})});
+pp.addEventListener('click',()=>{
+  if(cur<0)return load(startIdx);
+  if(!au.src){sub.textContent='Audio connects on the live site';return}
+  if(au.paused)au.play().then(()=>icon(true)).catch(()=>{});else{au.pause();icon(false)}
+});
+document.getElementById('back').addEventListener('click',()=>{if(au.src)au.currentTime=Math.max(0,au.currentTime-15)});
+document.getElementById('fwd').addEventListener('click',()=>{if(au.src)au.currentTime=Math.min(au.duration||0,au.currentTime+30)});
+au.addEventListener('timeupdate',()=>{if(au.duration&&cur>=0&&Date.now()-lastSave>4000){lastSave=Date.now();resume={i:cur,t:au.currentTime};savePos(cur,au.currentTime)}if(au.duration){seek.value=au.currentTime/au.duration*100;sub.textContent=fmt(au.currentTime)+' / '+fmt(au.duration)}});
+seek.addEventListener('input',()=>{if(au.duration)au.currentTime=seek.value/100*au.duration});
+au.addEventListener('ended',()=>{icon(false);markDone(cur);resume=null;if(cur<flat.length-1)load(cur+1)});
+const gate=document.getElementById('gate'),gf=document.getElementById('gateForm'),gErr=document.getElementById('gErr');
+const setUnlocked=()=>{document.getElementById('list').classList.toggle('unlocked',unlocked);const ac=document.getElementById('appCta');if(ac)ac.hidden=!unlocked};setUnlocked();
+function openGate(){au.pause();icon(false);gErr.textContent='';gate.hidden=false;setTimeout(()=>document.getElementById('gName').focus(),50)}
+const closeGate=()=>{gate.hidden=true;pending=null};
+document.getElementById('gClose').addEventListener('click',closeGate);
+gate.addEventListener('click',e=>{if(e.target===gate)closeGate()});
+gate.addEventListener('keydown',e=>{if(e.key==='Escape')closeGate()});
+gf.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=document.getElementById('gName').value.trim(),email=document.getElementById('gEmail').value.trim();
+  if(!name){gErr.textContent='Add your first name.';return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){gErr.textContent='Check that email address.';return}
+  const btn=document.getElementById('gBtn');btn.disabled=true;btn.textContent='Unlocking…';
+  if(FORM_ENDPOINT){try{await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({first_name:name,email,source:'audiobook'})})}catch(err){}}
+  unlocked=true;try{localStorage.setItem('mh_unlocked','1');localStorage.setItem('mh_lead',JSON.stringify({name,email}))}catch(err){}if(window.mhLead)window.mhLead(name,email,'audiobook');
+  setUnlocked();btn.disabled=false;btn.textContent='Unlock the full audiobook';
+  const go=pending;gate.hidden=true;pending=null;
+  sub.textContent='Welcome, '+name+'. Every chapter is unlocked, and your free Morning Hero app account is ready.';const ac=document.getElementById('appCta');if(ac)ac.hidden=false;
+  if(go!==null)load(go);
+});
+au.addEventListener('pause',()=>{if(cur>=0&&au.currentTime){resume={i:cur,t:au.currentTime};savePos(cur,au.currentTime)}});
+function markDone(i){done.add(i);try{localStorage.setItem('mh_done',JSON.stringify([...done]))}catch(e){}paintDone()}
+function paintDone(){document.querySelectorAll('.ch').forEach(b=>{const d=done.has(+b.dataset.i);b.classList.toggle('fin',d);const n=b.querySelector('.num');n.innerHTML=d?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-label="Finished"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':String(+b.dataset.i+1)})}
+try{done=new Set(JSON.parse(localStorage.getItem('mh_done')||'[]'))}catch(e){}
+paintDone();
+try{const r=JSON.parse(localStorage.getItem('mh_pos')||'null');if(r&&flat[r.i]){resume=r;startIdx=r.i;now.textContent='Continue: '+flat[r.i].t;sub.textContent=r.t>5?'Pick up at '+fmt(r.t):'Tap play to continue';document.getElementById('startBtn').textContent='Continue where you left off'}}catch(e){}
+}
+</script>
+<script src="supabase.js"></script>
+<script src="signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Morning Hero App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, direct coach; few words, big type
+   IDEA: a sunrise; the page moves from dawn (the idea) to daylight (your next step)
+   PICTURE: a rising sun over the horizon in the hero
+   COLOUR and TYPE: black, white, light grey, Morning Hero orange; Space Grotesk + Inter
+   LAYOUT: one column, one idea per screen, full width bands, thumb sized buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ef,#121110);--ink:light-dark(#141414,#f4f4f2);--soft:light-dark(#5d5d58,#bdbdb6);
+--grey:light-dark(#ffffff,#1c1c1b);--line:light-dark(#e4e3dd,#2c2c2a);
+--or:#f26b1d;--ortext:light-dark(#b84a0c,#ff9a55);--onor:#111111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;margin:0;line-height:1.05;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(44px,12vw,72px)}h2{font-size:clamp(32px,8vw,48px)}h3{font-size:22px}
+p{margin:0}
+.wrap{max-width:600px;margin:0 auto}
+.band{padding:64px max(6vw,22px)}
+.line{border-top:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px max(6vw,22px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font:700 18px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 22px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font:600 17px Inter,sans-serif;text-decoration:none;cursor:pointer;width:100%}
+.btn.or{background:var(--or);color:var(--onor)}
+.btn.sm{min-height:44px;width:auto;padding:0 16px;font-size:15px;border-radius:999px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.kick{font-weight:600;color:var(--ortext);font-size:15px;margin-bottom:10px}
+.soft{color:var(--soft)}
+.hero{padding-top:28px}
+.sky{position:relative;height:230px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#ffe9d6 0%,#ffc79a 55%,#f6a46b 100%);margin-bottom:28px}
+:root[data-theme=dark] .sky{background:linear-gradient(180deg,#1b1410 0%,#4a2511 60%,#8a3d12 100%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sky{background:linear-gradient(180deg,#1b1410 0%,#4a2511 60%,#8a3d12 100%)}}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.sun{animation:rise 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(90px)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.sun{animation:none}html{scroll-behavior:auto}}
+.lede{font-size:19px;color:var(--soft);margin:18px 0 28px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.story p+p{margin-top:16px}
+.story .big{font:700 26px/1.25 "Space Grotesk",sans-serif;margin-top:24px}
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.st{display:flex;gap:18px;padding:22px;border-radius:20px;background:var(--grey)}
+.st b{font:700 60px/.85 "Space Grotesk",sans-serif;color:var(--or);flex:none;width:44px}
+.st .when{font-size:14px;font-weight:600;color:var(--soft)}
+.st h3{margin:4px 0 8px}
+.stars{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.stars span{font-size:14px;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.loop{margin-top:22px;text-align:center;font:700 20px "Space Grotesk",sans-serif}
+.dark{background:#111;color:#f4f4f2}
+.dark .soft{color:#c9c9c4}.dark .kick{color:#ff9a55}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.t{display:flex;flex-direction:column;border-radius:18px;background:#1c1c1b;overflow:hidden;color:#f4f4f2;text-decoration:none}
+.thumb{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#3a2414,#f26b1d);display:flex;align-items:center;justify-content:center;font:700 44px "Space Grotesk",sans-serif;color:#fff}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.t .q{padding:14px;font-size:15px;line-height:1.4}
+.t .n{display:block;margin-top:8px;font-weight:600;color:#ff9a55;font-size:14px}
+@media(min-width:720px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.doors{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.door{display:flex;align-items:center;gap:16px;padding:18px;border-radius:18px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;min-height:76px;background:var(--bg);transition:border-color .2s}
+.door:hover{border-color:var(--or)}
+.door .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--grey);display:flex;align-items:center;justify-content:center}
+.door .ic svg{width:24px;height:24px;stroke:var(--ortext);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.door div{flex:1}
+.door b{display:block;font-size:17px}.door span{font-size:14px;color:var(--soft)}
+.door .ar{flex:none;color:var(--soft);font-size:20px}
+.door.main{background:var(--or);border-color:var(--or);color:var(--onor)}
+.door.main span,.door.main .ar{color:#2a2a28}.door.main .ic{background:#111}.door.main .ic svg{stroke:#ff9a55}
+.toast{font-size:14px;color:var(--ortext);margin-top:10px;min-height:20px;text-align:center}
+footer{padding:28px max(6vw,22px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer a{color:var(--soft)}
+
+.who{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:10px}
+.who li{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:var(--grey);font-weight:500}
+.who svg{flex:none;margin-top:2px}
+.flow{counter-reset:s;display:flex;flex-direction:column;gap:0;margin-top:24px}
+.flow div{position:relative;padding:0 0 26px 58px}
+.flow div:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--or);color:#111;font:700 18px "Space Grotesk",sans-serif;display:flex;align-items:center;justify-content:center}
+.flow div:not(:last-child):after{content:"";position:absolute;left:19px;top:44px;bottom:4px;width:2px;background:var(--line)}
+.flow b{display:block;font-size:18px;margin-bottom:4px}
+.quote{padding:22px;border-radius:20px;background:#1c1c1b;color:#f4f4f2}
+.quote p{font:700 21px/1.3 "Space Grotesk",sans-serif}
+.quote span{display:block;margin-top:10px;color:#ff9a55;font-weight:600;font-size:14px}
+.qs{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.cred{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cred span{font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line)}
+.bar{position:sticky;bottom:0;z-index:6;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.bar .btn{max-width:600px;margin:0 auto}
+
+.phone{width:min(260px,70vw);margin:0 auto 30px;aspect-ratio:9/19;border-radius:40px;background:#111;padding:12px;box-shadow:0 30px 60px -25px rgba(0,0,0,.5)}
+.scr{height:100%;border-radius:30px;background:#fff;color:#111;padding:26px 16px 16px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.scr .hi{font-size:12px;color:#6b6b64;font-weight:600}
+.scr .dt{font:700 22px/1.1 "Space Grotesk",sans-serif}
+.scr .sc{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:14px;background:#111;color:#fff}
+.scr .sc b{font:700 26px "Space Grotesk",sans-serif}
+.scr .row{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:#f2f2ef;font-size:12px;font-weight:600}
+.scr .row svg{flex:none;width:16px;height:16px}
+.scr .stk{margin-top:auto;text-align:center;font-size:12px;font-weight:700;color:#b84a0c}
+.rate{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:600;color:var(--soft)}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+.feat div{padding:18px;border-radius:18px;background:var(--grey)}
+.feat svg{width:26px;height:26px;stroke:var(--ortext);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.feat b{display:block;margin-top:10px;font-size:16px;line-height:1.25}
+.feat span{display:block;font-size:14px;color:var(--soft);margin-top:4px;line-height:1.4}
+label.q{font-weight:600;display:block;margin-bottom:10px}
+.in{width:100%;min-height:56px;font:16px Inter,sans-serif;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.in:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.card{border-radius:20px;background:var(--grey);padding:22px}
+.intent{margin-top:16px;border-radius:18px;padding:22px;background:var(--bg);border:1.5px solid var(--or)}
+.intent .lab{font-size:14px;font-weight:600;color:var(--ortext)}
+.intent .txt{font:700 24px/1.2 "Space Grotesk",sans-serif;margin-top:6px;overflow-wrap:anywhere}
+.habits{display:flex;flex-direction:column;gap:10px}
+.habit{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 17px Inter,sans-serif;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.habit small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.habit svg{flex:none;width:30px;height:30px}
+.habit[aria-pressed=true]{border-color:var(--or);background:color-mix(in srgb,var(--or) 12%,var(--bg))}
+.habit[aria-pressed=true] .s{fill:var(--or);stroke:var(--or)}
+.s{fill:none;stroke:var(--soft);stroke-width:1.8;stroke-linejoin:round;transition:fill .2s}
+.score{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.score .n{font:700 48px/1 "Space Grotesk",sans-serif}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:18px}
+.meter i{display:block;height:100%;width:0;background:var(--or);transition:width .4s}
+.done{display:none;margin-top:16px;text-align:center;flex-direction:column;gap:12px}.done.on{display:flex}
+.rv{padding:20px;border-radius:18px;background:#1c1c1b}
+.rv .st5{color:#ff9a55;letter-spacing:2px;font-size:15px}
+.rv p{font:700 19px/1.3 "Space Grotesk",sans-serif;margin-top:6px}
+.rv span{display:block;font-size:14px;color:#c9c9c4;margin-top:6px}
+.fine{font-size:13px;color:var(--soft);text-align:center;margin-top:10px}
+.demo{border-radius:24px;background:var(--grey);padding:20px;position:relative}
+.steps3{display:flex;gap:6px;margin-bottom:18px}
+.steps3 span{flex:1;text-align:center;font-size:12px;font-weight:600;padding:8px 4px;border-radius:999px;background:var(--bg);color:var(--soft)}
+.steps3 span.on{background:#111;color:#fff}
+.steps3 span.ok{color:var(--ortext)}
+.dots{display:flex;gap:6px;margin-bottom:18px}
+.dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--or)}
+.hq{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.bigL{flex:none;width:72px;height:72px;border-radius:18px;background:#111;color:#f26b1d;font:700 46px/72px "Space Grotesk",sans-serif;text-align:center}
+.hq h3{font-size:24px;margin:2px 0 4px}
+.when{font-size:13px;font-weight:600;color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.row2{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:12px}
+.plan{border-radius:18px;background:var(--bg);border:1.5px solid var(--or);padding:18px;margin-bottom:14px}
+.plh{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;color:var(--ortext);margin-bottom:10px;flex-wrap:wrap}
+.plh b{color:var(--soft);font-weight:500}
+.plan ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.plan li{display:flex;gap:12px;align-items:flex-start}
+.plan li b{flex:none;width:30px;height:30px;border-radius:8px;background:#111;color:#f26b1d;font:700 16px/30px "Space Grotesk",sans-serif;text-align:center}
+.plan li span{font-weight:600;line-height:1.3}.plan li small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.dsc{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dsc .n{font:700 44px/1 "Space Grotesk",sans-serif}
+.starrow{display:flex;gap:3px}
+.starrow svg{width:24px;height:24px;transition:transform .3s}
+.starrow svg path{fill:var(--line)}
+.starrow svg.lit path{fill:#f26b1d}.starrow svg.lit{transform:scale(1.2)}
+.check{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;font:600 16px Inter,sans-serif;transition:background .2s,border-color .2s,transform .15s}
+.check:active{transform:scale(.98)}
+.check .lt{flex:none;width:40px;height:40px;border-radius:12px;background:#111;color:#f26b1d;font:700 22px/40px "Space Grotesk",sans-serif;text-align:center;transition:background .2s,color .2s}
+.check span{flex:1;line-height:1.3}.check small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.check .bx{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center}
+.check[aria-pressed=true]{border-color:var(--or);background:color-mix(in srgb,var(--or) 12%,var(--bg))}
+.check[aria-pressed=true] .lt{background:#f26b1d;color:#111}
+.check[aria-pressed=true] .bx{background:#f26b1d;border-color:#f26b1d}
+.check .bx svg{opacity:0}.check[aria-pressed=true] .bx svg{opacity:1}
+.grand{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.grand[hidden]{display:none}
+.gcard{width:100%;max-width:420px;border-radius:28px;background:var(--bg);padding:30px 24px;text-align:center;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.gcard h2{font-size:40px}
+.gstars{display:flex;justify-content:center;gap:6px;margin-bottom:14px}
+.gstars svg{width:44px;height:44px;animation:spin .6s cubic-bezier(.2,1.4,.4,1) both}
+.gstars svg path{fill:#f26b1d}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+@keyframes spin{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media(prefers-reduced-motion:reduce){.gcard,.gstars svg{animation:none}}
+.flist{display:flex;flex-direction:column;gap:12px}
+.frow{display:flex;gap:12px;align-items:flex-start}
+.frow .lt{flex:none;width:44px;height:44px;margin-top:22px;border-radius:12px;background:#111;color:#f26b1d;font:700 24px/44px "Space Grotesk",sans-serif;text-align:center}
+.frow div{flex:1}
+.frow label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.frow label small{font-weight:400;color:var(--soft)}
+.frow .in{min-height:48px}
+.night{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:#111;color:#f4f4f2;font-size:15px;line-height:1.4;margin-bottom:14px}
+.night svg{flex:none;margin-top:2px}
+.check{position:relative;overflow:visible}
+.check.next{border-color:var(--or);animation:ring 1.6s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(242,107,29,.55)}70%{box-shadow:0 0 0 12px rgba(242,107,29,0)}100%{box-shadow:0 0 0 0 rgba(242,107,29,0)}}
+.hint{position:absolute;right:30px;top:-30px;z-index:2;display:flex;align-items:center;gap:4px;padding:6px 10px 6px 12px;border-radius:999px;background:#f26b1d;color:#111;font:700 13px Inter,sans-serif;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:bob 1s ease-in-out infinite;pointer-events:none}
+@keyframes bob{50%{transform:translate(4px,4px)}}
+#checks{display:flex;flex-direction:column;gap:14px;padding-top:24px}
+@media(prefers-reduced-motion:reduce){.check.next,.hint{animation:none}}
+.frow>div{position:relative}
+.frow .in.next{border-color:var(--or);animation:ring 1.6s ease-out infinite}
+.hint.fh{top:auto;bottom:-24px;right:10px;z-index:5;animation:bobup 1s ease-in-out infinite}
+.hint.fh svg{transform:rotate(-90deg)}
+@keyframes bobup{50%{transform:translate(0,-4px)}}
+@media(prefers-reduced-motion:reduce){.frow .in.next{animation:none}}
+
+/* ===== Morning Hero design system alignment ===== */
+body{background:linear-gradient(180deg,light-dark(#ffe3cc,#3a1d0c) 0,light-dark(#fdf0e4,#1d1510) 260px,var(--bg) 520px) no-repeat,var(--bg)}
+.nav{background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.card,.st,.pill div,.ladder a,.door,.inside,.quote,.offer div,.who li,.bonus,.chips span{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.dark{background:#141414}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="6" fill="#f26b1d"/><g stroke="#f26b1d" stroke-width="2.2" stroke-linecap="round"><path d="M13 1.5v3M13 21.5v3M1.5 13h3M21.5 13h3M4.9 4.9l2.1 2.1M19 19l2.1 2.1M4.9 21.1L7 19M19 7l2.1-2.1"/></g></svg>Morning Hero</a>
+  <a class="btn sm ghost" href="index.html#start">All options</a>
+</nav>
+
+<header class="band" style="padding-top:32px">
+  <div class="wrap">
+    <div class="phone" role="img" aria-label="The Morning Hero app showing today's score of 4 out of 5 stars">
+      <div class="scr">
+        <div class="hi">Good morning, Hero</div>
+        <div class="dt">Win the day.</div>
+        <div class="sc"><span style="font-size:12px;font-weight:600">Today’s score</span><b>4 / 5</b></div>
+        <div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="#f26b1d"/></svg>Raise your heart rate</div>
+        <div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="#f26b1d"/></svg>Eat right</div>
+        <div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="#f26b1d"/></svg>Read</div>
+        <div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="#f26b1d"/></svg>One big thing</div>
+        <div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9a9a94" stroke-width="2"/></svg>Spread joy</div>
+        <div class="stk">12 day streak</div>
+      </div>
+    </div>
+    <div class="kick" style="text-align:center">The Morning Hero App</div>
+    <h1 style="font-size:clamp(40px,11vw,62px);text-align:center">Win every day. Every damn day.</h1>
+    <p class="lede" style="text-align:center">Your daily coach in your pocket. Plan your intentions every morning, earn stars for following through, and build a winning streak in health, wealth, and relationships.</p>
+    <a class="btn or" href="https://morning-hero-app.netlify.app/?signup" data-signup="app page">Start your free 7 Day Challenge</a>
+    <a class="btn ghost" href="#demo" style="margin-top:10px">Try the live demo</a>
+    <p class="fine">Free download on iPhone and Mac. Membership starts after your 7 day challenge.</p>
+    <div class="rate"><span style="color:#f26b1d;letter-spacing:2px">★★★★★</span>5.0 on the App Store</div>
+  </div>
+</header>
+
+<section class="band line" id="demo">
+  <div class="wrap">
+    <div class="kick">Live demo</div>
+    <h2>Try a Morning Hero day.</h2>
+    <p class="soft" style="margin:12px 0 22px">Set your intentions for the five HERO’S habits, then score your day as you knock each one out. Takes about a minute.</p>
+
+    <div class="demo" id="demoBox">
+      <div class="dtop">
+        <div class="steps3"><span class="on">1 · Set intentions</span><span>2 · Score your day</span></div>
+      </div>
+
+      <form class="pane" id="p0">
+        <div class="when" style="margin-bottom:12px">Today’s intentions for your five HERO’S habits</div>
+        <div class="flist" id="flist"></div>
+        <button class="btn or" type="submit" style="margin-top:14px">Set my intentions</button>
+      </form>
+
+      <div class="pane" id="p1" hidden>
+        <div class="plan">
+          <div class="plh"><span>Tomorrow’s five star plan</span><b id="pDate"></b></div>
+          <ol id="planList"></ol>
+        </div>
+        <button class="btn or" type="button" id="toNight">Score my day ›</button>
+        <button class="btn ghost" type="button" id="editPlan" style="margin-top:10px">Edit my intentions</button>
+      </div>
+
+      <div class="pane" id="p2" hidden>
+        <div class="dsc">
+          <div><div class="when" style="margin:0">Today’s score</div><div class="n"><span id="sc">0</span> / 5</div></div>
+          <div class="starrow" id="starRow" aria-hidden="true"></div>
+        </div>
+        <div class="meter"><i id="scBar"></i></div>
+        <div class="night"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff9a55" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#ff9a55"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span><b>Now go win the day.</b> Tap each habit as you complete it to check it off.</span></div>
+        <div class="habits" id="checks"></div>
+        <button class="btn ghost" type="button" id="restart" style="margin-top:14px">Start over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="grand" id="grand" hidden>
+  <div class="gcard" role="dialog" aria-modal="true" aria-labelledby="gT">
+    <div class="gstars" aria-hidden="true"></div>
+    <h2 id="gT">Five star day!</h2>
+    <p class="soft" style="margin:10px 0 22px">That’s what a Morning Hero day feels like. Now imagine stacking them, every damn day.</p>
+    <a class="btn or" href="https://morning-hero-app.netlify.app/?signup" data-signup="app page">Start your free 7 Day Challenge</a>
+    <button class="btn ghost" type="button" id="gClose" style="margin-top:10px">Keep exploring</button>
+  </div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<section class="band line">
+  <div class="wrap">
+    <div class="kick">Inside the app</div>
+    <h2>Everything you need to win the day.</h2>
+    <div class="feat"><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><b>Guided intention ritual</b><span>Vision, goals, and plan in minutes</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l2 2 4-4"/></svg><b>Morning debrief</b><span>Review yesterday, then plan today</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><b>Daily stars and streaks</b><span>Earn stars for following through</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M2.5 20c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5M13 15.6c1-.7 2.4-1.1 4-1.1 2.7 0 4.8 1.5 5.5 4.5"/></svg><b>Accountability partners</b><span>Friends who see your daily goals</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><b>Leaderboards and challenges</b><span>Compete with friends and the community</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6a3 3 0 0 1 3-3h4v15H6a3 3 0 0 0-3 3zM21 18V6a3 3 0 0 0-3-3h-4v15h4a3 3 0 0 1 3 3z"/></svg><b>The audiobook inside</b><span>Every Damn Day, built in</span></div></div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <div class="kick">App Store reviews</div>
+    <h2>Heroes love it.</h2>
+    <div class="qs">
+      <div class="rv"><div class="st5">★★★★★</div><p>Productivity In My Pocket</p><span>StrongPDX</span></div>
+      <div class="rv"><div class="st5">★★★★★</div><p>So much more disciplined with Morning Hero</p><span>Ethan Okelberry</span></div>
+      <div class="rv"><div class="st5">★★★★★</div><p>Being a HERO</p><span>Dr. Alisha, ND</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap" style="text-align:center">
+    <h2>Your first five star day starts tomorrow.</h2>
+    <p class="soft" style="margin:14px 0 24px">Download free and start your 7 Day Challenge today.</p>
+    <a class="btn or" href="https://morning-hero-app.netlify.app/?signup" data-signup="app page">Start free in your browser</a>
+    <a class="btn ghost" href="tribe.html" style="margin-top:12px">Want live accountability? Join the Tribe</a>
+  </div>
+</section>
+
+<footer><span>© Morning Hero</span><a href="index.html">Back to home</a></footer>
+<div class="bar"><a class="btn or" href="https://morning-hero-app.netlify.app/?signup" data-signup="app page">Start your free 7 Day Challenge</a></div>
+
+<script>
+{
+const H=[
+ {L:'H',t:'Heart rate',q:'How will you move your body today?',ph:'30 minute run before work'},
+ {L:'E',t:'Eat right',q:'How will you fuel your body to win?',ph:'Protein breakfast, no fast food'},
+ {L:'R',t:'Read',q:'What will you read to feed your mind?',ph:'10 pages of Every Damn Day'},
+ {L:'O',t:'One big thing',q:'What one action moves your money goal forward?',ph:'Call 5 prospects'},
+ {L:'S',t:'Spread joy',q:'Whose day will you make?',ph:'Text a friend to say thank you'}
+];
+const $=id=>document.getElementById(id);
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
+const ans=['','','','',''];let done=new Set(),celebrated=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('starRow').innerHTML=STAR.repeat(5);
+$('grand').querySelector('.gstars').innerHTML=H.map((h,i)=>STAR.replace('<svg','<svg style="animation-delay:'+(i*.1)+'s"')).join('');
+function showPane(n){[0,1,2].forEach(i=>{$('p'+i).hidden=i!==n});const k=n===2?1:0;document.querySelectorAll('.steps3 span').forEach((s,i)=>{s.classList.toggle('on',i===k);s.classList.toggle('ok',i<k)})}
+$('flist').innerHTML=H.map((h,i)=>`<div class="frow"><span class="lt" aria-hidden="true">${h.L}</span><div><label for="f${i}">${h.t} <small>· ${h.q}</small></label><input class="in" id="f${i}" maxlength="70" autocomplete="off" placeholder="${h.ph}"></div></div>`).join('');
+function fhint(){
+  document.querySelectorAll('#flist .hint').forEach(h=>h.remove());
+  document.querySelectorAll('#flist .in').forEach(x=>{x.classList.remove('next');x.parentElement.classList.remove('hh')});
+  if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#flist'))return;
+  const f=[...document.querySelectorAll('#flist .in')].find(x=>!x.value.trim());
+  if(!f)return;
+  f.classList.add('next');f.parentElement.classList.add('hh');
+  const first=f.id==='f0'&&!document.querySelector('#flist .in:not(#f0)')?.value;
+  f.parentElement.insertAdjacentHTML('beforeend','<span class="hint fh" aria-hidden="true">'+(f.id==='f0'?'Tap above to type your own':'Make this one yours too')+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 9v8H9"/></svg></span>');
+}
+$('flist').addEventListener('focusin',fhint);
+$('flist').addEventListener('focusout',()=>setTimeout(fhint,0));
+fhint();
+$('p0').addEventListener('submit',e=>{e.preventDefault();H.forEach((h,i)=>ans[i]=$('f'+i).value.trim());startScore()});
+const txt=i=>ans[i]||H[i].ph;
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function buildPlan(){
+  const d=new Date();d.setDate(d.getDate()+1);
+  $('pDate').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
+  $('planList').innerHTML=H.map((h,i)=>`<li><b>${h.L}</b><span>${esc(txt(i))}<small>${h.t}</small></span></li>`).join('');
+  showPane(1);$('demoBox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
+
+function startScore(){
+  done=new Set();celebrated=false;
+  $('checks').innerHTML=H.map((h,i)=>`<button type="button" class="check" aria-pressed="false" data-i="${i}"><span class="lt">${h.L}</span><span>${esc(txt(i))}<small>${h.t}</small></span><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join('');
+  paint();showPane(2);$('demoBox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
+$('checks').addEventListener('click',e=>{
+  const b=e.target.closest('.check');if(!b)return;const i=+b.dataset.i;
+  if(done.has(i)){done.delete(i);b.setAttribute('aria-pressed','false')}
+  else{done.add(i);b.setAttribute('aria-pressed','true');const r=b.getBoundingClientRect();burst(r.left+r.width-30,r.top+r.height/2,40,6)}
+  paint();
+  if(done.size===5&&!celebrated){celebrated=true;setTimeout(grand,450)}
+});
+function paint(){
+  const n=done.size;$('sc').textContent=n;$('scBar').style.width=n*20+'%';
+  [...$('starRow').children].forEach((s,i)=>s.classList.toggle('lit',i<n));
+  document.querySelectorAll('#checks .hint').forEach(h=>h.remove());
+  document.querySelectorAll('#checks .check').forEach(b=>b.classList.remove('next'));
+  const nx=[...document.querySelectorAll('#checks .check')].find(b=>b.getAttribute('aria-pressed')==='false');
+  if(nx&&n<5){nx.classList.add('next');nx.insertAdjacentHTML('beforeend','<span class="hint" aria-hidden="true">'+(n===0?'Tap to check it off':'Next one')+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 9v8H9"/></svg></span>')}
+}
+$('restart').addEventListener('click',()=>{ans.fill('');$('p0').reset();showPane(0);fhint()});
+function grand(){
+  $('grand').hidden=false;$('gClose').focus();
+  const W=innerWidth,Hh=innerHeight;
+  burst(W*.2,Hh*.35,120,9);burst(W*.8,Hh*.35,120,9);setTimeout(()=>burst(W*.5,Hh*.25,160,11),300);setTimeout(()=>rain(),500);
+}
+$('gClose').addEventListener('click',()=>{$('grand').hidden=true});
+$('grand').addEventListener('click',e=>{if(e.target===$('grand'))$('grand').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('grand').hidden=true});
+
+/* confetti */
+const cv=$('fx'),cx=cv.getContext('2d');let parts=[],running=false;
+const COLS=['#f26b1d','#ff9a55','#ffd2a1','#111111','#ffffff','#ffb800'];
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+size();addEventListener('resize',size);
+function burst(x,y,n,pow){if(reduce)return;for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,v=pow*(.4+Math.random()*.8);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-pow*.6,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.4,w:5+Math.random()*6,h:3+Math.random()*5,c:COLS[k%COLS.length],life:90+Math.random()*50,star:Math.random()<.15})}go()}
+function rain(){if(reduce)return;for(let k=0;k<140;k++)parts.push({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:Math.random()*6,vr:(Math.random()-.5)*.3,w:6+Math.random()*6,h:3+Math.random()*5,c:COLS[k%COLS.length],life:240,star:Math.random()<.2});go()}
+function drawStar(s){cx.beginPath();for(let k=0;k<10;k++){const rr=k%2?s*.45:s,a=k*Math.PI/5-Math.PI/2;cx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}cx.closePath();cx.fill()}
+function go(){if(running)return;running=true;requestAnimationFrame(tick)}
+function tick(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life>0&&p.y<innerHeight+40);
+  for(const p of parts){p.vy+=.18;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.min(1,p.life/30);cx.fillStyle=p.c;if(p.star)drawStar(p.w*.9);else cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+  if(parts.length)requestAnimationFrame(tick);else{running=false;cx.clearRect(0,0,innerWidth,innerHeight)}
+}
+}
+</script>
+<script src="supabase.js"></script>
+<script src="signup.js"></script>
+</body>
+</html>
