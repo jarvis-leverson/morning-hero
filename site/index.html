@@ -309,16 +309,16 @@ body{background:linear-gradient(180deg,light-dark(#ffe3cc,#3a1d0c) 0,light-dark(
 <script>
 {
 const T=[
-  ["Alexio", "A", "I doubled my income.", "t-alexio.jpg", "", "More Money"],
-  ["Nicole", "N", "I lost 32 pounds.", "t-nicole.jpg", "https://files.leadconnectorhq.com/file/6b18577840775720819e7365/nicole-short.mp4", "Better Health"],
-  ["Michael Belfiore", "MB", "I’m finished with my day by lunch time so I can play with my kids.", "t-michael.jpg", "https://files.leadconnectorhq.com/file/6b18578e67610dae7f573032/michael-short.mp4", "More Time"],
-  ["Elliot Jung", "EJ", "We are 5x more productive because of Morning Hero.", "t-elliot.jpg", "https://files.leadconnectorhq.com/file/6b18579740775720819e78fc/elliot-short.mp4", "Better Results"],
-  ["Dr. Alisha", "DA", "I’m finally making progress on my personal goals.", "t-alisha.jpg", "https://files.leadconnectorhq.com/file/6b18579e79edb307ddae39f2/alisha-short.mp4", "More Happiness"],
-  ["Zoraya", "Z", "My business has grown 5x.", "t-zoraya.jpg", "https://files.leadconnectorhq.com/file/6b185786472163a9ecea9aa9/zoraya-short.mp4", "Business Growth"],
-  ["Crystal Lindsey", "CL", "I’m down 10 lbs in the last 30 days.", "t-crystal.jpg", "https://files.leadconnectorhq.com/file/6b185780e2f2c92c59d5fe6f/crysstal-short.mp4", "More Energy"],
-  ["Valley", "V", "I know exactly what I need to do, and I do it.", "t-valley.jpg", "https://files.leadconnectorhq.com/file/6b185770409f6ad92295c654/valley-short.mp4", "More Clarity"],
-  ["Erin", "E", "This took my life, my fitness, my career to the next level!", "t-erin.jpg", "https://files.leadconnectorhq.com/file/6b1857a3472163a9ecea9f32/erin-short.mp4", "More Joy"],
-  ["Ellis", "E", "I never realized how much time I was wasting each day.", "t-ellis.jpg", "https://files.leadconnectorhq.com/file/6b18575f409f6ad92295c388/ellis-short.mp4", "More Productivity"]
+  ["Alexio", "A", "I doubled my income.", "t-alexio.jpg", "https://avxwdbjzvwlzzswvihbx.supabase.co/storage/v1/object/public/testimonials/alexio-short.mp4", "More Money"],
+  ["Nicole", "N", "I lost 32 pounds.", "t-nicole.jpg", "https://avxwdbjzvwlzzswvihbx.supabase.co/storage/v1/object/public/testimonials/nicole-short.mp4", "Better Health"],
+  ["Michael Belfiore", "MB", "I’m finished with my day by lunch time so I can play with my kids.", "t-michael.jpg", "https://avxwdbjzvwlzzswvihbx.supabase.co/storage/v1/object/public/testimonials/michael-short.mp4", "More Time"],
+  ["Elliot Jung", "EJ", "We are 5x more productive because of Morning Hero.", "t-elliot.jpg", "https://avxwdbjzvwlzzswvihbx.supabase.co/storage/v1/object/public/testimonials/elliot-short.mp4", "Better Results"],
+  ["Dr. Alisha", "DA", "I’m finally making progress on my personal goals.", "t-alisha.jpg", "https://avxwdbjzvwlzzswvihbx.supabase.co/storage/v1/object/public/testimonials/alisha-short.mp4", "More Happiness"],
+  ["Zoraya", "Z", "My business has grown 5x.", "t-zoraya.jpg", "https://avxwdbjzvwlzzswvihbx.supabase.co/storage/v1/object/public/testimonials/zoraya-short.mp4", "Business Growth"],
+  ["Crystal Lindsey", "CL", "I’m down 10 lbs in the last 30 days.", "t-crystal.jpg", "https://avxwdbjzvwlzzswvihbx.supabase.co/storage/v1/object/public/testimonials/crystal-short.mp4", "More Energy"],
+  ["Valley", "V", "I know exactly what I need to do, and I do it.", "t-valley.jpg", "https://avxwdbjzvwlzzswvihbx.supabase.co/storage/v1/object/public/testimonials/valley-short.mp4", "More Clarity"],
+  ["Erin", "E", "This took my life, my fitness, my career to the next level!", "t-erin.jpg", "https://avxwdbjzvwlzzswvihbx.supabase.co/storage/v1/object/public/testimonials/erin-short.mp4", "More Joy"],
+  ["Ellis", "E", "I never realized how much time I was wasting each day.", "t-ellis.jpg", "https://avxwdbjzvwlzzswvihbx.supabase.co/storage/v1/object/public/testimonials/ellis-short.mp4", "More Productivity"]
 ];
 const play='<span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="#111"/></svg></span>';
 document.getElementById('tgrid').innerHTML=T.map((t,i)=>`<div class="t"><button type="button" class="thumb" data-v="${i}" aria-label="Play ${t[0]}'s story" style="border:0;padding:0;cursor:pointer;width:100%;color:#fff;font:700 44px 'Space Grotesk',sans-serif">${t[3]?`<img src="${t[3]}" alt="">`:t[1]}${play}</button><p class="q"><span class="bl">${t[5]}</span>“${t[2]}”<span class="n">${t[0]}</span></p></div>`).join('');
