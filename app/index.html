@@ -938,7 +938,7 @@ body.slotting .rit-b{padding-bottom:55vh}
 .br-snd[aria-pressed=true]{color:#b5520f!important;border-color:#f6d9c4!important;background:#fdf6f0!important}
 .br-len button[aria-pressed=true],.ri-yt button[aria-pressed=true]{background:#efede8!important;border-color:#e2dfd8!important;color:var(--ink)!important}
 .cl-k b,.rit #cls .cl-k b{background:#f1efea!important;color:#6f6c65!important}
-.ri-wins b{background:#f1efea!important;color:#6f6c65!important}
+.ri-wins b{background:#fdf1e8!important;color:#b5520f!important}
 .rit-dots span.done::before{background:#cfccc4!important}
 .rit-dots span.cur::before{background:#f2a476!important}
 .rit.pm .rit-dots span.cur::before{background:#a9a5d6!important}
@@ -1577,7 +1577,7 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
 }
 .dAside>*{flex:none}
 #s-today>.prog,.prog{display:none!important}
-.wc-pb{display:block;height:4px;border-radius:4px;background:#f1efea;margin-top:6px;overflow:hidden;max-width:180px}.wc-pb i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#f6a46b,#f26b1d);transition:width .5s cubic-bezier(.2,1,.3,1)}.wc-pb.five i{background:linear-gradient(90deg,#f2a51d,#f26b1d)}
+@property --p{syntax:'<percentage>';inherits:true;initial-value:0%}#wcIb{border-top:0;--p:0%;transition:--p .5s cubic-bezier(.2,1,.3,1)}#wcIb::before{content:'';display:block;height:2px;background:linear-gradient(90deg,#f26b1d var(--p),#efede8 var(--p))}
 .st-foot a{color:inherit;text-decoration:none}.st-foot a:hover{text-decoration:underline}
 .dg-race,.lb-me{display:none}
 .trr{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px}.trr .rk{width:18px;text-align:center;color:#a5a29a;font-weight:700;font-size:12.5px}.trr .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trr b{font-size:13.5px}.trr.me{background:#fdf1e8;border-radius:10px;padding:7px 8px;margin:0 -8px}
@@ -1645,6 +1645,18 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
 .wcw-list li div{display:flex;flex-direction:column}.wcw-list li small{font-size:11.5px;color:#c06a2c;margin-top:1px}
 body.dpre #s-today .wc,body.dpre #s-today #d3,body.dpre #s-today .prog,body.dpre #s-today #pmLine,body.dpre #s-today #yLine,body.dpre #resetBtn{display:none!important}
 body.dpre #ritChip{padding:20px 18px;border-radius:20px}body.dpre #ritChip b{font-size:20px}body.dpre #ritChip .rc-i{width:48px;height:48px}
+.ritchip.am{position:relative;background:linear-gradient(135deg,#fff7f1,#fde6d4)!important;border:1.5px solid #f6c7a4!important;animation:rcGlow 2.6s ease-in-out infinite}
+.ritchip.am>span:nth-child(2){flex:1}
+.ritchip.am .rc-i{position:relative;background:#f26b1d!important;color:#fff}
+.ritchip.am .rc-i::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #f26b1d;animation:rcPing 2.6s cubic-bezier(.2,.7,.3,1) infinite}
+.ritchip.am .rc-go{flex:none;display:flex;align-items:center;gap:2px;background:#f26b1d;color:#fff;font:700 13px "Space Grotesk",sans-serif;padding:7px 10px 7px 12px;border-radius:99px}
+.ritchip.am .rc-go svg{animation:rcNudge 2.6s ease-in-out infinite}
+.ritchip.am:active{transform:scale(.98)}
+@keyframes rcGlow{0%,100%{box-shadow:0 0 0 0 rgba(242,107,29,0),0 6px 18px rgba(242,107,29,.12)}50%{box-shadow:0 0 0 5px rgba(242,107,29,.10),0 10px 26px rgba(242,107,29,.22)}}
+@keyframes rcPing{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.65);opacity:0}}
+@keyframes rcNudge{0%,60%,100%{transform:translateX(0)}75%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.ritchip.am,.ritchip.am .rc-i::after,.ritchip.am .rc-go svg{animation:none}}
+
 .pream[hidden]{display:none}.pream{margin:14px 2px 0}
 .pa-l{list-style:none;margin:0;padding:6px 4px;display:flex;flex-direction:column;gap:2px;border-left:2px dashed #f6d9c4;margin-left:22px}
 .pa-l li{display:flex;align-items:center;gap:12px;padding:9px 0 9px 0;margin-left:-15px}
@@ -2004,7 +2016,7 @@ function render(){
   $('date').textContent=sel.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
   $('todayBtn').hidden=isToday;$('resetBtn').hidden=!isToday;$('editBtn').hidden=true;$('foot').hidden=isToday||!dd||!!S.hist[dKey(sel)];
   const n=dd?dd.done.length:0;
-  $('bar').style.width=n*20+'%';$('count').textContent=n===5?'Five star day':n+' of 5';{const pb=$('wcIpb');if(pb){pb.style.width=n*20+'%';pb.parentNode.classList.toggle('five',n===5)}}
+  $('bar').style.width=n*20+'%';$('count').textContent=n===5?'Five star day':n+' of 5';{const b=$('wcIb');if(b)b.style.setProperty('--p',n*20+'%')}
   $('doneMsg').classList.toggle('on',isToday&&n===5);
   $('edit').hidden=!editing;$('view').hidden=editing;
   const gv=$('goalV');gv.readOnly=!isToday;gv.placeholder=isToday?'What would make today a win?':(dd?'No goal set':'Not here yet');
@@ -2402,7 +2414,8 @@ function renderCal(){
     lay+=`<div class="ined" style="top:${(activeH-H0)*ROW}px"><input class="sin" id="sin" value="${esc(editK!=null&&S.events[editK]?S.events[editK].t:draft)}" placeholder="Add a task at ${tlabel(activeH)}" autocomplete="off" enterkeyhint="done" maxlength="80" aria-label="Task at ${tlabel(activeH)}">${(un2.length||unMeals().length)&&editK==null?`<div class="chips"><span class="ck2">or drop in</span>${un2.map(i=>`<button type="button" class="pk2" data-pick="${i}" style="--c:${HC[i][0]};--cb:${HC[i][1]}">${esc(S.acts[i]||H[i].t)}</button>`).join('')}${unMeals().map(k=>`<button type="button" class="pk2" data-pick="m${k}" style="--c:${HC[1][0]};--cb:${HC[1][1]}">${esc(S.meals[k].t)}</button>`).join('')}</div>`:''}${editK==null?`<div class="chips"><span class="ck2">ideas</span>${SUG(Math.floor(activeH)).map(t=>`<button type="button" class="sgc" data-sug="${t}" data-h="${Math.floor(activeH)}">${t}</button>`).join('')}</div>`:''}</div>`}
   const items=calItems(),oh=openHours();const filled=oh.filter(hr=>covered(hr,items)).length,tot=oh.length;
   $('nbs').innerHTML=tot?`<div class="nbh"><span class="nbk">No Blank Space</span><span class="nbn">${filled===tot?'✓ Every hour planned':`<b>${filled}</b> of ${tot} hours planned`}</span></div><div class="nbb${filled===tot?' full':''}"><i style="width:${filled/tot*100}%"></i></div>`:'';
-  oh.forEach(hr=>{if(covered(hr,items)||(activeH!==null&&Math.floor(activeH)===hr))return;
+  const sd0=new Date(sel);sd0.setHours(0,0,0,0);const td0=new Date();td0.setHours(0,0,0,0);const pastDay=sd0<td0,isToday=+sd0===+td0;
+  oh.forEach(hr=>{if(covered(hr,items)||(activeH!==null&&Math.floor(activeH)===hr))return;if(pastDay||(isToday&&hr+1<=nh))return;
     lay+=`<div class="ph" data-ph="${hr}" style="top:${(hr-H0)*ROW+3}px;height:${ROW-6}px"><span class="pl">+ Fill ${H12(hr)}</span><span class="sg">${SUG(hr).slice(0,2).map(t=>`<button type="button" class="sgc" data-sug="${t}" data-h="${hr}">${t}</button>`).join('')}</span></div>`});
   const nowLine=nh>=H0&&nh<H1?`<i class="now2" style="top:${(nh-H0)*ROW}px"></i>`:'';
   const el=$('hours');const keep=el.scrollTop;
@@ -2867,7 +2880,7 @@ function tickBreath(){
   }
   if(BR.left<=0){clearInterval(BR.t);BR.on=false;BR.done=true;S.waited=TK;save();{const l2=$('vzLook');if(l2){l2.hidden=true;l2.dataset.k=''}const wv=$('wtVis');if(wv)wv.classList.remove('away')}glow('done',3);tx.textContent='Open your eyes and say thank you';o.className='br-orb done';const bx=$('brBox');if(bx)bx.classList.remove('running');try{softChime()}catch(_){}return}
   const cyc=14,p=el%cyc;let acc=0,ph=PH[0],into=0;for(const x of PH){if(p<acc+x[1]){ph=x;into=p-acc;break}acc+=x[1]}
-  tx.textContent='';o.className='br-orb '+(ph[2]?'big':'small');glow(ph[2]?'on big':'on small',ph[0]==='Hold'?0.4:ph[1]);o.style.transitionDuration=(ph[0]==='Hold'?0.4:ph[1])+'s';
+  tx.textContent=tx.dataset.run||'';o.className='br-orb '+(ph[2]?'big':'small');glow(ph[2]?'on big':'on small',ph[0]==='Hold'?0.4:ph[1]);o.style.transitionDuration=(ph[0]==='Hold'?0.4:ph[1])+'s';
 }
 
 
@@ -3006,11 +3019,11 @@ function drawRit(){
       <p class="ri-hint">Your fixes show up as suggestions for today’s intentions.</p>`;
       f=`<button type="button" class="rf-back" data-r="yskip">Skip, start fresh</button><button type="button" class="rf-next" data-r="yclose">Next</button>`}
   else if(st==='wait'){
-      b=`<div class="ri-k">W · Wants</div><h2 class="wt-h">Write it. See it. Believe it.</h2><p class="ri-p wt-p">Write everything you want as if it’s already yours. Then close your eyes and say “thank you.” Sit with it for a few minutes and see it happening.</p>
+      b=`<div class="ri-k">W · Wants</div><h2 class="wt-h">Write it. See it. Believe it.</h2><p class="ri-p wt-p">Write everything you want as if it’s already yours. Then close your eyes and say thank you.</p>
       ${ghostBtn()}<ol class="wn-list" id="wnList">${wantRows()}</ol>
       <button type="button" class="wn-add" data-r="wadd">+ Add a want</button>
       <div class="wn-tm" id="brBox"><span id="brOrb" hidden></span><button type="button" class="br-spk" data-r="snd" aria-pressed="${BR.snd}" aria-label="${BR.snd?'Music on':'Music off'}">${SPK(BR.snd)}</button>
-        <div class="wn-c"><span class="br-time" id="brTime">${fmtT(Math.ceil(BR.left))}</span><span id="brTx" class="wn-tx"></span></div>
+        <div class="wn-c"><span class="br-time" id="brTime">${fmtT(Math.ceil(BR.left))}</span><span id="brTx" class="wn-tx" data-run="Sit with your vision for a few minutes and see it happening">${BR.done?'Open your eyes and say thank you':'Sit with your vision for a few minutes and see it happening'}</span></div>
         <button type="button" class="wn-pp" data-r="breath" aria-label="Pause or play"><svg class="ip" viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg><svg class="ipz" viewBox="0 0 24 24"><path d="M8 6h3v12H8zM13 6h3v12h-3z" fill="currentColor"/></svg></button>
         <span class="wn-ex"><button type="button" class="wn-ext" data-r="ext" data-m="1">+1 min</button><button type="button" class="wn-ext" data-r="ext" data-m="5">+5 min</button></span></div>`;
       f=R.mode==='wt'?`<button type="button" class="rf-next" data-r="wtdone">Done</button>`:nav()}
@@ -3196,7 +3209,7 @@ function syncRitChip(){const today=dKey(sel)===TK,h=new Date().getHours();let m=
   if(today&&!amDone())m='am';
   rchip.hidden=!m;if(!m)return;rchip.dataset.m=m;
   const resume=m==='am'&&S.ritAt&&S.ritAt.day===TK&&S.ritAt.k>0;
-  rchip.className='ritchip '+m;rchip.innerHTML=m==='am'?`<span class="rc-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>${resume?'Resume your morning':'Start your morning'}</b><small>${resume?'Pick up where you left off':'Guided · about 5 minutes'}</small></span>`:`<span class="rc-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><b>Close your day</b><small>Score, wins, fixes · 2 minutes</small></span>`}
+  rchip.className='ritchip '+m;rchip.innerHTML=m==='am'?`<span class="rc-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>${resume?'Resume your morning':'Start your morning'}</b><small>${resume?'Pick up where you left off':'Guided · about 5 minutes'}</small></span><span class="rc-go">${resume?'Resume':'Start'} <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:`<span class="rc-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><b>Close your day</b><small>Score, wins, fixes · 2 minutes</small></span>`}
 rchip.addEventListener('click',()=>{const m=rchip.dataset.m;if(m==='am'){const k=S.ritAt&&S.ritAt.day===TK?(S.ritAt.st||S.ritAt.k):0;openRit('am',k||0)}else openRit('pm',0)});
 const _render=render;render=function(){_render();try{syncRitChip()}catch(e){}};
 /* Closed day: home switches from "do" to "done" */
@@ -3245,7 +3258,7 @@ render();
 const WC=[['W','Wants'],['I','Intentions'],['N','No Blank Space'],['S','Score']];
 const wcOpen={};
 WC.forEach(([L,t])=>{const sec=document.createElement('section');sec.className='wc';sec.id='wc'+L;
-  sec.innerHTML=`<button type="button" class="wc-h" data-wc="${L}"><span class="wc-L">${L}</span><span class="wc-t"><b>${t}</b><small id="wcS${L}"></small>${L==='I'?'<span class="wc-pb" aria-hidden="true"><i id="wcIpb"></i></span>':''}</span><span class="wc-r" id="wcR${L}"></span></button>`+`<div class="wc-b" id="wc${L}b"></div>`;
+  sec.innerHTML=`<button type="button" class="wc-h" data-wc="${L}"><span class="wc-L">${L}</span><span class="wc-t"><b>${t}</b><small id="wcS${L}"></small></span><span class="wc-r" id="wcR${L}"></span></button>`+`<div class="wc-b" id="wc${L}b"></div>`;
   $('view').appendChild(sec)});
 $('wcIb').append($('carry'),$('list'));
 $('wcNb').appendChild($('cal'));
@@ -3270,7 +3283,7 @@ function syncWC(){
   $('wcSW').textContent=st.woke?'Done · written and seen':'Write it, see it, believe it';
   $('wcRW').innerHTML=st.woke?'<span class="wc-ck on">✓</span>':'<span class="wc-go">Begin ›</span>';
   const done=(data(sel)||{done:[]}).done.length;
-  $('wcSI').textContent=st.nI?(done===5?'Five star day':`${done} of 5 done`):'Choose your top 5 priorities';{const pb=$('wcIpb');if(pb){pb.style.width=done*20+'%';pb.parentNode.classList.toggle('five',done===5);pb.parentNode.hidden=!st.nI}}
+  $('wcSI').textContent=st.nI?(done===5?'Five star day':`${done} of 5 done`):'Choose your top 5 priorities';{const b=$('wcIb');if(b)b.style.setProperty('--p',(st.nI?done*20:0)+'%')}
   $('wcRI').innerHTML=st.nI===5?'<span class="wc-ck on">✓</span>':st.nI?`<span class="wc-n">${st.nI}/5 set</span>`:'<span class="wc-go">Start ›</span>';
   $('wcSN').textContent=st.nN?(st.nN===st.tot?'Every hour planned':`${st.nN} of ${st.tot} hours planned`):'Give every priority a time';
   $('wcRN').innerHTML=st.nN&&st.nN===st.tot?'<span class="wc-ck on">✓</span>':st.nN?`<span class="wc-n">${Math.round(st.nN/st.tot*100)}%</span>`:'<span class="wc-go">Plan ›</span>';
@@ -3325,6 +3338,7 @@ function syncWk(){const show=false;wkc.hidden=!show;if(show){const w=weekStats()
 const _render2=render;render=function(){_render2();try{syncPm();syncMon();syncUp();syncRank();syncWk();syncWC();syncY();syncFab()}catch(e){console.warn(e)}};
 setTimeout(()=>gcalLoad(true),1800);setInterval(()=>{if(!document.hidden)gcalLoad()},10*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)gcalLoad()});{let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(Date.now()-hidAt>20*60e3){renderCal.did=0;try{render()}catch(e){}}})}try{DESK.addEventListener('change',deskLayout)}catch(e){}deskLayout();setInterval(()=>{if(DESK.matches)renderAside()},60000);
 render();
+window.mhApply=r=>{if(!r||r.day!==TK)return false;Object.assign(S,r);try{renderCal.did=0}catch(e){}render();return true};
 }
 </script>
 <script>
@@ -3354,20 +3368,31 @@ render();
    await onSession(r.data.session)}catch(err){const m=String(err.message||err);$a('auErr').textContent=/registered/i.test(m)?'That email already has an account. Sign in instead.':/invalid/i.test(m)?'That email and password don’t match.':m}
   finally{$a('auGo').disabled=false}};
  let tmr=null,busy=false;
- function snapshot(){const st={};KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v)st[k]=v}catch(e){}});return st}
+ const lts=()=>+(localStorage.getItem('mh_ts')||0);let dirty=false;
+ function snapshot(){const st={};KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v)st[k]=v}catch(e){}});st._ts=String(lts());return st}
  async function push(){if(!UID||busy)return;busy=true;try{let u={};try{u=JSON.parse(localStorage.getItem('mh_user')||'{}')}catch(e){}
   let stk=0,wk=0;try{stk=streakNow();wk=weekStats().pts}catch(e){}
-  await sb.from('heroes').update({state:snapshot(),name:u.name||null,wake:u.wake||null,last_seen:new Date().toISOString(),streak:stk,week_pts:wk,onboarded:!!u.start,profile:u.p||null}).eq('id',UID)}catch(e){}busy=false}
+  const wasDirty=dirty;dirty=false;const row={name:u.name||null,wake:u.wake||null,last_seen:new Date().toISOString(),streak:stk,week_pts:wk,onboarded:!!u.start,profile:u.p||null};if(wasDirty)row.state=snapshot();const {error}=await sb.from('heroes').update(row).eq('id',UID);if(error&&wasDirty)dirty=true}catch(e){}busy=false}
+ /* live sync across devices: newest saved state wins */
+ function applyRemote(st){if(!st||dirty||busy)return;const rt=+(st._ts||0);if(!rt||rt<=lts())return;
+  const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
+  if(document.querySelector('.rit:not([hidden]),#onb:not([hidden])'))return;
+  KEYS.forEach(k=>{if(st[k]!=null)_set.call(localStorage,k,st[k])});_set.call(localStorage,'mh_ts',String(rt));
+  let r=null;try{r=JSON.parse(st.mh_min||'null')}catch(e){}
+  let ok=false;try{ok=window.mhApply&&window.mhApply(r)}catch(e){}if(!ok)location.reload()}
+ async function pull(){if(!UID||dirty||busy||document.hidden)return;try{const {data}=await sb.from('heroes').select('state').eq('id',UID).maybeSingle();applyRemote(data&&data.state)}catch(e){}}
+ function live(){try{sb.channel('hero-'+UID).on('postgres_changes',{event:'UPDATE',schema:'public',table:'heroes',filter:'id=eq.'+UID},p=>applyRemote(p.new&&p.new.state)).subscribe()}catch(e){}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});addEventListener('focus',pull);setInterval(pull,20000)}
  function queue(){clearTimeout(tmr);tmr=setTimeout(push,1500)}
- const _set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){_set.call(this,k,v);if(this===localStorage&&KEYS.includes(k))queue()};
+ const _set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){_set.call(this,k,v);if(this===localStorage&&KEYS.includes(k)){_set.call(this,'mh_ts',String(Date.now()));dirty=true;queue()}};
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')push()});
  async function onSession(sess){UID=sess.user.id;const prev=localStorage.getItem('mh_uid');
   const {data:row}=await sb.from('heroes').select('state,name').eq('id',UID).maybeSingle();
   if(prev!==UID){clearLocal();_set.call(localStorage,'mh_uid',UID);
-   const st=row&&row.state||{};Object.keys(st).forEach(k=>_set.call(localStorage,k,st[k]));
+   const st=row&&row.state||{};Object.keys(st).forEach(k=>{if(k!=='_ts')_set.call(localStorage,k,st[k])});if(st._ts)_set.call(localStorage,'mh_ts',String(st._ts));
    if(!st.mh_user){const nm=(row&&row.name)||sess.user.user_metadata.name||'';_set.call(localStorage,'mh_user',JSON.stringify({email:sess.user.email,name:nm}))}
    location.reload();return}
-  A.hidden=true;document.body.classList.remove('authwait');push();markSite(row&&row.name||sess.user.user_metadata.name||sess.user.email)}
+  A.hidden=true;document.body.classList.remove('authwait');applyRemote(row&&row.state);push();live();markSite(row&&row.name||sess.user.user_metadata.name||sess.user.email)}
  function siteCookie(k,v,age){if(!/themorninghero\.com$/.test(location.hostname))return;document.cookie=k+'='+v+'; domain=.themorninghero.com; path=/; max-age='+age+'; secure; samesite=lax'}
  function markSite(nm){const i=(String(nm||'').trim()[0]||'').toUpperCase();siteCookie('mh_in','1',31536000);siteCookie('mh_ini',encodeURIComponent(i),31536000)}
  window.mhSignOut=async()=>{await push();await sb.auth.signOut();clearLocal();siteCookie('mh_in','',0);siteCookie('mh_ini','',0);location.href='https://themorninghero.com/'};
