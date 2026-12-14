@@ -1576,6 +1576,24 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
  body.desk .sheet>*{max-width:560px}
 }
 .dAside>*{flex:none}
+.st-foot a{color:inherit;text-decoration:none}.st-foot a:hover{text-decoration:underline}
+.dg-race,.lb-me{display:none}
+.trr{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px}.trr .rk{width:18px;text-align:center;color:#a5a29a;font-weight:700;font-size:12.5px}.trr .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trr b{font-size:13.5px}.trr.me{background:#fdf1e8;border-radius:10px;padding:7px 8px;margin:0 -8px}
+.trr-all{display:block;width:100%;margin-top:8px;border:0;background:none;color:#b5520f;font:600 13.5px Inter,sans-serif;cursor:pointer;padding:6px}
+.lbm-r{display:flex;align-items:baseline;gap:8px;margin:4px 0 6px}.lbm-r b{font:700 40px/1 'Space Grotesk',sans-serif}.lbm-r span{color:#77746d;font-size:14px}.lbm-r em{font-style:normal;font-weight:700;font-size:13px}.lbm-r .up{color:#2e8b3a}.lbm-r .dn{color:#c0392b}
+.lb-me p{margin:4px 0 0;font-size:14px;color:#4a4843}.lbm-e{color:#8a877f!important;font-size:13px!important}
+@media(min-width:1280px){
+ body.desk3 #s-tribe,body.desk3 #s-board,body.desk3 #s-lib{max-width:1040px}
+ body.desk3 .dg{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"main side";gap:24px;align-items:start}
+ body.desk3 .dg-main{grid-area:main;min-width:0}body.desk3 .dg-side{grid-area:side;position:sticky;top:20px;display:flex;flex-direction:column;gap:0}
+ body.desk3 .dg-side>.card{margin-top:0;margin-bottom:14px}
+ body.desk3 .dg-race,body.desk3 .lb-me{display:block}
+ body.desk3 #s-tribe .dg-main>.lbl:first-child{margin-top:0!important}
+ body.desk3 .dg-lib{grid-template-columns:380px minmax(0,1fr);grid-template-areas:"side main"}
+ body.desk3 .dg-lib .nowp{align-items:flex-end;gap:16px}
+ body.desk3 .dg-lib .cover{width:128px!important;height:190px!important;font-size:20px!important;padding:14px 12px!important}
+ body.desk3 .dg-lib #chs{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+}
 @media(min-width:760px){
  .cfx,.wms{top:5vh;bottom:5vh;left:0;right:0;width:520px;max-width:calc(100vw - 48px);margin:0 auto;border-radius:28px;overflow:auto;box-shadow:0 0 0 100vmax rgba(18,18,24,.55),0 30px 80px rgba(0,0,0,.3);justify-content:flex-start;padding-top:40px}
  .cfx>.cf-go{position:static;margin-top:18px;flex:none}
@@ -1759,6 +1777,7 @@ body.drecap #s-today .it:not(.on){opacity:.45}
     <section class="screen" id="s-tribe" hidden aria-labelledby="t-tribe">
       <h1 id="t-tribe" style="font-size:28px;margin:4px 2px 14px">Your Tribe</h1>
       <div class="upstrip" id="upTribe"></div>
+      <div class="dg"><div class="dg-side">
       <div class="card dk call">
         <div class="row"><div class="lbl" style="margin:0">Next live call</div><span class="sp"></span><span style="font-size:12px;font-weight:700;color:#ff9a55" id="callIn"></span></div>
         <h3 style="font-size:24px;margin-top:4px">5:00 AM Morning Huddle</h3>
@@ -1769,18 +1788,24 @@ body.drecap #s-today .it:not(.on){opacity:.45}
         <div class="row"><div class="av av2" style="--pc:#2f5d8a">DK</div><div><div class="lbl" style="margin:0">Accountability partner</div><b>Dana K.</b> <span class="soft" style="font-size:13px">· 4 of 5 stars today</span></div></div>
         <button class="btn ghost" type="button" style="margin-top:12px" data-cheer-partner>Send Dana a cheer</button>
       </div>
+      <div class="card dg-race" id="trRace"></div>
+      </div><div class="dg-main">
       <div class="lbl" style="margin:18px 2px 10px">Today</div>
       <div id="feed"></div>
       <p class="sample">Tribe members and scores are sample data.</p>
+      </div></div>
     </section>
     <section class="screen" id="s-board" hidden aria-labelledby="t-board">
       <h1 id="t-board" style="font-size:28px;margin:4px 2px 14px">Leaderboard</h1>
+      <div class="dg dg-lb"><div class="dg-main">
       <div class="seg" role="group" aria-label="Leaderboard scope"><button type="button" aria-pressed="true" data-scope="tribe">My Tribe</button><button type="button" aria-pressed="false" data-scope="all">All heroes</button></div>
       <div class="card" style="padding-top:22px">
         <div class="race" id="race"></div><div class="lbl lb-h" style="text-align:center">Points this week</div>
         <div class="podium" id="podium"></div>
         <ol class="lb" id="lb"></ol>
       </div>
+      </div><div class="dg-side">
+      <div class="card lb-me" id="lbMe"></div>
       <div class="card lvl2" id="lvlCard" role="button" tabindex="0">
         <span id="lvlBadge"></span>
         <div style="flex:1;min-width:0"><div class="lbl" style="margin:0">Your rank</div><h3 id="lvlName">Riser</h3><div class="rk-bar"><i id="lvlBar" style="width:40%"></i></div><p id="lvlNext"></p></div>
@@ -1789,18 +1814,22 @@ body.drecap #s-today .it:not(.on){opacity:.45}
         <div class="lbl">Badges</div>
         <div class="badges" id="badges"></div>
       </div>
+      </div></div>
     </section>
     <section class="screen" id="s-lib" hidden aria-labelledby="t-lib">
       <h1 id="t-lib" style="font-size:28px;margin:4px 2px 14px">Library</h1>
+      <div class="dg dg-lib"><div class="dg-side">
       <div class="card dk">
         <div class="nowp"><div class="cover">EVERY<br>DAMN<br>DAY<i></i></div>
           <div style="flex:1"><div class="lbl" style="margin:0">Continue listening</div><b style="font-size:17px">Chapter 7 · Vision</b><p class="soft" style="font-size:13px">12:34 left</p><div class="bar"><i style="width:38%"></i></div></div></div>
         <button class="btn" type="button" style="margin-top:14px" id="playBtn">Play</button>
       </div>
+      </div><div class="dg-main">
       <div class="card">
         <div class="lbl">Every Damn Day · chapters</div>
         <div id="chs"></div>
       </div>
+      </div></div>
     </section>
     <section class="screen" id="s-prog" hidden aria-labelledby="t-prog">
       <h1 id="t-prog" style="font-size:28px;margin:4px 2px 14px">Your progress</h1>
@@ -1967,7 +1996,7 @@ function renderWeek(){
   const goWeek=()=>{el.scrollLeft=8*el.clientWidth};if(!renderWeek.did){renderWeek.did=1;requestAnimationFrame(goWeek)}else el.scrollLeft=keep;
 }
 function render(){
-  renderWeek();try{renderMini()}catch(e){}
+  renderWeek();try{trRace()}catch(e){}try{renderMini()}catch(e){}
   const isToday=dKey(sel)===TK;const dd=data(sel);
   $('title').textContent=isToday?'Today':sel>T0?'Upcoming':sel.toLocaleDateString(undefined,{weekday:'long'});
   $('date').textContent=sel.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
@@ -2667,10 +2696,15 @@ function renderBoard(){
   const mv=boardRows(S.scope);const mvOf=p=>{const r=mv.find(x=>x.n===p.n);return r?r.move:0};
   $('race').innerHTML=`<span class="rc-t">Week ends in <b>${weekEnds()}</b></span><span class="rc-w"><svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/><rect x="5.2" y="18.6" width="13.6" height="2" rx="1" fill="currentColor"/></svg>Last week · ${esc(LASTW.n.split(' ')[0])}</span>`;
   $('lb').innerHTML=list.map((p,k)=>`<li class="${p.me?'me':''}" data-pp="${p.me?'me':esc(p.n)}" role="button" tabindex="0"><span class="rk">${k+1}</span>${av(p,34)}<span class="nm"><span class="nmt">${esc(p.me?'You':p.n)}</span>${p.n===LASTW.n?'<svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/><rect x="5.2" y="18.6" width="13.6" height="2" rx="1" fill="currentColor"/></svg>':''}</span>${(m=>m>0?`<span class="mv up">▲${m}</span>`:m<0?`<span class="mv dn">▼${-m}</span>`:'<span class="mv">–</span>')(mvOf(p))}<span class="fl"><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg>${p.st}</span><span class="st">${P(p).toLocaleString()}</span></li>`).join('');
+  {const rows=boardRows(S.scope),me=rows.find(r=>r.me),ab=rows[me.rank-2],nx=ab?Math.max(1,ab.pts-me.pts+1):0;
+   $('lbMe').innerHTML=`<div class="lbl" style="margin:0">This week</div><div class="lbm-r"><b>#${me.rank}</b><span>of ${rows.length}${me.move>0?` <em class="up">▲ ${me.move}</em>`:me.move<0?` <em class="dn">▼ ${-me.move}</em>`:''}</span></div>
+    <p>${ab?`<b>${nx.toLocaleString()}</b> points to pass ${esc(ab.n.split(' ')[0])}`:'You’re leading. Hold the top spot.'}</p><p class="lbm-e">Race ends in <b>${weekEnds()}</b></p>`}
   syncRank();
   const B=[['7','7 day streak',1],['★5','First five star day',1],['30','30 day streak',0],['5AM','10 Tribe calls',1],['BK','Finished the book',0],['25','Cheered 25 heroes',0],['WK','Five star week',0],['100','100 stars',1]];
   $('badges').innerHTML=B.map(b=>`<div class="bd2 ${b[2]?'':'lock'}"><span>${b[0]}</span>${b[1]}</div>`).join('');
 }
+function trRace(){const el=$('trRace');if(!el)return;const rows=boardRows('tribe').slice(0,5);
+  el.innerHTML=`<div class="lbl" style="margin:0 0 8px">This week’s race</div>${rows.map(r=>`<div class="trr${r.me?' me':''}"><span class="rk">${r.rank}</span><span class="av2" style="--pc:${r.me?'#f26b1d':r.c};width:28px;height:28px;font-size:11px${phSt(r)}">${esc(r.me?(U&&U.name?U.name[0].toUpperCase():'Y'):r.i)}</span><span class="nm">${r.me?'You':esc(r.n)}</span><b>${r.pts.toLocaleString()}</b></div>`).join('')}<button type="button" class="trr-all" data-dgo="board">See the full leaderboard</button>`}
 function openPerson(n){if(n==='me'){openRit('rank',0);return}const p=PEOPLE.concat(ALL).find(x=>x.n===n);if(!p)return;R_P=p;openRit('pp',0)}
 var R_P=null;
 ['lb','podium'].forEach(id=>$(id).addEventListener('click',e=>{const r=e.target.closest('[data-pp]');if(r)openPerson(r.dataset.pp)}));
@@ -3008,7 +3042,7 @@ function drawRit(){
       <div class="st-card"><div class="st-row st-ro"><span><b>Email</b><small>${esc(u.email||'Not set')}</small></span></div>
         <button type="button" class="st-row" data-plans><span><b>Plan</b><small>Free</small></span><span class="st-go">Upgrade ›</span></button>
         <button type="button" class="st-row" data-replay><span><b>Sign out</b><small>You can sign back in with your email</small></span></button></div>
-      <p class="st-foot">Morning Hero · Privacy · Terms</p>`;
+      <p class="st-foot"><a href="https://themorninghero.com/?home" target="_blank" rel="noopener">Website</a> · <a href="https://themorninghero.com/privacy.html" target="_blank" rel="noopener">Privacy</a></p>`;
       f=`<button type="button" class="rf-next" data-r="rkdone">Done</button>`}
   else if(st==='person'){const p=R_P,pts=p.s*60,r=rankOf(XPSEED*3+pts*6),days=['M','T','W','T','F','S','S'],nd=((T0.getDay()+6)%7)+1;const ch=S.cheers['pp-'+p.n],cl=S.chal&&S.chal[p.n];
       b=`<div class="pp-hero"><span class="av2" style="--pc:${p.c};width:72px;height:72px;font-size:26px">${esc(p.i)}</span><div><h2>${esc(p.n)}</h2><div class="pp-sub">${badgeSVG(r,22)}<span>${RANKS[r][0]}</span>${p.n===LASTW.n?'<span class="pp-crn"><svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/><rect x="5.2" y="18.6" width="13.6" height="2" rx="1" fill="currentColor"/></svg>Won last week</span>':''}</div></div></div>
