@@ -1576,6 +1576,34 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
  body.desk .sheet>*{max-width:560px}
 }
 .dAside>*{flex:none}
+.wsum{background:linear-gradient(180deg,#fff4ea,#fff 60%);border:1px solid #f6d9c4;border-radius:20px;padding:18px;margin-bottom:12px;text-align:left}
+.rcp .wsum{margin:14px 0 6px;max-height:42vh;overflow:auto}
+.wsu-k{font:600 11.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b5520f}.wsu-h{font:700 22px/1.2 'Space Grotesk',sans-serif;margin:6px 0 12px;color:#141414}
+.wsu-t{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-bottom:12px}.wsu-t div{background:#fff;border:1px solid #f3e4d6;border-radius:14px;padding:10px;text-align:center}.wsu-t b{display:block;font:700 28px/1 'Space Grotesk',sans-serif;color:#f26b1d}.wsu-t span{font-size:12px;color:#5d5d58}
+.wsu-a{display:flex;flex-direction:column;gap:8px}.wsu-ar{display:flex;gap:10px;align-items:baseline}.wsu-ar em{flex:none;font:700 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--c);background:var(--cb);border-radius:6px;padding:3px 7px;min-width:92px;text-align:center}.wsu-ar span{font-size:14px;color:#2b2a27;line-height:1.35}
+.wsu-b{margin-top:12px;padding:10px 12px;border-radius:12px;background:#141414;color:#fff;display:flex;flex-direction:column;gap:2px}.wsu-b span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#f6a46b}.wsu-b b{font-size:16px}
+.wsu-p{font-size:13.5px;color:#5d5d58;margin:10px 0 0}.wsu-m{font-size:15px;color:#141414;margin:8px 0 0;line-height:1.45}
+.wsu-sh{margin-top:12px;border:0;border-radius:12px;background:#fdf1e8;color:#b5520f;font:600 14px Inter,sans-serif;padding:10px 14px;cursor:pointer}
+.cm-ws{margin:16px 0 4px}.cm-drops{display:flex;flex-direction:column;gap:6px;align-items:center;min-height:0}
+.cm-drops span{opacity:0;transform:translateY(-22px);animation:cmDrop .5s cubic-bezier(.2,1.3,.4,1) forwards;background:rgba(242,107,29,.18);border:1px solid rgba(246,164,107,.5);color:#ffd9bf;border-radius:10px;padding:6px 12px;font-size:13.5px;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes cmDrop{to{opacity:1;transform:none}}
+.cm-tot{margin-top:12px;font-size:14px;color:#d8d4cc}.cm-tot b{display:inline-block;font:700 26px 'Space Grotesk',sans-serif;color:#fff;margin-right:4px}.cm-tot b.bump{animation:cmBump .35s}
+@keyframes cmBump{40%{transform:scale(1.25);color:#f6a46b}}
+.dd-row{flex-wrap:wrap;gap:8px}.dd-ws{display:inline-flex;align-items:center;gap:6px;padding:4px 14px 4px 6px;border-radius:99px;background:#fff;border:1px solid #f6d9c4;font:500 13.5px Inter,sans-serif;color:#4a4843;cursor:pointer}.dd-ws svg{width:30px;height:26px}.dd-ws b{color:#141414}
+.wstack{padding:18px 18px 14px}
+.ws-top{display:flex;align-items:center;gap:12px}.ws-n{font:700 34px/1 'Space Grotesk',sans-serif;color:#141414}.ws-l{font-size:13px;color:#77746d;margin-top:3px}
+.ws-wk{margin-left:auto;text-align:center;background:#fdf1e8;border-radius:12px;padding:8px 12px}.ws-wk b{display:block;font:700 20px 'Space Grotesk',sans-serif;color:#b5520f}.ws-wk span{font-size:11.5px;color:#b5520f}
+.ws-bar{height:6px;border-radius:9px;background:#f1efea;margin:14px 0 6px;overflow:hidden}.ws-bar i{display:block;height:100%;background:linear-gradient(90deg,#f6a46b,#f26b1d);border-radius:9px}
+.ws-nx{font-size:12.5px;color:#8a877f;margin:0 0 6px}
+.ws-g{margin-top:14px}.ws-gh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #ebe9e3;padding-bottom:6px;margin-bottom:4px}.ws-gh b{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#8a877f}.ws-gh span{font-size:12.5px;color:#b5520f;font-weight:600}
+.ws-i{display:flex;gap:12px;align-items:flex-start;padding:7px 0}.ws-d{flex:none;width:34px;text-align:center;font-size:11px;color:#a5a29a;text-transform:uppercase;line-height:1.1}.ws-d small{display:block;font:700 16px 'Space Grotesk',sans-serif;color:#4a4843}
+.ws-t{font-size:14.5px;color:#2b2a27;padding-top:2px}.ws-t:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#f26b1d;margin:0 8px 2px 0}
+.ws-e{font-size:14px;color:#77746d;margin:12px 0 0}.ws-more{display:block;margin:10px auto 0;border:0;background:none;color:#b5520f;font:600 14px Inter,sans-serif;cursor:pointer;padding:6px}
+.wms{position:fixed;inset:0;z-index:78;background:radial-gradient(120% 80% at 50% 10%,#ffe3cc,#fff6ee 50%,#f6f5f2);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .35s;overflow:hidden}.wms.on{opacity:1}
+.wm-cf i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:wmFall linear forwards}@keyframes wmFall{to{transform:translateY(110vh) rotate(540deg)}}
+.wm-in{position:relative;text-align:center;padding:24px;max-width:340px}.wm-k{font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b5520f}
+.wm-n{font:700 96px/1 'Space Grotesk',sans-serif;color:#f26b1d;margin:8px 0 2px;animation:cmBump .6s .3s}.wm-in h2{font:700 28px 'Space Grotesk',sans-serif;margin:0 0 8px}.wm-in p{color:#5d5d58;margin:0 0 22px}
+.wm-go{border:0;border-radius:14px;background:#f26b1d;color:#fff;font:600 16px Inter,sans-serif;padding:14px 26px;cursor:pointer}
 .a2hs{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:80;background:#fff;border:1px solid #f6d9c4;border-radius:18px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:14px;transform:translateY(20px);opacity:0;transition:.3s}
 .a2hs.on{transform:none;opacity:1}.a2-in{display:flex;gap:12px;align-items:center}.a2-in img{border-radius:12px;flex:none}.a2-in b{font-size:15px}.a2-in p{margin:3px 0 0;font-size:13.5px;color:#5d5d58;line-height:1.4}.a2-in p svg{vertical-align:-3px;color:#2f80d1}
 .a2-b{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.a2-b button{border:0;border-radius:10px;padding:9px 14px;font:600 14px Inter,sans-serif;cursor:pointer;background:#f1efea;color:#4a4843}.a2-b .a2-go{background:#fdf1e8;color:#b5520f}
@@ -1603,7 +1631,7 @@ body.dpre #ritChip{padding:20px 18px;border-radius:20px}body.dpre #ritChip b{fon
 .dd-l{text-align:left;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.75);font-size:14px;display:flex;flex-direction:column;gap:4px}.dd-l b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a5a29a;margin-bottom:2px}.dd-l span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#f26b1d;margin:0 9px 2px 2px}
 .dd-p{margin:14px 0 4px;color:#77746d;font-size:14px}
 .dd-rc{border:0;background:none;color:#b5520f;font:600 14px Inter,sans-serif;padding:8px;cursor:pointer}
-body.dclosed #s-today .wc,body.dclosed #s-today #d3,body.dclosed #s-today .prog,body.dclosed #s-today #pmLine,body.dclosed #s-today #yLine,body.dclosed #resetBtn{display:none!important}
+body.dclosed #s-today .wc,body.dclosed #s-today #d3,body.dclosed #s-today .prog,body.dclosed #ritChip,body.dclosed #s-today #pmLine,body.dclosed #s-today #yLine,body.dclosed #resetBtn{display:none!important}
 body.drecap #s-today .wc{opacity:.85}
 body.drecap #s-today .it:not(.on){opacity:.45}
 @media(min-width:1280px){body.desk3 .daydone{max-width:560px;margin:12px auto 4px}}
@@ -1765,6 +1793,7 @@ body.drecap #s-today .it:not(.on){opacity:.45}
     </section>
     <section class="screen" id="s-prog" hidden aria-labelledby="t-prog">
       <h1 id="t-prog" style="font-size:28px;margin:4px 2px 14px">Your progress</h1>
+      <div id="winSum"></div><div class="card wstack" id="winStack"></div>
       <div class="cCard" id="chalCard"></div>
       <div class="kpis">
         <div class="kpi"><b id="kStreak">12</b><span>Day streak</span></div>
@@ -2035,7 +2064,7 @@ $('cls').addEventListener('click',e=>{const c=CL();
   if(act==='open'){c.open=true;save();renderClose(true)}
   else if(act==='addfix'){c.fixes.push({t:'',plan:false});save();renderClose(true);const ins=document.querySelectorAll('#cls [data-fix]');ins[ins.length-1].focus()}
   else if(act==='reopen'){c.done=false;c.open=true;save();renderClose(true)}
-  else if(act==='close'){c.stars=S.done.length;c.wins=c.wins.map(w=>w.trim()).filter(Boolean);c.fixes=c.fixes.map(f=>({t:f.t.trim(),plan:f.plan}));c.done=true;S.scores=S.scores||{};S.scores[TK]={stars:c.stars,wins:c.wins,fixes:c.fixes.filter(f=>f.t),closed:true};save();renderClose(true);closeMoment(c)}
+  else if(act==='close'){c.stars=S.done.length;c.wins=c.wins.map(w=>w.trim()).filter(Boolean);c.fixes=c.fixes.map(f=>({t:f.t.trim(),plan:f.plan}));c.done=true;S.scores=S.scores||{};S.scores[TK]={stars:c.stars,wins:c.wins,fixes:c.fixes.filter(f=>f.t),closed:true};save();renderClose(true);closeMoment(c);try{render()}catch(e){}}
 });
 
 /* ===== numbered list input: enter adds the next line ===== */
@@ -2052,11 +2081,85 @@ document.addEventListener('keydown',e=>{const t=e.target;if(!t.dataset||t.datase
   else if(e.key==='Backspace'&&!t.value&&a.length>1){e.preventDefault();a.splice(i,1);if(k[0]==='c')save();nlPaint(k,Math.max(0,i-1),true)}
 });
 
+/* ===== Win Stack: every win you write, stacked forever ===== */
+const WMS=[10,25,50,100,250,500,1000,2500,5000];
+function winsAll(){const out=[],sc=S.scores||{};Object.keys(sc).forEach(d=>{(sc[d]&&sc[d].wins||[]).forEach(t=>{if(t&&String(t).trim())out.push({d,t:String(t).trim()})})});
+  const c=S.close;if(c&&c.day===TK&&c.done&&!sc[TK])(c.wins||[]).filter(Boolean).forEach(t=>out.push({d:TK,t}));
+  const kd=d=>{const[a,b,c2]=d.split('-').map(Number);return a*1e4+b*100+c2};return out.sort((x,y)=>kd(y.d)-kd(x.d))}
+const winTotal=()=>winsAll().length;
+function winsWeek(){const ws=weekStart?weekStart():null;const all=winsAll();if(!ws)return 0;return all.filter(w=>{const[a,b,c]=w.d.split('-').map(Number);return new Date(a,b-1,c)>=ws}).length}
+function nextMs(n){return WMS.find(m=>m>n)||null}
+function stackSVG(n){const k=Math.max(1,Math.min(7,Math.ceil(Math.log2(n+1))));let h='';for(let i=0;i<k;i++){const w=64-i*5,y=58-i*8;h+=`<rect x="${(80-w)/2}" y="${y}" width="${w}" height="7" rx="3.5" fill="${i===k-1?'#f26b1d':i%2?'#f6a46b':'#f8c19a'}"/>`}return `<svg viewBox="0 0 80 68" width="64" height="54" aria-hidden="true">${h}</svg>`}
+function winMilestone(n){const d=document.createElement('div');d.className='wms';d.setAttribute('role','dialog');d.setAttribute('aria-label',n+' wins stacked');
+  const conf=Array.from({length:44},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#f26b1d','#f6a46b','#2f80d1','#2e8b3a','#b88a00','#8e3fae'][i%6]};animation-delay:${Math.random()*.8}s;animation-duration:${2.2+Math.random()*1.6}s"></i>`).join('');
+  d.innerHTML=`<div class="wm-cf">${conf}</div><div class="wm-in"><div class="wm-k">Milestone</div><div class="wm-n">${n.toLocaleString()}</div><h2>wins stacked.</h2><p>${n>=100?'Look at you go. That’s what momentum looks like.':'Every one of these counts. Keep stacking.'}</p><button type="button" class="wm-go">Keep stacking</button></div>`;
+  document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));try{[0,.12,.24,.4].forEach((t,i)=>tone([523.25,659.25,783.99,1046.5][i],t,.5,'sine',.12))}catch(e){}
+  d.querySelector('.wm-go').onclick=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)}}
+function winsPage(){const all=winsAll(),T=all.length,wk=winsWeek(),nx=nextMs(T);
+  const groups=[];all.forEach(w=>{const[a,b,c]=w.d.split('-').map(Number);const dt=new Date(a,b-1,c),ws=new Date(dt);ws.setDate(dt.getDate()-((dt.getDay()+6)%7));const k=ws.getTime();let g=groups.find(x=>x.k===k);if(!g){g={k,ws,items:[]};groups.push(g)}g.items.push({dt,t:w.t})});
+  const wkLbl=g=>{const now=weekStart(0);const diff=Math.round((now-g.ws)/6048e5);return diff===0?'This week':diff===1?'Last week':'Week of '+g.ws.toLocaleDateString(undefined,{month:'short',day:'numeric'})};
+  const lim=winsPage.all?1e9:12;let shown=0;
+  const list=groups.map(g=>{if(shown>=lim)return '';const its=g.items.slice(0,lim-shown);shown+=its.length;return `<div class="ws-g"><div class="ws-gh"><b>${wkLbl(g)}</b><span>${g.items.length} win${g.items.length===1?'':'s'}</span></div>${its.map(x=>`<div class="ws-i"><span class="ws-d">${x.dt.toLocaleDateString(undefined,{weekday:'short'})}<small>${x.dt.getDate()}</small></span><span class="ws-t">${esc(x.t)}</span></div>`).join('')}</div>`}).join('');
+  return `<div class="ws-top">${stackSVG(T)}<div><div class="ws-n">${T.toLocaleString()}</div><div class="ws-l">wins stacked</div></div><div class="ws-wk"><b>${wk}</b><span>this week</span></div></div>
+   ${nx?`<div class="ws-bar"><i style="width:${Math.round(T/nx*100)}%"></i></div><p class="ws-nx">${nx-T} more to stack ${nx.toLocaleString()}</p>`:''}
+   ${T?list:'<p class="ws-e">Close your day tonight and write down your wins. They’ll start stacking here.</p>'}
+   ${T>12?`<button type="button" class="ws-more" data-wsall>${winsPage.all?'Show less':'See all '+T+' wins'}</button>`:''}`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-wsall]')){winsPage.all=!winsPage.all;const c=$('winStack');if(c)c.innerHTML=winsPage()}
+  if(e.target.closest('[data-gowins]')){go('prog');setTimeout(()=>{const c=$('winStack');c&&c.scrollIntoView({behavior:'smooth',block:'start'})},80)}});
+/* ===== AI weekly win summary ===== */
+const AREAS=[['health','Health','#2f80d1','#e3effb'],['wealth','Wealth','#2e8b3a','#e3f4e1'],['relationships','Relationships','#8e3fae','#f3e4f8'],['growth','Growth','#e0702a','#fde9da'],['joy','Joy','#b88a00','#fdf4d6']];
+const aiOn=()=>{try{return UP().pr.aiSum!==false}catch(e){return true}};
+const kOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function weekInput(off){const ws=weekStart(off),we=new Date(ws);we.setDate(we.getDate()+7);
+  const wins=winsAll().filter(w=>{const[a,b,c]=w.d.split('-').map(Number);const x=new Date(a,b-1,c);return x>=ws&&x<we}).map(w=>{const[a,b,c]=w.d.split('-').map(Number);return {d:new Date(a,b-1,c).toLocaleDateString('en-US',{weekday:'short'}),t:w.t}});
+  const done=[];for(let i=0;i<7;i++){const d=new Date(ws);d.setDate(d.getDate()+i);if(d>T0)break;const k=dKey(d);const h=k===TK?{done:S.done,acts:S.acts}:(S.hist||{})[k];if(!h)continue;(h.done||[]).forEach(j=>{const t=(h.acts||[])[j];if(t)done.push({d:d.toLocaleDateString('en-US',{weekday:'short'}),t,type:H[j]?H[j].t:''})})}
+  return {ws,key:kOf(ws),wins,done}}
+const WSUM_DEMO={headline:'You showed up everywhere this week',totals:[{value:'12',label:'miles run'},{value:'3',label:'deals closed'},{value:'140',label:'pages read'}],areas:{health:['Ran 12 miles','Hit your protein goal 5 days'],wealth:['Closed 3 new deals','Booked 2 speaking calls'],relationships:['Date night with Jane','Called your mom'],growth:['Read 140 pages'],joy:['Thanked 4 friends']},biggest:'Landed a keynote',pattern:'You worked out 6 of 7 days, your most consistent week yet.',message:'You stacked wins in every area that matters. That is not luck. That is what a Morning Hero looks like.',wins:14};
+async function loadSum(off){S.wsum=S.wsum||{};const I=weekInput(off);if(!aiOn())return null;
+  if(I.wins.length+I.done.length<3)return null;
+  if(!window.MH_LIVE){S.wsum[I.key]={s:WSUM_DEMO,n:I.wins.length+I.done.length};return WSUM_DEMO}
+  const c=S.wsum[I.key],n=I.wins.length+I.done.length;if(c&&c.n===n&&c.s)return c.s;
+  try{const tok=await gcalTok();if(!tok)return c&&c.s||null;
+    const r=await fetch(window.MH_CFG.url+'/functions/v1/winsum',{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key,'Content-Type':'application/json'},body:JSON.stringify({week_start:I.key,wins:I.wins,done:I.done,name:U&&U.name||''})});
+    const j=await r.json();if(j.summary){S.wsum[I.key]={s:j.summary,n};Object.keys(S.wsum).sort().slice(0,-8).forEach(k=>delete S.wsum[k]);save();return j.summary}}catch(e){}
+  return c&&c.s||null}
+function sumHTML(sm,label){if(!sm)return '';
+  const ar=AREAS.filter(a=>(sm.areas&&sm.areas[a[0]]||[]).length);
+  return `<div class="wsum"><div class="wsu-k">${label}</div><h3 class="wsu-h">${esc(sm.headline||'Your week in wins')}</h3>
+   ${(sm.totals||[]).length?`<div class="wsu-t">${sm.totals.map(t=>`<div><b>${esc(t.value)}</b><span>${esc(t.label)}</span></div>`).join('')}</div>`:''}
+   ${ar.length?`<div class="wsu-a">${ar.map(a=>`<div class="wsu-ar" style="--c:${a[2]};--cb:${a[3]}"><em>${a[1]}</em><span>${sm.areas[a[0]].map(esc).join(' · ')}</span></div>`).join('')}</div>`:''}
+   ${sm.biggest?`<div class="wsu-b"><span>Biggest win</span><b>${esc(sm.biggest)}</b></div>`:''}
+   ${sm.pattern?`<p class="wsu-p">${esc(sm.pattern)}</p>`:''}
+   ${sm.message?`<p class="wsu-m">${esc(sm.message)}</p>`:''}
+   <button type="button" class="wsu-sh" data-wshare>Share my week</button></div>`}
+let sumShown=null;
+async function paintSum(){const box=$('winSum');if(!box)return;if(!aiOn()){box.innerHTML='';return}
+  let sm=await loadSum(0),lab='This week so far';if(!sm&&new Date().getDay()!==0){sm=await loadSum(1);lab='Last week'}
+  sumShown=sm;box.innerHTML=sm?sumHTML(sm,lab):''}
+/* Share card as an image */
+function sumCard(sm){const W=1080,Hh=1350,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,Hh);g.addColorStop(0,'#ffe3cc');g.addColorStop(.45,'#fff6ee');g.addColorStop(1,'#f6f5f2');x.fillStyle=g;x.fillRect(0,0,W,Hh);
+  [[28,.16],[21.5,.32],[15,1]].forEach(([r,a])=>{x.globalAlpha=a;x.fillStyle='#f26b1d';x.beginPath();x.arc(W/2,190,r*6,Math.PI,0);x.fill()});x.globalAlpha=1;
+  x.fillStyle='#b5520f';x.font='600 34px Inter, sans-serif';x.textAlign='center';x.fillText('MY WEEK IN WINS',W/2,260);
+  const wrap=(t,y,size,col,wt,maxW,lh)=>{x.fillStyle=col;x.font=`${wt} ${size}px Inter, sans-serif`;const ws=String(t).split(' ');let line='',yy=y;ws.forEach(w=>{const tt=line?line+' '+w:w;if(x.measureText(tt).width>maxW&&line){x.fillText(line,W/2,yy);line=w;yy+=lh}else line=tt});if(line)x.fillText(line,W/2,yy);return yy+lh};
+  let y=wrap(sm.headline||'',350,64,'#141414','700',900,76);
+  const T=(sm.totals||[]).slice(0,3);if(T.length){const cw=900/T.length;T.forEach((t,i)=>{const cx=90+cw*i+cw/2;x.fillStyle='#fff';x.beginPath();x.roundRect(cx-cw/2+12,y+10,cw-24,190,28);x.fill();x.fillStyle='#f26b1d';x.font='700 86px Inter, sans-serif';x.fillText(t.value,cx,y+115);x.fillStyle='#5d5d58';x.font='500 30px Inter, sans-serif';x.fillText(t.label,cx,y+165)});y+=250}
+  const room=sm.biggest?Hh-330:Hh-180;AREAS.filter(a=>(sm.areas&&sm.areas[a[0]]||[]).length).slice(0,4).forEach(a=>{if(y+110>room)return;x.fillStyle=a[2];x.font='700 30px Inter, sans-serif';x.fillText(a[1].toUpperCase(),W/2,y+20);y=wrap(sm.areas[a[0]].slice(0,2).join(' · '),y+66,34,'#2b2a27','500',900,44)+6});
+  if(sm.biggest){y=Math.max(y+10,Math.min(y+40,Hh-300));x.fillStyle='rgba(20,20,20,.95)';x.beginPath();x.roundRect(140,y-48,W-280,150,26);x.fill();x.fillStyle='#f6a46b';x.font='600 28px Inter, sans-serif';x.fillText('BIGGEST WIN',W/2,y);y=wrap(sm.biggest,y+56,44,'#ffffff','700',760,54)}
+  x.fillStyle='#8a877f';x.font='600 30px Inter, sans-serif';x.fillText('Morning Hero  ·  themorninghero.com',W/2,Hh-70);return c}
+async function shareSum(){if(!sumShown)return;const c=sumCard(sumShown);c.toBlob(async b=>{if(!b)return;const f=new File([b],'my-week-in-wins.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'My week in wins'});return}}catch(e){return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-week-in-wins.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Saved your week in wins')},'image/png')}
+document.addEventListener('click',e=>{if(e.target.closest('[data-wshare]'))shareSum()});
 function closeMoment(c){
   const d=document.createElement('div');d.className='cmom';
-  d.innerHTML=`<div class="cm-in"><div class="cm-moon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><div class="cm-st">${[1,2,3,4,5].map(k=>`<span class="${k<=c.stars?'on':''}" style="animation-delay:${.25+k*.12}s">${CSTAR}</span>`).join('')}</div><b>Day closed.</b><p>${c.stars===5?'Five star day. Five star days lead to a five star life.':'Rest up, hero. Tomorrow is a fresh start.'}</p><small>Tap to finish</small></div>`;
+  d.innerHTML=`<div class="cm-in"><div class="cm-moon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><div class="cm-st">${[1,2,3,4,5].map(k=>`<span class="${k<=c.stars?'on':''}" style="animation-delay:${.25+k*.12}s">${CSTAR}</span>`).join('')}</div><b>Day closed.</b><p>${c.stars===5?'Five star day. Five star days lead to a five star life.':'Rest up, hero. Tomorrow is a fresh start.'}</p>
+   ${(c.wins||[]).length?`<div class="cm-ws"><div class="cm-drops">${c.wins.slice(0,6).map((w,i)=>`<span style="animation-delay:${1.1+i*.45}s">${esc(w)}</span>`).join('')}</div><div class="cm-tot"><b id="cmTot">${(winTotal()-c.wins.length).toLocaleString()}</b> wins stacked</div></div>`:''}
+   <small>Tap to finish</small></div>`;
   document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));
-  const end=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)};d.addEventListener('click',end);setTimeout(end,4200);
+  const T=winTotal(),n=(c.wins||[]).length,B=T-n,ms=WMS.find(m=>B<m&&T>=m);
+  if(n){const el=d.querySelector('#cmTot');for(let i=1;i<=Math.min(n,6);i++)setTimeout(()=>{el.textContent=(i===Math.min(n,6)?T:B+i).toLocaleString();el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');try{tone(523.25*Math.pow(1.12246,i-1),0,.18,'sine',.09)}catch(e){}},1350+(i-1)*450)}
+  let done=false;const end=()=>{if(done)return;done=true;d.classList.remove('on');setTimeout(()=>{d.remove();if(ms)winMilestone(ms)},400)};d.addEventListener('click',end);setTimeout(end,n?Math.max(4200,1900+Math.min(n,6)*450+1800):4200);
   try{chime&&chime(3)}catch(e){}
 }
 
@@ -2582,6 +2685,8 @@ bau.addEventListener('pause',renderLib);
 bau.addEventListener('ended',()=>{const b=BK();if(!b.done.includes(b.i))b.done.push(b.i);b.t=0;let n=b.i+1;while(n<CH.length&&!CH[n][2])n++;if(n<CH.length){b.i=n;save();playCh(n,false)}else{save();renderLib()}});
 renderLib();
 function renderProg(){
+  {const ws=$('winStack');if(ws)ws.innerHTML=winsPage()}
+  try{paintSum()}catch(e){}
   const d=new Date().getDay(),names=['S','M','T','W','T','F','S'],past=[4,5,3,5,4,2,5];
   const vals=names.map((n,i)=>i<d?past[i]:i===d?S.done.length:0);
   $('pweek').innerHTML=vals.map((v,i)=>`<div><i class="${v===5?'f':''}" style="height:${Math.max(6,v*20)}%"></i><span>${names[i]}</span></div>`).join('');
@@ -2885,7 +2990,7 @@ function drawRit(){
       <div class="seg st-seg">${[['light','Light'],['dark','Dark'],['system','Auto']].map(([k,l])=>`<button type="button" data-theme="${k}" aria-pressed="${th===k}">${l}</button>`).join('')}</div>
       <div class="ri-sec"><b>Mornings</b></div>
       <div class="st-card"><label class="st-f st-in"><span>Wake up time</span><input type="time" data-un="wake" value="${esc(u.wake||'05:30')}"></label>
-        ${tog('remAm','Morning reminder','A nudge at your wake up time',true)}${tog('remPm','Evening score reminder','At 8:30 PM to close your day',true)}${tog('tribeN','Tribe notifications','Cheers, comments and challenges',true)}${tog('music','Ritual music','',true)}</div>
+        ${tog('remAm','Morning reminder','A nudge at your wake up time',true)}${tog('remPm','Evening score reminder','At 8:30 PM to close your day',true)}${tog('tribeN','Tribe notifications','Cheers, comments and challenges',true)}${tog('music','Ritual music','',true)}${tog('aiSum','Weekly win summary','AI adds up your wins and celebrates your week',true)}</div>
       <div class="ri-sec"><b>Calendar</b></div>
       <div class="st-card">${calSetHTML()}</div>
       <div class="ri-sec"><b>Account</b></div>
@@ -3058,7 +3163,7 @@ function syncDone(){const c=S.close,closed=dKey(sel)===TK&&!!(c&&c.day===TK&&c.d
   dd.innerHTML=`<div class="dd-sky"><svg width="96" height="40" viewBox="0 0 60 25" aria-hidden="true"><circle cx="30" cy="32" r="28" fill="#f6a46b" opacity=".22"/><circle cx="30" cy="32" r="21.5" fill="#f6a46b" opacity=".4"/><circle cx="30" cy="32" r="15" fill="#e8743b"/></svg></div>
     <div class="dd-k">Day closed</div><h2 class="dd-h">${n===5?'Five star day.':n?'You showed up today.':'Rest. Tomorrow is a new win.'}</h2>
     <div class="dd-stars" aria-label="${n} of 5">${stars}<span>${n} of 5</span></div>
-    <div class="dd-row"><span class="dd-st"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg><b>${stk}</b> day streak</span></div>
+    <div class="dd-row"><button type="button" class="dd-ws" data-gowins>${stackSVG(winTotal())}<span><b>${winTotal().toLocaleString()}</b> wins stacked</span></button><span class="dd-st"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg><b>${stk}</b> day streak</span></div>
     ${wins.length?`<div class="dd-l"><b>Today's wins</b>${wins.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}
     ${fx.length?`<div class="dd-l"><b>Tomorrow</b>${fx.map(f=>`<span>${esc(f.t)}</span>`).join('')}</div>`:''}
     <p class="dd-p">Rest up. Tomorrow starts at ${wake}.</p>
@@ -3156,12 +3261,14 @@ function showRecap(){const ws=recapDue();if(!ws||!$('rit').hidden||!$('onb').hid
   const el=document.createElement('div');el.className='cfx rcp';el.setAttribute('role','dialog');el.setAttribute('aria-label','Your week');
   el.innerHTML=`<div class="cf-in"><div class="cf-k">Your week</div><h2 class="cf-h" style="font-size:26px">${won} of 7 mornings won</h2>
    <div class="rc-days">${days.map(x=>`<span class="${x.fut?'fut':x.w?'won':'miss'}"><i>${x.w?'✓':''}</i>${x.l}</span>`).join('')}</div>
+   <div id="rcSum"></div>
    <div class="rc-g"><div><b>${pts.toLocaleString()}</b><span>points</span></div><div><b>${five}</b><span>five star days</span></div><div><b>#${rk}</b><span>in your Tribe</span></div></div>
    ${best&&best.n?`<p class="cf-s">Best day: ${best.d.toLocaleDateString(undefined,{weekday:'long'})} with ${best.n} of 5.</p>`:''}
    <div class="rc-win">${CROWN_SVG}<span>${new Date().getDay()===0?(ld[0].me?'<b>You</b> lead the Tribe race. It ends at midnight.':`<b>${esc(ld[0].n.split(' ')[0])}</b> leads the Tribe race. It ends at midnight.`):`<b>${esc(LASTW.n.split(' ')[0])}</b> won the Tribe race with ${LASTW.pts.toLocaleString()} points`}</span></div>
    <p class="rc-next">${stk?`Your streak is <b>${stk} days</b>. Keep it alive tomorrow.`:'New week, clean slate. Win tomorrow morning.'}</p></div>
    <button type="button" class="cf-go">Start next week strong</button>`;
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));setTimeout(()=>{try{if(won>=5)shower()}catch(_){}},500);
+  loadSum(new Date().getDay()===0?0:1).then(sm=>{const b=el.querySelector('#rcSum');if(b&&sm){sumShown=sm;b.innerHTML=sumHTML(sm,'Your week in wins')}}).catch(()=>{});
   el.querySelector('.cf-go').addEventListener('click',()=>{el.classList.remove('on');setTimeout(()=>el.remove(),350)})}
 setTimeout(showRecap,1500);
 function syncMon(){const show=false;monc.hidden=!show;if(show)monc.innerHTML=`<span class="mc-crn"><svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/><rect x="5.2" y="18.6" width="13.6" height="2" rx="1" fill="currentColor"/></svg></span><div class="mc-t"><b>${esc(LASTW.n.split(' ')[0])} won last week</b><small>${LASTW.pts.toLocaleString()} points · You finished #${LASTW.myRank}. New race starts now.</small></div><button type="button" class="mc-x" aria-label="Dismiss">×</button>`}
