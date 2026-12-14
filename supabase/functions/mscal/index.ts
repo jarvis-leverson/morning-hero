@@ -33,7 +33,7 @@ async function userFrom(req: Request) {
   return data.user ?? null;
 }
 const link = async (uid: string) =>
-  (await admin.from("calendar_links").select("email, refresh_token").eq("user_id", uid).eq("provider", "outlook").maybeSingle()).data;
+  (await admin.from("calendar_links").select("email, refresh_token, cals").eq("user_id", uid).eq("provider", "outlook").maybeSingle()).data;
 
 // Microsoft rotates refresh tokens, so save the new one each time
 async function accessToken(uid: string, refresh: string) {
@@ -58,6 +58,36 @@ async function listView(H: Record<string, string>, base: string, from: string, t
   const out: any[] = []; let pages = 0;
   while (next && pages < 12) { const r = await fetch(next, { headers: H }); if (!r.ok) break; const j = await r.json(); out.push(...(j.value || [])); next = j["@odata.nextLink"] || null; pages++; }
   return out;
+}
+const CATS: Record<string, { name: string; color: string }> = {
+  heart: { name: "MH · Heart Rate", color: "lightBlue" },
+  eat: { name: "MH · Eat Right", color: "lightYellow" },
+  read: { name: "MH · Read", color: "lightOrange" },
+  big: { name: "MH · One Big Thing", color: "lightGreen" },
+  joy: { name: "MH · Spread Joy", color: "lightPink" },
+  plan: { name: "MH · Plan", color: "lightGray" },
+};
+// Make sure the six Morning Hero calendars exist, in the closest Outlook colors
+async function ensureCals(uid: string, H: Record<string, string>, cur: Record<string, string> | null) {
+  const cals: Record<string, string> = { ...(cur || {}) };
+  const list = (await (await fetch(`${G}/me/calendars?$select=id,name&$top=100`, { headers: H })).json()).value || [];
+  const ids = new Set(list.map((c: any) => c.id));
+  let changed = false;
+  for (const k of Object.keys(cals)) if (!ids.has(cals[k])) { delete cals[k]; changed = true; }
+  for (const [k, c] of Object.entries(CATS)) {
+    if (cals[k]) continue;
+    let id = list.find((x: any) => x.name === c.name)?.id;
+    if (!id) {
+      const r = await fetch(`${G}/me/calendars`, { method: "POST", headers: H, body: JSON.stringify({ name: c.name, color: c.color }) });
+      if (!r.ok) { console.error("outlook calendar create failed", r.status, (await r.text()).slice(0, 200)); continue; }
+      id = (await r.json()).id;
+    } else {
+      await fetch(`${G}/me/calendars/${encodeURIComponent(id)}`, { method: "PATCH", headers: H, body: JSON.stringify({ color: c.color }) });
+    }
+    cals[k] = id; changed = true;
+  }
+  if (changed) await admin.from("calendar_links").update({ cals }).eq("user_id", uid).eq("provider", "outlook");
+  return cals;
 }
 const utc = (s?: string) => (s ? (/[zZ]|[+-]\d\d:\d\d$/.test(s) ? s : s + "Z") : s);
 
@@ -99,13 +129,14 @@ Deno.serve(async (req) => {
 
   const u = await userFrom(req);
   if (!u) return json({ error: "unauthorized" }, 401);
-  if (route === "disconnect" && req.method === "POST") {
-    await admin.from("calendar_links").delete().eq("user_id", u.id).eq("provider", "outlook");
-    return json({ connected: false });
-  }
   const l = await link(u.id);
   if (!l) return json({ connected: false, events: [] }, route === "events" ? 200 : 401);
   const at = await accessToken(u.id, l.refresh_token);
+  if (route === "disconnect" && req.method === "POST") {
+    if (at) await pool(Object.values(l.cals || {}) as string[], 4, (id) => fetch(`${G}/me/calendars/${encodeURIComponent(id)}`, { method: "DELETE", headers: { Authorization: "Bearer " + at } }));
+    await admin.from("calendar_links").delete().eq("user_id", u.id).eq("provider", "outlook");
+    return json({ connected: false });
+  }
   if (!at) return json({ connected: false, expired: true, events: [] }, route === "events" ? 200 : 401);
   const H = { Authorization: "Bearer " + at, "Content-Type": "application/json", Prefer: 'outlook.timezone="UTC"' };
 
@@ -123,7 +154,8 @@ Deno.serve(async (req) => {
       console.log("outlook cleanup", ours.length, "found,", gone, "deleted");
       if (gone >= ours.length) await admin.from("calendar_links").update({ cleaned_at: new Date().toISOString() }).eq("user_id", u.id).eq("provider", "outlook");
     }
-    const cals = ((await (await fetch(G + "/me/calendars?$select=id,name,canEdit,isDefaultCalendar&$top=20", { headers: H })).json()).value || []).slice(0, 10);
+    const mine = new Set(Object.values(l.cals || {}) as string[]);
+    const cals = ((await (await fetch(G + "/me/calendars?$select=id,name,canEdit,isDefaultCalendar&$top=50", { headers: H })).json()).value || []).filter((c: any) => !mine.has(c.id) && !String(c.name || "").startsWith("MH · ")).slice(0, 10);
     const out: any[] = [];
     await Promise.all(cals.map(async (c: any) => {
       const list = await listView(H, `${G}/me/calendars/${encodeURIComponent(c.id)}/calendarView`, from, to, "id,subject,start,end,isAllDay,showAs,isCancelled,responseStatus,type,bodyPreview");
@@ -159,20 +191,34 @@ Deno.serve(async (req) => {
     return json({ ok: r.ok || r.status === 404 }, r.ok || r.status === 404 ? 200 : 502);
   }
 
+  // Remove everything Morning Hero added (used when the plan is sent to a different calendar)
+  if (route === "clear" && req.method === "POST") {
+    const a = new Date(Date.now() - 30 * 864e5).toISOString(), z = new Date(Date.now() + 30 * 864e5).toISOString();
+    const evs = (await listView(H, `${G}/me/calendarView`, a, z, "id,bodyPreview")).filter((e) => isOurs(e.bodyPreview));
+    await pool(evs, 8, (e: any) => fetch(`${G}/me/events/${encodeURIComponent(e.id)}`, { method: "DELETE", headers: H }));
+    const ids = Object.values(l.cals || {}) as string[];
+    await pool(ids, 4, (id) => fetch(`${G}/me/calendars/${encodeURIComponent(id)}`, { method: "DELETE", headers: H }));
+    await admin.from("calendar_links").update({ cals: null }).eq("user_id", u.id).eq("provider", "outlook");
+    return json({ ok: true, events: evs.length, calendars: ids.length });
+  }
+
   if (route === "sync" && req.method === "POST") {
     const b = await req.json();
     if (!b.from || !b.to || !Array.isArray(b.items)) return json({ error: "bad_request" }, 400);
-    const ex = await listView(H, `${G}/me/calendarView`, b.from, b.to, "id,subject,start,end,bodyPreview");
-    const have = new Map<string, any>(); const extra: any[] = [];
-    for (const e of ex) {
-      if (!isOurs(e.bodyPreview)) continue;
-      const k = keyOf(e.bodyPreview);
-      if (!k || have.has(k)) { extra.push(e); continue; }
-      have.set(k, e);
+    const cals = b.items.some((x: any) => x.cat) ? await ensureCals(u.id, H, l.cals) : (l.cals || {});
+    const have = new Map<string, { e: any; cal: string }>(); const extra: { e: any; cal: string }[] = [];
+    const where: [string, string][] = [["", `${G}/me/calendarView`], ...[...new Set(Object.values(cals))].map((id) => [id, `${G}/me/calendars/${encodeURIComponent(id)}/calendarView`] as [string, string])];
+    for (const [cal, base] of where) {
+      for (const e of await listView(H, base, b.from, b.to, "id,subject,start,end,bodyPreview")) {
+        if (!isOurs(e.bodyPreview)) continue;
+        const k = keyOf(e.bodyPreview);
+        if (!k || have.has(k)) { if (!extra.some((x) => x.e.id === e.id)) extra.push({ e, cal }); continue; }
+        have.set(k, { e, cal });
+      }
     }
     let made = 0, changed = 0, gone = 0;
     for (const it of b.items.slice(0, 40)) {
-      const k = String(it.k).replace(/[^a-z0-9]/gi, "");
+      const k = String(it.k).replace(/[^a-z0-9]/gi, ""), cal = it.cat ? (cals[it.cat] || cals.plan || "") : "";
       const body: any = {
         subject: String(it.t || "Morning Hero").slice(0, 200),
         start: { dateTime: String(it.start).replace(/Z$/, ""), timeZone: "UTC" },
@@ -180,13 +226,19 @@ Deno.serve(async (req) => {
         body: { contentType: "text", content: `${MARK} · app.themorninghero.com [mh:${k}]` },
         showAs: "busy", isReminderOn: false,
       };
-      const e = have.get(k);
-      if (!e) { const r = await fetch(`${G}/me/events`, { method: "POST", headers: H, body: JSON.stringify(body) }); if (r.ok) made++; continue; }
+      const cur = have.get(k);
+      if (cur && cur.cal !== cal) { extra.push(cur); have.delete(k); }
+      const h = have.get(k);
+      if (!h) {
+        const r = await fetch(cal ? `${G}/me/calendars/${encodeURIComponent(cal)}/events` : `${G}/me/events`, { method: "POST", headers: H, body: JSON.stringify(body) });
+        if (r.ok) made++; else console.error("outlook create failed", r.status);
+        continue;
+      }
       have.delete(k);
-      const same = e.subject === body.subject && Date.parse(utc(e.start?.dateTime)!) === Date.parse(it.start) && Date.parse(utc(e.end?.dateTime)!) === Date.parse(it.end);
-      if (!same) { const r = await fetch(`${G}/me/events/${encodeURIComponent(e.id)}`, { method: "PATCH", headers: H, body: JSON.stringify(body) }); if (r.ok) changed++; }
+      const same = h.e.subject === body.subject && Date.parse(utc(h.e.start?.dateTime)!) === Date.parse(it.start) && Date.parse(utc(h.e.end?.dateTime)!) === Date.parse(it.end);
+      if (!same) { const r = await fetch(`${G}/me/events/${encodeURIComponent(h.e.id)}`, { method: "PATCH", headers: H, body: JSON.stringify(body) }); if (r.ok) changed++; }
     }
-    await pool([...have.values(), ...extra], 8, async (e: any) => { const r = await fetch(`${G}/me/events/${encodeURIComponent(e.id)}`, { method: "DELETE", headers: H }); if (r.ok) gone++; });
+    await pool([...have.values(), ...extra], 8, async (x) => { const r = await fetch(`${G}/me/events/${encodeURIComponent(x.e.id)}`, { method: "DELETE", headers: H }); if (r.ok) gone++; });
     return json({ ok: true, made, changed, gone });
   }
 

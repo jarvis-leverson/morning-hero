@@ -1620,6 +1620,8 @@ body.drecap #s-today .it:not(.on){opacity:.45}
 
 .gdot{width:8px;height:8px;border-radius:50%;background:#1aa260;flex:none}
 .gcset{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gcout{display:flex;flex-direction:column;align-items:stretch!important;gap:10px}.gco{display:flex;gap:6px;flex-wrap:wrap}
+.gco button{flex:1;border:1px solid #e7e5df;border-radius:10px;padding:9px 10px;background:#fff;color:#4a4843;font:600 13.5px Inter,sans-serif;cursor:pointer}.gco button.on{background:#fdf1e8;border-color:#f6d9c4;color:#b5520f}
 .gcBtn{border:0;border-radius:10px;padding:8px 14px;background:#fdf1e8;color:#b5520f;font:600 13.5px Inter,sans-serif;cursor:pointer}.gcBtn.off{background:#f1efea;color:#5d5d58}
 @media(min-width:1280px){
  body.desk3 .dAside{display:none!important}
@@ -2184,24 +2186,34 @@ async function gcalRemove(k){const g=GCAL.ev[k];if(!g)return;GCAL.ev.splice(k,1)
   if(!window.MH_LIVE){toast('Deleted from '+CALN[g.prov]);return}
   const r=await gcalPost(g.prov,'remove',{calId:g.cal,id:g.id});toast(r.ok?'Deleted from '+CALN[g.prov]:'Could not delete from '+CALN[g.prov]);if(!r.ok)gcalLoad(true)}
 function gcalPlan(){const it=[];
-  H.forEach((x,i)=>{if(S.times[i]){const s0=fromHM(S.times[i]);it.push({k:'i'+i,t:S.acts[i]||x.t,start:hISO(s0),end:hISO(s0+(S.durs[i]||1))})}});
-  (S.events||[]).forEach((e,k)=>{if(e&&e.t)it.push({k:'c'+k,t:e.t,start:hISO(e.h),end:hISO(e.h+(e.d||1))})});
-  (S.meals||[]).forEach((m,k)=>{if(m.t&&m.time){const s0=fromHM(m.time);it.push({k:'m'+k,t:'Meal '+(k+1)+' · '+m.t,start:hISO(s0),end:hISO(s0+(m.d||1))})}});
+  H.forEach((x,i)=>{if(S.times[i]){const s0=fromHM(S.times[i]);it.push({k:'i'+i,cat:['heart','eat','read','big','joy'][i],t:S.acts[i]||x.t,start:hISO(s0),end:hISO(s0+(S.durs[i]||1))})}});
+  (S.events||[]).forEach((e,k)=>{if(e&&e.t)it.push({k:'c'+k,cat:'plan',t:e.t,start:hISO(e.h),end:hISO(e.h+(e.d||1))})});
+  (S.meals||[]).forEach((m,k)=>{if(m.t&&m.time){const s0=fromHM(m.time);it.push({k:'m'+k,cat:'eat',t:'Meal '+(k+1)+' · '+m.t,start:hISO(s0),end:hISO(s0+(m.d||1))})}});
   return it}
+function calOut(){const on=calOnList();const v=U&&U.calOut;if(v==='none')return null;if(v&&on.includes(v))return v;return on.includes('google')?'google':on[0]||null}
+function setCalOut(v){const prev=calOut();U.calOut=v;saveU();try{localStorage.removeItem('mh_gpush_'+v);localStorage.removeItem('mh_gclr_'+v)}catch(e){}
+  if(prev&&prev!==v){try{localStorage.removeItem('mh_gclr_'+prev)}catch(e){}}
+  toast(v==='none'?'Your plan stays in Morning Hero':'Sending your plan to '+CALN[v]);try{if(document.querySelector('.gcset'))drawRit()}catch(e){}gcalPush()}
 let gPushBusy=false;
-async function gcalPush(){if(!window.MH_LIVE||!GCAL.on||gPushBusy||!window.SB)return;
+async function gcalPush(){if(!window.MH_LIVE||!GCAL.on||gPushBusy||!window.SB)return;try{
   const items=gcalPlan(),sig=TK+JSON.stringify(items);gPushBusy=true;
   const to=new Date(T0);to.setDate(to.getDate()+1);
-  for(const p of calOnList()){let last='',lt=0;try{last=localStorage.getItem('mh_gpush_'+p)||'';lt=+(localStorage.getItem('mh_gpusht_'+p)||0)}catch(e){}if(sig===last&&Date.now()-lt<15*60e3)continue;
-    const r=await gcalPost(p,'sync',{from:T0.toISOString(),to:to.toISOString(),items});if(r&&r.ok){try{localStorage.setItem('mh_gpush_'+p,sig);localStorage.setItem('mh_gpusht_'+p,String(Date.now()))}catch(e){}}}
-  gPushBusy=false}
+  const tgt=calOut();
+  for(const p of calOnList()){if(p===tgt)continue;let c='';try{c=localStorage.getItem('mh_gclr_'+p)||''}catch(e){}if(c)continue;
+    const r=await gcalPost(p,'clear',{});if(r&&r.ok){try{localStorage.setItem('mh_gclr_'+p,'1');localStorage.removeItem('mh_gpush_'+p)}catch(e){}}}
+  for(const p of (tgt?[tgt]:[])){let last='',lt=0;try{last=localStorage.getItem('mh_gpush_'+p)||'';lt=+(localStorage.getItem('mh_gpusht_'+p)||0)}catch(e){}if(sig===last&&Date.now()-lt<15*60e3)continue;
+    const r=await gcalPost(p,'sync',{from:T0.toISOString(),to:to.toISOString(),items,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'')});if(r&&r.ok){try{localStorage.setItem('mh_gpush_'+p,sig);localStorage.setItem('mh_gpusht_'+p,String(Date.now()));localStorage.removeItem('mh_gclr_'+p)}catch(e){}}}
+  }catch(e){}gPushBusy=false}
 setInterval(gcalPush,4000);
 function gcbHTML(){const on=calOnList(),off=Object.keys(GCAL.p).filter(k=>!GCAL.p[k].on);
   const left=on.length?`<span class="gdot"></span><span>Synced with ${on.map(k=>k==='outlook'?'Outlook':'Google').join(' and ')}${GCAL.all.length?` · All day: ${esc(GCAL.all.slice(0,2).join(', '))}`:''}</span>`:`<span>See your meetings here</span>`;
   const btns=(on.length?`<button type="button" class="ln" data-gcr aria-label="Refresh calendars">Refresh</button>`:'')+off.map(k=>`<button type="button" class="${on.length?'ln':''}" data-gc="${k}"><img src="${CALI[k]}" alt="">${GCAL.p[k].expired?'Reconnect ':on.length?'':'Connect '}${k==='outlook'?'Outlook':'Google'}</button>`).join('');
   return `<div class="gcb${on.length?' on':''}">${left}<span class="gbt">${btns}</span></div>`}
-function calSetHTML(){return Object.keys(GCAL.p).map(k=>{const P=GCAL.p[k];return `<div class="st-row st-ro gcset"><img class="gcI" src="${CALI[k]}" alt=""><span><b>${CALN[k]}</b><small>${P.on?esc(P.email||'Connected'):'See and edit your meetings in No Blank Space'}</small></span><button type="button" class="gcBtn${P.on?' off':''}" data-gc="${k}" data-gcoff="${P.on?1:''}">${P.on?'Disconnect':'Connect'}</button></div>`}).join('')}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-gc]');if(g){e.stopPropagation();g.dataset.gcoff?gcalOff(g.dataset.gc):gcalConnect(g.dataset.gc);return}
+function calSetHTML(){const on=calOnList(),t=calOut();
+  const pick=on.length?`<div class="st-row st-ro gcout"><span><b>Send my plan to</b><small>Your intentions and tasks show up here, color coded. Meetings from every connected calendar still show in No Blank Space.</small></span><div class="gco">${[...on,'none'].map(k=>`<button type="button" data-gout="${k}" class="${(t||'none')===k?'on':''}">${k==='none'?'Don’t send':k==='outlook'?'Outlook':'Google'}</button>`).join('')}</div></div>`:'';
+  return calSetHTML0()+pick}
+function calSetHTML0(){return Object.keys(GCAL.p).map(k=>{const P=GCAL.p[k];return `<div class="st-row st-ro gcset"><img class="gcI" src="${CALI[k]}" alt=""><span><b>${CALN[k]}</b><small>${P.on?esc(P.email||'Connected'):'See and edit your meetings in No Blank Space'}</small></span><button type="button" class="gcBtn${P.on?' off':''}" data-gc="${k}" data-gcoff="${P.on?1:''}">${P.on?'Disconnect':'Connect'}</button></div>`}).join('')}
+document.addEventListener('click',e=>{const go=e.target.closest('[data-gout]');if(go){e.stopPropagation();if(go.dataset.gout!==(calOut()||'none'))setCalOut(go.dataset.gout);return}const g=e.target.closest('[data-gc]');if(g){e.stopPropagation();g.dataset.gcoff?gcalOff(g.dataset.gc):gcalConnect(g.dataset.gc);return}
   if(e.target.closest('[data-gcr]')){gcalLoad(true);toast('Calendars refreshed')}},true);
 function calItems(){
   S.durs=S.durs||H.map(()=>1);
