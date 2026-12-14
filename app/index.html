@@ -1576,6 +1576,57 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
  body.desk .sheet>*{max-width:560px}
 }
 .dAside>*{flex:none}
+.lay .ev.gev{position:absolute;box-sizing:border-box;display:flex;align-items:flex-start;gap:6px;padding:5px 8px;border-radius:8px;background:repeating-linear-gradient(135deg,#efede8 0 6px,#e9e6e0 6px 12px)!important;border:0!important;border-left:3px solid #9a978f!important;color:#4a4843;font-size:13px;overflow:hidden;z-index:1;pointer-events:auto}
+.gev .tx2{display:flex;flex-direction:column;min-width:0}.gev .et{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gev .tt{font-size:11.5px;color:#77746d}
+.gev.short{padding:2px 8px;align-items:center}
+.gev .gG{flex:none;width:16px;height:16px;object-fit:contain;margin-top:1px}
+.gcset .gcI{width:26px;height:26px;object-fit:contain;flex:none;margin-right:-2px}.gcset>span{flex:1}
+.gcb .gbt button{display:inline-flex;align-items:center;gap:5px}.gcb .gbt button img{width:14px;height:14px;object-fit:contain}
+.gev.sel{box-shadow:0 0 0 2px #4a4843;z-index:3}.gev.ro{cursor:default}.gev:not(.ro){cursor:pointer}
+.gev [contenteditable]{outline:none;border-bottom:1.5px dashed #9a978f;cursor:text;white-space:normal}
+.gev .gdel{position:absolute;right:6px;top:5px;border:0;border-radius:7px;padding:4px 9px;background:#fff;color:#b3261e;font:600 12px Inter,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.gcb{display:flex;align-items:center;gap:8px;margin:6px 4px 2px;padding:8px 10px;border-radius:10px;background:#f6f5f2;font-size:12.5px;color:#5d5d58}
+.gcb span:not(.gdot){flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcb button{margin-left:auto;border:0;border-radius:8px;padding:6px 10px;background:#fdf1e8;color:#b5520f;font:600 12.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.gcb .gbt{margin-left:auto;display:flex;gap:6px;flex:none}.gcb .gbt button{margin-left:0}.gcb button.ln{background:none;padding:6px 4px}
+
+.gdot{width:8px;height:8px;border-radius:50%;background:#1aa260;flex:none}
+.gcset{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gcBtn{border:0;border-radius:10px;padding:8px 14px;background:#fdf1e8;color:#b5520f;font:600 13.5px Inter,sans-serif;cursor:pointer}.gcBtn.off{background:#f1efea;color:#5d5d58}
+@media(min-width:1280px){
+ body.desk3 .dAside{display:none!important}
+ body.desk3 .wrap{margin:0 0 0 232px;padding:28px 40px 60px}
+ body.desk3 .screen{max-width:1400px}
+ body.desk3 .d3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+ body.desk3 .d3>.wc{margin:0}
+ body.desk3 #wcN{position:sticky;top:20px}
+ body.desk3 .wkwrap{display:none}
+ body.desk3 .prog{max-width:420px;margin-top:6px}
+ body.desk3 .dMini{display:block}
+}
+.dMini{display:none;margin-top:18px;padding:18px 6px 4px;border-top:1px solid #e7e5df}
+.dMini .mH{display:flex;align-items:center;justify-content:space-between;padding:0 4px 10px}.dMini .mH b{font-size:14px}
+.dMini .mH button{border:0;background:none;width:26px;height:26px;border-radius:8px;font-size:17px;color:#77746d;cursor:pointer}.dMini .mH button:hover{background:#f1efea}
+.dMini .mG{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.dMini .mG i{font:600 10.5px Inter,sans-serif;color:#a5a29a;font-style:normal;padding-bottom:4px}
+.dMini .mG{row-gap:4px;column-gap:0}
+.dMini .md{position:relative;border:0;background:none;aspect-ratio:1;padding:2px;cursor:pointer;font:500 12.5px Inter,sans-serif;color:#2b2a27}
+.dMini .md span{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%}
+.dMini .md:hover span{background:#f1efea}
+.dMini .md.out{opacity:.45}.dMini .md.fut,.dMini .md.pre{color:#b5b2aa}
+.dMini .md.miss span{box-shadow:inset 0 0 0 1.5px #e2ded6;color:#a5a29a}
+.dMini .md.part span{background:#fbe3d1;color:#9a4a12}
+.dMini .md.won span{background:#f6a46b;color:#fff;font-weight:700}
+.dMini .md.won.five span{background:#f26b1d}
+.dMini .md.cl{background:linear-gradient(90deg,#f8c19a 50%,transparent 50%) no-repeat 0 50%/100% 62%}
+.dMini .md.cr{background:linear-gradient(90deg,transparent 50%,#f8c19a 50%) no-repeat 0 50%/100% 62%}
+.dMini .md.cl.cr{background:linear-gradient(#f8c19a,#f8c19a) no-repeat 0 50%/100% 62%}
+.dMini .md.today span{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #141414}
+.dMini .md.sel:not(.won) span{background:#fdf1e8;color:#b5520f;font-weight:700}
+.dMini .mS{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 4px 14px;padding:10px 12px;background:#fff;border:1px solid #e7e5df;border-radius:12px;font-size:12.5px}
+.dMini .mS svg{width:16px;height:16px;color:#f26b1d}.dMini .mS b{font-size:14px}.dMini .mS span{color:#77746d;flex-basis:100%;padding-left:22px}
+.dMini .mK em{width:9px;height:9px;border-radius:50%;display:inline-block}.dMini .mK .k1{background:#f6a46b}.dMini .mK .k2{background:#f26b1d}.dMini .mK .k3{box-shadow:inset 0 0 0 1.5px #e2ded6}
+.dMini .mK{display:flex;gap:12px;padding:10px 4px 0;font-size:11px;color:#8a877f}.dMini .mK span{display:flex;align-items:center;gap:5px}
 .dCall{background:#1d1c1a;color:#fff;border-radius:16px;overflow:hidden}
 .dTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px}
 .dTiles span{aspect-ratio:4/3;border-radius:8px;display:flex;align-items:flex-end;padding:6px;font-size:11px;font-weight:600}
@@ -1616,7 +1667,7 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
     <div class="lhd" id="clsHd"><span class="lt">Score · close your day</span></div>
     <div class="clsc" id="cls"></div>
     <div class="carry" id="carry" hidden></div>
-    <div id="cal" hidden><div class="lhd sch"><span class="lt">Schedule · no blank space</span></div><div class="calcard"><div class="nbs" id="nbs"></div><div class="uns" id="uns"></div><div class="hours" id="hours"></div></div></div>
+    <div id="cal" hidden><div class="lhd sch"><span class="lt">Schedule · no blank space</span></div><div class="calcard"><div class="nbs" id="nbs"></div><div class="uns" id="uns"></div><div class="gcw" id="gcb"></div><div class="hours" id="hours"></div></div></div>
   </div>
 
   <form id="edit" hidden>
@@ -1706,6 +1757,7 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
     <button class="tab" type="button" data-tab="board"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Leaders</button>
     <button class="tab" type="button" data-tab="lib"><svg viewBox="0 0 24 24"><path d="M3 18V6a3 3 0 0 1 3-3h4v15H6a3 3 0 0 0-3 3zM21 18V6a3 3 0 0 0-3-3h-4v15h4a3 3 0 0 1 3 3z"/></svg>Library</button>
     <button class="tab" type="button" data-tab="prog"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</button>
+    <div class="dMini" id="dMini" aria-label="Calendar"></div>
   </nav>
 <div class="toast" id="toast" role="status"></div>
 <div class="sheet2" id="slot" hidden>
@@ -1840,7 +1892,7 @@ function renderWeek(){
   const goWeek=()=>{el.scrollLeft=8*el.clientWidth};if(!renderWeek.did){renderWeek.did=1;requestAnimationFrame(goWeek)}else el.scrollLeft=keep;
 }
 function render(){
-  renderWeek();
+  renderWeek();try{renderMini()}catch(e){}
   const isToday=dKey(sel)===TK;const dd=data(sel);
   $('title').textContent=isToday?'Today':sel>T0?'Upcoming':sel.toLocaleDateString(undefined,{weekday:'long'});
   $('date').textContent=sel.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
@@ -1859,6 +1911,22 @@ function render(){
   $('list').innerHTML=order.map(i=>{const on=dd.done.includes(i);return `<li class="it${on?' on':''}" data-i="${i}" style="--c:${HC[i][0]};--cb:${HC[i][1]}"><button type="button" class="ck" aria-pressed="${on}" aria-label="Mark ${esc(dd.acts[i])} done" ${isToday?'':'disabled'}>${CHK}</button><span class="tag">${H[i].L}</span><span class="tx"><span class="a${dd.acts[i]||(isToday&&mealOnly(i))?'':' ph0'}" data-e="${i}" ${isToday?'role="button" tabindex="0"':''} aria-label="${H[i].t} intention: ${esc(dd.acts[i]||'empty')}">${esc(dd.acts[i])||(isToday&&mealOnly(i)?'Meal plan':isToday?IP[i]:'')}</span><span class="h">${H[i].t}${i===1&&isToday&&mealsDone().n?` · <button type="button" class="mtag" data-mtog="1">${mealsDone().d} of ${mealsDone().n} meals${mealTotal()?' · ~'+mealTotal().toLocaleString()+' cal':''} ${mealsShow?'▴':'▾'}</button>`:''}</span>${i===1&&isToday&&mealsShow&&mealsDone().n?`<span class="msub">${S.meals.map((m,k)=>m.t&&m.t.trim()?`<button type="button" class="mrow${m.done?' on':''}" data-mchk="${k}"><span class="mck">${m.done?'✓':''}</span><span class="mt">Meal ${k+1} · ${esc(m.t)}</span><span class="mtm">${[m.kcal?'~'+m.kcal+' cal':'',m.time?tlabel(fromHM(m.time)):''].filter(Boolean).join(' · ')}</span></button>`:'').join('')}</span>`:''}</span>${isToday?`<span class="tm">${fmt(S.times[i])}</span>`:''}</li>`}).join('');
 }
 $('date').textContent='';
+let miniM=null;
+function renderMini(){const el=$('dMini');if(!el||!document.body.classList.contains('desk3'))return;
+  if(!miniM||(miniM.y!==sel.getFullYear()||miniM.m!==sel.getMonth())&&!renderMini.nav)miniM={y:sel.getFullYear(),m:sel.getMonth()};renderMini.nav=0;
+  const f=new Date(miniM.y,miniM.m,1),start=new Date(f);start.setDate(1-f.getDay());
+  const st=U&&U.start?new Date(U.start+'T00:00'):null;
+  const info=d=>{const dd=data(d);if(!dd)return 'fut';if(st&&d<st)return 'pre';if(wonOn(d))return dd.done.length===5?'won five':'won';if(dKey(d)===TK)return 'open';return dd.done.length?'part':'miss'};
+  const cells=[];for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(i>=35&&d.getMonth()!==miniM.m)break;cells.push({d,c:info(d)})}
+  let won=0,tot=0;cells.forEach(x=>{if(x.d.getMonth()!==miniM.m)return;if(x.c==='fut'||x.c==='pre'||x.c==='open'&&!wonOn(x.d))return;tot++;if(x.c.startsWith('won'))won++});
+  const stk=streakNow();
+  let h=`<div class="mS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg><b>${stk} day streak</b><span>${won} of ${tot} days won</span></div>`;
+  h+=`<div class="mH"><b>${f.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</b><span><button type="button" data-mm="-1" aria-label="Previous month">‹</button><button type="button" data-mm="1" aria-label="Next month">›</button></span></div><div class="mG">${'SMTWTFS'.split('').map(x=>`<i>${x}</i>`).join('')}`;
+  cells.forEach((x,i)=>{const w=x.c.startsWith('won'),col=i%7,L=w&&col>0&&cells[i-1].c.startsWith('won'),R=w&&col<6&&cells[i+1]&&cells[i+1].c.startsWith('won'),k=dKey(x.d);
+    h+=`<button type="button" class="md ${x.c}${x.d.getMonth()!==miniM.m?' out':''}${k===TK?' today':''}${k===dKey(sel)?' sel':''}${L?' cl':''}${R?' cr':''}" data-t="${x.d.getTime()}" aria-label="${x.d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}, ${w?'won':x.c==='miss'?'missed':x.c==='part'?'some wins':''}"><span>${x.d.getDate()}</span></button>`});
+  h+='</div><div class="mK"><span><em class="k1"></em>Won</span><span><em class="k2"></em>Five star</span><span><em class="k3"></em>Missed</span></div>';el.innerHTML=h}
+document.addEventListener('click',e=>{const m=e.target.closest('#dMini [data-mm]');if(m){miniM.m+=+m.dataset.mm;if(miniM.m<0){miniM.m=11;miniM.y--}if(miniM.m>11){miniM.m=0;miniM.y++}renderMini.nav=1;renderMini();return}
+  const b=e.target.closest('#dMini .md');if(!b)return;sel=new Date(+b.dataset.t);editing=false;go('today');render()});
 $('week').addEventListener('click',e=>{const b=e.target.closest('.d');if(!b)return;sel=new Date(+b.dataset.t);editing=false;render()});
 $('todayBtn').addEventListener('click',()=>{sel=new Date(T0);render();const el=$('week');el.scrollTo({left:8*el.clientWidth,behavior:reduce?'auto':'smooth'})});
 function freshDay(){S.close=null;S.meals=[];S.goal='';S.acts=H.map(()=>'');S.times=H.map(()=>'');S.durs=H.map(()=>1);S.done=[];S.events=[];S.nbsDay=null;if(S.hist)delete S.hist[TK];selId=null;activeH=null;editK=null;S.view='list';save();scrollTo(0,0);render()}
@@ -2049,12 +2117,71 @@ let editK=null,draft='',selId=null,drag=null,justDragged=false;
 const toHM=x=>{const h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
 const fromHM=t=>{const[h,m]=t.split(':').map(Number);return h+(m||0)/60};
 const tlabel=x=>{const h=Math.floor(x),m=Math.round((x-h)*60);return((h%12)||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?' am':' pm')};
+const CALI={google:'data:image/png;base64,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',outlook:'data:image/png;base64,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'};
+const GCAL={on:false,ev:[],all:[],day:null,at:0,busy:false,p:{google:{on:false,email:''},outlook:{on:false,email:''}}};
+const CALN={google:'Google Calendar',outlook:'Outlook'};
+const GFN=p=>window.MH_CFG.url+'/functions/v1/'+(p==='outlook'?'mscal':'gcal')+'/';
+async function gcalTok(){try{const r=await window.SB.auth.getSession();return r.data.session&&r.data.session.access_token}catch(e){return null}}
+const calOnList=()=>Object.keys(GCAL.p).filter(k=>GCAL.p[k].on);
+async function gcalLoad(force){
+  if(!window.MH_LIVE){if(GCAL.demo===undefined)GCAL.demo={google:true,outlook:true};
+    GCAL.p.google.on=GCAL.demo.google;GCAL.p.google.email='you@gmail.com';GCAL.p.outlook.on=GCAL.demo.outlook;GCAL.p.outlook.email='you@outlook.com';
+    GCAL.demoEv=GCAL.demoEv||[{prov:'google',id:'d1',t:'Team standup',s:9,d:.5,ed:true},{prov:'google',id:'d2',t:'Client call',s:11,d:1,ed:true},{prov:'outlook',id:'d3',t:'Lunch with Jane',s:12.5,d:1,ed:true},{prov:'google',id:'d4',t:'Podcast interview',s:15,d:1.5,ed:false},{prov:'outlook',id:'d5',t:'Board prep',s:17,d:1,ed:true}];
+    GCAL.ev=GCAL.demoEv.filter(e=>GCAL.p[e.prov].on);GCAL.on=calOnList().length>0;GCAL.all=[];GCAL.day=TK;try{render();if(document.querySelector('.gcset'))drawRit()}catch(e){}return}
+  if(GCAL.busy||!window.SB||(!force&&GCAL.day===TK&&Date.now()-GCAL.at<5*60e3))return;
+  const tok=await gcalTok();if(!tok)return;GCAL.busy=true;
+  const from=new Date(T0),to=new Date(T0);to.setDate(to.getDate()+1);
+  const qs='events?from='+encodeURIComponent(from.toISOString())+'&to='+encodeURIComponent(to.toISOString());
+  const ev=[],all=[];
+  await Promise.all(Object.keys(GCAL.p).map(async p=>{try{
+    const r=await fetch(GFN(p)+qs,{headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key}});
+    const P=GCAL.p[p];P.cfg=r.status!==503;const j=await r.json();P.on=!!j.connected;P.email=j.email||'';P.expired=!!j.expired;
+    (j.events||[]).forEach(e=>{if(e.allDay){all.push(e.t);return}const a=new Date(e.start),b=new Date(e.end);const st=a<from?0:a.getHours()+a.getMinutes()/60;const en=b>=to?24:b.getHours()+b.getMinutes()/60;if(st<24)ev.push({prov:p,id:e.id,cal:e.calId,t:e.t,s:st,d:Math.max(.25,en-st),ed:!!e.editable&&a>=from&&b<=to})})}catch(e){}}));
+  GCAL.ev=ev.sort((x,y)=>x.s-y.s);GCAL.all=all;GCAL.on=calOnList().length>0;GCAL.day=TK;GCAL.at=Date.now();GCAL.busy=false;
+  try{render();if(document.querySelector('.gcset'))drawRit()}catch(e){}}
+async function gcalConnect(p){if(!window.MH_LIVE){GCAL.demo[p]=true;gcalLoad();toast('In the live app this opens '+(p==='outlook'?'Microsoft':'Google')+' sign in');return}
+  const tok=await gcalTok();if(!tok){toast('Sign in first');return}
+  try{const r=await fetch(GFN(p)+'start',{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key}});const j=await r.json();if(j.url){location.href=j.url;return}toast(j.error==='not_configured'?CALN[p]+' is coming soon':'Could not connect right now')}catch(e){toast('Could not connect right now')}}
+async function gcalOff(p){if(!window.MH_LIVE){GCAL.demo[p]=false;gcalLoad();toast(CALN[p]+' disconnected');return}
+  const tok=await gcalTok();if(!tok)return;try{await fetch(GFN(p)+'disconnect',{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key}})}catch(e){}
+  GCAL.p[p].on=false;GCAL.ev=GCAL.ev.filter(e=>e.prov!==p);GCAL.on=calOnList().length>0;try{localStorage.removeItem('mh_gpush_'+p)}catch(e){}
+  render();try{if(document.querySelector('.gcset'))drawRit()}catch(e){}toast(CALN[p]+' disconnected')}
+const hISO=x=>new Date(T0.getTime()+Math.round(x*60)*60000).toISOString();
+async function gcalPost(p,path,body){const tok=await gcalTok();if(!tok)return {ok:false};try{const r=await fetch(GFN(p)+path,{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key,'Content-Type':'application/json'},body:JSON.stringify(body)});return await r.json()}catch(e){return {ok:false}}}
+async function gcalUpdate(k,ch){const g=GCAL.ev[k];if(!g)return;Object.assign(g,ch);render();
+  if(!window.MH_LIVE){toast('Updated in '+CALN[g.prov]);return}
+  const r=await gcalPost(g.prov,'update',{calId:g.cal,id:g.id,t:ch.t,start:ch.s!=null?hISO(g.s):undefined,end:ch.s!=null?hISO(g.s+g.d):undefined});
+  toast(r.ok?'Updated in '+CALN[g.prov]:'Could not update '+CALN[g.prov]);if(!r.ok)gcalLoad(true)}
+async function gcalRemove(k){const g=GCAL.ev[k];if(!g)return;GCAL.ev.splice(k,1);if(!window.MH_LIVE&&GCAL.demoEv)GCAL.demoEv=GCAL.demoEv.filter(e=>e!==g);selId=null;render();
+  if(!window.MH_LIVE){toast('Deleted from '+CALN[g.prov]);return}
+  const r=await gcalPost(g.prov,'remove',{calId:g.cal,id:g.id});toast(r.ok?'Deleted from '+CALN[g.prov]:'Could not delete from '+CALN[g.prov]);if(!r.ok)gcalLoad(true)}
+function gcalPlan(){const it=[];
+  H.forEach((x,i)=>{if(S.times[i]){const s0=fromHM(S.times[i]);it.push({k:'i'+i,t:S.acts[i]||x.t,start:hISO(s0),end:hISO(s0+(S.durs[i]||1))})}});
+  (S.events||[]).forEach((e,k)=>{if(e&&e.t)it.push({k:'c'+k,t:e.t,start:hISO(e.h),end:hISO(e.h+(e.d||1))})});
+  (S.meals||[]).forEach((m,k)=>{if(m.t&&m.time){const s0=fromHM(m.time);it.push({k:'m'+k,t:'Meal '+(k+1)+' · '+m.t,start:hISO(s0),end:hISO(s0+(m.d||1))})}});
+  return it}
+let gPushBusy=false;
+async function gcalPush(){if(!window.MH_LIVE||!GCAL.on||gPushBusy||!window.SB)return;
+  const items=gcalPlan(),sig=TK+JSON.stringify(items);gPushBusy=true;
+  const to=new Date(T0);to.setDate(to.getDate()+1);
+  for(const p of calOnList()){let last='';try{last=localStorage.getItem('mh_gpush_'+p)||''}catch(e){}if(sig===last)continue;
+    const r=await gcalPost(p,'sync',{from:T0.toISOString(),to:to.toISOString(),items});if(r&&r.ok){try{localStorage.setItem('mh_gpush_'+p,sig)}catch(e){}}}
+  gPushBusy=false}
+setInterval(gcalPush,4000);
+function gcbHTML(){const on=calOnList(),off=Object.keys(GCAL.p).filter(k=>!GCAL.p[k].on);
+  const left=on.length?`<span class="gdot"></span><span>Synced with ${on.map(k=>k==='outlook'?'Outlook':'Google').join(' and ')}${GCAL.all.length?` · All day: ${esc(GCAL.all.slice(0,2).join(', '))}`:''}</span>`:`<span>See your meetings here</span>`;
+  const btns=(on.length?`<button type="button" class="ln" data-gcr aria-label="Refresh calendars">Refresh</button>`:'')+off.map(k=>`<button type="button" class="${on.length?'ln':''}" data-gc="${k}"><img src="${CALI[k]}" alt="">${GCAL.p[k].expired?'Reconnect ':on.length?'':'Connect '}${k==='outlook'?'Outlook':'Google'}</button>`).join('');
+  return `<div class="gcb${on.length?' on':''}">${left}<span class="gbt">${btns}</span></div>`}
+function calSetHTML(){return Object.keys(GCAL.p).map(k=>{const P=GCAL.p[k];return `<div class="st-row st-ro gcset"><img class="gcI" src="${CALI[k]}" alt=""><span><b>${CALN[k]}</b><small>${P.on?esc(P.email||'Connected'):'See and edit your meetings in No Blank Space'}</small></span><button type="button" class="gcBtn${P.on?' off':''}" data-gc="${k}" data-gcoff="${P.on?1:''}">${P.on?'Disconnect':'Connect'}</button></div>`}).join('')}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-gc]');if(g){e.stopPropagation();g.dataset.gcoff?gcalOff(g.dataset.gc):gcalConnect(g.dataset.gc);return}
+  if(e.target.closest('[data-gcr]')){gcalLoad(true);toast('Calendars refreshed')}},true);
 function calItems(){
   S.durs=S.durs||H.map(()=>1);
   const it=[];
   H.forEach((x,i)=>{if(S.times[i])it.push({id:'i'+i,i,s:fromHM(S.times[i]),d:S.durs[i]||1})});
   S.events.forEach((e,k)=>{if(!(activeH!==null&&editK===k))it.push({id:'c'+k,k,s:e.h,d:e.d||1})});
   (S.meals||[]).forEach((m,k)=>{if(m.t&&m.time)it.push({id:'m'+k,mk:k,s:fromHM(m.time),d:m.d||1})});
+  if(GCAL.on&&GCAL.day===TK)GCAL.ev.forEach((g,k)=>it.push({id:'g'+k,gk:k,s:g.s,d:g.d}));
   it.sort((a,b)=>a.s-b.s||b.d-a.d);
   let cl=[],end=-1;const out=[];
   const flush=()=>{const cols=[];cl.forEach(o=>{let c=cols.findIndex(e=>e<=o.s+1e-6);if(c<0){c=cols.length;cols.push(0)}cols[c]=o.s+o.d;o.c=c});cl.forEach(o=>{o.n=cols.length;out.push(o)});cl=[]};
@@ -2065,6 +2192,7 @@ function evHTML(o){
   const sel=selId===o.id,top=(o.s-H0)*ROW,ht=o.d*ROW-2,w=100/o.n,l=o.c*w;
   const tm=`${tlabel(o.s)} – ${tlabel(o.s+o.d)}`;
   const tall=ht>=36;
+  if(o.gk!=null){const g=GCAL.ev[o.gk],ed=g.ed;return `<div class="ev gev${tall?'':' short'}${sel?' sel':''}${ed?'':' ro'}" data-id="${o.id}" title="${esc(g.t)} · ${CALN[g.prov]}${ed?'':' (view only)'}" style="top:${top}px;height:${ht}px;left:calc(${l}% + 1px);width:calc(${w}% - 3px)"><img class="gG" src="${CALI[g.prov]}" alt="${CALN[g.prov]}"><span class="tx2"><span class="et"${sel&&ed?` contenteditable="true" spellcheck="false" data-gt="${o.gk}"`:''}>${esc(g.t)}</span>${tall?`<span class="tt">${tm}</span>`:''}</span>${sel&&ed?`<button type="button" class="gdel" data-gdel="${o.gk}">Delete</button><i class="hdl t" data-hdl="top"></i><i class="hdl b" data-hdl="bot"></i>`:''}</div>`}
   if(o.i!=null){const i=o.i,on=S.done.includes(i);
     return `<div class="ev${on?' on':''}${sel?' sel':''}${tall?'':' short'}" data-ci="${i}" data-id="${o.id}" style="top:${top}px;height:${ht}px;left:calc(${l}% + 1px);width:calc(${w}% - 3px);--c:${HC[i][0]};--cb:${HC[i][1]}"><span class="L">${H[i].L}</span><span class="tx2"><span class="et">${esc(S.acts[i]||H[i].t)}</span>${tall?`<span class="tt">${tm}</span>`:''}</span><button type="button" class="cc" data-check="${i}" aria-label="${on?'Mark not done':'Mark done'}: ${esc(S.acts[i]||H[i].t)}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>${sel?`<button type="button" class="rx" data-unsch="${i}" aria-label="Unschedule">×</button><i class="hdl t" data-hdl="top"></i><i class="hdl b" data-hdl="bot"></i>`:''}</div>`}
   if(o.mk!=null){const m=S.meals[o.mk],on=!!m.done;
@@ -2076,6 +2204,7 @@ function renderCal(){
   const un=H.map((h,i)=>i).filter(i=>!S.times[i]&&!mealOnly(i));
   const um=unMeals();
   $('uns').innerHTML=(un.length||um.length)?(pendPick!=null?'<span class="k">Now tap an hour for '+esc(pname(pendPick))+'</span>':'<span class="k">Tap one, then tap an hour to place it</span>')+un.map(i=>`<button type="button" class="c${pendPick===i?' pend':''}" data-pend="${i}" style="--c:${HC[i][0]};--cb:${HC[i][1]}">${esc(S.acts[i]||H[i].t)}</button>`).join('')+um.map(k=>`<button type="button" class="c${pendPick==='m'+k?' pend':''}" data-pend="m${k}" style="--c:${HC[1][0]};--cb:${HC[1][1]}">${esc(S.meals[k].t)}</button>`).join(''):'';
+  {const gb=$('gcb');if(gb)gb.innerHTML=gcbHTML()}
   const now=new Date(),nh=now.getHours()+now.getMinutes()/60;let rows='';
   for(let hr=H0;hr<H1;hr++)rows+=`<div class="hr2${hr+1<=nh?' past':''}" style="height:${ROW}px"><span class="hl">${H12(hr)}</span><div class="slot" data-h="${hr}" role="button" tabindex="0" aria-label="${H12(hr)}, tap to add"></div></div>`;
   let lay=calItems().map(evHTML).join('');
@@ -2118,11 +2247,11 @@ function setSel(id){selId=id;render()}
 /* drag to move, drag edges to resize */
 $('hours').addEventListener('pointerdown',e=>{
   if(e.target.closest('.pk2,.rx,.sgc'))e.preventDefault();
-  const ev=e.target.closest('.ev.sel');if(!ev||e.target.closest('.cc,.rx'))return;
-  const id=ev.dataset.id,isI=id[0]==='i',isM=id[0]==='m',n=+id.slice(1);
-  const s=isI?fromHM(S.times[n]):isM?fromHM(S.meals[n].time):S.events[n].h,d=isI?(S.durs[n]||1):isM?(S.meals[n].d||1):(S.events[n].d||1);
+  const ev=e.target.closest('.ev.sel');if(!ev||e.target.closest('.cc,.rx,.gdel,[contenteditable]')||ev.classList.contains('ro'))return;
+  const id=ev.dataset.id,isI=id[0]==='i',isM=id[0]==='m',isG=id[0]==='g',n=+id.slice(1);
+  const s=isG?GCAL.ev[n].s:isI?fromHM(S.times[n]):isM?fromHM(S.meals[n].time):S.events[n].h,d=isG?GCAL.ev[n].d:isI?(S.durs[n]||1):isM?(S.meals[n].d||1):(S.events[n].d||1);
   const h=e.target.closest('[data-hdl]');
-  drag={id,isI,isM,n,s,d,ns:s,nd:d,mode:h?h.dataset.hdl:'move',y:e.clientY,sc:$('hours').scrollTop,wy:scrollY,el:ev,moved:false};
+  drag={id,isI,isM,isG,n,s,d,ns:s,nd:d,mode:h?h.dataset.hdl:'move',y:e.clientY,sc:$('hours').scrollTop,wy:scrollY,el:ev,moved:false};
   try{ev.setPointerCapture(e.pointerId)}catch(_){}
   e.preventDefault();
 });
@@ -2144,9 +2273,12 @@ $('hours').addEventListener('pointermove',e=>{
 function endDrag(){
   if(!drag)return;const g=drag;drag=null;
   if(!g.moved)return;justDragged=true;setTimeout(()=>justDragged=false,60);
+  if(g.isG){gcalUpdate(g.n,{s:g.ns,d:g.nd});return}
   if(g.isI){S.times[g.n]=toHM(g.ns);S.durs[g.n]=g.nd}else if(g.isM){S.meals[g.n].time=toHM(g.ns);S.meals[g.n].d=g.nd}else{S.events[g.n].h=g.ns;S.events[g.n].d=g.nd}
   save();render();
 }
+$('hours').addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-gt]');if(t&&e.key==='Enter'){e.preventDefault();t.blur()}if(t&&e.key==='Escape'){t.textContent=GCAL.ev[+t.dataset.gt].t;t.blur()}},true);
+$('hours').addEventListener('focusout',e=>{const t=e.target.closest&&e.target.closest('[data-gt]');if(!t)return;const k=+t.dataset.gt,v=t.textContent.trim();if(v&&GCAL.ev[k]&&v!==GCAL.ev[k].t)gcalUpdate(k,{t:v})},true);
 $('hours').addEventListener('pointerup',endDrag);$('hours').addEventListener('pointercancel',endDrag);
 let pendPick=null;
 $('uns').addEventListener('click',e=>{const b=e.target.closest('[data-pend]');if(!b)return;const i=b.dataset.pend[0]==='m'?b.dataset.pend:+b.dataset.pend;pendPick=pendPick===i?null:i;if(activeH!==null)commitSlot();else renderCal()});
@@ -2159,6 +2291,7 @@ $('hours').addEventListener('click',e=>{
   const p=e.target.closest('[data-pick]');if(p&&p.dataset.pick[0]==='m'){const k=+p.dataset.pick.slice(1),h=activeH;S.meals[k].time=toHM(Math.floor(h));activeH=null;editK=null;document.body.classList.remove('slotting');save();render();checkFull();toast('Meal '+(k+1)+' set for '+tlabel(Math.floor(h)));return}
   if(p){const i=+p.dataset.pick;const h=activeH;S.times[i]=toHM(h);S.durs=S.durs||H.map(()=>1);S.durs[i]=1;const inp=$('sin');if(inp&&inp.value.trim()&&editK==null){S.events.push({h,t:inp.value.trim(),d:1})}activeH=null;editK=null;save();document.body.classList.remove('slotting');render();checkFull();return}
   const u=e.target.closest('[data-unsch]');if(u){S.times[+u.dataset.unsch]='';selId=null;save();render();return}
+  const gd=e.target.closest('[data-gdel]');if(gd){gcalRemove(+gd.dataset.gdel);return}
   const d=e.target.closest('[data-del]');if(d){S.events.splice(+d.dataset.del,1);selId=null;save();render();return}
   const sg=e.target.closest('[data-sug]');if(sg){const hr=+sg.dataset.h;
     if(activeH!==null&&Math.floor(activeH)===hr){commitSlot(true,sg.dataset.sug);return}
@@ -2167,7 +2300,9 @@ $('hours').addEventListener('click',e=>{
   const ph=e.target.closest('.ph');if(ph){if(selId){setSel(null);return}openSlot(+ph.dataset.ph);return}
   const ev=e.target.closest('.ev');
   if(ev){if(activeH!==null){commitSlot();return}const id=ev.dataset.id;
+    if(ev.classList.contains('ro')){toast('That calendar is view only');return}
     if(selId!==id){setSel(id);return}
+    if(ev.classList.contains('gev')){if(e.target.closest('[contenteditable]'))return;setSel(null);return}
     if(ev.classList.contains('cust')){const k=+ev.dataset.ev;openSlot(S.events[k].h,k);return}
     setSel(null);return}
   if(selId){setSel(null);return}
@@ -2293,7 +2428,13 @@ function upStrip(){const L=tribeUp();const n=L.filter(x=>x.up).length;
   return `<div class="up-avs">${L.map(x=>`<span class="up-av${x.up?' on':''}${x.me?' me':''}" style="--ac:${x.c}" title="${esc(x.n)}${x.up?' is up':''}">${esc(x.i)}</span>`).join('')}</div><span class="up-t"><b>${n} of ${L.length}</b> up</span>`}
 /* ===== desktop layout ===== */
 const DESK=matchMedia('(min-width: 1280px)');
-function deskLayout(){const d=DESK.matches,v=$('view');if(!v)return;let r=$('viewR');
+const DESK3=true;
+function deskLayout(){const d=DESK.matches,v=$('view');if(!v)return;
+  if(DESK3){let g=$('d3');
+    if(d){if(!g){g=document.createElement('div');g.id='d3';g.className='d3';$('wcW').before(g)}g.append($('wcW'),$('wcI'),$('wcN'))}
+    else if(g){g.replaceWith($('wcW'),$('wcI'),$('wcN'))}
+    document.body.classList.toggle('desk',d);document.body.classList.toggle('desk3',d);try{render()}catch(e){}return}
+  let r=$('viewR');
   if(d){if(!r){r=document.createElement('div');r.id='viewR';v.after(r);const sp=document.createElement('div');sp.className='dSplit';v.before(sp);sp.append(v,r)}if($('wcN')&&$('wcN').parentNode!==r)r.appendChild($('wcN'))}
   else if(r&&$('wcN')&&$('wcN').parentNode===r){$('wcI').after($('wcN'))}
   document.body.classList.toggle('desk',d);try{render()}catch(e){}renderAside()}
@@ -2376,7 +2517,7 @@ var R_P=null;
 ['lb','podium'].forEach(id=>$(id).addEventListener('click',e=>{const r=e.target.closest('[data-pp]');if(r)openPerson(r.dataset.pp)}));
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.scope=b.dataset.scope;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));save();renderBoard()});
 const BOOK_URL='https://avxwdbjzvwlzzswvihbx.supabase.co/storage/v1/object/public/Book/';
-const CH=[["Opening Credits", "", "01_Opening_Credits.mp3"], ["Warning", "", "02_Warning.mp3"], ["Dedication", "", "03_Dedication.mp3"], ["Part 1 · The Birth of a Hero", "", "04_Part_1_The_Birth_of_a_Hero.mp3"], ["Introduction", "", "05_Introduction.mp3"], ["Sleepwalking Through Life", "Chapter 1", "06_Ch1_Sleepwalking_Through_Life.mp3"], ["The Birth of a Hero", "Chapter 2", "07_Ch2_The_Birth_of_a_Hero.mp3"], ["Part 2 · The Winning Formula", "", "08_Part2_The_Winning_Formula.mp3"], ["The Battle of Your Life", "Chapter 3", "09_Ch3_The_Battle_of_Your_Life.mp3"], ["Taking Back Your Power", "Chapter 4", "10_Ch4_Taking_Back_Your_Power.mp3"], ["The Cost of Comfort", "Chapter 5", "11_Ch5_The_Cost_of_Comfort.mp3"], ["Power Down to Power Up", "Chapter 6", "12_Ch6_Power_Down_to_Power_Up.mp3"], ["Intentions", "", "13_Intentions.mp3"], ["Vision", "Chapter 7", "14_Ch7_Vision.mp3"], ["Goals", "Chapter 8", "15_Ch8_Goals.mp3"], ["Level Three Intentions", "Chapter 9", "16_Ch9_Level_Three_Intentions.mp3"], ["The Fourth Level of Intentions", "Chapter 10", "17_Ch10_The_Fourth_Level_of_Intentions.mp3"], ["The Morning Practice", "Chapter 11", "18_Ch11_The_Morning_Practice.mp3"], ["No Days Off", "", "19_No_Days_Off.mp3"], ["Consistency", "Chapter 12", "20_Ch12_Consistency.mp3"], ["Autopilot", "Chapter 13", "21_Ch13_Autopilot.mp3"], ["Accountability", "Chapter 14", "22_Ch14_Accountability.mp3"], ["Part 3 · The Cheat Codes", "", "23_Part_3_The_Cheat_Codes.mp3"], ["Heart Rate", "Chapter 15", ""], ["Eat Right", "Chapter 16", ""], ["Read", "Chapter 17", "26_Ch17_Read.mp3"], ["One Big Action", "Chapter 18", ""], ["Spread Joy", "Chapter 19", ""], ["Part 4 · Your Hero’s Journey", "", "29_Part_4_Your_Heros_Journey.mp3"], ["It’s Your Turn", "Chapter 20", "30_Ch20_Its_Your_Turn.mp3"], ["Closing Credits", "", "31_Closing_Credits.mp3"]];
+const CH=[["Opening Credits", "", "01_Opening_Credits.mp3"], ["Warning", "", "02_Warning.mp3"], ["Dedication", "", "03_Dedication.mp3"], ["Part 1 · The Birth of a Hero", "", "04_Part_1_The_Birth_of_a_Hero.mp3"], ["Introduction", "", "05_Introduction.mp3"], ["Sleepwalking Through Life", "Chapter 1", "06_Ch1_Sleepwalking_Through_Life.mp3"], ["The Birth of a Hero", "Chapter 2", "07_Ch2_The_Birth_of_a_Hero.mp3"], ["Part 2 · The Winning Formula", "", "08_Part2_The_Winning_Formula.mp3"], ["The Battle of Your Life", "Chapter 3", "09_Ch3_The_Battle_of_Your_Life.mp3"], ["Taking Back Your Power", "Chapter 4", "10_Ch4_Taking_Back_Your_Power.mp3"], ["The Cost of Comfort", "Chapter 5", "11_Ch5_The_Cost_of_Comfort.mp3"], ["Power Down to Power Up", "Chapter 6", "12_Ch6_Power_Down_to_Power_Up.mp3"], ["Intentions", "", "13_Intentions.mp3"], ["Vision", "Chapter 7", "14_Ch7_Vision.mp3"], ["Goals", "Chapter 8", "15_Ch8_Goals.mp3"], ["Level Three Intentions", "Chapter 9", "16_Ch9_Level_Three_Intentions.mp3"], ["The Fourth Level of Intentions", "Chapter 10", "17_Ch10_The_Fourth_Level_of_Intentions.mp3"], ["The Morning Practice", "Chapter 11", "18_Ch11_The_Morning_Practice.mp3"], ["No Days Off", "", "19_No_Days_Off.mp3"], ["Consistency", "Chapter 12", "20_Ch12_Consistency.mp3"], ["Autopilot", "Chapter 13", "21_Ch13_Autopilot.mp3"], ["Accountability", "Chapter 14", "22_Ch14_Accountability.mp3"], ["Part 3 · The Cheat Codes", "", "23_Part_3_The_Cheat_Codes.mp3"], ["Heart Rate", "Chapter 15", "24_Ch15_Heart_Rate.mp3"], ["Eat Right", "Chapter 16", "25_Ch16_Eat_Right.mp3"], ["Read", "Chapter 17", "26_Ch17_Read.mp3"], ["One Big Action", "Chapter 18", "27_Ch18_One_Big_Action.mp3"], ["Spread Joy", "Chapter 19", "28_Ch19_Spread_Joy.mp3"], ["Part 4 · Your Hero’s Journey", "", "29_Part_4_Your_Heros_Journey.mp3"], ["It’s Your Turn", "Chapter 20", "30_Ch20_Its_Your_Turn.mp3"], ["Closing Credits", "", "31_Closing_Credits.mp3"]];
 const bau=new Audio();bau.preload='none';
 function BK(){S.book=S.book||{i:4,t:0,done:[]};return S.book}
 function fmtB(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
@@ -2687,6 +2828,8 @@ function drawRit(){
       <div class="ri-sec"><b>Mornings</b></div>
       <div class="st-card"><label class="st-f st-in"><span>Wake up time</span><input type="time" data-un="wake" value="${esc(u.wake||'05:30')}"></label>
         ${tog('remAm','Morning reminder','A nudge at your wake up time',true)}${tog('remPm','Evening score reminder','At 8:30 PM to close your day',true)}${tog('tribeN','Tribe notifications','Cheers, comments and challenges',true)}${tog('music','Ritual music','',true)}</div>
+      <div class="ri-sec"><b>Calendar</b></div>
+      <div class="st-card">${calSetHTML()}</div>
       <div class="ri-sec"><b>Account</b></div>
       <div class="st-card"><div class="st-row st-ro"><span><b>Email</b><small>${esc(u.email||'Not set')}</small></span></div>
         <button type="button" class="st-row" data-plans><span><b>Plan</b><small>Free</small></span><span class="st-go">Upgrade ›</span></button>
@@ -2876,7 +3019,7 @@ function syncWC(){
   const fill={W:st.woke,I:st.nI>0||!today,N:st.nN>0,S:!!(st.c&&(st.c.done||st.c.open))};
   ['W','N'].forEach(L=>$('wc'+L).hidden=!today);$('wcS').hidden=true;
   const mini=false;document.body.classList.toggle('mini',mini);if(mini){fill.I=true;fill.N=false}
-  WC.forEach(([L])=>{const sec=$('wc'+L);const exp=L==='W'?!!wcOpen.W:(document.body.classList.contains('desk')&&(L==='N'||L==='I'))?true:(wcOpen[L]!=null?wcOpen[L]:fill[L]);if(L==='W'&&exp)wantsBody();sec.classList.toggle('exp',!!exp);sec.classList.toggle('filled',!!fill[L]);const b=$('wc'+L+'b');if(b)b.hidden=!exp});
+  WC.forEach(([L])=>{const sec=$('wc'+L);const exp=L==='W'?(document.body.classList.contains('desk3')||!!wcOpen.W):(document.body.classList.contains('desk')&&(L==='N'||L==='I'))?true:(wcOpen[L]!=null?wcOpen[L]:fill[L]);if(L==='W'&&exp)wantsBody();sec.classList.toggle('exp',!!exp);sec.classList.toggle('filled',!!fill[L]);const b=$('wc'+L+'b');if(b)b.hidden=!exp});
   $('wcSW').textContent=st.woke?'Done · written and seen':'Write it, see it, believe it';
   $('wcRW').innerHTML=st.woke?'<span class="wc-ck on">✓</span>':'<span class="wc-go">Begin ›</span>';
   const done=(data(sel)||{done:[]}).done.length;
@@ -2931,7 +3074,7 @@ monc.addEventListener('click',e=>{if(e.target.closest('.mc-x')){S.monSeen=TK;sav
 const wkc=document.createElement('button');wkc.type='button';wkc.id='wkRecap';wkc.className='wkrecap';$('wcW').before(wkc);wkc.addEventListener('click',()=>openRit('rank',0));
 function syncWk(){const show=false;wkc.hidden=!show;if(show){const w=weekStats();wkc.innerHTML=`<span class="wr-t"><b>Your week</b><small>${w.won} of 7 mornings won · ${w.pts.toLocaleString()} points · #${weekRank()} in your Tribe</small></span><span class="yl-go">View ›</span>`}}
 const _render2=render;render=function(){_render2();try{syncPm();syncMon();syncUp();syncRank();syncWk();syncWC();syncY();syncFab()}catch(e){console.warn(e)}};
-try{DESK.addEventListener('change',deskLayout)}catch(e){}deskLayout();setInterval(()=>{if(DESK.matches)renderAside()},60000);
+setTimeout(()=>gcalLoad(true),1800);setInterval(()=>{if(!document.hidden)gcalLoad()},10*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)gcalLoad()});try{DESK.addEventListener('change',deskLayout)}catch(e){}deskLayout();setInterval(()=>{if(DESK.matches)renderAside()},60000);
 render();
 }
 </script>
@@ -2978,6 +3121,7 @@ render();
   A.hidden=true;document.body.classList.remove('authwait');push()}
  window.mhSignOut=async()=>{await push();await sb.auth.signOut();clearLocal();location.reload()};
  (async()=>{const h=new URLSearchParams(location.hash.slice(1));
+  const gc=h.get('gcal');if(gc){const nm=h.get('p')==='outlook'?'Outlook':'Google Calendar';history.replaceState(null,'',location.pathname);setTimeout(()=>{toast(gc==='connected'?nm+' connected':gc==='cancelled'?nm+' not connected':'Could not connect '+nm);if(gc==='connected')gcalLoad(true)},900)}
   if(h.get('access_token')&&h.get('refresh_token')){await sb.auth.setSession({access_token:h.get('access_token'),refresh_token:h.get('refresh_token')});history.replaceState(null,'',location.pathname)}
   const {data:{session}}=await sb.auth.getSession();if(session)onSession(session);else showAuth(new URLSearchParams(location.search).get('signup')!=null?'up':'in')})();
 })();
