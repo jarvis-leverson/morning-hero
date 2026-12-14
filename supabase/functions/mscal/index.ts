@@ -11,8 +11,6 @@ const REDIRECT = "https://app.themorninghero.com/mscal/callback";
 const SCOPE = "openid email offline_access User.Read Calendars.ReadWrite";
 const AUTH = "https://login.microsoftonline.com/common/oauth2/v2.0";
 const G = "https://graph.microsoft.com/v1.0";
-// Private tag so we can find the events Morning Hero created
-const PROP = "String {6f1c2a8e-4b7d-4e0a-9c3f-5d2b1a7e8c41} Name mhk";
 
 const admin = createClient(SB_URL, SB_SERVICE, { auth: { persistSession: false } });
 const cors = {
@@ -49,6 +47,17 @@ async function accessToken(uid: string, refresh: string) {
   if (j.refresh_token && j.refresh_token !== refresh)
     await admin.from("calendar_links").update({ refresh_token: j.refresh_token, updated_at: new Date().toISOString() }).eq("user_id", uid).eq("provider", "outlook");
   return j.access_token as string;
+}
+// Morning Hero events are tagged in their notes, e.g. "Planned in Morning Hero · app.themorninghero.com [mh:i0]"
+const MARK = "Planned in Morning Hero";
+const keyOf = (prev?: string) => { const m = /\[mh:([^\]]+)\]/.exec(prev || ""); return m ? m[1] : null; };
+const isOurs = (prev?: string) => (prev || "").includes(MARK);
+async function pool<T>(items: T[], n: number, fn: (x: T) => Promise<unknown>) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const x = items[i++]; try { await fn(x); } catch (_) { /* keep going */ } } })); }
+async function listView(H: Record<string, string>, base: string, from: string, to: string, select: string) {
+  let next: string | null = `${base}?startDateTime=${encodeURIComponent(from)}&endDateTime=${encodeURIComponent(to)}&$top=250&$select=${select}`;
+  const out: any[] = []; let pages = 0;
+  while (next && pages < 12) { const r = await fetch(next, { headers: H }); if (!r.ok) break; const j = await r.json(); out.push(...(j.value || [])); next = j["@odata.nextLink"] || null; pages++; }
+  return out;
 }
 const utc = (s?: string) => (s ? (/[zZ]|[+-]\d\d:\d\d$/.test(s) ? s : s + "Z") : s);
 
@@ -99,21 +108,29 @@ Deno.serve(async (req) => {
   const at = await accessToken(u.id, l.refresh_token);
   if (!at) return json({ connected: false, expired: true, events: [] }, route === "events" ? 200 : 401);
   const H = { Authorization: "Bearer " + at, "Content-Type": "application/json", Prefer: 'outlook.timezone="UTC"' };
-  const expand = "$expand=" + encodeURIComponent(`singleValueExtendedProperties($filter=id eq '${PROP}')`);
 
   if (route === "events") {
     const from = url.searchParams.get("from"), to = url.searchParams.get("to");
     if (!from || !to) return json({ error: "range" }, 400);
+    // One time cleanup of duplicate Morning Hero copies (from the sync bug)
+    const { data: cl } = await admin.from("calendar_links").select("cleaned_at").eq("user_id", u.id).eq("provider", "outlook").maybeSingle();
+    if (cl && !cl.cleaned_at) {
+      const a = new Date(Date.now() - 10 * 864e5).toISOString(), z = new Date(Date.now() + 10 * 864e5).toISOString();
+      const all = await listView(H, `${G}/me/calendarView`, a, z, "id,bodyPreview");
+      const ours = all.filter((e) => isOurs(e.bodyPreview));
+      const t0 = Date.now(); let gone = 0;
+      await pool(ours, 8, async (e: any) => { if (Date.now() - t0 > 100000) return; const r = await fetch(`${G}/me/events/${encodeURIComponent(e.id)}`, { method: "DELETE", headers: H }); if (r.ok || r.status === 404) gone++; });
+      console.log("outlook cleanup", ours.length, "found,", gone, "deleted");
+      if (gone >= ours.length) await admin.from("calendar_links").update({ cleaned_at: new Date().toISOString() }).eq("user_id", u.id).eq("provider", "outlook");
+    }
     const cals = ((await (await fetch(G + "/me/calendars?$select=id,name,canEdit,isDefaultCalendar&$top=20", { headers: H })).json()).value || []).slice(0, 10);
     const out: any[] = [];
     await Promise.all(cals.map(async (c: any) => {
-      const q = `startDateTime=${encodeURIComponent(from)}&endDateTime=${encodeURIComponent(to)}&$top=100&$select=id,subject,start,end,isAllDay,showAs,isCancelled,responseStatus,type&${expand}`;
-      const r = await fetch(`${G}/me/calendars/${encodeURIComponent(c.id)}/calendarView?${q}`, { headers: H });
-      if (!r.ok) return;
-      for (const e of (await r.json()).value || []) {
+      const list = await listView(H, `${G}/me/calendars/${encodeURIComponent(c.id)}/calendarView`, from, to, "id,subject,start,end,isAllDay,showAs,isCancelled,responseStatus,type,bodyPreview");
+      for (const e of list) {
         if (e.isCancelled || e.showAs === "free") continue;
         if (e.responseStatus?.response === "declined") continue;
-        if ((e.singleValueExtendedProperties || []).length) continue; // ours
+        if (isOurs(e.bodyPreview)) continue; // ours
         out.push({
           id: e.id, calId: c.id, t: e.subject || "Busy", cal: c.name || "",
           start: e.isAllDay ? e.start?.dateTime?.slice(0, 10) : utc(e.start?.dateTime),
@@ -145,37 +162,31 @@ Deno.serve(async (req) => {
   if (route === "sync" && req.method === "POST") {
     const b = await req.json();
     if (!b.from || !b.to || !Array.isArray(b.items)) return json({ error: "bad_request" }, 400);
-    const q = `startDateTime=${encodeURIComponent(b.from)}&endDateTime=${encodeURIComponent(b.to)}&$top=100&$select=id,subject,start,end&${expand}`;
-    const ex = await (await fetch(`${G}/me/calendarView?${q}`, { headers: H })).json();
-    const have = new Map<string, any>();
-    for (const e of ex.value || []) {
-      const k = (e.singleValueExtendedProperties || [])[0]?.value;
-      if (!k) continue;
-      if (have.has(k)) { await fetch(`${G}/me/events/${encodeURIComponent(e.id)}`, { method: "DELETE", headers: H }); continue; }
+    const ex = await listView(H, `${G}/me/calendarView`, b.from, b.to, "id,subject,start,end,bodyPreview");
+    const have = new Map<string, any>(); const extra: any[] = [];
+    for (const e of ex) {
+      if (!isOurs(e.bodyPreview)) continue;
+      const k = keyOf(e.bodyPreview);
+      if (!k || have.has(k)) { extra.push(e); continue; }
       have.set(k, e);
     }
     let made = 0, changed = 0, gone = 0;
     for (const it of b.items.slice(0, 40)) {
-      const k = String(it.k);
+      const k = String(it.k).replace(/[^a-z0-9]/gi, "");
       const body: any = {
         subject: String(it.t || "Morning Hero").slice(0, 200),
         start: { dateTime: String(it.start).replace(/Z$/, ""), timeZone: "UTC" },
         end: { dateTime: String(it.end).replace(/Z$/, ""), timeZone: "UTC" },
-        body: { contentType: "text", content: "Planned in Morning Hero · app.themorninghero.com" },
+        body: { contentType: "text", content: `${MARK} · app.themorninghero.com [mh:${k}]` },
         showAs: "busy", isReminderOn: false,
       };
       const e = have.get(k);
-      if (!e) {
-        body.singleValueExtendedProperties = [{ id: PROP, value: k }];
-        const r = await fetch(`${G}/me/events`, { method: "POST", headers: H, body: JSON.stringify(body) });
-        if (r.ok) made++;
-        continue;
-      }
+      if (!e) { const r = await fetch(`${G}/me/events`, { method: "POST", headers: H, body: JSON.stringify(body) }); if (r.ok) made++; continue; }
       have.delete(k);
       const same = e.subject === body.subject && Date.parse(utc(e.start?.dateTime)!) === Date.parse(it.start) && Date.parse(utc(e.end?.dateTime)!) === Date.parse(it.end);
       if (!same) { const r = await fetch(`${G}/me/events/${encodeURIComponent(e.id)}`, { method: "PATCH", headers: H, body: JSON.stringify(body) }); if (r.ok) changed++; }
     }
-    for (const e of have.values()) { const r = await fetch(`${G}/me/events/${encodeURIComponent(e.id)}`, { method: "DELETE", headers: H }); if (r.ok) gone++; }
+    await pool([...have.values(), ...extra], 8, async (e: any) => { const r = await fetch(`${G}/me/events/${encodeURIComponent(e.id)}`, { method: "DELETE", headers: H }); if (r.ok) gone++; });
     return json({ ok: true, made, changed, gone });
   }
 
