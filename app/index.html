@@ -1576,6 +1576,17 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
  body.desk .sheet>*{max-width:560px}
 }
 .dAside>*{flex:none}
+@media(min-width:760px){
+ .cfx,.wms{top:5vh;bottom:5vh;left:0;right:0;width:520px;max-width:calc(100vw - 48px);margin:0 auto;border-radius:28px;overflow:auto;box-shadow:0 0 0 100vmax rgba(18,18,24,.55),0 30px 80px rgba(0,0,0,.3);justify-content:flex-start;padding-top:40px}
+ .cfx>.cf-go{position:static;margin-top:18px;flex:none}
+ .cfx>.cf-in{flex:none}
+ .rcp .wsum{max-height:none;overflow:visible}
+ .cmom .cm-in{max-width:420px}
+ #upg{top:5vh;bottom:5vh;left:0;right:0;width:560px;max-width:calc(100vw - 48px);margin:0 auto;border-radius:28px;box-shadow:0 0 0 100vmax rgba(18,18,24,.55),0 30px 80px rgba(0,0,0,.3)}
+ body.desk #onb{top:5vh;bottom:5vh;border-radius:28px}
+ .rit{top:5vh;bottom:5vh;left:0;right:0;width:560px;max-width:calc(100vw - 48px);margin:0 auto;border-radius:28px;box-shadow:0 0 0 100vmax rgba(18,18,24,.55),0 30px 80px rgba(0,0,0,.3)}
+ body.desk .rit{left:0;right:0;transform:none;width:560px}
+}
 .wsum{background:linear-gradient(180deg,#fff4ea,#fff 60%);border:1px solid #f6d9c4;border-radius:20px;padding:18px;margin-bottom:12px;text-align:left}
 .rcp .wsum{margin:14px 0 6px;max-height:42vh;overflow:auto}
 .wsu-k{font:600 11.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b5520f}.wsu-h{font:700 22px/1.2 'Space Grotesk',sans-serif;margin:6px 0 12px;color:#141414}
@@ -3052,7 +3063,7 @@ function drawRit(){
   }
   else if(R.mode==='am'){
     if(st==='intro'){const h=new Date().getHours();
-      b=`<div class="ri-hero"><div class="ri-rise"><svg class="mh-sun big" width="150" height="80" viewBox="0 0 60 32" aria-hidden="true"><defs><clipPath id="hzbig"><rect width="60" height="32"/></clipPath></defs><g clip-path="url(#hzbig)"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></g></svg></div><h2>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}${nm()}</h2><p>Let’s win the morning.<br>3 steps. About 3 minutes.</p><div class="ri-wins"><span><b>W</b>Wait</span><span><b>I</b>Intentions</span><span><b>N</b>No Blank Space</span></div><button type="button" class="ri-go" data-r="next">Start your morning</button><button type="button" class="ri-skip" data-r="skip">Skip to my day</button></div>`}
+      b=`<div class="ri-hero"><div class="ri-rise"><svg class="mh-sun big" width="150" height="80" viewBox="0 0 60 32" aria-hidden="true"><defs><clipPath id="hzbig"><rect width="60" height="32"/></clipPath></defs><g clip-path="url(#hzbig)"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></g></svg></div><h2>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}${nm()}</h2><p>Let’s win the morning.<br>3 steps. About 5 minutes.</p><div class="ri-wins"><span><b>W</b>Wants</span><span><b>I</b>Intentions</span><span><b>N</b>No Blank Space</span></div><button type="button" class="ri-go" data-r="next">Start your morning</button><button type="button" class="ri-skip" data-r="skip">Skip to my day</button></div>`}
     else if(st==='goal'){
       b=`<div class="ri-k">I · Set your intentions</div><h2>What would make today a win?</h2><p class="ri-p">One clear goal. Everything else lines up behind it.</p><input class="ri-in big" id="rGoal" value="${esc(S.goal)}" placeholder="Close the Acme deal" maxlength="90" autocomplete="off" enterkeyhint="next">`;f=nav()}
     else if(st==='acts'){const cy=(S.carry||[]);
