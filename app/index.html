@@ -1576,6 +1576,29 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
  body.desk .sheet>*{max-width:560px}
 }
 .dAside>*{flex:none}
+body.dpre #s-today .wc,body.dpre #s-today #d3,body.dpre #s-today .prog,body.dpre #s-today #pmLine,body.dpre #s-today #yLine,body.dpre #resetBtn{display:none!important}
+body.dpre #ritChip{padding:20px 18px;border-radius:20px}body.dpre #ritChip b{font-size:20px}body.dpre #ritChip .rc-i{width:48px;height:48px}
+.pream[hidden]{display:none}.pream{margin:14px 2px 0}
+.pa-l{list-style:none;margin:0;padding:6px 4px;display:flex;flex-direction:column;gap:2px;border-left:2px dashed #f6d9c4;margin-left:22px}
+.pa-l li{display:flex;align-items:center;gap:12px;padding:9px 0 9px 0;margin-left:-15px}
+.pa-l li>b{flex:none;width:28px;height:28px;border-radius:8px;background:#fdf1e8;color:#b5520f;font:700 13px "Space Grotesk",sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--bg,#f6f5f2)}
+.pa-l li span{font-size:14px;color:#77746d}.pa-l li span b{color:#141414;font-weight:600;margin-right:4px}
+.pa-skip{display:block;margin:10px auto 0;border:0;background:none;color:#8a877f;font:500 13.5px Inter,sans-serif;padding:8px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1280px){body.desk3.dpre #ritChip,body.desk3 .pream{max-width:560px;margin-left:auto;margin-right:auto}}
+.daydone{margin:12px 0 4px;padding:22px 20px 18px;border-radius:20px;background:linear-gradient(180deg,#fff4ea 0%,#fdf1e8 45%,#fff 100%);border:1px solid #f6d9c4;text-align:center}
+.daydone[hidden]{display:none}
+.dd-sky{display:flex;justify-content:center;border-bottom:1.5px solid #f0c9ab;width:150px;margin:0 auto 14px;overflow:hidden}
+.dd-k{font:600 11.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b5520f}
+.dd-h{font:700 24px/1.15 "Space Grotesk",sans-serif;margin:6px 0 10px;color:#141414}
+.dd-stars{display:flex;align-items:center;justify-content:center;gap:3px;font-size:20px}.dd-stars i{font-style:normal;color:#ead9cb}.dd-stars i.on{color:#f26b1d}.dd-stars span{font:600 13px Inter,sans-serif;color:#77746d;margin-left:8px}
+.dd-row{display:flex;justify-content:center;margin:12px 0 4px}.dd-st{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:#fff;border:1px solid #f6d9c4;font-size:13.5px;color:#4a4843}.dd-st svg{width:15px;height:15px;color:#f26b1d}.dd-st b{color:#141414}
+.dd-l{text-align:left;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.75);font-size:14px;display:flex;flex-direction:column;gap:4px}.dd-l b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a5a29a;margin-bottom:2px}.dd-l span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#f26b1d;margin:0 9px 2px 2px}
+.dd-p{margin:14px 0 4px;color:#77746d;font-size:14px}
+.dd-rc{border:0;background:none;color:#b5520f;font:600 14px Inter,sans-serif;padding:8px;cursor:pointer}
+body.dclosed #s-today .wc,body.dclosed #s-today #d3,body.dclosed #s-today .prog,body.dclosed #s-today #pmLine,body.dclosed #s-today #yLine,body.dclosed #resetBtn{display:none!important}
+body.drecap #s-today .wc{opacity:.85}
+body.drecap #s-today .it:not(.on){opacity:.45}
+@media(min-width:1280px){body.desk3 .daydone{max-width:560px;margin:12px auto 4px}}
 .lay .ev.gev{position:absolute;box-sizing:border-box;display:flex;align-items:flex-start;gap:6px;padding:5px 8px;border-radius:8px;background:repeating-linear-gradient(135deg,#efede8 0 6px,#e9e6e0 6px 12px)!important;border:0!important;border-left:3px solid #9a978f!important;color:#4a4843;font-size:13px;overflow:visible;z-index:1;pointer-events:auto}
 .gev .tx2{display:flex;flex-direction:column;min-width:0;overflow:hidden}.gev .et{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gev .tt{font-size:11.5px;color:#77746d}
 .gev.short{padding:2px 8px;align-items:center}
@@ -2988,6 +3011,33 @@ function syncRitChip(){const today=dKey(sel)===TK,h=new Date().getHours();let m=
   rchip.className='ritchip '+m;rchip.innerHTML=m==='am'?`<span class="rc-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>${resume?'Resume your morning':'Start your morning'}</b><small>${resume?'Pick up where you left off':'Guided · about 5 minutes'}</small></span>`:`<span class="rc-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><b>Close your day</b><small>Score, wins, fixes · 2 minutes</small></span>`}
 rchip.addEventListener('click',()=>{const m=rchip.dataset.m;if(m==='am'){const k=S.ritAt&&S.ritAt.day===TK?(S.ritAt.st||S.ritAt.k):0;openRit('am',k||0)}else openRit('pm',0)});
 const _render=render;render=function(){_render();try{syncRitChip()}catch(e){}};
+/* Closed day: home switches from "do" to "done" */
+const dd=document.createElement('section');dd.id='dayDone';dd.className='daydone';dd.hidden=true;rchip.after(dd);let ddOpen=false;
+function syncDone(){const c=S.close,closed=dKey(sel)===TK&&!!(c&&c.day===TK&&c.done);
+  document.body.classList.toggle('dclosed',closed&&!ddOpen);document.body.classList.toggle('drecap',closed&&ddOpen);dd.hidden=!closed;if(!closed){ddOpen=false;return}
+  const n=S.done.length,stk=streakNow(),wk=(U&&U.wake)||'05:30',[wh,wm]=wk.split(':').map(Number);
+  const wake=((wh%12)||12)+(wm?':'+String(wm).padStart(2,'0'):'')+(wh<12?' AM':' PM');
+  const wins=(c.wins||[]).filter(Boolean).slice(0,3),fx=(c.fixes||[]).filter(f=>f.t&&f.plan).slice(0,3);
+  const stars=[0,1,2,3,4].map(i=>`<i class="${i<n?'on':''}">★</i>`).join('');
+  dd.innerHTML=`<div class="dd-sky"><svg width="96" height="40" viewBox="0 0 60 25" aria-hidden="true"><circle cx="30" cy="32" r="28" fill="#f6a46b" opacity=".22"/><circle cx="30" cy="32" r="21.5" fill="#f6a46b" opacity=".4"/><circle cx="30" cy="32" r="15" fill="#e8743b"/></svg></div>
+    <div class="dd-k">Day closed</div><h2 class="dd-h">${n===5?'Five star day.':n?'You showed up today.':'Rest. Tomorrow is a new win.'}</h2>
+    <div class="dd-stars" aria-label="${n} of 5">${stars}<span>${n} of 5</span></div>
+    <div class="dd-row"><span class="dd-st"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg><b>${stk}</b> day streak</span></div>
+    ${wins.length?`<div class="dd-l"><b>Today's wins</b>${wins.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}
+    ${fx.length?`<div class="dd-l"><b>Tomorrow</b>${fx.map(f=>`<span>${esc(f.t)}</span>`).join('')}</div>`:''}
+    <p class="dd-p">Rest up. Tomorrow starts at ${wake}.</p>
+    <button type="button" class="dd-rc" data-ddr>${ddOpen?'Hide today’s recap':'See today’s recap'}</button>`}
+dd.addEventListener('click',e=>{if(e.target.closest('[data-ddr]')){ddOpen=!ddOpen;syncDone();if(ddOpen)setTimeout(()=>{const w=$('wcW');w&&w.scrollIntoView({behavior:'smooth',block:'start'})},60)}});
+const _renderDD=render;render=function(){_renderDD();try{syncDone()}catch(e){}};
+/* Before the morning routine: one clear first step */
+const pre=document.createElement('div');pre.id='preAm';pre.className='pream';pre.hidden=true;rchip.after(pre);
+function syncPre(){const today=dKey(sel)===TK,started=S.acts.some(Boolean)||S.done.length>0;
+  const on=today&&!amDone()&&S.selfPlan!==TK&&!started&&!(S.close&&S.close.day===TK&&S.close.done);
+  document.body.classList.toggle('dpre',on);pre.hidden=!on;if(!on)return;
+  pre.innerHTML=`<ol class="pa-l"><li><b>W</b><span><b>Wants</b> Write it. See it. Believe it.</span></li><li><b>I</b><span><b>Intentions</b> Pick your top 5 for today.</span></li><li><b>N</b><span><b>No Blank Space</b> Give every hour a purpose.</span></li></ol>
+    <button type="button" class="pa-skip" data-pskip>I’ll plan on my own</button>`}
+pre.addEventListener('click',e=>{if(e.target.closest('[data-pskip]')){S.selfPlan=TK;save();render()}});
+const _renderPre=render;render=function(){_renderPre();try{syncPre()}catch(e){}};
 $('resetBtn').addEventListener('click',()=>{S.ritDay=null;S.ritAt=null;S.ritSkip=null;S.waited=null;save();render();openRit('am',0)});
 /* auto open on launch */
 setTimeout(()=>{if(!$('onb').hidden)return;if(dKey(sel)!==TK)return;const h=new Date().getHours();
