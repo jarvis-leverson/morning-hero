@@ -89,6 +89,16 @@ async function ensureCals(uid: string, H: Record<string, string>, cur: Record<st
   if (changed) await admin.from("calendar_links").update({ cals }).eq("user_id", uid).eq("provider", "outlook");
   return cals;
 }
+// Outlook allows about 4 requests at once per mailbox: go slower and retry when it says "too many"
+async function del(H: Record<string, string>, id: string) {
+  for (let i = 0; i < 5; i++) {
+    const r = await fetch(`${G}/me/events/${encodeURIComponent(id)}`, { method: "DELETE", headers: { Authorization: H.Authorization } });
+    if (r.ok || r.status === 404) return true;
+    if (r.status === 429 || r.status === 503) { const w = Math.min(8, Number(r.headers.get("Retry-After")) || 1 + i); await new Promise((z) => setTimeout(z, w * 1000)); continue; }
+    console.error("outlook delete failed", r.status); return false;
+  }
+  return false;
+}
 const utc = (s?: string) => (s ? (/[zZ]|[+-]\d\d:\d\d$/.test(s) ? s : s + "Z") : s);
 
 Deno.serve(async (req) => {
@@ -150,7 +160,7 @@ Deno.serve(async (req) => {
       const all = await listView(H, `${G}/me/calendarView`, a, z, "id,bodyPreview");
       const ours = all.filter((e) => isOurs(e.bodyPreview));
       const t0 = Date.now(); let gone = 0;
-      await pool(ours, 8, async (e: any) => { if (Date.now() - t0 > 100000) return; const r = await fetch(`${G}/me/events/${encodeURIComponent(e.id)}`, { method: "DELETE", headers: H }); if (r.ok || r.status === 404) gone++; });
+      await pool(ours, 3, async (e: any) => { if (Date.now() - t0 > 100000) return; if (await del(H, e.id)) gone++; });
       console.log("outlook cleanup", ours.length, "found,", gone, "deleted");
       if (gone >= ours.length) await admin.from("calendar_links").update({ cleaned_at: new Date().toISOString() }).eq("user_id", u.id).eq("provider", "outlook");
     }
@@ -195,7 +205,7 @@ Deno.serve(async (req) => {
   if (route === "clear" && req.method === "POST") {
     const a = new Date(Date.now() - 30 * 864e5).toISOString(), z = new Date(Date.now() + 30 * 864e5).toISOString();
     const evs = (await listView(H, `${G}/me/calendarView`, a, z, "id,bodyPreview")).filter((e) => isOurs(e.bodyPreview));
-    await pool(evs, 8, (e: any) => fetch(`${G}/me/events/${encodeURIComponent(e.id)}`, { method: "DELETE", headers: H }));
+    await pool(evs, 3, (e: any) => del(H, e.id));
     const ids = Object.values(l.cals || {}) as string[];
     await pool(ids, 4, (id) => fetch(`${G}/me/calendars/${encodeURIComponent(id)}`, { method: "DELETE", headers: H }));
     await admin.from("calendar_links").update({ cals: null }).eq("user_id", u.id).eq("provider", "outlook");
@@ -238,7 +248,7 @@ Deno.serve(async (req) => {
       const same = h.e.subject === body.subject && Date.parse(utc(h.e.start?.dateTime)!) === Date.parse(it.start) && Date.parse(utc(h.e.end?.dateTime)!) === Date.parse(it.end);
       if (!same) { const r = await fetch(`${G}/me/events/${encodeURIComponent(h.e.id)}`, { method: "PATCH", headers: H, body: JSON.stringify(body) }); if (r.ok) changed++; }
     }
-    await pool([...have.values(), ...extra], 8, async (x) => { const r = await fetch(`${G}/me/events/${encodeURIComponent(x.e.id)}`, { method: "DELETE", headers: H }); if (r.ok) gone++; });
+    await pool([...have.values(), ...extra], 3, async (x) => { if (await del(H, x.e.id)) gone++; });
     return json({ ok: true, made, changed, gone });
   }
 
