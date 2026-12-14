@@ -1576,14 +1576,14 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
  body.desk .sheet>*{max-width:560px}
 }
 .dAside>*{flex:none}
-.lay .ev.gev{position:absolute;box-sizing:border-box;display:flex;align-items:flex-start;gap:6px;padding:5px 8px;border-radius:8px;background:repeating-linear-gradient(135deg,#efede8 0 6px,#e9e6e0 6px 12px)!important;border:0!important;border-left:3px solid #9a978f!important;color:#4a4843;font-size:13px;overflow:hidden;z-index:1;pointer-events:auto}
-.gev .tx2{display:flex;flex-direction:column;min-width:0}.gev .et{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gev .tt{font-size:11.5px;color:#77746d}
+.lay .ev.gev{position:absolute;box-sizing:border-box;display:flex;align-items:flex-start;gap:6px;padding:5px 8px;border-radius:8px;background:repeating-linear-gradient(135deg,#efede8 0 6px,#e9e6e0 6px 12px)!important;border:0!important;border-left:3px solid #9a978f!important;color:#4a4843;font-size:13px;overflow:visible;z-index:1;pointer-events:auto}
+.gev .tx2{display:flex;flex-direction:column;min-width:0;overflow:hidden}.gev .et{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gev .tt{font-size:11.5px;color:#77746d}
 .gev.short{padding:2px 8px;align-items:center}
 .gev .gG{flex:none;width:16px;height:16px;object-fit:contain;margin-top:1px}
 .gcset .gcI{width:26px;height:26px;object-fit:contain;flex:none;margin-right:-2px}.gcset>span{flex:1}
 .gcb .gbt button{display:inline-flex;align-items:center;gap:5px}.gcb .gbt button img{width:14px;height:14px;object-fit:contain}
 .gev.sel{box-shadow:0 0 0 2px #4a4843;z-index:3}.gev.ro{cursor:default}.gev:not(.ro){cursor:pointer}
-.gev [contenteditable]{outline:none;border-bottom:1.5px dashed #9a978f;cursor:text;white-space:normal}
+.gev [contenteditable]{outline:none;cursor:text;white-space:normal;border-radius:4px}.gev [contenteditable]:focus{background:rgba(255,255,255,.75);box-shadow:0 0 0 3px rgba(255,255,255,.75)}
 .gev .gdel{position:absolute;right:6px;top:5px;border:0;border-radius:7px;padding:4px 9px;background:#fff;color:#b3261e;font:600 12px Inter,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .gcb{display:flex;align-items:center;gap:8px;margin:6px 4px 2px;padding:8px 10px;border-radius:10px;background:#f6f5f2;font-size:12.5px;color:#5d5d58}
 .gcb span:not(.gdot){flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2192,7 +2192,7 @@ function evHTML(o){
   const sel=selId===o.id,top=(o.s-H0)*ROW,ht=o.d*ROW-2,w=100/o.n,l=o.c*w;
   const tm=`${tlabel(o.s)} – ${tlabel(o.s+o.d)}`;
   const tall=ht>=36;
-  if(o.gk!=null){const g=GCAL.ev[o.gk],ed=g.ed;return `<div class="ev gev${tall?'':' short'}${sel?' sel':''}${ed?'':' ro'}" data-id="${o.id}" title="${esc(g.t)} · ${CALN[g.prov]}${ed?'':' (view only)'}" style="top:${top}px;height:${ht}px;left:calc(${l}% + 1px);width:calc(${w}% - 3px)"><img class="gG" src="${CALI[g.prov]}" alt="${CALN[g.prov]}"><span class="tx2"><span class="et"${sel&&ed?` contenteditable="true" spellcheck="false" data-gt="${o.gk}"`:''}>${esc(g.t)}</span>${tall?`<span class="tt">${tm}</span>`:''}</span>${sel&&ed?`<button type="button" class="gdel" data-gdel="${o.gk}">Delete</button><i class="hdl t" data-hdl="top"></i><i class="hdl b" data-hdl="bot"></i>`:''}</div>`}
+  if(o.gk!=null){const g=GCAL.ev[o.gk],ed=g.ed;return `<div class="ev gev${tall?'':' short'}${sel?' sel':''}${ed?'':' ro'}" data-id="${o.id}" title="${esc(g.t)} · ${CALN[g.prov]}${ed?'':' (view only)'}" style="top:${top}px;height:${ht}px;left:calc(${l}% + 1px);width:calc(${w}% - 3px)"><img class="gG" src="${CALI[g.prov]}" alt="${CALN[g.prov]}"><span class="tx2"><span class="et"${sel&&ed?` contenteditable="true" spellcheck="false" data-gt="${o.gk}"`:''}>${esc(g.t)}</span>${tall?`<span class="tt">${tm}</span>`:''}</span>${sel&&ed?`<button type="button" class="rx" data-gdel="${o.gk}" aria-label="Delete from ${CALN[g.prov]}">×</button><i class="hdl t" data-hdl="top"></i><i class="hdl b" data-hdl="bot"></i>`:''}</div>`}
   if(o.i!=null){const i=o.i,on=S.done.includes(i);
     return `<div class="ev${on?' on':''}${sel?' sel':''}${tall?'':' short'}" data-ci="${i}" data-id="${o.id}" style="top:${top}px;height:${ht}px;left:calc(${l}% + 1px);width:calc(${w}% - 3px);--c:${HC[i][0]};--cb:${HC[i][1]}"><span class="L">${H[i].L}</span><span class="tx2"><span class="et">${esc(S.acts[i]||H[i].t)}</span>${tall?`<span class="tt">${tm}</span>`:''}</span><button type="button" class="cc" data-check="${i}" aria-label="${on?'Mark not done':'Mark done'}: ${esc(S.acts[i]||H[i].t)}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>${sel?`<button type="button" class="rx" data-unsch="${i}" aria-label="Unschedule">×</button><i class="hdl t" data-hdl="top"></i><i class="hdl b" data-hdl="bot"></i>`:''}</div>`}
   if(o.mk!=null){const m=S.meals[o.mk],on=!!m.done;

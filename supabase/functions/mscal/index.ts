@@ -45,7 +45,7 @@ async function accessToken(uid: string, refresh: string) {
     body: new URLSearchParams({ client_id: MID, client_secret: MSECRET, refresh_token: refresh, grant_type: "refresh_token", scope: SCOPE }),
   });
   const j = await r.json();
-  if (!r.ok) return null;
+  if (!r.ok) { console.error("ms refresh failed", r.status, j.error); return null; }
   if (j.refresh_token && j.refresh_token !== refresh)
     await admin.from("calendar_links").update({ refresh_token: j.refresh_token, updated_at: new Date().toISOString() }).eq("user_id", uid).eq("provider", "outlook");
   return j.access_token as string;
@@ -80,10 +80,11 @@ Deno.serve(async (req) => {
       body: new URLSearchParams({ code, client_id: MID, client_secret: MSECRET, redirect_uri: REDIRECT, grant_type: "authorization_code", scope: SCOPE }),
     });
     const tok = await r.json();
-    if (!r.ok || !tok.refresh_token) return back("failed");
+    if (!r.ok || !tok.refresh_token) { console.error("ms token exchange failed", r.status, tok.error, tok.error_codes, String(tok.error_description || "").slice(0, 300)); return back("failed"); }
     let email: string | null = null;
     try { const me = await (await fetch(G + "/me?$select=mail,userPrincipalName", { headers: { Authorization: "Bearer " + tok.access_token } })).json(); email = me.mail || me.userPrincipalName || null; } catch (_) { /* optional */ }
     const { error } = await admin.from("calendar_links").upsert({ user_id: uid, provider: "outlook", email, refresh_token: tok.refresh_token, updated_at: new Date().toISOString() });
+    if (error) console.error("ms save failed", error.message);
     return back(error ? "failed" : "connected");
   }
 
