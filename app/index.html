@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Morning Hero</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Morning Hero">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>window.MH_CFG={url:'https://avxwdbjzvwlzzswvihbx.supabase.co',key:'sb_publishable_wcb8BYzW4gzSJyazDWQ8ig_6FWz71Z9',site:'https://themorninghero.com'};window.MH_LIVE=!/^__/.test(window.MH_CFG.url);</script>
 <script src="supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -672,7 +678,7 @@ body.slotting .hr.act{scroll-margin-top:10px}
 .calcard .nbs .nbk{display:none}
 .calcard .nbh{margin-bottom:6px}
 .calcard .uns{margin:8px 4px 4px}
-.calcard .hours{overflow:visible!important;height:auto!important;border:0!important;margin-top:6px;border-radius:0}
+.calcard .hours{overflow-y:auto!important;height:auto!important;max-height:min(68vh,620px);border:0!important;margin-top:6px;border-radius:0;overscroll-behavior:contain}
 .vt{display:none!important}
 
 /* list rows: tappable text */
@@ -1539,6 +1545,50 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
 .rc-win{display:inline-flex;align-self:center;align-items:center;gap:8px;background:#fff8e6;border:1px solid #f1d48a;border-radius:99px;padding:7px 14px 7px 10px;font-size:14px;color:#6f6c65;margin:6px 0 14px}
 .rc-win .crn{width:18px;height:18px;margin:0;color:#d8a21a}.rc-win b{color:var(--ink)}
 .rc-next{color:#5d5a54;margin:0}.rc-next b{color:#b5520f}
+
+.wcw-list{list-style:none;margin:0;padding:4px 16px 2px;display:flex;flex-direction:column}
+.wcw-list li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f0eee9;font-size:15.5px;line-height:1.35}
+.wcw-list li:last-child{border-bottom:0}
+.wcw-list li span{width:22px;height:22px;border-radius:50%;background:#fdf1e8;color:#b5520f;font:600 11.5px "Space Grotesk",sans-serif;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.wcw-empty{margin:0;padding:12px 16px;color:#77746d;font-size:14.5px}
+.wcw-act{padding:6px 16px 14px}
+.wcw-go{width:100%;border:1px solid #f6d9c4;background:#fdf1e8;color:#b5520f;border-radius:12px;padding:11px;font:600 14.5px Inter,sans-serif}
+#chs .ch.on .t{color:#b5520f}#chs .ch[disabled]{opacity:.5}
+
+/* ===== desktop ===== */
+.dAside,.dBrand{display:none}
+@media(min-width:1280px){
+ body.desk{padding:0!important;background:#f6f5f2}
+ body.desk .app{max-width:none;margin:0;border-radius:0;box-shadow:none;min-height:100vh;padding-left:232px;padding-right:340px;box-sizing:border-box}
+ body.desk .wrap{max-width:none;margin:0 340px 0 232px;padding:28px 36px 60px}
+ body.desk .tabs{left:0;top:0;bottom:0!important;transform:none;width:232px;max-width:none;display:flex;flex-direction:column;gap:4px;padding:22px 14px;border-top:0;border-right:1px solid #e7e5df;background:#fbfaf8;box-sizing:border-box;backdrop-filter:none}
+ body.desk .tab{flex-direction:row;justify-content:flex-start;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;font-size:14.5px;color:#4a4843}
+ body.desk .tab svg{width:20px;height:20px}
+ body.desk .tab[aria-current=page]{background:#fdf1e8;color:#b5520f}
+ body.desk .dBrand{display:flex;align-items:center;gap:10px;padding:2px 10px 22px;font-size:16px}
+ body.desk .mtop>:first-child{visibility:hidden}
+ body.desk .screen{max-width:1120px;margin-left:auto;margin-right:auto}
+ body.desk .dSplit{display:grid;grid-template-columns:minmax(0,560px) minmax(0,540px);justify-content:center;gap:20px;align-items:start}
+ body.desk .calcard .hours{max-height:max(460px,calc(100vh - 380px))}
+ body.desk #viewR{position:sticky;top:20px}
+ body.desk .dAside{display:flex;flex-direction:column;gap:16px;position:fixed;top:0;right:0;bottom:0;width:340px;box-sizing:border-box;padding:24px 24px 24px 4px;overflow-y:auto}
+ body.desk .rit,body.desk #onb{max-width:640px;left:50%;right:auto;width:640px;transform:translateX(-50%);box-shadow:0 0 0 100vmax rgba(20,18,15,.35)}
+ body.desk .sheet>*{max-width:560px}
+}
+.dAside>*{flex:none}
+.dCall{background:#1d1c1a;color:#fff;border-radius:16px;overflow:hidden}
+.dTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px}
+.dTiles span{aspect-ratio:4/3;border-radius:8px;display:flex;align-items:flex-end;padding:6px;font-size:11px;font-weight:600}
+.dCb{padding:14px 16px 16px}.dLive{font-size:11.5px;color:#ff9a55;font-weight:700;letter-spacing:.06em}
+.dCb b{display:block;font-size:15.5px;margin:6px 0 12px}
+.dJoin{width:100%;border:0;border-radius:10px;padding:11px;background:#f26b1d;color:#fff;font:700 14.5px Inter,sans-serif;cursor:pointer}
+.dCard{background:#fff;border:1px solid #e7e5df;border-radius:16px;padding:14px 16px}
+.dH{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.dH b{font-size:15px}
+.dLink{border:0;background:none;color:#b5520f;font-weight:600;font-size:13px;cursor:pointer}
+.dRow{display:flex;align-items:center;gap:10px;padding:8px 6px;border-top:1px solid #f0eee9;font-size:14px;border-radius:8px}
+.dRow.me{background:#fff6ef}.dRow .rk{width:16px;color:#a5a29a;font-weight:600}.dRow .nm{flex:1;font-weight:600}.dRow .pt{font:600 13px "Space Grotesk",sans-serif}
+.dFeed{display:flex;gap:10px;padding:9px 0;border-top:1px solid #f0eee9;font-size:14px;line-height:1.4}.dFeed .av2{flex:none}
+.dFeed small{display:block;color:#a5a29a;font-size:12px}.dEmpty{color:#77746d;font-size:14px;margin:8px 0 0}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23141414%22/%3E%3Cg%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2250%22%20r%3D%2226%22%20fill%3D%22%23f26b1d%22%20opacity%3D%22.18%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2250%22%20r%3D%2219%22%20fill%3D%22%23f26b1d%22%20opacity%3D%22.35%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2250%22%20r%3D%2212%22%20fill%3D%22%23f26b1d%22/%3E%3C/g%3E%3Crect%20y%3D%2250%22%20width%3D%2264%22%20height%3D%2214%22%20fill%3D%22%23141414%22/%3E%3C/svg%3E">
 </head>
@@ -1648,7 +1698,9 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
       </div>
     </section>
 </div>
+  <aside class="dAside" id="dAside" aria-label="Your Tribe"></aside>
   <nav class="tabs" aria-label="Main">
+    <div class="dBrand"><svg width="40" height="22" viewBox="0 0 60 32" aria-hidden="true"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></svg><b>Morning Hero</b></div>
     <button class="tab" type="button" data-tab="today" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Today</button>
     <button class="tab" type="button" data-tab="tribe"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M19 14.5c1.4.8 2.2 2.6 2.5 5.5"/></svg>Tribe</button>
     <button class="tab" type="button" data-tab="board"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Leaders</button>
@@ -1679,7 +1731,7 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
   <div class="obBrand"><svg class="mh-sun ob" width="38" height="20" viewBox="0 0 60 32" aria-hidden="true"><defs><clipPath id="hzob"><rect width="60" height="32"/></clipPath></defs><g clip-path="url(#hzob)"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></g></svg><span>Morning Hero</span></div>
   <h1 id="ob1h" style="margin-top:28px">Welcome to Morning Hero</h1>
   <p class="obP">A simple daily system to help you get more consistent results in your career and your life.</p>
-  <ul class="obW"><li><b>W</b>Wants</li><li><b>I</b>Set your intentions</li><li><b>N</b>No blank space</li></ul>
+  <ul class="obW"><li><b>W</b>Wants</li><li><b>I</b>Set your intentions</li><li><b>N</b>No Blank Space</li></ul>
   <div class="obF"><label for="obEm">Your email</label><input class="obIn" id="obEm" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com"></div>
   <div class="obErr" id="obE1" role="alert"></div>
   <div class="obGap"></div>
@@ -1710,7 +1762,7 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
   <div class="obProg"><div><i style="width:100%"></i></div><span>Step 4 of 4</span></div>
   <h1 style="margin-top:22px" id="ob3h">Let’s win your first morning</h1>
   <p class="obP">Every morning takes about 5 minutes. I’ll walk you through it, one step at a time.</p>
-  <ul class="obW big"><li><b>W</b><span>Wants<small>Write it, see it, believe it</small></span></li><li><b>I</b><span>Set your intentions<small>Your top 5 priorities</small></span></li><li><b>N</b><span>No blank space<small>Give every priority a time</small></span></li></ul>
+  <ul class="obW big"><li><b>W</b><span>Wants<small>Write it, see it, believe it</small></span></li><li><b>I</b><span>Set your intentions<small>Your top 5 priorities</small></span></li><li><b>N</b><span>No Blank Space<small>Give every priority a time</small></span></li></ul>
   <div class="obGap"></div>
   <button class="obBtn" type="button" id="obGo">Start my first morning</button>
  </div>
@@ -1922,7 +1974,7 @@ peek.addEventListener('click',openDrawer);$('calBtn').addEventListener('click',o
 function syncPeek(){
   const onToday=dKey(sel)===TK;peek.hidden=true;$('schCard').hidden=true;$('schHd').hidden=!onToday;$('calBtn').hidden=true;
   const items=calItems(),oh=openHours();const f=oh.filter(hr=>covered(hr,items)).length,t=oh.length;
-  const txt=f===t?'✓ Every hour planned':f+' of '+t+' hours planned';$('peekN').textContent=txt;$('drwN').textContent=txt;$('schN').textContent=txt;$('schBar').style.width=(f/t*100)+'%';$('schCard').classList.toggle('full',f===t);$('schCard').querySelector('b').textContent=f===t?'No blank space':f?'Keep filling your day':'Plan your hours';
+  const txt=f===t?'✓ Every hour planned':f+' of '+t+' hours planned';$('peekN').textContent=txt;$('drwN').textContent=txt;$('schN').textContent=txt;$('schBar').style.width=(f/t*100)+'%';$('schCard').classList.toggle('full',f===t);$('schCard').querySelector('b').textContent=f===t?'No Blank Space':f?'Keep filling your day':'Plan your hours';
 }
 addEventListener('resize',placePeek);
 /* long press */
@@ -1986,13 +2038,13 @@ document.querySelector('.vt').addEventListener('click',e=>{const b=e.target.clos
 const H12=h=>((h%12)||12)+(h<12?' AM':' PM');
 let activeH=null;
 const hourOf=t=>t?+t.split(':')[0]:-1;
-const ROW=48,H0=5,H1=23,PS=6,PE=21;
+const ROW=48,H0=0,H1=24,PS=6,PE=21;
 const SUG=h=>h<8?['Workout','Plan the day','Read']:h<12?['Deep work','Calls','Email']:h<13?['Lunch','Walk','Calls']:h<17?['Deep work','Meetings','Follow ups']:h<19?['Workout','Family time','Commute']:h<21?['Family dinner','Read','Wind down']:['Wind down','Prep tomorrow','Read'];
 const nowH=()=>{const n=new Date();return n.getHours()+n.getMinutes()/60};
 function covered(hr,items){return (items||calItems()).some(o=>o.s<hr+1-1e-6&&o.s+o.d>hr+1e-6)}
 function openHours(){const out=[];for(let hr=PS;hr<PE;hr++)out.push(hr);return out}
 function nextEmpty(after){const it=calItems();return openHours().find(hr=>hr>after&&!covered(hr,it))}
-function checkFull(){const it=calItems(),oh=openHours();if(!oh.length)return;const full=oh.every(hr=>covered(hr,it));if(full&&S.nbsDay!==TK){S.nbsDay=TK;save();setTimeout(()=>{banner('No blank space','Every hour has a purpose.');try{shower();chime&&chime(5)}catch(e){}},250)}}
+function checkFull(){const it=calItems(),oh=openHours();if(!oh.length)return;const full=oh.every(hr=>covered(hr,it));if(full&&S.nbsDay!==TK){S.nbsDay=TK;save();setTimeout(()=>{banner('No Blank Space','Every hour has a purpose.');try{shower();chime&&chime(5)}catch(e){}},250)}}
 let editK=null,draft='',selId=null,drag=null,justDragged=false;
 const toHM=x=>{const h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
 const fromHM=t=>{const[h,m]=t.split(':').map(Number);return h+(m||0)/60};
@@ -2036,7 +2088,7 @@ function renderCal(){
   const nowLine=nh>=H0&&nh<H1?`<i class="now2" style="top:${(nh-H0)*ROW}px"></i>`:'';
   const el=$('hours');const keep=el.scrollTop;
   el.innerHTML=`<div class="grid2${selId?' selmode':''}" style="height:${(H1-H0)*ROW+8}px">${rows}<div class="lay">${lay}${nowLine}</div></div>`;fitCal();
-  if(!renderCal.did){renderCal.did=1;requestAnimationFrame(()=>{el.scrollTop=Math.max(0,(Math.floor(nh)-1-H0)*ROW)})}else el.scrollTop=keep;
+  if(!renderCal.did){renderCal.did=1;const wk=(()=>{try{return fromHM((U&&U.wake)||'05:30')}catch(e){return 5.5}})();const st=nh<wk||nh>=22?wk:nh;requestAnimationFrame(()=>{el.scrollTop=Math.max(0,(Math.floor(st)-1-H0)*ROW)})}else el.scrollTop=keep;
 }
 function fitCal(){const el=$('hours');if(el){el.style.height='auto';return}if(!el||$('cal').hidden)return;const vv=window.visualViewport;const vh=vv?vv.height+vv.offsetTop:innerHeight;const top=el.getBoundingClientRect().top;const tabs=document.querySelector('.tabs');const tb=(tabs?tabs.offsetHeight:64)+14;el.style.height=Math.max(vh*.62,vh-top-tb)+'px'}
 addEventListener('resize',fitCal);
@@ -2239,6 +2291,24 @@ const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 function tribeUp(){const nm=nowMin();const ppl=PEOPLE.map(p=>({...p,up:minsOf(UPAT[p.n])<=nm,at:UPAT[p.n]}));const me={n:'You',i:(U&&U.name?U.name[0].toUpperCase():'Y'),c:'#f26b1d',up:S.waited===TK||amDone(),me:1};return [me,...ppl]}
 function upStrip(){const L=tribeUp();const n=L.filter(x=>x.up).length;
   return `<div class="up-avs">${L.map(x=>`<span class="up-av${x.up?' on':''}${x.me?' me':''}" style="--ac:${x.c}" title="${esc(x.n)}${x.up?' is up':''}">${esc(x.i)}</span>`).join('')}</div><span class="up-t"><b>${n} of ${L.length}</b> up</span>`}
+/* ===== desktop layout ===== */
+const DESK=matchMedia('(min-width: 1280px)');
+function deskLayout(){const d=DESK.matches,v=$('view');if(!v)return;let r=$('viewR');
+  if(d){if(!r){r=document.createElement('div');r.id='viewR';v.after(r);const sp=document.createElement('div');sp.className='dSplit';v.before(sp);sp.append(v,r)}if($('wcN')&&$('wcN').parentNode!==r)r.appendChild($('wcN'))}
+  else if(r&&$('wcN')&&$('wcN').parentNode===r){$('wcI').after($('wcN'))}
+  document.body.classList.toggle('desk',d);try{render()}catch(e){}renderAside()}
+function renderAside(){const a=$('dAside');if(!a||!DESK.matches)return;
+  const now=new Date(),live=now.getDay()%6!==0&&now.getHours()===5;
+  const up=tribeUp().filter(x=>!x.me&&x.up);
+  const rows=boardRows('tribe').slice(0,5);
+  const feed=samplePosts().concat(myPosts()).sort((x,y)=>y.t-x.t).slice(0,4);
+  const line=x=>x.type==='am'?'won the morning.':x.type==='five'?'had a five star day.':esc(x.text||'shared a win.');
+  a.innerHTML=`<section class="dCall"><div class="dTiles">${['You'].concat(up.map(x=>x.n.split(' ')[0])).slice(0,6).map((n,i)=>`<span style="background:${['#5a3d2b','#2f4a5c','#4a3b5c','#3b5240','#5c4a2f','#3a3a46'][i]}">${esc(n)}</span>`).join('')}</div>
+   <div class="dCb"><div class="dLive">${live?'● LIVE NOW · 5 AM TRIBE CALL':'NEXT TRIBE CALL'}</div><b>${live?esc(up.slice(0,2).map(x=>x.n.split(' ')[0]).join(', '))+(up.length>2?' and '+(up.length-2)+' others are on':' are on'):'Weekdays at 5 AM · '+esc(($('callIn')||{}).textContent||'')}</b>
+   <button type="button" class="dJoin" data-dgo="tribe">${live?'Join the call':'See the Tribe'}</button></div></section>
+   <section class="dCard"><div class="dH"><b>This week’s race</b><button type="button" class="dLink" data-dgo="board">See all</button></div>${rows.map(r=>`<div class="dRow${r.me?' me':''}"><span class="rk">${r.rank}</span><span class="av2" style="--pc:${r.me?'#f26b1d':r.c};width:28px;height:28px;font-size:10.5px${phSt(r)}">${esc(r.i)}</span><span class="nm">${r.me?'You':esc(r.n)}</span><span class="pt">${r.pts.toLocaleString()}</span></div>`).join('')}</section>
+   <section class="dCard"><div class="dH"><b>Tribe feed</b><button type="button" class="dLink" data-dgo="tribe">Open</button></div>${feed.map(x=>`<div class="dFeed"><span class="av2" style="--pc:${x.who.c};width:30px;height:30px;font-size:11px${phSt(x.who)}">${esc(x.who.i)}</span><div><b>${esc(x.who.me?'You':x.who.n.split(' ')[0])}</b> ${line(x)}<small>${ago(x.t)} ago</small></div></div>`).join('')||'<p class="dEmpty">No posts yet today.</p>'}</section>`}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-dgo]');if(g)go(g.dataset.dgo)});
 function samplePosts(){const nm=nowMin(),out=[];
   const at=(p,min)=>new Date(new Date(T0).setHours(0,min,0,0)).getTime();
   PEOPLE.forEach((p,k)=>{const u=minsOf(UPAT[p.n]);if(u>nm)return;
@@ -2305,10 +2375,26 @@ function openPerson(n){if(n==='me'){openRit('rank',0);return}const p=PEOPLE.conc
 var R_P=null;
 ['lb','podium'].forEach(id=>$(id).addEventListener('click',e=>{const r=e.target.closest('[data-pp]');if(r)openPerson(r.dataset.pp)}));
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.scope=b.dataset.scope;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));save();renderBoard()});
-const CH=['Introduction','Sleepwalking Through Life','The Birth of a Hero','The Battle of Your Life','Taking Back Your Power','The Cost of Comfort','Power Down to Power Up','Vision','Goals','Level Three Intentions'];
-$('chs').innerHTML=CH.map((c,i)=>`<button type="button" class="ch ${i<7?'done':''}"><span class="n">${i<7?'✓':i}</span><span class="t">${i?'Chapter '+i+' · ':''}${c}<small>${i<7?'Finished':i===7?'In progress':'Not started'}</small></span></button>`).join('');
-$('playBtn').addEventListener('click',()=>toast('Audio plays in the full version'));
-$('chs').addEventListener('click',e=>{if(e.target.closest('.ch'))toast('Audio plays in the full version')});
+const BOOK_URL='https://avxwdbjzvwlzzswvihbx.supabase.co/storage/v1/object/public/Book/';
+const CH=[["Opening Credits", "", "01_Opening_Credits.mp3"], ["Warning", "", "02_Warning.mp3"], ["Dedication", "", "03_Dedication.mp3"], ["Part 1 · The Birth of a Hero", "", "04_Part_1_The_Birth_of_a_Hero.mp3"], ["Introduction", "", "05_Introduction.mp3"], ["Sleepwalking Through Life", "Chapter 1", "06_Ch1_Sleepwalking_Through_Life.mp3"], ["The Birth of a Hero", "Chapter 2", "07_Ch2_The_Birth_of_a_Hero.mp3"], ["Part 2 · The Winning Formula", "", "08_Part2_The_Winning_Formula.mp3"], ["The Battle of Your Life", "Chapter 3", "09_Ch3_The_Battle_of_Your_Life.mp3"], ["Taking Back Your Power", "Chapter 4", "10_Ch4_Taking_Back_Your_Power.mp3"], ["The Cost of Comfort", "Chapter 5", "11_Ch5_The_Cost_of_Comfort.mp3"], ["Power Down to Power Up", "Chapter 6", "12_Ch6_Power_Down_to_Power_Up.mp3"], ["Intentions", "", "13_Intentions.mp3"], ["Vision", "Chapter 7", "14_Ch7_Vision.mp3"], ["Goals", "Chapter 8", "15_Ch8_Goals.mp3"], ["Level Three Intentions", "Chapter 9", "16_Ch9_Level_Three_Intentions.mp3"], ["The Fourth Level of Intentions", "Chapter 10", "17_Ch10_The_Fourth_Level_of_Intentions.mp3"], ["The Morning Practice", "Chapter 11", "18_Ch11_The_Morning_Practice.mp3"], ["No Days Off", "", "19_No_Days_Off.mp3"], ["Consistency", "Chapter 12", "20_Ch12_Consistency.mp3"], ["Autopilot", "Chapter 13", "21_Ch13_Autopilot.mp3"], ["Accountability", "Chapter 14", "22_Ch14_Accountability.mp3"], ["Part 3 · The Cheat Codes", "", "23_Part_3_The_Cheat_Codes.mp3"], ["Heart Rate", "Chapter 15", ""], ["Eat Right", "Chapter 16", ""], ["Read", "Chapter 17", "26_Ch17_Read.mp3"], ["One Big Action", "Chapter 18", ""], ["Spread Joy", "Chapter 19", ""], ["Part 4 · Your Hero’s Journey", "", "29_Part_4_Your_Heros_Journey.mp3"], ["It’s Your Turn", "Chapter 20", "30_Ch20_Its_Your_Turn.mp3"], ["Closing Credits", "", "31_Closing_Credits.mp3"]];
+const bau=new Audio();bau.preload='none';
+function BK(){S.book=S.book||{i:4,t:0,done:[]};return S.book}
+function fmtB(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function renderLib(){const b=BK(),c=CH[b.i]||CH[4],playing=!bau.paused&&bau.dataset.i==b.i;
+  const nowp=$('s-lib').querySelector('.nowp b');if(nowp)nowp.textContent=(c[1]?c[1]+' · ':'')+c[0];
+  const sub=$('s-lib').querySelector('.nowp p');if(sub)sub.textContent=!c[2]?'Coming soon':bau.duration&&bau.dataset.i==b.i?fmtB(bau.duration-bau.currentTime)+' left':b.t>5?'Resume at '+fmtB(b.t):'Ready to play';
+  const bar=$('s-lib').querySelector('.nowp .bar i');if(bar)bar.style.width=(bau.duration&&bau.dataset.i==b.i?bau.currentTime/bau.duration*100:0)+'%';
+  $('playBtn').textContent=playing?'Pause':'Play';
+  $('chs').innerHTML=CH.map((x,i)=>{const d=b.done.includes(i),on=i===b.i;return `<button type="button" class="ch ${d?'done':''}${on?' on':''}" data-ch="${i}"${x[2]?'':' disabled'}><span class="n">${d?'✓':i+1}</span><span class="t">${x[1]?x[1]+' · ':''}${esc(x[0])}<small>${!x[2]?'Coming soon':d?'Finished':on&&b.t>5?'In progress':''}</small></span></button>`}).join('')}
+function playCh(i,resume){const b=BK(),c=CH[i];if(!c||!c[2]){toast('That chapter is coming soon');return}
+  if(bau.dataset.i!=i){bau.src=BOOK_URL+c[2];bau.dataset.i=i;if(resume&&b.i===i&&b.t>5){const t0=b.t;bau.addEventListener('loadedmetadata',()=>{bau.currentTime=Math.min(t0,(bau.duration||t0)-3)},{once:true})}}
+  b.i=i;save();bau.play().catch(()=>toast('Tap play again to start'));renderLib()}
+$('playBtn').addEventListener('click',()=>{const b=BK();if(!bau.paused&&bau.dataset.i==b.i){bau.pause();renderLib();return}playCh(b.i,true)});
+$('chs').addEventListener('click',e=>{const x=e.target.closest('[data-ch]');if(x)playCh(+x.dataset.ch,true)});
+let bLast=0;bau.addEventListener('timeupdate',()=>{const b=BK();if(Date.now()-bLast>4000){bLast=Date.now();b.t=bau.currentTime;save()}const sub=$('s-lib').querySelector('.nowp p'),bar=$('s-lib').querySelector('.nowp .bar i');if(sub&&bau.duration)sub.textContent=fmtB(bau.duration-bau.currentTime)+' left';if(bar&&bau.duration)bar.style.width=bau.currentTime/bau.duration*100+'%'});
+bau.addEventListener('pause',renderLib);
+bau.addEventListener('ended',()=>{const b=BK();if(!b.done.includes(b.i))b.done.push(b.i);b.t=0;let n=b.i+1;while(n<CH.length&&!CH[n][2])n++;if(n<CH.length){b.i=n;save();playCh(n,false)}else{save();renderLib()}});
+renderLib();
 function renderProg(){
   const d=new Date().getDay(),names=['S','M','T','W','T','F','S'],past=[4,5,3,5,4,2,5];
   const vals=names.map((n,i)=>i<d?past[i]:i===d?S.done.length:0);
@@ -2629,7 +2715,7 @@ function drawRit(){
   else if(R.mode==='am'&&R.tour&&['twel','tw','ti','td','tfin'].includes(st)){
     if(st==='twel'){
       b=`<div class="ri-hero tw-hero"><div class="ri-rise"><svg class="mh-sun big" width="150" height="80" viewBox="0 0 60 32" aria-hidden="true"><defs><clipPath id="hztw"><rect width="60" height="32"/></clipPath></defs><g clip-path="url(#hztw)"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></g></svg></div><h2>Welcome${nm()}</h2><p>Here’s how a Morning Hero wins every day. Four steps, about 4 minutes. Everything you set here becomes your real plan for today.</p>
-      <ol class="tw-steps">${[['Wants','Write it, see it, believe it'],['Intentions','Your top 5 for today'],['No blank space','Give each one a time'],['Win the day','Check them off and earn your stars']].map((x,i)=>`<li><span>${i+1}</span><div><b>${x[0]}</b><small>${x[1]}</small></div></li>`).join('')}</ol></div>`;
+      <ol class="tw-steps">${[['Wants','Write it, see it, believe it'],['Intentions','Your top 5 for today'],['No Blank Space','Give each one a time'],['Win the day','Check them off and earn your stars']].map((x,i)=>`<li><span>${i+1}</span><div><b>${x[0]}</b><small>${x[1]}</small></div></li>`).join('')}</ol></div>`;
       f=`<button type="button" class="rf-next" data-r="next">Let’s go</button>`}
     else if(st==='tw'){const vs=VIS().filter(x=>x.t&&x.t.trim());const rows=vs.length?vs:[{t:''}];
       b=`<div class="ri-k">Step 1 · Wants</div><h2>Write it. See it. Believe it.</h2><p class="ri-p">Every morning starts here. Write what you want as if it’s already yours. Then close your eyes, say “thank you,” and see it happening. Each morning a 3 minute timer starts on its own, with music.</p>
@@ -2660,13 +2746,13 @@ function drawRit(){
   }
   else if(R.mode==='am'){
     if(st==='intro'){const h=new Date().getHours();
-      b=`<div class="ri-hero"><div class="ri-rise"><svg class="mh-sun big" width="150" height="80" viewBox="0 0 60 32" aria-hidden="true"><defs><clipPath id="hzbig"><rect width="60" height="32"/></clipPath></defs><g clip-path="url(#hzbig)"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></g></svg></div><h2>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}${nm()}</h2><p>Let’s win the morning.<br>3 steps. About 3 minutes.</p><div class="ri-wins"><span><b>W</b>Wait</span><span><b>I</b>Intentions</span><span><b>N</b>No blank space</span></div><button type="button" class="ri-go" data-r="next">Start your morning</button><button type="button" class="ri-skip" data-r="skip">Skip to my day</button></div>`}
+      b=`<div class="ri-hero"><div class="ri-rise"><svg class="mh-sun big" width="150" height="80" viewBox="0 0 60 32" aria-hidden="true"><defs><clipPath id="hzbig"><rect width="60" height="32"/></clipPath></defs><g clip-path="url(#hzbig)"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></g></svg></div><h2>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}${nm()}</h2><p>Let’s win the morning.<br>3 steps. About 3 minutes.</p><div class="ri-wins"><span><b>W</b>Wait</span><span><b>I</b>Intentions</span><span><b>N</b>No Blank Space</span></div><button type="button" class="ri-go" data-r="next">Start your morning</button><button type="button" class="ri-skip" data-r="skip">Skip to my day</button></div>`}
     else if(st==='goal'){
       b=`<div class="ri-k">I · Set your intentions</div><h2>What would make today a win?</h2><p class="ri-p">One clear goal. Everything else lines up behind it.</p><input class="ri-in big" id="rGoal" value="${esc(S.goal)}" placeholder="Close the Acme deal" maxlength="90" autocomplete="off" enterkeyhint="next">`;f=nav()}
     else if(st==='acts'){const cy=(S.carry||[]);
       b=`<div class="ri-k">I · Set your intentions</div><h2>Your top 5 priorities</h2><p class="ri-p">One for each habit. Choose the 5 that make this the most productive day possible.</p>${cy.length?`<div class="chips ri-cy"><span class="ck2">From last night’s fixes</span>${cy.map((t,k)=>`<button type="button" class="sgc cy" data-rcarry="${k}">＋ ${esc(t)}</button>`).join('')}</div>`:''}<div class="ri-acts">${H.map((h,i)=>`<${i===1?'div':'label'} class="ri-row${i===1?' ri-e':''}" style="--c:${HC[i][0]};--cb:${HC[i][1]}"><span class="ri-tag">${h.L}</span><span class="ri-f"><small>${h.t}</small><input class="ri-in" data-ract="${i}" value="${esc(S.acts[i])}" placeholder="${i===1&&(MEALS().length||mealsOpen)?'Optional: a discipline, like no sugar':IP[i]}" maxlength="80" autocomplete="off" enterkeyhint="next">${i===1?mealsHTML():''}</span></${i===1?'div':'label'}>`).join('')}</div>`;f=nav()}
     else if(st==='plan'){
-      b=R.tour?`<div class="ri-k">Step 3 · No blank space</div><h2>Give every intention a time</h2><p class="ri-p">If it’s not on the calendar, it’s not real. Tap a habit below, then tap an hour to place it. Drag a block to move it, and drag its bottom edge to make it longer.</p><div id="ritCal"></div>`:`<div class="ri-k">N · No blank space</div><h2>Give every priority a time</h2><p class="ri-p">Tap a habit, then tap an hour. Fill the gaps with intention.</p><div id="ritCal"></div>`;
+      b=R.tour?`<div class="ri-k">Step 3 · No Blank Space</div><h2>Give every intention a time</h2><p class="ri-p">If it’s not on the calendar, it’s not real. Tap a habit below, then tap an hour to place it. Drag a block to move it, and drag its bottom edge to make it longer.</p><div id="ritCal"></div>`:`<div class="ri-k">N · No Blank Space</div><h2>Give every priority a time</h2><p class="ri-p">Tap a habit, then tap an hour. Fill the gaps with intention.</p><div id="ritCal"></div>`;
       const items=calItems(),oh=openHours(),full=oh.every(hr=>covered(hr,items));f=nav()}
     else if(st==='ready'){const sc=amScore();R.pts=sc;
       const y=new Date(T0);y.setDate(y.getDate()-1);const sY=streakFrom(y);const stk=sc.won?sY+1:0;const mult=multFor(stk);const earned=Math.round(sc.pts*mult);
@@ -2676,7 +2762,7 @@ function drawRit(){
       b=`<div class="ri-hero rdy"><div class="ri-orb ${sc.won?'ok':'part'}">${sc.won?'✓':sc.done+'/3'}</div><h2>${sc.won?'Morning won'+nm()+'.':'Almost there'+nm()+'.'}</h2><p>${sc.won?'Every step done. Now go win the day.':'Finish the missing step to officially win your morning.'}</p>
       <div class="xp-strip"><span class="xs-pts"><b>+<span id="rpN">0</span></b><small>pts${mult>1?' ×'+mult:''}</small></span><span class="xs-rank" title="${rb1.next?rb1.toNext.toLocaleString()+' to '+rb1.next:'Top rank'}"><span class="xs-top"><b class="xs-bn">${badgeSVG(rb1.r,18)}${rb1.name}</b><small>${after.toLocaleString()}${rb1.nextAt?' / '+rb1.nextAt.toLocaleString():''}</small></span><span class="rk-bar"><i id="rkBar" style="width:${rb0.r===rb1.r?rb0.pct:0}%"></i></span></span><span class="xs-stk${stk?'':' off'}" title="${stk?stk+' day streak':'Streak at risk'}"><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg><b>${stk||sY}</b></span></div>
       ${(climbHTML(),'')}
-      <ul class="rp-list">${row('W','Wants',sc.w,100,sc.w?'Wrote it, saw it, believed it':'Write your wants and see them for a minute','wait')}${row('I','Set your intentions',sc.i,100,sc.nI+' of 5 set','acts')}<li class="rp-sub"><ul>${H.map((h,i)=>`<li style="--c:${HC[i][0]};--cb:${HC[i][1]}"><span class="ri-tag sm">${h.L}</span><span class="rs-t${S.acts[i]||mealOnly(i)?'':' em'}">${esc(S.acts[i]||(mealOnly(i)?'Meal plan · '+mealsDone().n+' meals':'Not set'))}</span><span class="rs-tm">${S.times[i]?tlabel(fromHM(S.times[i])):''}</span></li>`).join('')}</ul></li>${row('N','No blank space',sc.n,100,sc.n?'Every hour planned':sc.fl+' of '+sc.tot+' hours planned','plan')}${sc.bonus?`<li class="on bonus"><span class="rp-ck">★</span><span class="rp-t"><b>Every hour planned</b><small>No blank space bonus</small></span><em>+50</em></li>`:''}</ul>
+      <ul class="rp-list">${row('W','Wants',sc.w,100,sc.w?'Wrote it, saw it, believed it':'Write your wants and see them for a minute','wait')}${row('I','Set your intentions',sc.i,100,sc.nI+' of 5 set','acts')}<li class="rp-sub"><ul>${H.map((h,i)=>`<li style="--c:${HC[i][0]};--cb:${HC[i][1]}"><span class="ri-tag sm">${h.L}</span><span class="rs-t${S.acts[i]||mealOnly(i)?'':' em'}">${esc(S.acts[i]||(mealOnly(i)?'Meal plan · '+mealsDone().n+' meals':'Not set'))}</span><span class="rs-tm">${S.times[i]?tlabel(fromHM(S.times[i])):''}</span></li>`).join('')}</ul></li>${row('N','No Blank Space',sc.n,100,sc.n?'Every hour planned':sc.fl+' of '+sc.tot+' hours planned','plan')}${sc.bonus?`<li class="on bonus"><span class="rp-ck">★</span><span class="rp-t"><b>Every hour planned</b><small>No Blank Space bonus</small></span><em>+50</em></li>`:''}</ul>
       ${sc.won?`<div class="sh-box"><button type="button" class="sh-btn${shared('am')?' done':''}" data-r="share-am">${shared('am')?'Shared with your Tribe ✓':'Share with my Tribe'}</button>${shared('am')?'':`<label class="sh-opt"><input type="checkbox" id="shActs"> Include my top 5</label>`}</div>`:''}
       </div>`;
       f=`<button type="button" class="rf-back" data-r="back">Back</button><button type="button" class="rf-next" data-r="go">Go win the day</button>`}
@@ -2766,10 +2852,10 @@ setTimeout(()=>{if(!$('onb').hidden)return;if(dKey(sel)!==TK)return;const h=new 
 render();
 
 /* ===== WINS cards: W, I, N, S. Small until filled, then they open up ===== */
-const WC=[['W','Wants'],['I','Intentions'],['N','No blank space'],['S','Score']];
+const WC=[['W','Wants'],['I','Intentions'],['N','No Blank Space'],['S','Score']];
 const wcOpen={};
 WC.forEach(([L,t])=>{const sec=document.createElement('section');sec.className='wc';sec.id='wc'+L;
-  sec.innerHTML=`<button type="button" class="wc-h" data-wc="${L}"><span class="wc-L">${L}</span><span class="wc-t"><b>${t}</b><small id="wcS${L}"></small></span><span class="wc-r" id="wcR${L}"></span></button>`+(L==='W'?'':`<div class="wc-b" id="wc${L}b"></div>`);
+  sec.innerHTML=`<button type="button" class="wc-h" data-wc="${L}"><span class="wc-L">${L}</span><span class="wc-t"><b>${t}</b><small id="wcS${L}"></small></span><span class="wc-r" id="wcR${L}"></span></button>`+`<div class="wc-b" id="wc${L}b"></div>`;
   $('view').appendChild(sec)});
 $('wcIb').append($('carry'),$('list'));
 $('wcNb').appendChild($('cal'));
@@ -2781,12 +2867,16 @@ function wcState(){
   const c=today?CL():null,eve=new Date().getHours()>=18;
   return{today,nI,nN,tot:oh.length,c,eve,woke:S.waited===TK}
 }
+function wantsBody(){const b=$('wcWb');if(!b)return;const vs=VIS().filter(x=>x.t&&x.t.trim());
+  b.innerHTML=(vs.length?`<ol class="wcw-list">${vs.map((x,i)=>`<li><span>${i+1}</span>${esc(x.t)}</li>`).join('')}</ol>`:`<p class="wcw-empty">No wants written yet. Write them during your morning Wants.</p>`)+
+  `<div class="wcw-act"><button type="button" class="wcw-go" data-wgo>${S.waited===TK?'Sit with them again':'Start Wants'}</button></div>`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-wgo]'))openRit('wt',0)});
 function syncWC(){
   const st=wcState(),{today}=st;
   const fill={W:st.woke,I:st.nI>0||!today,N:st.nN>0,S:!!(st.c&&(st.c.done||st.c.open))};
   ['W','N'].forEach(L=>$('wc'+L).hidden=!today);$('wcS').hidden=true;
   const mini=false;document.body.classList.toggle('mini',mini);if(mini){fill.I=true;fill.N=false}
-  WC.forEach(([L])=>{const sec=$('wc'+L);const exp=L!=='W'&&(wcOpen[L]!=null?wcOpen[L]:fill[L]);sec.classList.toggle('exp',!!exp);sec.classList.toggle('filled',!!fill[L]);const b=$('wc'+L+'b');if(b)b.hidden=!exp});
+  WC.forEach(([L])=>{const sec=$('wc'+L);const exp=L==='W'?!!wcOpen.W:(document.body.classList.contains('desk')&&(L==='N'||L==='I'))?true:(wcOpen[L]!=null?wcOpen[L]:fill[L]);if(L==='W'&&exp)wantsBody();sec.classList.toggle('exp',!!exp);sec.classList.toggle('filled',!!fill[L]);const b=$('wc'+L+'b');if(b)b.hidden=!exp});
   $('wcSW').textContent=st.woke?'Done · written and seen':'Write it, see it, believe it';
   $('wcRW').innerHTML=st.woke?'<span class="wc-ck on">✓</span>':'<span class="wc-go">Begin ›</span>';
   const done=(data(sel)||{done:[]}).done.length;
@@ -2799,7 +2889,6 @@ function syncWC(){
   $('wcRS').innerHTML=!c?'':c.done?'<span class="wc-ck on">✓</span>':'<span class="wc-go">Score ›</span>';
 }
 $('view').addEventListener('click',e=>{const h=e.target.closest('.wc-h');if(!h)return;const L=h.dataset.wc,sec=$('wc'+L);
-  if(L==='W'){openRit('wt',0);return}
   if(L==='S'){const c=CL();if(!sec.classList.contains('exp')&&!c.done&&!c.open){c.open=true;save()}}
   const exp=sec.classList.contains('exp');wcOpen[L]=!exp;render();
   if(!exp&&L==='I'&&dKey(sel)===TK){const k=S.acts.findIndex((a,i)=>!a&&!mealOnly(i));if(k>=0)setTimeout(()=>editRow(k),30)}
@@ -2842,6 +2931,7 @@ monc.addEventListener('click',e=>{if(e.target.closest('.mc-x')){S.monSeen=TK;sav
 const wkc=document.createElement('button');wkc.type='button';wkc.id='wkRecap';wkc.className='wkrecap';$('wcW').before(wkc);wkc.addEventListener('click',()=>openRit('rank',0));
 function syncWk(){const show=false;wkc.hidden=!show;if(show){const w=weekStats();wkc.innerHTML=`<span class="wr-t"><b>Your week</b><small>${w.won} of 7 mornings won · ${w.pts.toLocaleString()} points · #${weekRank()} in your Tribe</small></span><span class="yl-go">View ›</span>`}}
 const _render2=render;render=function(){_render2();try{syncPm();syncMon();syncUp();syncRank();syncWk();syncWC();syncY();syncFab()}catch(e){console.warn(e)}};
+try{DESK.addEventListener('change',deskLayout)}catch(e){}deskLayout();setInterval(()=>{if(DESK.matches)renderAside()},60000);
 render();
 }
 </script>
