@@ -604,7 +604,7 @@ body.slotting .hr.act{scroll-margin-top:10px}
 .hr2.past .hl{color:#c2bfb8}
 .hr2 .slot{height:100%;cursor:pointer}
 .hr2 .slot:hover{background:#faf9f6}
-.lay{position:absolute;left:46px;right:4px;top:0;bottom:0;pointer-events:none}
+.lay{position:absolute;left:46px;right:12px;top:0;bottom:0;pointer-events:none}
 .lay>*{pointer-events:auto}
 .lay .ev{position:absolute;margin:1px 0 0;display:flex;align-items:flex-start;gap:6px;padding:4px 6px 4px 7px;border-radius:8px;background:var(--cb,#f3f2ee);border-left:3px solid var(--c,#bdbab2);font-size:13px;font-weight:500;overflow:hidden;box-sizing:border-box;min-height:0;transition:box-shadow .15s,transform .15s;-webkit-user-select:none;user-select:none}
 .lay .ev.cust{--c:#a9a59c;--cb:#f1efea;cursor:pointer}
@@ -678,7 +678,7 @@ body.slotting .hr.act{scroll-margin-top:10px}
 .calcard .nbs .nbk{display:none}
 .calcard .nbh{margin-bottom:6px}
 .calcard .uns{margin:8px 4px 4px}
-.calcard .hours{overflow-y:auto!important;height:auto!important;max-height:min(68vh,620px);border:0!important;margin-top:6px;border-radius:0;overscroll-behavior:contain}
+.calcard .hours{overflow:visible!important;overflow-x:clip!important;height:auto!important;max-height:none!important;border:0!important;margin-top:6px;border-radius:0}
 .vt{display:none!important}
 
 /* list rows: tappable text */
@@ -1505,6 +1505,7 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
 .auth{position:fixed;inset:0;z-index:90;background:radial-gradient(120% 70% at 50% 0%,#ffe9d9 0%,#f6f5f2 60%);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
 .auth[hidden]{display:none}
 .au-in{width:100%;max-width:380px;text-align:center}
+.au-wm{font:700 15px 'Space Grotesk',sans-serif;letter-spacing:.02em;color:#141414;margin:6px 0 14px}.au-back{display:block;margin-top:18px;font-size:13.5px;color:#8a877f;text-decoration:none}.au-back:hover{text-decoration:underline}
 .au-in h1{font-size:28px;margin:14px 0 6px;letter-spacing:-.02em}
 .au-p{color:#77746d;margin:0 0 22px;font-size:15.5px}
 .au-f{display:flex;flex-direction:column;gap:4px;text-align:left;margin-bottom:12px}
@@ -1569,13 +1570,15 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
  body.desk .mtop>:first-child{visibility:hidden}
  body.desk .screen{max-width:1120px;margin-left:auto;margin-right:auto}
  body.desk .dSplit{display:grid;grid-template-columns:minmax(0,560px) minmax(0,540px);justify-content:center;gap:20px;align-items:start}
- body.desk .calcard .hours{max-height:max(460px,calc(100vh - 380px))}
  body.desk #viewR{position:sticky;top:20px}
  body.desk .dAside{display:flex;flex-direction:column;gap:16px;position:fixed;top:0;right:0;bottom:0;width:340px;box-sizing:border-box;padding:24px 24px 24px 4px;overflow-y:auto}
  body.desk .rit,body.desk #onb{max-width:640px;left:50%;right:auto;width:640px;transform:translateX(-50%);box-shadow:0 0 0 100vmax rgba(20,18,15,.35)}
  body.desk .sheet>*{max-width:560px}
 }
 .dAside>*{flex:none}
+.a2hs{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:80;background:#fff;border:1px solid #f6d9c4;border-radius:18px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:14px;transform:translateY(20px);opacity:0;transition:.3s}
+.a2hs.on{transform:none;opacity:1}.a2-in{display:flex;gap:12px;align-items:center}.a2-in img{border-radius:12px;flex:none}.a2-in b{font-size:15px}.a2-in p{margin:3px 0 0;font-size:13.5px;color:#5d5d58;line-height:1.4}.a2-in p svg{vertical-align:-3px;color:#2f80d1}
+.a2-b{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.a2-b button{border:0;border-radius:10px;padding:9px 14px;font:600 14px Inter,sans-serif;cursor:pointer;background:#f1efea;color:#4a4843}.a2-b .a2-go{background:#fdf1e8;color:#b5520f}
 .wn-w{flex:1;min-width:0;display:flex;flex-direction:column}.wn-w input{width:100%}
 .wn-s{font-size:11.5px;color:#c06a2c;padding:2px 2px 0;min-height:0}.wn-s:empty{display:none}
 .wn-list li.gh input::placeholder{color:#b9b5ad;font-style:italic}
@@ -1872,6 +1875,7 @@ body.drecap #s-today .it:not(.on){opacity:.45}
 <div class="auth" id="auth" hidden>
  <div class="au-in">
   <svg class="mh-sun" width="64" height="34" viewBox="0 0 60 32" aria-hidden="true"><defs><clipPath id="hzau"><rect width="60" height="32"/></clipPath></defs><g clip-path="url(#hzau)"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></g></svg>
+  <div class="au-wm">Morning Hero</div>
   <h1 id="auH">Welcome back, Hero</h1>
   <p class="au-p" id="auP">Sign in to win your morning.</p>
   <form id="auF" novalidate>
@@ -1882,6 +1886,7 @@ body.drecap #s-today .it:not(.on){opacity:.45}
    <button type="submit" class="au-go" id="auGo">Sign in</button>
   </form>
   <button type="button" class="au-sw" id="auSw">New here? <b>Create your free account</b></button>
+  <a class="au-back" href="https://themorninghero.com/">Back to themorninghero.com</a>
   <button type="button" class="au-sw au-fg" id="auFg">Forgot password?</button>
  </div>
 </div>
@@ -2136,7 +2141,7 @@ document.querySelector('.vt').addEventListener('click',e=>{const b=e.target.clos
 const H12=h=>((h%12)||12)+(h<12?' AM':' PM');
 let activeH=null;
 const hourOf=t=>t?+t.split(':')[0]:-1;
-const ROW=48,H0=0,H1=24,PS=6,PE=21;
+const ROW=48,H0=5,H1=23,PS=6,PE=21;
 const SUG=h=>h<8?['Workout','Plan the day','Read']:h<12?['Deep work','Calls','Email']:h<13?['Lunch','Walk','Calls']:h<17?['Deep work','Meetings','Follow ups']:h<19?['Workout','Family time','Commute']:h<21?['Family dinner','Read','Wind down']:['Wind down','Prep tomorrow','Read'];
 const nowH=()=>{const n=new Date();return n.getHours()+n.getMinutes()/60};
 function covered(hr,items){return (items||calItems()).some(o=>o.s<hr+1-1e-6&&o.s+o.d>hr+1e-6)}
@@ -2221,7 +2226,7 @@ function calItems(){
   H.forEach((x,i)=>{if(S.times[i])it.push({id:'i'+i,i,s:fromHM(S.times[i]),d:S.durs[i]||1})});
   S.events.forEach((e,k)=>{if(!(activeH!==null&&editK===k))it.push({id:'c'+k,k,s:e.h,d:e.d||1})});
   (S.meals||[]).forEach((m,k)=>{if(m.t&&m.time)it.push({id:'m'+k,mk:k,s:fromHM(m.time),d:m.d||1})});
-  if(GCAL.on&&GCAL.day===TK)GCAL.ev.forEach((g,k)=>it.push({id:'g'+k,gk:k,s:g.s,d:g.d}));
+  if(GCAL.on&&GCAL.day===TK)GCAL.ev.forEach((g,k)=>{if(g.s+g.d<=H0||g.s>=H1)return;const st=Math.max(g.s,H0);it.push({id:'g'+k,gk:k,s:st,d:Math.min(g.s+g.d,H1)-st})});
   it.sort((a,b)=>a.s-b.s||b.d-a.d);
   let cl=[],end=-1;const out=[];
   const flush=()=>{const cols=[];cl.forEach(o=>{let c=cols.findIndex(e=>e<=o.s+1e-6);if(c<0){c=cols.length;cols.push(0)}cols[c]=o.s+o.d;o.c=c});cl.forEach(o=>{o.n=cols.length;out.push(o)});cl=[]};
@@ -2640,7 +2645,7 @@ function todayWants(){return S.wantsDay===TK?VIS().filter(x=>x.t&&x.t.trim()):[]
 function priorWants(){const h=WH(),ks=Object.keys(h).filter(k=>k<TK).sort();if(ks.length)return h[ks[ks.length-1]].filter(Boolean);return S.wantsDay!==TK?VIS().map(x=>x.t).filter(t=>t&&t.trim()):[]}
 function wantStreak(t){if(!t||!t.trim())return 0;const h=WH();let n=0;const d=new Date(T0);if(!(h[TK]||[]).some(x=>wSame(x,t)))d.setDate(d.getDate()-1);
   for(let i=0;i<400;i++){const k=dKey(d);if((h[k]||[]).some(x=>wSame(x,t))){n++;d.setDate(d.getDate()-1)}else break}return n}
-function wStreakTxt(n){return n>=2?`Written ${n} days in a row`:n===1?'Written today':''}
+function wStreakTxt(n){return n>=2?`Written ${n} days in a row`:''}
 const VEX=['I have closed $1 million in sales this year','I have spoken on 50 stages','I am in the best shape of my life','I have taken my family to Italy'];
 const futureish=t=>/^\s*i\s*(want|will|hope|plan|am going|'?m going|wish|would like)/i.test(t||'');
 let rec=null;
@@ -3068,6 +3073,15 @@ function syncPre(){const today=dKey(sel)===TK,started=S.acts.some(Boolean)||S.do
   pre.innerHTML=`<ol class="pa-l"><li><b>W</b><span><b>Wants</b> Write it. See it. Believe it.</span></li><li><b>I</b><span><b>Intentions</b> Pick your top 5 for today.</span></li><li><b>N</b><span><b>No Blank Space</b> Give every hour a purpose.</span></li></ol>
     <button type="button" class="pa-skip" data-pskip>I’ll plan on my own</button>`}
 pre.addEventListener('click',e=>{if(e.target.closest('[data-pskip]')){S.selfPlan=TK;save();render()}});
+/* One time tip: add Morning Hero to the home screen */
+let a2hsEvt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();a2hsEvt=e});
+function maybeA2HS(){try{if(localStorage.getItem('mh_a2hs'))return;const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(sa){localStorage.setItem('mh_a2hs','installed');return}
+  const touch=matchMedia('(pointer: coarse)').matches;if(!touch||!U||!U.start)return;if(document.querySelector('.rit:not([hidden]),#onb:not([hidden]),#upg:not([hidden]),#auth:not([hidden])'))return;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);localStorage.setItem('mh_a2hs','shown');
+  const el=document.createElement('div');el.className='a2hs';el.innerHTML=`<div class="a2-in"><img src="data:image/png;base64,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" alt="" width="52" height="52"><div><b>Put Morning Hero on your home screen</b><p>${a2hsEvt?'One tap and it opens like an app, full screen.':ios?'Tap <b>Share</b> <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> below, then <b>Add to Home Screen</b>.':'Open your browser menu, then tap <b>Add to Home screen</b>.'}</p></div></div><div class="a2-b">${a2hsEvt?'<button type="button" class="a2-go">Add it</button>':''}<button type="button" class="a2-x">${a2hsEvt?'Not now':'Got it'}</button></div>`;
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
+  el.addEventListener('click',async e=>{if(e.target.closest('.a2-go')&&a2hsEvt){a2hsEvt.prompt();try{await a2hsEvt.userChoice}catch(x){}a2hsEvt=null}if(e.target.closest('.a2-go,.a2-x')){el.classList.remove('on');setTimeout(()=>el.remove(),300)}})}catch(e){}}
+setTimeout(maybeA2HS,6000);
 const _renderPre=render;render=function(){_renderPre();try{syncPre()}catch(e){}};
 $('resetBtn').addEventListener('click',()=>{S.ritDay=null;S.ritAt=null;S.ritSkip=null;S.waited=null;save();render();openRit('am',0)});
 /* auto open on launch */
@@ -3199,8 +3213,10 @@ render();
    const st=row&&row.state||{};Object.keys(st).forEach(k=>_set.call(localStorage,k,st[k]));
    if(!st.mh_user){const nm=(row&&row.name)||sess.user.user_metadata.name||'';_set.call(localStorage,'mh_user',JSON.stringify({email:sess.user.email,name:nm}))}
    location.reload();return}
-  A.hidden=true;document.body.classList.remove('authwait');push()}
- window.mhSignOut=async()=>{await push();await sb.auth.signOut();clearLocal();location.reload()};
+  A.hidden=true;document.body.classList.remove('authwait');push();markSite(row&&row.name||sess.user.user_metadata.name||sess.user.email)}
+ function siteCookie(k,v,age){if(!/themorninghero\.com$/.test(location.hostname))return;document.cookie=k+'='+v+'; domain=.themorninghero.com; path=/; max-age='+age+'; secure; samesite=lax'}
+ function markSite(nm){const i=(String(nm||'').trim()[0]||'').toUpperCase();siteCookie('mh_in','1',31536000);siteCookie('mh_ini',encodeURIComponent(i),31536000)}
+ window.mhSignOut=async()=>{await push();await sb.auth.signOut();clearLocal();siteCookie('mh_in','',0);siteCookie('mh_ini','',0);location.href='https://themorninghero.com/'};
  (async()=>{const h=new URLSearchParams(location.hash.slice(1));
   const gc=h.get('gcal');if(gc){const nm=h.get('p')==='outlook'?'Outlook':'Google Calendar';history.replaceState(null,'',location.pathname);setTimeout(()=>{toast(gc==='connected'?nm+' connected':gc==='cancelled'?nm+' not connected':'Could not connect '+nm);if(gc==='connected')gcalLoad(true)},900)}
   if(h.get('access_token')&&h.get('refresh_token')){await sb.auth.setSession({access_token:h.get('access_token'),refresh_token:h.get('refresh_token')});history.replaceState(null,'',location.pathname)}
