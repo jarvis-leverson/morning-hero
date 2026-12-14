@@ -1576,6 +1576,8 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
  body.desk .sheet>*{max-width:560px}
 }
 .dAside>*{flex:none}
+#s-today>.prog,.prog{display:none!important}
+.wc-pb{display:block;height:4px;border-radius:4px;background:#f1efea;margin-top:6px;overflow:hidden;max-width:180px}.wc-pb i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#f6a46b,#f26b1d);transition:width .5s cubic-bezier(.2,1,.3,1)}.wc-pb.five i{background:linear-gradient(90deg,#f2a51d,#f26b1d)}
 .st-foot a{color:inherit;text-decoration:none}.st-foot a:hover{text-decoration:underline}
 .dg-race,.lb-me{display:none}
 .trr{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px}.trr .rk{width:18px;text-align:center;color:#a5a29a;font-weight:700;font-size:12.5px}.trr .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trr b{font-size:13.5px}.trr.me{background:#fdf1e8;border-radius:10px;padding:7px 8px;margin:0 -8px}
@@ -2002,7 +2004,7 @@ function render(){
   $('date').textContent=sel.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
   $('todayBtn').hidden=isToday;$('resetBtn').hidden=!isToday;$('editBtn').hidden=true;$('foot').hidden=isToday||!dd||!!S.hist[dKey(sel)];
   const n=dd?dd.done.length:0;
-  $('bar').style.width=n*20+'%';$('count').textContent=n===5?'Five star day':n+' of 5';
+  $('bar').style.width=n*20+'%';$('count').textContent=n===5?'Five star day':n+' of 5';{const pb=$('wcIpb');if(pb){pb.style.width=n*20+'%';pb.parentNode.classList.toggle('five',n===5)}}
   $('doneMsg').classList.toggle('on',isToday&&n===5);
   $('edit').hidden=!editing;$('view').hidden=editing;
   const gv=$('goalV');gv.readOnly=!isToday;gv.placeholder=isToday?'What would make today a win?':(dd?'No goal set':'Not here yet');
@@ -3243,7 +3245,7 @@ render();
 const WC=[['W','Wants'],['I','Intentions'],['N','No Blank Space'],['S','Score']];
 const wcOpen={};
 WC.forEach(([L,t])=>{const sec=document.createElement('section');sec.className='wc';sec.id='wc'+L;
-  sec.innerHTML=`<button type="button" class="wc-h" data-wc="${L}"><span class="wc-L">${L}</span><span class="wc-t"><b>${t}</b><small id="wcS${L}"></small></span><span class="wc-r" id="wcR${L}"></span></button>`+`<div class="wc-b" id="wc${L}b"></div>`;
+  sec.innerHTML=`<button type="button" class="wc-h" data-wc="${L}"><span class="wc-L">${L}</span><span class="wc-t"><b>${t}</b><small id="wcS${L}"></small>${L==='I'?'<span class="wc-pb" aria-hidden="true"><i id="wcIpb"></i></span>':''}</span><span class="wc-r" id="wcR${L}"></span></button>`+`<div class="wc-b" id="wc${L}b"></div>`;
   $('view').appendChild(sec)});
 $('wcIb').append($('carry'),$('list'));
 $('wcNb').appendChild($('cal'));
@@ -3268,7 +3270,7 @@ function syncWC(){
   $('wcSW').textContent=st.woke?'Done · written and seen':'Write it, see it, believe it';
   $('wcRW').innerHTML=st.woke?'<span class="wc-ck on">✓</span>':'<span class="wc-go">Begin ›</span>';
   const done=(data(sel)||{done:[]}).done.length;
-  $('wcSI').textContent=st.nI?(today?`${done} of 5 done`:`${done} of 5 done`):'Choose your top 5 priorities';
+  $('wcSI').textContent=st.nI?(done===5?'Five star day':`${done} of 5 done`):'Choose your top 5 priorities';{const pb=$('wcIpb');if(pb){pb.style.width=done*20+'%';pb.parentNode.classList.toggle('five',done===5);pb.parentNode.hidden=!st.nI}}
   $('wcRI').innerHTML=st.nI===5?'<span class="wc-ck on">✓</span>':st.nI?`<span class="wc-n">${st.nI}/5 set</span>`:'<span class="wc-go">Start ›</span>';
   $('wcSN').textContent=st.nN?(st.nN===st.tot?'Every hour planned':`${st.nN} of ${st.tot} hours planned`):'Give every priority a time';
   $('wcRN').innerHTML=st.nN&&st.nN===st.tot?'<span class="wc-ck on">✓</span>':st.nN?`<span class="wc-n">${Math.round(st.nN/st.tot*100)}%</span>`:'<span class="wc-go">Plan ›</span>';
