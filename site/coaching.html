@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Five Star Coaching</title>
+<title>Vision Clarity Session · 1:1 Coaching with Jarvis Leverson</title>
+<meta name="description" content="In 30 minutes, get clear on your vision, set measurable goals, build your action plan and design your ideal day. Walk away with your Success Blueprint.">
+<link rel="canonical" href="https://themorninghero.com/coaching">
+<meta property="og:title" content="Vision Clarity Session with Jarvis Leverson">
+<meta property="og:description" content="30 minutes. Complete clarity. Your Success Blueprint.">
+<meta property="og:image" content="https://themorninghero.com/jarvis-stage.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23fdf1e8%22/%3E%3CclipPath%20id%3D%22c%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22/%3E%3C/clipPath%3E%3Cg%20clip-path%3D%22url(%23c)%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2264%22%20r%3D%2238%22%20fill%3D%22%23f26b1d%22%20opacity%3D%22.18%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2264%22%20r%3D%2229%22%20fill%3D%22%23f26b1d%22%20opacity%3D%22.36%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2264%22%20r%3D%2220%22%20fill%3D%22%23f26b1d%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,84 +103,395 @@ footer a{color:var(--soft)}
 .bar{position:sticky;bottom:0;z-index:6;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
 .bar .btn{max-width:600px;margin:0 auto}
 
+.stage{position:relative;display:block;aspect-ratio:1;border-radius:22px;overflow:hidden;background:#111;color:#fff;text-decoration:none;margin-bottom:28px}
+.stage svg.crowd{position:absolute;left:0;right:0;bottom:0;width:100%;height:42%}
+.stage .pb{position:absolute;z-index:1;left:22%;top:72%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.stage .cap{position:absolute;left:18px;top:16px;font-weight:600;font-size:14px;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px}
+.logos{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font:700 17px "Space Grotesk",sans-serif;color:var(--soft)}
+
+
+
+.tk{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:12px}
+.tk li{display:flex;gap:12px;align-items:flex-start}
+.tk b{display:block}
+.offer{display:grid;gap:12px;margin-top:22px}
+.offer div{padding:22px;border-radius:20px;border:1.5px solid var(--line)}
+.offer b{display:block;font:700 21px "Space Grotesk",sans-serif;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:15px;font-weight:600;padding:9px 14px;border-radius:999px;background:var(--grey)}
+.bonus{display:flex;gap:14px;align-items:center;padding:18px;border-radius:18px;background:var(--grey);margin-top:12px}
+.bonus .ic2{flex:none;width:46px;height:46px;border-radius:12px;background:#111;display:flex;align-items:center;justify-content:center}
+
 /* ===== Morning Hero design system alignment ===== */
 body{background:var(--bg)}
 .nav{background:color-mix(in srgb,var(--bg) 80%,transparent)}
 .card,.st,.pill div,.ladder a,.door,.inside,.quote,.offer div,.who li,.bonus,.chips span{box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .dark{background:#141414}
+
+/* ===== Speaker page ===== */
+.sp-hero{padding-top:30px}
+.sp-hero .ph{position:relative;border-radius:24px;overflow:hidden;margin-bottom:28px;aspect-ratio:4/3;background:#111}
+.sp-hero .ph img{width:100%;height:100%;object-fit:cover;object-position:65% 30%;display:block}
+.sp-hero .ph span{position:absolute;left:14px;bottom:14px;background:rgba(17,17,17,.78);color:#fff;font-size:13px;font-weight:600;padding:6px 11px;border-radius:99px}
+.trust{margin-top:22px;font-size:14px;color:var(--soft)}
+.trust b{display:block;color:var(--ink);font-size:15px;margin-top:6px;line-height:1.5}
+.ph-box{border:2px dashed #e0b48f;background:#fff8f2;color:#a35514;border-radius:18px;padding:18px;font-size:14px;font-weight:600;text-align:center;line-height:1.45}
+.ph-box small{display:block;font-weight:500;color:#b98a63;margin-top:4px}
+.pains{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:10px}
+.pains li{padding:16px 18px;border-radius:16px;background:var(--grey);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.pains b{display:block;font-size:17px}
+.pains span{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+.chain{display:flex;flex-direction:column;gap:0;margin-top:26px}
+.chain div{position:relative;padding:18px 18px 18px 74px;border-radius:18px;background:#1c1c1b}
+.chain div+div{margin-top:28px}
+.chain div+div:before{content:"";position:absolute;left:36px;top:-28px;height:28px;width:2px;background:#ff9a55}
+.chain i{position:absolute;left:16px;top:18px;width:42px;height:42px;border-radius:12px;background:#f26b1d;color:#111;font:700 15px/42px "Space Grotesk",sans-serif;text-align:center;font-style:normal}
+.chain b{display:block;font:700 20px "Space Grotesk",sans-serif;color:#fff}
+.chain span{display:block;color:#c9c9c4;font-size:15px;margin-top:4px}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+.areas div{padding:14px 10px;border-radius:14px;background:#262624;text-align:center}
+.areas b{display:block;color:#ff9a55;font:700 16px "Space Grotesk",sans-serif}
+.areas span{display:block;font-size:13px;color:#c9c9c4;margin-top:4px;line-height:1.35}
+.win3{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.win3>div{display:flex;gap:16px;padding:20px;border-radius:20px;background:var(--grey);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.win3 i{flex:none;width:54px;height:54px;border-radius:15px;background:#fdf1e8;color:#b5520f;font:700 30px/54px "Space Grotesk",sans-serif;text-align:center;font-style:normal;box-shadow:inset 0 0 0 1px #f6d9c4}
+.win3 h3{font-size:20px;margin:2px 0 6px}
+.win3 p{color:var(--soft);font-size:15.5px}
+.win3 em{display:block;font-style:normal;font-weight:600;color:var(--ortext);font-size:14px;margin-top:8px}
+.reel{border-radius:22px;overflow:hidden;background:#111;margin-top:24px;aspect-ratio:16/9}
+.reel video{width:100%;height:100%;display:block;object-fit:cover;background:#111}
+.sptalks{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+.spt{padding:22px;border-radius:20px;background:var(--grey);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.spt .sptk{font-size:13px;font-weight:700;color:var(--ortext);text-transform:uppercase;letter-spacing:.06em}
+.spt h3{font-size:22px;margin:6px 0 8px;line-height:1.15}
+.spt h3 small{display:block;font:600 14px Inter,sans-serif;color:var(--soft);margin-bottom:4px;letter-spacing:0}
+.spt p{color:var(--soft);font-size:15.5px}
+.spt ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.spt li{display:flex;gap:10px;font-weight:500;font-size:15.5px}
+.spt li:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#f26b1d;margin-top:9px}
+.spt .for{margin-top:14px;font-size:14px;color:var(--soft)}
+.fmt{display:grid;grid-template-columns:1fr;gap:10px;margin-top:22px}
+.fmt div{padding:18px;border-radius:18px;border:1.5px solid var(--line)}
+.fmt b{display:block;font-size:17px}
+.fmt small{display:block;color:var(--ortext);font-weight:600;font-size:13px;margin:2px 0 6px}
+.fmt span{display:block;color:var(--soft);font-size:15px}
+@media(min-width:720px){.fmt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.qs3{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.bio img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:22px;display:block;margin-bottom:22px}
+.bio p+p{margin-top:14px}
+.bio img.bio-z{aspect-ratio:3/4;object-position:50% 40%}
+@media(min-width:900px){.bio .wrap{display:grid;grid-template-columns:320px 1fr;column-gap:44px;align-items:center;max-width:940px}.bio .wrap>img{grid-row:1/span 6;margin:0}.bio .wrap>*:not(img){grid-column:2}}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.creds span{font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--grey)}
+.plan3{counter-reset:p;list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:14px}
+.plan3 li{position:relative;padding-left:54px}
+.plan3 li:before{counter-increment:p;content:counter(p);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--or);color:#111;font:700 17px/38px "Space Grotesk",sans-serif;text-align:center}
+.plan3 b{display:block;font-size:17px}
+.plan3 span{color:var(--soft);font-size:15px}
 </style>
+<style>
+.cc-ph{border-radius:24px;overflow:hidden;margin-bottom:28px;aspect-ratio:4/4.4;background:#111}
+.cc-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.who{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:10px}
+.who li{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:var(--grey);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.who li:before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:#f26b1d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.min{display:flex;flex-direction:column;gap:0;margin-top:26px}
+.min div{position:relative;padding:0 0 26px 74px}
+.min div:not(:last-child):after{content:"";position:absolute;left:28px;top:60px;bottom:6px;width:2px;background:#3a3936}
+.min i{position:absolute;left:0;top:0;width:58px;height:58px;border-radius:16px;background:#262624;color:#ff9a55;font:700 11px/1.1 Inter,sans-serif;font-style:normal;display:flex;flex-direction:column;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:.05em}
+.min i b{font:700 18px "Space Grotesk",sans-serif;color:#fff;letter-spacing:0;text-transform:none}
+.min h3{font-size:21px;margin:4px 0 6px;color:#fff}
+.min p{color:#c9c9c4;font-size:15.5px}
+.bp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px;perspective:900px}
+.bp div{aspect-ratio:8.5/11;border-radius:10px;background:#fff;box-shadow:0 18px 40px -18px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);padding:12px 10px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.bp div:nth-child(1){transform:rotate(-3deg)}.bp div:nth-child(3){transform:rotate(3deg)}
+.bp small{font:700 9px Inter,sans-serif;color:#b5520f;text-transform:uppercase;letter-spacing:.08em}
+.bp b{font:700 13px/1.15 "Space Grotesk",sans-serif;color:#141414}
+.bp i{display:block;height:5px;border-radius:3px;background:#efede8}
+.bp i.o{background:#f6c7a4;width:70%}
+.bp i.s{width:55%}
+.bpl{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-direction:column;gap:12px}
+.bpl li{padding:16px 18px;border-radius:16px;background:var(--grey);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.bpl b{display:block;font-size:17px}
+.bpl span{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+.fwg{display:grid;gap:18px;margin-top:22px;align-items:center}
+.fw{width:min(340px,88vw);margin:0 auto;display:block;overflow:visible}
+.fw-ring{fill:none;stroke:#f6d9c4;stroke-width:2}
+.fw-arc{fill:none;stroke:#f26b1d;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 9;animation:fwFlow 1.6s linear infinite}
+@keyframes fwFlow{to{stroke-dashoffset:-19}}
+@media(prefers-reduced-motion:reduce){.fw-arc{animation:none;stroke-dasharray:none}}
+.fw-n circle{fill:#141414;stroke:#fdf1e8;stroke-width:4}
+.fw-t{fill:#fff;font:700 13px "Space Grotesk",sans-serif;text-anchor:middle}
+.fw-s{fill:#ff9a55;font:700 8.6px Inter,sans-serif;text-anchor:middle;text-transform:uppercase;letter-spacing:.04em}
+.fw-c1{fill:var(--ink,#141414);font:700 26px "Space Grotesk",sans-serif;text-anchor:middle}
+.fw-c2{fill:#b5520f;font:600 12px Inter,sans-serif;text-anchor:middle}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fw-c2{fill:#ff9a55}}
+@media(min-width:900px){.fwg{grid-template-columns:auto 1fr;gap:40px}.fwg .mei{grid-template-columns:1fr}}
+.mei{display:grid;gap:10px;margin-top:24px}
+.mei div{position:relative;padding:16px 16px 16px 64px;border-radius:18px;background:var(--grey);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.mei i{position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:#f26b1d;color:#111;font:700 16px/34px "Space Grotesk",sans-serif;text-align:center;font-style:normal}
+.mei b{display:block;font-size:17px}
+.mei span{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+@media(min-width:720px){.mei{grid-template-columns:repeat(3,1fr)}}
+.faq{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.faq details{border-radius:16px;background:var(--grey);padding:16px 18px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.faq summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--ortext);font-weight:700}
+.faq details[open] summary:after{content:"−"}
+.faq p{color:var(--soft);font-size:15.5px;margin-top:10px}
+
+
+.bpw{position:relative;margin-top:26px;overflow:visible}
+.bpx{position:absolute;left:50%;top:0;display:flex;align-items:flex-start;transform-origin:top center}
+.bpx .pg{cursor:zoom-in;transition:transform .25s}
+.bpx .pg:nth-child(1){transform:rotate(-4deg) translateY(18px);z-index:1}
+.bpx .pg:nth-child(2){z-index:3}
+.bpx .pg:nth-child(3){transform:rotate(4deg) translateY(18px);z-index:2}
+.bpx.flat .pg{transform:none}
+.bpx .pg:hover{transform:translateY(-6px)}
+.bplb{position:fixed;inset:0;z-index:50;background:rgba(20,20,20,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px}
+.bplb[hidden]{display:none}
+.bplb-in .pg{width:min(360px,92vw);max-height:78vh;overflow:auto;cursor:default}
+.bplb-nav{display:flex;align-items:center;gap:12px;color:#fff;font-weight:600}
+.bplb-nav button{border:0;border-radius:99px;background:#fff;color:#141414;font:700 20px Inter,sans-serif;width:44px;height:44px;cursor:pointer}
+.bplb-nav #bpX{width:auto;padding:0 16px;font-size:15px;background:#f26b1d}
+.pg{flex:none;width:320px;background:#fff;border-radius:14px;box-shadow:0 18px 40px -20px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.06);padding:18px 18px 20px;font-size:13.5px;line-height:1.45;color:#2a2a28}
+.pg header{border-bottom:2px solid #f26b1d;padding-bottom:8px;margin-bottom:12px}
+.pg header small{font-size:10.5px;font-weight:700;color:#b5520f;text-transform:uppercase;letter-spacing:.08em}
+.pg h3{font:700 19px "Space Grotesk",sans-serif;margin:2px 0 0}
+.pg h4{font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#6f6c65;margin:0 0 6px}
+.pg h4.or{color:#b5520f;margin-top:14px}
+.pg ul{margin:0;padding-left:16px}.pg li{margin:2px 0}
+.pg .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pg table{width:100%;border-collapse:collapse;font-size:13px}
+.pg th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#6f6c65;padding:0 6px 6px 0;border-bottom:1px solid #eee}
+.pg td{vertical-align:top;padding:9px 6px 9px 0;border-bottom:1px solid #f1efea}
+.pg .cr{color:#b5520f;font-weight:600}
+.pg .nt{font-size:12px;color:#6f6c65;margin-top:10px}
+.pg .day{list-style:none;margin:0;padding:0}
+.pg .day li{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid #f4f2ed}
+.pg .day b{flex:none;width:48px;color:#b5520f}
+.bpn{font-size:13.5px;color:var(--soft);text-align:center;margin-top:4px}
+.tv2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tv2 figure{margin:0}.tv2 video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#111;display:block}.tv2 figcaption{font-weight:600;font-size:15px;margin-top:8px;text-align:center}
+.tvw{margin:0}.tvw video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;background:#111;display:block}.tvw figcaption{font-weight:600;font-size:15px;margin-top:8px;text-align:center}
+
+.tsc{position:relative;margin-bottom:24px}
+.tst{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(6vw,22px));padding:4px max(6vw,22px) 12px;scroll-padding-inline:max(6vw,22px)}
+.tst::-webkit-scrollbar{display:none}
+.tsl{flex:none;width:min(280px,76vw);margin:0;position:relative;aspect-ratio:4/5;scroll-snap-align:start;overflow:hidden;background:#111;border-radius:22px}
+.tsl img,.tsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tsl video{object-fit:contain;background:#000}
+.tsl video[hidden]{display:none}
+.tsl figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px 16px 16px;background:linear-gradient(180deg,rgba(17,17,17,0),rgba(17,17,17,.82) 40%,rgba(17,17,17,.95));color:#fff}
+.tsl.playing figcaption{display:none}
+.tsl blockquote{margin:0;font:700 18px/1.25 "Space Grotesk",sans-serif}
+.tsl cite{display:block;font-style:normal;font-weight:600;color:#ff9a55;margin-top:8px;font-size:14px}
+.tsp{display:inline-flex;align-items:center;gap:8px;margin-top:10px;border:0;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font:600 13px Inter,sans-serif;padding:4px 12px 4px 4px;cursor:pointer;backdrop-filter:blur(4px)}
+.tsp i{width:26px;height:26px;border-radius:50%;background:#f26b1d;display:flex;align-items:center;justify-content:center}
+.tsn{display:flex;justify-content:flex-end;gap:10px}
+.tsn button{width:44px;height:44px;border-radius:50%;border:0;background:#2a2a28;color:#f4f4f2;font-size:22px;cursor:pointer}
+.fine2{margin-top:12px;text-align:center;font-size:14px;font-weight:600;color:var(--ortext)}
+.pkg{margin-top:22px;border-radius:20px;background:#1c1c1b;border:1px solid #3a3936;overflow:hidden}
+.pkg-t{padding:20px 20px 16px;border-bottom:1px solid #3a3936}
+.pkg-t small{display:block;font-size:13px;font-weight:700;color:#ff9a55;text-transform:uppercase;letter-spacing:.06em}
+.pkg-t b{font:700 34px "Space Grotesk",sans-serif;color:#fff;margin-right:6px}
+.pkg-t span{color:#c9c9c4;font-size:15px}
+.pkg ul{list-style:none;margin:0;padding:8px 20px 18px;display:flex;flex-direction:column;gap:14px}
+.pkg li{padding-left:30px;position:relative;margin-top:8px}
+.pkg li:before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:#f26b1d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.pkg li b{display:block;color:#fff;font-size:16px}
+.pkg li span{display:block;color:#c9c9c4;font-size:15px;margin-top:2px}
+</style>
+
 </head>
 <body>
 <nav class="nav" aria-label="Main">
   <a class="logo" href="index.html"><svg width="36" height="19" viewBox="0 0 60 32" aria-hidden="true" style="margin-top:-4px"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></svg>Morning Hero</a>
-  <a class="btn sm" href="index.html#start" data-signup="coaching nav">Start free</a>
+  <a class="btn sm" href="https://link.conversn.io/widget/bookings/30minuteswithjarvis" target="_blank" rel="noopener">Book a session</a>
 </nav>
 
-<header class="band" style="padding-top:36px">
+<header class="band" style="padding-top:30px">
   <div class="wrap">
-    <div class="kick">Five Star Coaching · 1:1 with Jarvis</div>
-    <h1 style="font-size:clamp(40px,11vw,62px)">Stop guessing. Start winning on purpose.</h1>
-    <p class="lede">You already know how to work hard. Coaching gives you a personal game plan, someone in your corner, and real accountability to win every day in health, wealth, and relationships.</p>
-    <a class="btn or" href="https://link.conversn.io/widget/bookings/30minuteswithjarvis" target="_blank" rel="noopener">Book a free 30 minute call</a>
-    <p class="soft" style="font-size:14px;margin-top:10px;text-align:center">No pressure. Just a real conversation about where you are and where you want to go.</p>
+    <div class="tsc" id="tsc" aria-roledescription="carousel" aria-label="Client testimonials">
+      <div class="tst" id="tst">
+      <figure class="tsl" data-i="0"><img src="img/ts-chris1.jpg" alt="" width="640" height="800"><video controls playsinline preload="none" hidden><source src="https://avxwdbjzvwlzzswvihbx.supabase.co/storage/v1/object/public/testimonials/Chris_updated_testimonial.mp4" type="video/mp4"></video>
+        <figcaption><blockquote>“Jarvis helped me free up so much time that I was able to buy another company.”</blockquote><cite>Chris</cite><button type="button" class="tsp"><i><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#111"/></svg></i>Watch Chris’s story</button></figcaption></figure>
+      <figure class="tsl" data-i="1"><img src="img/ts-jd.jpg" alt="" loading="lazy" width="640" height="800"><video controls playsinline preload="none" hidden><source src="https://avxwdbjzvwlzzswvihbx.supabase.co/storage/v1/object/public/testimonials/Testimonial_-_JD_Houvener.mp4" type="video/mp4"></video>
+        <figcaption><blockquote>“Jarvis distilled where I want to go and helped me paint a high level plan that I’m excited about.”</blockquote><cite>JD Houvener</cite><button type="button" class="tsp"><i><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#111"/></svg></i>Watch JD’s story</button></figcaption></figure>
+      <figure class="tsl" data-i="2"><img src="img/ts-chris2.jpg" alt="" loading="lazy" width="640" height="800"><video controls playsinline preload="none" hidden><source src="https://avxwdbjzvwlzzswvihbx.supabase.co/storage/v1/object/public/testimonials/Chris_Testimonial_2.mp4" type="video/mp4"></video>
+        <figcaption><blockquote>“I’ve never had a coaching arrangement that paid off as quick as this did.”</blockquote><cite>Chris</cite><button type="button" class="tsp"><i><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#111"/></svg></i>Watch Chris’s story</button></figcaption></figure>
+      </div>
+      <div class="tsn"><button type="button" id="tsPrev" aria-label="Previous testimonial">‹</button><button type="button" id="tsNext" aria-label="Next testimonial">›</button></div>
+    </div>
+    <div class="kick">1:1 coaching with Jarvis</div>
+    <h1 style="font-size:clamp(40px,11vw,62px)">Get clear. Get a plan. Win every day.</h1>
+    <p class="lede">In one complimentary 30 minute Vision Clarity Session, we’ll turn the life you want into a real world action plan. You walk away with your Success Blueprint, and complete clarity on what to do next.</p>
+    <div class="stack">
+      <a class="btn or" href="https://link.conversn.io/widget/bookings/30minuteswithjarvis" target="_blank" rel="noopener">Book your Vision Clarity Session</a>
+      <a class="btn ghost" href="#blueprint">See what you walk away with</a>
+    </div>
+    <p class="fine2">Complimentary · 30 minutes · Blueprint delivered the same day</p>
   </div>
 </header>
 
 <section class="band line">
   <div class="wrap">
     <div class="kick">Is this for you?</div>
-    <h2>Coaching is for you if…</h2>
+    <h2>Successful on paper. Stretched in real life.</h2>
+    <p class="soft" style="margin-top:14px">You’ve built a career most people would be proud of. But you know there’s more in you, and you’re not sure what will actually move the needle.</p>
     <ul class="who">
-      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You’re successful on paper but running on empty.</span></li>
-      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your days run you, not the other way around.</span></li>
-      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You start strong, then lose consistency.</span></li>
-      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your health or your family is paying for your career.</span></li>
-      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You’re ready to be coached, not just inspired.</span></li>
+      <li>You’re a high performer who feels busy all day but not always in control</li>
+      <li>You have big goals, but they live in your head instead of on your calendar</li>
+      <li>You want to win at work without losing your health, your family or yourself</li>
+      <li>You’re ready to know exactly what will make the biggest impact, and start now</li>
     </ul>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <div class="kick">The Vision Clarity Session</div>
+    <h2>Four steps. Thirty minutes.</h2>
+    <p class="soft" style="margin-top:14px">A focused, one on one session with Jarvis, on the house. No fluff, no theory. Just the clarity and the plan.</p>
+    <div class="min">
+      <div><i>Step<b>1</b></i><h3>Clarify your vision</h3><p>Get crystal clear on what you really want in your career, your health and your relationships.</p></div>
+      <div><i>Step<b>2</b></i><h3>Set measurable goals</h3><p>Break your vision down into goals you can track, so you always know if you’re winning.</p></div>
+      <div><i>Step<b>3</b></i><h3>Build your action plan</h3><p>Turn each goal into the specific actions and habits that will get you there.</p></div>
+      <div><i>Step<b>4</b></i><h3>Design your ideal day</h3><p>Map out the day that makes it all happen, so your plan lives on your calendar, not just in your head.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="blueprint">
+  <div class="wrap">
+    <div class="kick">What you walk away with</div>
+    <h2>Your Success Blueprint.</h2>
+    <p class="soft" style="margin-top:14px">A three page document built from your session and delivered the same day. It becomes your guide for what to focus on, what to build and how to show up every day.</p>
+    <div class="bpw" id="bpw"><div class="bpx" id="bpx" aria-label="Example Success Blueprint">
+      <article class="pg">
+        <header><small>Page 1</small><h3>State of the Union</h3></header>
+        <div class="two"><div><h4>Going well</h4><ul><li>Best financial year yet</li><li>More trips with family</li><li>Career is strong</li></ul></div>
+        <div><h4>Could be better</h4><ul><li>Running on empty at work</li><li>“Survival mode,” no routine</li><li>No time for passions</li></ul></div></div>
+        <h4 class="or">BIG Vision</h4>
+        <ul><li>Body dialed in at 185 lbs</li><li>Calm and at peace, work stays at work</li><li>Organized and in control</li><li>Sell $10M in premium</li><li>Take 3 strokes off my golf game</li></ul>
+      </article>
+      <article class="pg">
+        <header><small>Page 2</small><h3>Goals and Action Plan</h3></header>
+        <table><thead><tr><th>Goal</th><th>Actions</th></tr></thead><tbody>
+          <tr><td><b>$10M in premium</b></td><td>Build relationships<br><span class="cr">★ In person broker meetings 4x a week</span></td></tr>
+          <tr><td><b>185 lbs</b></td><td>Gym 2x a week<br>Home workouts 2x a week<br><span class="cr">★ 12,500 steps daily</span></td></tr>
+          <tr><td><b>Passion project</b></td><td>Journaling<br>Try new things<br><span class="cr">★ Wake up at 5 AM</span></td></tr>
+        </tbody></table>
+        <p class="nt"><span class="cr">★</span> Critical actions, scheduled every single day</p>
+      </article>
+      <article class="pg">
+        <header><small>Page 3</small><h3>The Perfect Day</h3></header>
+        <ol class="day">
+          <li><b>5 AM</b>Power Hour: wake up and journal</li><li><b>6 AM</b>Workout, break a sweat</li><li><b>7 AM</b>Breakfast</li><li><b>8 AM</b>Case work</li><li><b>10 AM</b>Grind time: appointments or coffee</li><li><b>12 PM</b>Lunch</li><li><b>1 PM</b>Meetings until 5</li><li><b>6 PM</b>Family dinner</li><li><b>7 PM</b>Family activity</li><li><b>8 PM</b>Put the kids to bed</li><li><b>9 PM</b>Bed time</li>
+        </ol>
+      </article>
+    </div></div>
+    <p class="bpn">A real client example, with personal details changed for privacy. Tap a page to read it.</p>
+    <div class="bplb" id="bplb" hidden role="dialog" aria-modal="true" aria-label="Success Blueprint page"><div class="bplb-in" id="bplbIn"></div><div class="bplb-nav"><button type="button" id="bpPrev" aria-label="Previous page">‹</button><span id="bpNum"></span><button type="button" id="bpNext" aria-label="Next page">›</button><button type="button" id="bpX">Close</button></div></div>
   </div>
 </section>
 
 <section class="band line">
   <div class="wrap">
-    <div class="kick">How it works</div>
-    <h2>Three steps to your first five star week.</h2>
-    <div class="flow">
-      <div><b>Book your call</b><p class="soft">Pick a time that works. It’s 30 minutes, one on one with me.</p></div>
-      <div><b>Find your gaps</b><p class="soft">We look at your health, wealth, and relationships and pinpoint what’s holding you back.</p></div>
-      <div><b>Get your game plan</b><p class="soft">You leave with clear next steps. If we’re a fit, I’ll show you how we work together.</p></div>
+    <div class="kick">How you’ll feel</div>
+    <h2>Walk away with the three Cs.</h2>
+    <p class="soft" style="margin-top:14px">Each one feeds the next. Clarity gives you control. Control builds confidence. Confidence lets you see even bigger. Then the WIN framework and the Morning Hero app keep it spinning every single day.</p>
+    <div class="fwg">
+      <svg class="fw" viewBox="0 0 360 360" role="img" aria-label="A flywheel: clarity leads to control, control leads to confidence, and confidence leads back to clarity">
+        <defs><marker id="fwh3" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f26b1d"/></marker></defs>
+        <circle cx="180" cy="180" r="118" class="fw-ring"/>
+        <path d="M239.0 77.8 A118 118 0 0 1 298.0 180.0" class="fw-arc" marker-end="url(#fwh3)"/><path d="M239.0 282.2 A118 118 0 0 1 121.0 282.2" class="fw-arc" marker-end="url(#fwh3)"/><path d="M62.0 180.0 A118 118 0 0 1 121.0 77.8" class="fw-arc" marker-end="url(#fwh3)"/>
+        <text x="180" y="174" class="fw-c1">Momentum.</text><text x="180" y="196" class="fw-c2">Powered by WIN</text>
+        <g class="fw-n"><circle cx="180.0" cy="62.0" r="50"/><text x="180.0" y="61.0" class="fw-t">Clarity</text><text x="180.0" y="77.0" class="fw-s">What matters</text></g><g class="fw-n"><circle cx="282.2" cy="239.0" r="50"/><text x="282.2" y="238.0" class="fw-t">Control</text><text x="282.2" y="254.0" class="fw-s">Your day</text></g><g class="fw-n"><circle cx="77.8" cy="239.0" r="50"/><text x="77.8" y="238.0" class="fw-t">Confidence</text><text x="77.8" y="254.0" class="fw-s">It works</text></g>
+      </svg>
+      <div class="mei">
+        <div><i>1</i><b>Clarity</b><span>You know exactly what matters most and what to do next.</span></div>
+        <div><i>2</i><b>Control</b><span>You take charge of your time, your priorities and your day.</span></div>
+        <div><i>3</i><b>Confidence</b><span>You watch the plan work, and that belief fuels your next level of clarity.</span></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="band dark">
   <div class="wrap">
-    <div class="kick">Real results</div>
-    <h2>What happens when you win your mornings.</h2>
-    <div class="qs">
-      <div class="quote"><p>“I have way more time to spend with my kids.”</p><span>Michael Belfiore</span></div>
-      <div class="quote"><p>“In the last 12 months, I’ve doubled my income and lost 32 lbs!”</p><span>Nicole</span></div>
-      <div class="quote"><p>“I doubled my real estate business in one year.”</p><span>Alexio</span></div>
+    <div class="kick">After the session</div>
+    <h2>Then, if it’s a fit, we go further.</h2>
+    <p class="soft" style="margin-top:14px">Your Success Blueprint is yours to keep, whatever you decide. If you want support bringing it to life, we’ll talk through 1:1 coaching options that fit your goals. No pressure, just a conversation.</p>
+    <div class="pkg">
+      <div class="pkg-t"><small>1:1 coaching</small><b>Starts at $299</b><span>per month</span></div>
+      <ul>
+        <li><b>Live 60 minute sessions with Jarvis</b><span>Weekly, every other week or monthly. You choose the pace.</span></li>
+        <li><b>Work and life performance</b><span>Optimize your days, your habits and your energy so you win at work and at home.</span></li>
+        <li><b>Business optimization and AI coaching</b><span>Systemize and automate your business so it runs without running you.</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="band">
+
+<section class="band bio">
   <div class="wrap">
-    <img src="jarvis-portrait.jpg" alt="Jarvis Leverson" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:22px;display:block;margin-bottom:24px">
+    <img class="bio-z" src="img/jarvis-inman.jpg" alt="Jarvis Leverson on stage at Inman Connect" loading="lazy">
     <div class="kick">Your coach</div>
     <h2>Jarvis Leverson</h2>
-    <p class="soft" style="margin-top:14px">Computer engineer turned top sales rep who burned out, then engineered the Morning Hero system to win back his performance and his life. Author of <em>Every Damn Day</em> and coauthor of the Amazon best seller <em>Peak Performance: Mindset Tools for Sales</em>.</p>
-    <div class="cred"><span>2,400+ coached</span><span>Google</span><span>Accenture</span><span>Keller Williams</span><span>Berkshire Hathaway</span></div>
-    <div style="margin-top:30px" class="stack">
-      <a class="btn or" href="https://link.conversn.io/widget/bookings/30minuteswithjarvis" target="_blank" rel="noopener">Book my free call</a>
-      <a class="btn ghost" href="audiobook.html">Not ready? Start with the free audiobook</a>
+    <p class="soft" style="margin-top:14px">Computer engineer turned top performing sales rep, Jarvis spent 15 years in technology and real estate sales before he hit a wall. Winning at work, losing at life. So he built a system to win his mornings, and it changed everything.</p>
+    <p class="soft">Today he’s the founder of Morning Hero, a TEDx speaker and the author of Every Damn Day, and he has coached more than 2,400 sales professionals, entrepreneurs and business owners.</p>
+    <div class="creds"><span>2,400+ coached</span><span>TEDx San Diego speaker</span><span>Author, Every Damn Day</span><span>Coauthor, Peak Performance</span></div>
+  </div>
+</section>
+
+<section class="band line">
+  <div class="wrap">
+    <div class="kick">Questions</div>
+    <h2>Good to know.</h2>
+    <div class="faq">
+      <details><summary>Is it really just 30 minutes?</summary><p>Yes. The session is focused and structured, so we cover your vision, goals, action plan and ideal day in 30 minutes.</p></details>
+      <details><summary>Is the session really free?</summary><p>Yes. The Vision Clarity Session is complimentary, and your Success Blueprint is yours to keep.</p></details>
+      <details><summary>When do I get my Success Blueprint?</summary><p>The same day. Jarvis builds your three page Success Blueprint from your session and sends it to you that day.</p></details>
+      <details><summary>Do I have to sign up for coaching?</summary><p>No. The session stands on its own. If you’d like ongoing support, 1:1 coaching starts at $299 per month, and we’ll find the right fit together. No obligation.</p></details>
+      <details><summary>What should I bring?</summary><p>A quiet spot, 30 minutes and an open mind. Come ready to think big about what you really want.</p></details>
     </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap" style="text-align:center">
+    <h2>Thirty minutes to complete clarity.</h2>
+    <p class="soft" style="margin:14px 0 24px">Book your complimentary Vision Clarity Session and get your Success Blueprint the same day.</p>
+    <a class="btn or" href="https://link.conversn.io/widget/bookings/30minuteswithjarvis" target="_blank" rel="noopener">Book your Vision Clarity Session</a>
   </div>
 </section>
 
 <footer><span>© Morning Hero</span><a href="index.html">Back to home</a></footer>
-<div class="bar"><a class="btn or" href="https://link.conversn.io/widget/bookings/30minuteswithjarvis" target="_blank" rel="noopener">Book a free 30 minute call</a></div>
-<script src="supabase.js"></script>
-<script src="signup.js"></script>
+<div class="bar"><a class="btn or" href="https://link.conversn.io/widget/bookings/30minuteswithjarvis" target="_blank" rel="noopener">Book your Vision Clarity Session</a></div>
+<script>
+{const w=document.getElementById('bpw'),x=document.getElementById('bpx'),P=[...x.querySelectorAll('.pg')];
+ function fit(){const W=w.clientWidth,wide=W>=1000;x.classList.toggle('flat',wide);const ov=wide?-16:64;
+  P.forEach((p,i)=>{p.style.marginLeft=i?(-ov)+'px':'0'});
+  const nat=P.length*320-(P.length-1)*ov,h=Math.max(...P.map(p=>p.offsetHeight))+(wide?0:30),sc=Math.min(1,W/nat);
+  x.style.transform='translateX(-50%) scale('+sc+')';w.style.height=(h*sc+8)+'px'}
+ fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+ const lb=document.getElementById('bplb'),inn=document.getElementById('bplbIn');let k=0;
+ function show(i){k=(i+P.length)%P.length;inn.innerHTML='';const c=P[k].cloneNode(true);c.removeAttribute('style');c.removeAttribute('role');c.removeAttribute('tabindex');inn.appendChild(c);document.getElementById('bpNum').textContent=(k+1)+' of '+P.length;lb.hidden=false}
+ P.forEach((p,i)=>{p.tabIndex=0;p.setAttribute('role','button');p.addEventListener('click',()=>show(i));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}})});
+ document.getElementById('bpPrev').onclick=()=>show(k-1);document.getElementById('bpNext').onclick=()=>show(k+1);
+ const close=()=>{lb.hidden=true};document.getElementById('bpX').onclick=close;lb.addEventListener('click',e=>{if(e.target===lb)close()});
+ document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(k+1);if(e.key==='ArrowLeft')show(k-1)});}
+</script>
+<script>
+{const t=document.getElementById('tst'),S=[...t.children];
+ const step=()=>S[0].getBoundingClientRect().width+14;
+ function stopAll(ex){S.forEach(s=>{if(s===ex)return;const v=s.querySelector('video');if(!v.paused)v.pause();v.hidden=true;s.classList.remove('playing')})}
+ document.getElementById('tsPrev').onclick=()=>t.scrollBy({left:-step(),behavior:'smooth'});document.getElementById('tsNext').onclick=()=>t.scrollBy({left:step(),behavior:'smooth'});
+ S.forEach(s=>{const v=s.querySelector('video');s.querySelector('.tsp').addEventListener('click',()=>{stopAll(s);v.hidden=false;s.classList.add('playing');v.play().catch(()=>{});s.scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})});
+   v.addEventListener('ended',()=>{v.hidden=true;s.classList.remove('playing')})});}
+</script>
 </body>
 </html>
