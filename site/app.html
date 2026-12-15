@@ -212,84 +212,184 @@ body{background:var(--bg)}
 .nav{background:color-mix(in srgb,var(--bg) 80%,transparent)}
 .card,.st,.pill div,.ladder a,.door,.inside,.quote,.offer div,.who li,.bonus,.chips span{box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .dark{background:#141414}
+
+/* ===== Real app landing ===== */
+.dev{position:relative;width:min(300px,78vw);margin:0 auto;aspect-ratio:390/844;border-radius:46px;background:#111;padding:10px;box-shadow:0 40px 80px -30px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.06)}
+.dev .sc{width:100%;height:100%;border-radius:37px;overflow:hidden;background:#f6f4ef;position:relative}
+.dev .sc img,.dev .sc iframe{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border:0}
+.dark .dev{background:#2c2b29;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px #3a3936}
+.dev.sm{width:min(260px,70vw)}
+.hero2{text-align:center}
+.hero2 .dev{margin-top:34px}
+@media(min-width:900px){.hero2 .hgrid{max-width:1080px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;text-align:left}.hero2 .cta2{margin:0}.hero2 .dev{margin:0 auto;width:min(330px,100%)}}
+.cta2{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:0 auto}
+.wstep{display:grid;gap:26px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.wstep:first-of-type{border-top:0;padding-top:30px}
+.wL{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.wL b{flex:none;width:58px;height:58px;border-radius:16px;background:#fdf1e8;color:#b5520f;font:700 32px/58px "Space Grotesk",sans-serif;text-align:center;box-shadow:inset 0 0 0 1px #f6d9c4}
+.wL span{font:600 14px Inter,sans-serif;color:var(--ortext);text-transform:uppercase;letter-spacing:.08em}
+.wstep h3{font-size:clamp(28px,6vw,38px);line-height:1.08;margin-bottom:12px}
+.wstep p+p{margin-top:12px}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:9px}
+.ticks li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.ticks li:before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:#f26b1d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.hhab{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.hhab span{display:flex;align-items:center;gap:6px;padding:6px 11px 6px 6px;border-radius:99px;background:var(--grey);font-size:14px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.hhab i{font-style:normal;width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;font:700 12px "Space Grotesk",sans-serif;color:var(--c);background:var(--cb)}
+.wide{max-width:1080px;margin:0 auto}
+@media(min-width:900px){
+ .wstep{grid-template-columns:1fr 1fr;gap:64px}
+ .wstep.flip .wtx{order:2}
+ .wstep .dev{margin:0 auto}
+}
+.tryb{display:grid;gap:30px;align-items:center}
+@media(min-width:900px){.tryb{grid-template-columns:1fr 1fr;gap:64px}.tryb .dev{width:min(370px,100%)}}
+.tryb .dev{cursor:pointer}
+.tryb .play2{position:absolute;inset:10px;border-radius:37px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(20,20,20,.05),rgba(20,20,20,.55));color:#fff;border:0;font:700 18px "Space Grotesk",sans-serif;cursor:pointer;z-index:3}
+.tryb .play2 i{width:74px;height:74px;border-radius:50%;background:#f26b1d;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(242,107,29,.25)}
+.tryb .play2[hidden]{display:none}
+.dflow{counter-reset:d;list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:12px}
+.dflow li{display:flex;gap:12px;align-items:flex-start}
+.dflow li b{flex:none;width:30px;height:30px;border-radius:9px;background:#fdf1e8;color:#b5520f;font:700 15px/30px "Space Grotesk",sans-serif;text-align:center}
+.dflow li span{line-height:1.4}.dflow li small{display:block;color:var(--soft);font-size:14px}
+.dfull{position:fixed;inset:0;z-index:30;background:#f6f4ef;display:flex;flex-direction:column}
+.dfull[hidden]{display:none}
+.dfull iframe{flex:1;width:100%;border:0}
+.dfull .dx{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#141414;color:#fff;font-size:14px}
+.dfull .dx a{flex:none;background:#f26b1d;color:#111;font-weight:700;padding:9px 14px;border-radius:99px;text-decoration:none}
+.dfull .dx button{flex:none;background:none;border:1px solid #444;color:#fff;border-radius:99px;padding:8px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.five2{text-align:center}
+.five2 .dev{margin-top:30px}
+.more{display:grid;grid-template-columns:1fr;gap:14px;margin-top:24px}@media(min-width:560px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.more div{padding:0 0 18px;border-radius:18px;background:var(--grey);box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden}.more img{display:block;width:100%;height:auto;aspect-ratio:4/3;margin-bottom:14px}.more b,.more span{padding:0 18px}
+.more b{display:block;font-size:16px;line-height:1.25}
+.more span{display:block;font-size:14px;color:var(--soft);margin-top:4px;line-height:1.4}
+@media(min-width:900px){.more{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.brw{border-radius:16px;background:#fff;box-shadow:0 40px 80px -36px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.08);overflow:hidden}
+.brw .bt{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#ecebe6;border-bottom:1px solid #e0ded7}
+.brw .bt i{width:10px;height:10px;border-radius:50%;background:#d6d3cc}
+.brw .bt span{flex:1;margin:0 40px 0 14px;padding:4px 12px;border-radius:8px;background:#fff;font-size:12px;color:#8a877f;text-align:center}
+.brw img{display:block;width:100%;height:auto}
+.deskg{display:grid;gap:30px;align-items:center;margin-top:44px}
+@media(min-width:900px){.deskg{grid-template-columns:.8fr 1.2fr;gap:56px}}
+.rv{display:flex;gap:14px;align-items:flex-start}.rv>div{flex:1}.rv .av{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--a,#333);color:#fff;font:700 17px "Space Grotesk",sans-serif;box-shadow:0 0 0 3px #1c1c1b,0 0 0 5px rgba(255,154,85,.55)}
 </style>
 </head>
 <body>
 <nav class="nav" aria-label="Main">
   <a class="logo" href="index.html"><svg width="36" height="19" viewBox="0 0 60 32" aria-hidden="true" style="margin-top:-4px"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></svg>Morning Hero</a>
-  <a class="btn sm ghost" href="index.html#start">All options</a>
+  <a class="btn sm" href="index.html#start" data-signup="app nav">Start free</a>
 </nav>
 
-<header class="band" style="padding-top:32px">
-  <div class="wrap">
-    <div class="phone" role="img" aria-label="The Morning Hero app showing today's score of 4 out of 5 stars">
-      <div class="scr">
-        <div class="hi">Good morning, Hero</div>
-        <div class="dt">Win the day.</div>
-        <div class="sc"><span style="font-size:12px;font-weight:600">Today’s score</span><b>4 / 5</b></div>
-        <div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="#f26b1d"/></svg>Raise your heart rate</div>
-        <div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="#f26b1d"/></svg>Eat right</div>
-        <div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="#f26b1d"/></svg>Read</div>
-        <div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="#f26b1d"/></svg>One big thing</div>
-        <div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="none" stroke="#9a9a94" stroke-width="2"/></svg>Spread joy</div>
-        <div class="stk">12 day streak</div>
-      </div>
+<header class="band hero2" style="padding-top:36px">
+  <div class="wrap hgrid"><div class="htx">
+    <div class="kick">The Morning Hero App</div>
+    <h1 style="font-size:clamp(40px,11vw,64px)">Win every day. Every damn day.</h1>
+    <p class="lede">The WIN framework, built into one simple app. Plan your perfect day every morning, then go execute it, one star at a time.</p>
+    <div class="cta2">
+      <a class="btn or" href="https://app.themorninghero.com/?signup" data-signup="app page">Start your free 7 Day Challenge</a>
+      <a class="btn ghost" href="#try">Try it right now</a>
     </div>
-    <div class="kick" style="text-align:center">The Morning Hero App</div>
-    <h1 style="font-size:clamp(40px,11vw,62px);text-align:center">Win every day. Every damn day.</h1>
-    <p class="lede" style="text-align:center">Your daily coach in your pocket. Plan your intentions every morning, earn stars for following through, and build a winning streak in health, wealth, and relationships.</p>
-    <a class="btn or" href="https://app.themorninghero.com/?signup" data-signup="app page">Start your free 7 Day Challenge</a>
-    <a class="btn ghost" href="#demo" style="margin-top:10px">Try the live demo</a>
-    <p class="fine">Free download on iPhone and Mac. Membership starts after your 7 day challenge.</p>
-    <div class="rate"><span style="color:#f26b1d;letter-spacing:2px">★★★★★</span>5.0 on the App Store</div>
+    </div><div class="dev"><div class="sc"><img src="img/app-today.jpg" alt="The Morning Hero app Today screen with Wants done, three of five intentions checked off, and the day scheduled" width="390" height="844"></div></div>
   </div>
 </header>
 
-<section class="band line" id="demo">
-  <div class="wrap">
-    <div class="kick">Live demo</div>
-    <h2>Try a Morning Hero day.</h2>
-    <p class="soft" style="margin:12px 0 22px">Set your intentions for the five HERO’S habits, then score your day as you knock each one out. Takes about a minute.</p>
+<section class="band line" id="how">
+  <div class="wide">
+    <div class="wrap" style="text-align:center">
+      <div class="kick">How it works</div>
+      <h2>Three steps. Every morning.</h2>
+      <p class="soft" style="margin-top:14px">About five minutes before the world gets loud. Here’s exactly what you’ll do inside the app.</p>
+    </div>
 
-    <div class="demo" id="demoBox">
-      <div class="dtop">
-        <div class="steps3"><span class="on">1 · Set intentions</span><span>2 · Score your day</span></div>
+    <div class="wstep">
+      <div class="wtx">
+        <div class="wL"><b>W</b><span>Wants</span></div>
+        <h3>Write it. See it. Believe it.</h3>
+        <p class="soft">Every morning starts with the life you’re building. Write what you want as if it’s already yours. Then close your eyes, say thank you, and sit with your vision while a three minute timer and soft music guide you.</p>
+        <ul class="ticks"><li>Fresh page every morning, written by you</li><li>Guided timer with music, then a gentle chime</li><li>See your wants every single day</li></ul>
       </div>
+      <div class="dev sm"><div class="sc"><img src="img/app-wants.jpg" alt="The Wants step with three wants written and the timer running" loading="lazy" width="390" height="844"></div></div>
+    </div>
 
-      <form class="pane" id="p0">
-        <div class="when" style="margin-bottom:12px">Today’s intentions for your five HERO’S habits</div>
-        <div class="flist" id="flist"></div>
-        <button class="btn or" type="submit" style="margin-top:14px">Set my intentions</button>
-      </form>
-
-      <div class="pane" id="p1" hidden>
-        <div class="plan">
-          <div class="plh"><span>Tomorrow’s five star plan</span><b id="pDate"></b></div>
-          <ol id="planList"></ol>
-        </div>
-        <button class="btn or" type="button" id="toNight">Score my day ›</button>
-        <button class="btn ghost" type="button" id="editPlan" style="margin-top:10px">Edit my intentions</button>
+    <div class="wstep flip">
+      <div class="wtx">
+        <div class="wL"><b>I</b><span>Intentions</span></div>
+        <h3>Choose your top 5 for today.</h3>
+        <p class="soft">One intention for each of the five HERO’S habits. Check each one off as you go and earn a star. Everything else on your plate lives right underneath in Also today, so nothing slips.</p>
+        <div class="hhab"><span><i style="--c:#2f80d1;--cb:#e3effb">H</i>Heart rate</span><span><i style="--c:#b88a00;--cb:#fdf4d6">E</i>Eat right</span><span><i style="--c:#e0702a;--cb:#fde9da">R</i>Read</span><span><i style="--c:#2e8b3a;--cb:#e3f4e1">O</i>One big thing</span><span><i style="--c:#8e3fae;--cb:#f3e4f8">S</i>Spread joy</span></div>
       </div>
+      <div class="dev sm"><div class="sc"><img src="img/app-intentions.jpg" alt="The Intentions card with three of five done and an Also today task list" loading="lazy" width="390" height="844"></div></div>
+    </div>
 
-      <div class="pane" id="p2" hidden>
-        <div class="dsc">
-          <div><div class="when" style="margin:0">Today’s score</div><div class="n"><span id="sc">0</span> / 5</div></div>
-          <div class="starrow" id="starRow" aria-hidden="true"></div>
-        </div>
-        <div class="meter"><i id="scBar"></i></div>
-        <div class="night"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff9a55" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#ff9a55"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span><b>Now go win the day.</b> Tap each habit as you complete it to check it off.</span></div>
-        <div class="habits" id="checks"></div>
-        <button class="btn ghost" type="button" id="restart" style="margin-top:14px">Start over</button>
+    <div class="wstep">
+      <div class="wtx">
+        <div class="wL"><b>N</b><span>No Blank Space</span></div>
+        <h3>If it’s not on the calendar, it’s not real.</h3>
+        <p class="soft">Give every intention a time. Tap it, tap an hour, done. Your Google and Outlook meetings show up right beside your plan, so you see your whole day in one place.</p>
+        <ul class="ticks"><li>Two way sync with Google Calendar and Outlook</li><li>Drag to move, pull to resize</li><li>Watch your day fill up, hour by hour</li></ul>
       </div>
+      <div class="dev sm"><div class="sc"><img src="img/app-nbs.jpg" alt="The No Blank Space calendar with intentions scheduled beside Google and Outlook meetings" loading="lazy" width="390" height="844"></div></div>
     </div>
   </div>
 </section>
 
+<section class="band line" id="desktop">
+  <div class="wide">
+    <div class="wrap" style="text-align:center">
+      <div class="kick">Desktop mode</div>
+      <h2>Your whole day on one screen.</h2>
+      <p class="soft" style="margin-top:14px">On your laptop or desktop, Morning Hero opens up into your command center. Wants, Intentions and No Blank Space sit side by side, so you can plan and run your day at a glance.</p>
+    </div>
+    <div class="brw" style="margin-top:34px"><div class="bt"><i></i><i></i><i></i><span>app.themorninghero.com</span></div><img src="img/app-desk-today.jpg" alt="Morning Hero desktop mode with Wants, Intentions and the No Blank Space calendar side by side" loading="lazy" width="2000" height="1250"></div>
+    <div class="deskg">
+      <div>
+        <h3 style="font-size:clamp(26px,5vw,32px);margin-bottom:12px">Same ritual. Bigger canvas.</h3>
+        <p class="soft">Your morning ritual opens right on top of your day, so you never lose your place. Everything syncs live between your phone, laptop and desktop.</p>
+        <ul class="ticks"><li>Three columns: W, I and N side by side</li><li>Momentum calendar and streak in the sidebar</li><li>Check something off on your phone, see it on your desktop</li></ul>
+      </div>
+      <div class="brw"><div class="bt"><i></i><i></i><i></i><span>app.themorninghero.com</span></div><img src="img/app-desk-wants.jpg" alt="The Wants ritual open on desktop with the timer running" loading="lazy" width="2000" height="1250"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark five2">
+  <div class="wrap">
+    <div class="kick">Then you go win the day</div>
+    <h2>Five stars. Five star day.</h2>
+    <p class="soft" style="margin-top:14px">Check off all five and the app celebrates with you. Stack five star days and you build a five star life.</p>
+    <div class="dev sm"><div class="sc"><img src="img/app-five.jpg" alt="A five star day celebration with confetti and the word Legendary" loading="lazy" width="390" height="844"></div></div>
+  </div>
+</section>
+
+<section class="band line" id="try">
+  <div class="wide">
+    <div class="tryb">
+      <div>
+        <div class="kick">Live demo</div>
+        <h2>Try it right now.</h2>
+        <p class="soft" style="margin-top:14px">This is the real Morning Hero app. Walk through a full morning and feel what it’s like to win one. Takes about four minutes, and nothing you type is saved.</p>
+        <ol class="dflow">
+          <li><b>W</b><span>Write your first wants<small>Then try the timer for 20 seconds</small></span></li>
+          <li><b>I</b><span>Choose your top 5<small>One for each HERO’S habit</small></span></li>
+          <li><b>N</b><span>Give each one a time<small>Tap an intention, then tap an hour</small></span></li>
+          <li><b>★</b><span>Check them off<small>Earn all five stars and celebrate</small></span></li>
+        </ol>
+        <button class="btn or" type="button" id="tryGo" style="margin-top:24px">Start the demo</button>
+      </div>
+      <div class="dev" id="tryDev"><div class="sc" id="trySc"><img src="img/app-welcome.jpg" alt="" aria-hidden="true" loading="lazy"></div><button type="button" class="play2" id="tryPlay" aria-label="Start the demo"><i><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#111"/></svg></i>Start the demo</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="dfull" id="dfull" hidden role="dialog" aria-modal="true" aria-label="Morning Hero live demo"><div class="dx"><button type="button" id="dClose">Close demo</button><a href="https://app.themorninghero.com/?signup" data-signup="app demo">Start my free challenge</a></div></div>
+
 <div class="grand" id="grand" hidden>
   <div class="gcard" role="dialog" aria-modal="true" aria-labelledby="gT">
     <div class="gstars" aria-hidden="true"></div>
-    <h2 id="gT">Five star day!</h2>
-    <p class="soft" style="margin:10px 0 22px">That’s what a Morning Hero day feels like. Now imagine stacking them, every damn day.</p>
+    <h2 id="gT">That’s a five star day.</h2>
+    <p class="soft" style="margin:10px 0 22px">That’s what winning feels like. Now imagine stacking them, every damn day.</p>
     <a class="btn or" href="https://app.themorninghero.com/?signup" data-signup="app page">Start your free 7 Day Challenge</a>
     <button class="btn ghost" type="button" id="gClose" style="margin-top:10px">Keep exploring</button>
   </div>
@@ -297,10 +397,17 @@ body{background:var(--bg)}
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <section class="band line">
-  <div class="wrap">
-    <div class="kick">Inside the app</div>
-    <h2>Everything you need to win the day.</h2>
-    <div class="feat"><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><b>Guided intention ritual</b><span>Vision, goals, and plan in minutes</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l2 2 4-4"/></svg><b>Morning debrief</b><span>Review yesterday, then plan today</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><b>Daily stars and streaks</b><span>Earn stars for following through</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M2.5 20c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5M13 15.6c1-.7 2.4-1.1 4-1.1 2.7 0 4.8 1.5 5.5 4.5"/></svg><b>Accountability partners</b><span>Friends who see your daily goals</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><b>Leaderboards and challenges</b><span>Compete with friends and the community</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6a3 3 0 0 1 3-3h4v15H6a3 3 0 0 0-3 3zM21 18V6a3 3 0 0 0-3-3h-4v15h4a3 3 0 0 1 3 3z"/></svg><b>The audiobook inside</b><span>Every Damn Day, built in</span></div></div>
+  <div class="wide">
+    <div class="wrap" style="text-align:center"><div class="kick">Also inside</div>
+    <h2>Everything you need to win the day.</h2></div>
+    <div class="more">
+      <div><img src="img/feat-ritual.jpg" alt="" loading="lazy" width="800" height="600"><b>Guided morning ritual</b><span>Wants, intentions and plan in about five minutes</span></div>
+      <div><img src="img/feat-close.jpg" alt="" loading="lazy" width="800" height="600"><b>Close your day</b><span>Score it, write your wins, plan your fixes</span></div>
+      <div><img src="img/feat-stack.jpg" alt="" loading="lazy" width="800" height="600"><b>Win Stack</b><span>Every win you write, stacked forever</span></div>
+      <div><img src="img/feat-recap.jpg" alt="" loading="lazy" width="800" height="600"><b>Weekly AI recap</b><span>Your week across health, wealth, relationships, growth and joy</span></div>
+      <div><img src="img/feat-ranks.jpg" alt="" loading="lazy" width="800" height="600"><b>Streaks and ranks</b><span>Every morning you win moves you up</span></div>
+      <div><img src="img/feat-desktop.jpg" alt="" loading="lazy" width="800" height="600"><b>Works everywhere</b><span>Phone, laptop and desktop, synced live</span></div>
+    </div>
   </div>
 </section>
 
@@ -309,9 +416,9 @@ body{background:var(--bg)}
     <div class="kick">App Store reviews</div>
     <h2>Heroes love it.</h2>
     <div class="qs">
-      <div class="rv"><div class="st5">★★★★★</div><p>Productivity In My Pocket</p><span>StrongPDX</span></div>
-      <div class="rv"><div class="st5">★★★★★</div><p>So much more disciplined with Morning Hero</p><span>Ethan Okelberry</span></div>
-      <div class="rv"><div class="st5">★★★★★</div><p>Being a HERO</p><span>Dr. Alisha, ND</span></div>
+      <div class="rv"><span class="av" style="--a:#f26b1d">S</span><div><div class="st5">★★★★★</div><p>Productivity In My Pocket</p><span>StrongPDX</span></div></div>
+      <div class="rv"><span class="av" style="--a:#2f80d1">EO</span><div><div class="st5">★★★★★</div><p>So much more disciplined with Morning Hero</p><span>Ethan Okelberry</span></div></div>
+      <div class="rv"><img class="av" src="img/av-alisha.jpg" alt="Dr. Alisha" width="100" height="100" loading="lazy"><div><div class="st5">★★★★★</div><p>Being a HERO</p><span>Dr. Alisha, ND</span></div></div>
     </div>
   </div>
 </section>
@@ -319,8 +426,8 @@ body{background:var(--bg)}
 <section class="band">
   <div class="wrap" style="text-align:center">
     <h2>Your first five star day starts tomorrow.</h2>
-    <p class="soft" style="margin:14px 0 24px">Download free and start your 7 Day Challenge today.</p>
-    <a class="btn or" href="https://app.themorninghero.com/?signup" data-signup="app page">Start free in your browser</a>
+    <p class="soft" style="margin:14px 0 24px">Start your free 7 Day Challenge today.</p>
+    <a class="btn or" href="https://app.themorninghero.com/?signup" data-signup="app page">Start your free 7 Day Challenge</a>
     <a class="btn ghost" href="tribe.html" style="margin-top:12px">Want live accountability? Join the Tribe</a>
   </div>
 </section>
@@ -330,89 +437,37 @@ body{background:var(--bg)}
 
 <script>
 {
-const H=[
- {L:'H',t:'Heart rate',q:'How will you move your body today?',ph:'30 minute run before work'},
- {L:'E',t:'Eat right',q:'How will you fuel your body to win?',ph:'Protein breakfast, no fast food'},
- {L:'R',t:'Read',q:'What will you read to feed your mind?',ph:'10 pages of Every Damn Day'},
- {L:'O',t:'One big thing',q:'What one action moves your money goal forward?',ph:'Call 5 prospects'},
- {L:'S',t:'Spread joy',q:'Whose day will you make?',ph:'Text a friend to say thank you'}
-];
 const $=id=>document.getElementById(id);
-const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
-const ans=['','','','',''];let done=new Set(),celebrated=false;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-$('starRow').innerHTML=STAR.repeat(5);
-$('grand').querySelector('.gstars').innerHTML=H.map((h,i)=>STAR.replace('<svg','<svg style="animation-delay:'+(i*.1)+'s"')).join('');
-function showPane(n){[0,1,2].forEach(i=>{$('p'+i).hidden=i!==n});const k=n===2?1:0;document.querySelectorAll('.steps3 span').forEach((s,i)=>{s.classList.toggle('on',i===k);s.classList.toggle('ok',i<k)})}
-$('flist').innerHTML=H.map((h,i)=>`<div class="frow"><span class="lt" aria-hidden="true">${h.L}</span><div><label for="f${i}">${h.t} <small>· ${h.q}</small></label><input class="in" id="f${i}" maxlength="70" autocomplete="off" placeholder="${h.ph}"></div></div>`).join('');
-function fhint(){
-  document.querySelectorAll('#flist .hint').forEach(h=>h.remove());
-  document.querySelectorAll('#flist .in').forEach(x=>{x.classList.remove('next');x.parentElement.classList.remove('hh')});
-  if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#flist'))return;
-  const f=[...document.querySelectorAll('#flist .in')].find(x=>!x.value.trim());
-  if(!f)return;
-  f.classList.add('next');f.parentElement.classList.add('hh');
-  const first=f.id==='f0'&&!document.querySelector('#flist .in:not(#f0)')?.value;
-  f.parentElement.insertAdjacentHTML('beforeend','<span class="hint fh" aria-hidden="true">'+(f.id==='f0'?'Tap above to type your own':'Make this one yours too')+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 9v8H9"/></svg></span>');
-}
-$('flist').addEventListener('focusin',fhint);
-$('flist').addEventListener('focusout',()=>setTimeout(fhint,0));
-fhint();
-$('p0').addEventListener('submit',e=>{e.preventDefault();H.forEach((h,i)=>ans[i]=$('f'+i).value.trim());startScore()});
-const txt=i=>ans[i]||H[i].ph;
-const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function buildPlan(){
-  const d=new Date();d.setDate(d.getDate()+1);
-  $('pDate').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
-  $('planList').innerHTML=H.map((h,i)=>`<li><b>${h.L}</b><span>${esc(txt(i))}<small>${h.t}</small></span></li>`).join('');
-  showPane(1);$('demoBox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
-}
-
-function startScore(){
-  done=new Set();celebrated=false;
-  $('checks').innerHTML=H.map((h,i)=>`<button type="button" class="check" aria-pressed="false" data-i="${i}"><span class="lt">${h.L}</span><span>${esc(txt(i))}<small>${h.t}</small></span><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join('');
-  paint();showPane(2);$('demoBox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
-}
-$('checks').addEventListener('click',e=>{
-  const b=e.target.closest('.check');if(!b)return;const i=+b.dataset.i;
-  if(done.has(i)){done.delete(i);b.setAttribute('aria-pressed','false')}
-  else{done.add(i);b.setAttribute('aria-pressed','true');const r=b.getBoundingClientRect();burst(r.left+r.width-30,r.top+r.height/2,40,6)}
-  paint();
-  if(done.size===5&&!celebrated){celebrated=true;setTimeout(grand,450)}
-});
-function paint(){
-  const n=done.size;$('sc').textContent=n;$('scBar').style.width=n*20+'%';
-  [...$('starRow').children].forEach((s,i)=>s.classList.toggle('lit',i<n));
-  document.querySelectorAll('#checks .hint').forEach(h=>h.remove());
-  document.querySelectorAll('#checks .check').forEach(b=>b.classList.remove('next'));
-  const nx=[...document.querySelectorAll('#checks .check')].find(b=>b.getAttribute('aria-pressed')==='false');
-  if(nx&&n<5){nx.classList.add('next');nx.insertAdjacentHTML('beforeend','<span class="hint" aria-hidden="true">'+(n===0?'Tap to check it off':'Next one')+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 9v8H9"/></svg></span>')}
-}
-$('restart').addEventListener('click',()=>{ans.fill('');$('p0').reset();showPane(0);fhint()});
-function grand(){
-  $('grand').hidden=false;$('gClose').focus();
-  const W=innerWidth,Hh=innerHeight;
-  burst(W*.2,Hh*.35,120,9);burst(W*.8,Hh*.35,120,9);setTimeout(()=>burst(W*.5,Hh*.25,160,11),300);setTimeout(()=>rain(),500);
-}
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
+$('grand').querySelector('.gstars').innerHTML=[0,1,2,3,4].map(i=>STAR.replace('<svg','<svg style="animation-delay:'+(i*.1)+'s"')).join('');
+/* live demo: the real app, in demo mode */
+const DEMO='demo/index.html?demo';
+const wideQ=matchMedia('(min-width: 900px)');
+let celebrated=false;
+function mkFrame(){const f=document.createElement('iframe');f.src=DEMO+'&t='+Date.now();f.title='Morning Hero live demo';f.allow='autoplay';return f}
+function startDemo(){celebrated=false;
+  if(wideQ.matches){const sc=$('trySc');sc.innerHTML='';sc.appendChild(mkFrame());$('tryPlay').hidden=true;$('tryGo').textContent='Restart the demo';$('tryDev').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
+  else{const d=$('dfull');d.querySelectorAll('iframe').forEach(x=>x.remove());d.prepend(mkFrame());d.hidden=false;document.body.style.overflow='hidden'}}
+$('tryGo').addEventListener('click',startDemo);$('tryPlay').addEventListener('click',startDemo);
+$('dClose').addEventListener('click',()=>{const d=$('dfull');d.hidden=true;d.querySelectorAll('iframe').forEach(x=>x.remove());document.body.style.overflow=''});
+addEventListener('message',e=>{const m=e.data;if(!m||m.mh!=='five'||celebrated)return;celebrated=true;setTimeout(grand,3200)});
+function grand(){$('grand').hidden=false;$('gClose').focus();const W=innerWidth,Hh=innerHeight;burst(W*.2,Hh*.35,120,9);burst(W*.8,Hh*.35,120,9);setTimeout(()=>burst(W*.5,Hh*.25,160,11),300);setTimeout(()=>rain(),500)}
 $('gClose').addEventListener('click',()=>{$('grand').hidden=true});
 $('grand').addEventListener('click',e=>{if(e.target===$('grand'))$('grand').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('grand').hidden=true});
-
 /* confetti */
 const cv=$('fx'),cx=cv.getContext('2d');let parts=[],running=false;
 const COLS=['#f26b1d','#ff9a55','#ffd2a1','#111111','#ffffff','#ffb800'];
 function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
 size();addEventListener('resize',size);
-function burst(x,y,n,pow){if(reduce)return;for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,v=pow*(.4+Math.random()*.8);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-pow*.6,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.4,w:5+Math.random()*6,h:3+Math.random()*5,c:COLS[k%COLS.length],life:90+Math.random()*50,star:Math.random()<.15})}go()}
-function rain(){if(reduce)return;for(let k=0;k<140;k++)parts.push({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:Math.random()*6,vr:(Math.random()-.5)*.3,w:6+Math.random()*6,h:3+Math.random()*5,c:COLS[k%COLS.length],life:240,star:Math.random()<.2});go()}
+function burst(x,y,n,pow){if(reduce)return;for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,v=pow*(.4+Math.random()*.8);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-pow*.6,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.4,w:5+Math.random()*6,h:3+Math.random()*5,c:COLS[k%COLS.length],life:90+Math.random()*60,star:Math.random()<.25})}go()}
+function rain(){if(reduce)return;for(let k=0;k<140;k++)parts.push({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:Math.random()*6,vr:(Math.random()-.5)*.3,w:6+Math.random()*6,h:3+Math.random()*5,c:COLS[k%COLS.length],life:240,star:Math.random()<.3});go()}
 function drawStar(s){cx.beginPath();for(let k=0;k<10;k++){const rr=k%2?s*.45:s,a=k*Math.PI/5-Math.PI/2;cx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}cx.closePath();cx.fill()}
 function go(){if(running)return;running=true;requestAnimationFrame(tick)}
-function tick(){
-  cx.clearRect(0,0,innerWidth,innerHeight);
-  parts=parts.filter(p=>p.life>0&&p.y<innerHeight+40);
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.life>0&&p.y<innerHeight+40);
   for(const p of parts){p.vy+=.18;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.min(1,p.life/30);cx.fillStyle=p.c;if(p.star)drawStar(p.w*.9);else cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
-  if(parts.length)requestAnimationFrame(tick);else{running=false;cx.clearRect(0,0,innerWidth,innerHeight)}
-}
+  if(parts.length)requestAnimationFrame(tick);else{running=false;cx.clearRect(0,0,innerWidth,innerHeight)}}
 }
 </script>
 <script src="supabase.js"></script>

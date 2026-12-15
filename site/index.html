@@ -232,13 +232,25 @@ body{background:var(--bg)}
 @media(max-width:480px){.rs-grid{grid-template-columns:1fr;gap:8px}.rs{padding:14px 16px;gap:3px}.rs.wide{grid-column:auto}}
 .t .q .bl{display:table;background:#f26b1d;color:#fff;font:700 12.5px "Space Grotesk",sans-serif;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:5px 11px;margin-bottom:10px}
 
+
+.fine{font-size:14px;color:var(--soft);text-align:center;margin-top:12px}
+.week{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-direction:column;gap:0}
+.week li{position:relative;padding:0 0 24px 64px}
+.week li:not(:last-child):after{content:"";position:absolute;left:23px;top:50px;bottom:4px;width:2px;background:var(--line)}
+.week .d{position:absolute;left:0;top:0;width:48px;height:48px;border-radius:14px;background:#fdf1e8;color:#b5520f;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 10px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;box-shadow:inset 0 0 0 1px #f6d9c4}
+.week .d b{font:700 17px/1.1 "Space Grotesk",sans-serif;letter-spacing:0;text-transform:none;margin-top:2px}.week .d b.sm{font-size:12.5px;white-space:nowrap}
+.week h3{font-size:19px;margin:2px 0 6px}
+.week p{font-size:16px}
+.quiet{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:26px;font-size:15px;color:var(--soft)}
+.quiet a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.mid{margin-top:28px}
 </style>
 </head>
 <body>
 
 <nav class="nav" aria-label="Main">
   <a class="logo" href="#top"><svg width="36" height="19" viewBox="0 0 60 32" aria-hidden="true" style="margin-top:-4px"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></svg>Morning Hero</a>
-  <a class="btn sm" href="#start">Start winning</a>
+  <a class="btn sm" href="#start" data-signup="home nav">Start free</a>
 </nav>
 
 <header class="band hero" id="top">
@@ -250,12 +262,13 @@ body{background:var(--bg)}
         <path d="M0 198 Q120 184 230 198 T400 194 V230 H0Z" fill="#111"/>
       </svg>
     </div>
-    <h1><span class="win draw">Win</span> the morning.<br><span class="win draw">Win</span> the day.</h1>
-    <p class="lede">The Morning Hero is a simple daily system to help you get more consistent results in your career and your life.</p>
+    <h1><span class="win draw">Win</span> every morning.<br><span class="win draw">Win</span> every day.</h1>
+    <p class="lede">The Morning Hero is a simple daily system to help you plan and execute a five star day, so you can build a five star life.</p>
     <div class="stack">
-      <a class="btn or" href="#start">Start winning your days</a>
-      <a class="btn ghost" href="#win">How it works</a>
+      <a class="btn or" href="#start" data-signup="home hero">Start the free 7 Day Challenge</a>
+      <a class="btn ghost" href="app.html#try">Try it first</a>
     </div>
+    <p class="fine">Win 7 mornings in a row. Free, about 5 minutes a day.</p>
   </div>
 </header>
 
@@ -277,9 +290,13 @@ body{background:var(--bg)}
     <h2>Morning Heroes <span class="win draw">WIN</span> every morning.</h2>
     <p class="lede" style="margin:10px 0 0">Three steps, every morning, before the world gets loud.</p>
     <div class="steps" style="margin-top:24px">
-      <div class="st"><b>W</b><div><div class="when">Win the morning</div><h3>Write Your Wants</h3><p class="soft">Write what you want as if it’s already yours. Close your eyes, say “thank you,” and see it happening. Write it. See it. Believe it.</p></div></div>
-      <div class="st"><b>I</b><div><div class="when">Win the morning</div><h3>Set Your Intentions</h3><p class="soft">Choose your top 5 priorities for the most productive day possible.</p></div></div>
-      <div class="st"><b>N</b><div><div class="when">Win the morning</div><h3>No Blank Space</h3><p class="soft">Give every priority a time on your calendar. If it’s not scheduled, it’s not real.</p></div></div>
+      <div class="st"><b>W</b><div><h3>Write Your Wants</h3><p class="soft">Write what you want as if it’s already yours. Close your eyes, say “thank you,” and see it happening. Write it. See it. Believe it.</p></div></div>
+      <div class="st"><b>I</b><div><h3>Set Your Intentions</h3><p class="soft">Choose your top 5 priorities for the most productive day possible.</p></div></div>
+      <div class="st"><b>N</b><div><h3>No Blank Space</h3><p class="soft">Give every priority a time on your calendar. If it’s not scheduled, it’s not real.</p></div></div>
+    </div>
+    <div class="stack mid">
+      <a class="btn or" href="#start" data-signup="home framework">Start the free 7 Day Challenge</a>
+      <a class="btn ghost" href="app.html">See the app</a>
     </div>
   </div>
 </section>
@@ -287,7 +304,7 @@ body{background:var(--bg)}
 <section class="band dark">
   <div class="wrap">
     <div class="kick">Real heroes, real wins</div>
-    <h2>They started <span class="win draw">winning</span> every morning, and then this happened…</h2>
+    <h2>They started <span class="win draw">winning</span> their mornings.</h2>
   </div>
   <div class="rail" id="tgrid" aria-label="Testimonials" tabindex="0"></div>
   <div class="wrap rnav"><button type="button" id="prev" aria-label="Previous story">‹</button><button type="button" id="next" aria-label="Next story">›</button></div>
@@ -295,16 +312,19 @@ body{background:var(--bg)}
 
 <section class="band" id="start">
   <div class="wrap">
-    <div class="kick">Your next step</div>
-    <h2>Start <span class="win draw">winning</span> your days.</h2>
-    <p class="soft" style="margin-top:14px">Pick the door that fits where you are right now.</p>
-    <nav class="doors" aria-label="Ways to start">
-      <a class="door main" href="audiobook.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6a3 3 0 0 1 3-3h4v15H6a3 3 0 0 0-3 3zM21 18V6a3 3 0 0 0-3-3h-4v15h4a3 3 0 0 1 3 3z"/><path d="M8 21h8"/></svg></span><div><b>Listen to the free audiobook</b><span>Learn the whole system, free</span></div><span class="ar" aria-hidden="true">›</span></a>
-      <a class="door" href="app.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><div><b>Download the Morning Hero app</b><span>Set intentions and score your day</span></div><span class="ar" aria-hidden="true">›</span></a>
-      <a class="door" href="tribe.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="4"/><path d="M12 3v3M4.5 7.5l2 2M19.5 7.5l-2 2M2 17h20M5 21h14"/></svg></span><div><b>Join a Tribe morning call</b><span>Live 5 AM accountability</span></div><span class="ar" aria-hidden="true">›</span></a>
-      <a class="door" href="coaching.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M19 14.5c1.4.8 2.2 2.6 2.5 5.5"/></svg></span><div><b>Apply for 1:1 coaching</b><span>Work directly with Jarvis</span></div><span class="ar" aria-hidden="true">›</span></a>
-      <a class="door" href="teams.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><div><b>Bring it to your team</b><span>Keynotes and workshops</span></div><span class="ar" aria-hidden="true">›</span></a>
-    </nav>
+    <div class="kick">The 7 Day Challenge</div>
+    <h2>Win 7 mornings in a <span class="win draw">row</span>.</h2>
+    <p class="soft" style="margin-top:14px">Seven mornings is all it takes to feel the difference. It’s free, it lives in the Morning Hero app, and it takes about 5 minutes a day. Here’s how your week goes.</p>
+    <ol class="week">
+      <li><span class="d">Day<b>1</b></span><h3>Win your first morning</h3><p class="soft">A guided walkthrough of W, I and N. Write your wants, choose your top 5, and give each one a time.</p></li>
+      <li><span class="d">Days<b class="sm">2 to 6</b></span><h3>Stack your wins</h3><p class="soft">Check off your top 5, earn your stars, and build your streak. Listen to the free audiobook in your Library and join a live Tribe morning call.</p></li>
+      <li><span class="d">Day<b>7</b></span><h3>See how you lived</h3><p class="soft">Your weekly recap shows your wins across health, wealth, relationships, growth and joy. Then keep the streak going.</p></li>
+    </ol>
+    <div class="stack">
+      <a class="btn or" href="https://app.themorninghero.com/?signup" data-signup="home challenge">Start the free 7 Day Challenge</a>
+      <a class="btn ghost" href="app.html#try">Try it first</a>
+    </div>
+    <p class="quiet">Want more support? <a href="coaching.html">1:1 coaching</a><a href="teams.html">Bring it to your team</a></p>
   </div>
 </section>
 
