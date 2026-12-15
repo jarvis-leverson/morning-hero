@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Command Center</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="Command Center">
+<meta name="theme-color" content="#f6efe2">
+<link rel="icon" type="image/png" href="/command/favicon.png">
+<link rel="apple-touch-icon" href="/command/apple-touch-icon.png">
+<link rel="manifest" href="/command/manifest.webmanifest">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6efe2;color:#1f2a44;font:16px/1.5 system-ui,-apple-system,sans-serif;text-align:center}
+img{width:96px;height:96px;border-radius:22px}
+a{display:inline-block;margin-top:16px;padding:12px 22px;border-radius:999px;background:#f47230;color:#fff;text-decoration:none;font-weight:600}
+p{margin:12px 0 0;color:#5b6273;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<img src="/command/icon-512.png" alt="">
+<div><a id="go" href="https://claude.ai/artifact/7X3RyZtPtH8eSm6Jc733uG">Open Command Center</a></div>
+<p id="tip">On iPhone: tap Share, then Add to Home Screen.<br>In Chrome: open the menu and choose Install or Add to Home Screen.</p>
+</main>
+<script>
+var q=/[?&]launch=1/.test(location.search),m=window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: minimal-ui)').matches);
+if(q||m||navigator.standalone){document.getElementById('tip').textContent='Opening…';location.replace(document.getElementById('go').href)}
+</script>
+</body>
+</html>
