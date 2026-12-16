@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f6f5f2">
+<script>/* set theme and the iPhone top bar color before first paint */(function(){try{var u=JSON.parse(localStorage.getItem('mh_user')||'{}'),t=(u.pr&&u.pr.theme)||'light',dk=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches),r=document.documentElement;if(dk)r.classList.add('dark');if(t==='two')r.classList.add('two');document.querySelector('meta[name=theme-color]').content=dk||t==='two'?'#22211f':'#f6f5f2'}catch(e){}})()</script>
 <title>Morning Hero</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -2814,7 +2815,7 @@ const INTS=['Fitness','Running','Health','Nutrition','Business','Sales','Real es
 function UP(){U=U||{};U.p=U.p||{};U.pr=U.pr||{};return U}
 function phOf(p){return p&&p.me&&U&&U.p&&U.p.photo?U.p.photo:null}
 function phSt(p){const ph=phOf(p);return ph?`;background:url(${ph}) center/cover;color:transparent;box-shadow:none`:''}
-function applyTheme(){const t=(U&&U.pr&&U.pr.theme)||'light';const dk=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',dk);document.documentElement.classList.toggle('two',t==='two');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk||t==='two'?'#1a1917':'#f6f5f2'}
+function applyTheme(){const t=(U&&U.pr&&U.pr.theme)||'light';const dk=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',dk);document.documentElement.classList.toggle('two',t==='two');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk||t==='two'?'#22211f':'#f6f5f2'}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}
 function syncMe(){const b=$('meBtn');if(!b)return;const ph=phOf({me:1});b.style.cssText=ph?`background:url(${ph}) center/cover;color:transparent`:'';b.textContent=(U&&U.name?U.name[0]:'Y').toUpperCase()}
 const ALL=[{n:'Renee A.',i:'RA',c:'#5b2d9a',s:35,st:88},{n:'Marcus T.',i:'MT',c:'#7a3e9d',s:34,st:41},{n:'Omar B.',i:'OB',c:'#1f4f9e',s:33,st:62},{n:'Dana K.',i:'DK',c:'#2f5d8a',s:31,st:23},{n:'Jess W.',i:'JW',c:'#1d6a36',s:30,st:30},{n:'Priya S.',i:'PS',c:'#2e7d32',s:27,st:15}];
