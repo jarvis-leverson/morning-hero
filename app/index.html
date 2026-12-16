@@ -1495,6 +1495,27 @@ body{min-height:100vh;min-height:100dvh}
 /* dark mode */
 html.dark{filter:invert(.9) hue-rotate(180deg);background:#f6f5f2!important}
 html.dark .av2[style*="url("],html.dark .st-av[style*="url("],html.dark .me-btn[style*="url("],html.dark img,html.dark video{filter:invert(1) hue-rotate(180deg)}
+/* appearance picker */
+.thm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:2px 0 8px}
+.thm-b{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;font:600 13px/1.2 Inter,sans-serif;color:#6f6c65;text-align:center}
+.thm-pv{position:relative;width:100%;aspect-ratio:3/4;border-radius:14px;border:2px solid #e7e5df;padding:11px 8px;display:flex;flex-direction:column;gap:6px;box-sizing:border-box;overflow:hidden;background:#f4f4f1;transition:border-color .2s,box-shadow .2s}
+.thm-pv i{display:block;height:15px;border-radius:5px;background:#fff;box-shadow:0 0 0 1px #e7e5df}
+.thm-pv i:first-child{height:6px;width:55%;border-radius:3px;background:#2a2826;box-shadow:none;margin-bottom:2px}
+.thm-pv i:nth-child(2){background:#fde3cf;box-shadow:none}
+.thm-dark,.thm-two{background:#1a1917}.thm-dark i:first-child,.thm-two i:first-child{background:#f3f1ec}
+.thm-dark i{background:#2c2a27;box-shadow:none}.thm-dark i:nth-child(2){background:#4a3324}
+.thm-two i{box-shadow:none}
+.thm-half{position:absolute;inset:0;padding:11px 8px;display:flex;flex-direction:column;gap:6px;background:#1a1917;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.thm-half i{background:#2c2a27;box-shadow:none}.thm-half i:first-child{background:#f3f1ec}.thm-half i:nth-child(2){background:#4a3324}
+.thm-b[aria-pressed="true"]{color:#b5520f}
+.thm-b[aria-pressed="true"] .thm-pv{border-color:#e8a172;box-shadow:0 0 0 3px #fdf1e8}
+.thm-b[aria-pressed="true"] .thm-pv::after{content:"";z-index:2;position:absolute;right:6px;bottom:6px;width:16px;height:16px;border-radius:50%;background:#b5520f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+html.dark .thm-pv,html.two .thm-pv{filter:invert(1) hue-rotate(180deg)}
+/* two tone: dark page, white cards (experiment) */
+html.two{filter:invert(1) hue-rotate(180deg);background:#e4e6e8!important}
+html.two body{background:#e4e6e8!important}
+html.two :is(#ritChip,.wc,.daydone,.pream,.yline,.wkrecap,.moncel,.schcard,.card:not(.card .card),.upstrip,.st-card){filter:invert(1) hue-rotate(180deg)}
+html.two :is(.av2,.st-av,.me-btn)[style*="url("]:not(:is(.wc,.card,.upstrip) *),html.two img:not(:is(.wc,.card,.upstrip,#ritChip) img),html.two video:not(:is(.wc,.card) video){filter:invert(1) hue-rotate(180deg)}
 
 /* full screen climb celebration */
 .cfx{position:fixed;inset:0;z-index:75;background:radial-gradient(120% 80% at 50% 0%,#ffe6d2 0%,#fff6ee 45%,#f6f5f2 100%);display:flex;flex-direction:column;justify-content:center;padding:24px 22px calc(24px + env(safe-area-inset-bottom));opacity:0;transform:scale(1.03);transition:opacity .35s,transform .35s;max-width:520px;margin:0 auto;box-sizing:border-box}
@@ -2699,6 +2720,18 @@ $('edit').addEventListener('submit',e=>{e.preventDefault();closeEdit()});
 /* ===== celebration engine ===== */
 let AC=null;S.sound=S.sound!==false;
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
+/* meditation bell: a struck bowl with bell overtones and a long ring, rung three times */
+function bell(times){const a=ac();if(!a)return;try{if(a.state==='suspended')a.resume()}catch(e){}times=times||3;
+  const out=a.createDynamicsCompressor();out.threshold.value=-10;out.ratio.value=3;out.connect(a.destination);
+  const P=[[1,1,9],[2.01,.55,7],[2.76,.42,5.5],[4.07,.22,3.5],[5.40,.14,2.6],[8.93,.06,1.4]],F=220;
+  duck(true);try{if(drone){const t=drone.A.currentTime;drone.g.gain.cancelScheduledValues(t);drone.g.gain.setTargetAtTime(.12,t,.3)}}catch(e){}
+  for(let n=0;n<times;n++){const T=a.currentTime+.05+n*4.5;
+    P.forEach(([r,v,d])=>[0,1.6].forEach(det=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=F*r+det*(r>1?1:.6);
+      const lv=.28*v*(det?.5:1);g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(lv,T+.006);g.gain.exponentialRampToValueAtTime(lv*.35,T+.35);g.gain.exponentialRampToValueAtTime(.0001,T+d);
+      o.connect(g).connect(out);o.start(T);o.stop(T+d+.1)}));
+    const nb=a.createBufferSource(),buf=a.createBuffer(1,a.sampleRate*.04|0,a.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*(1-i/ch.length);
+    const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2400;bp.Q.value=1.2;const ng=a.createGain();ng.gain.value=.18;nb.buffer=buf;nb.connect(bp).connect(ng).connect(out);nb.start(T)}
+  setTimeout(()=>duck(false),(times*4.5+5)*1000)}
 function softChime(){const a=ac();if(!a)return;[[659.25,0,.05],[987.77,.9,.035],[1318.5,.9,.012]].forEach(([f,t0,v])=>{const o=a.createOscillator(),g=a.createGain(),T=a.currentTime+t0;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(v,T+.12);g.gain.exponentialRampToValueAtTime(.0001,T+4.5);o.connect(g).connect(a.destination);o.start(T);o.stop(T+4.6)})}
 function tone(f,t0,d,type,vol){const a=ac();if(!a||!S.sound)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,a.currentTime+t0);g.gain.linearRampToValueAtTime(vol||.16,a.currentTime+t0+.01);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t0+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05)}
 const SCALE=[523.25,659.25,783.99,987.77,1046.5];
@@ -2781,7 +2814,7 @@ const INTS=['Fitness','Running','Health','Nutrition','Business','Sales','Real es
 function UP(){U=U||{};U.p=U.p||{};U.pr=U.pr||{};return U}
 function phOf(p){return p&&p.me&&U&&U.p&&U.p.photo?U.p.photo:null}
 function phSt(p){const ph=phOf(p);return ph?`;background:url(${ph}) center/cover;color:transparent;box-shadow:none`:''}
-function applyTheme(){const t=(U&&U.pr&&U.pr.theme)||'light';const dk=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',dk);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?'#141312':'#f6f5f2'}
+function applyTheme(){const t=(U&&U.pr&&U.pr.theme)||'light';const dk=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',dk);document.documentElement.classList.toggle('two',t==='two');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk||t==='two'?'#1a1917':'#f6f5f2'}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}
 function syncMe(){const b=$('meBtn');if(!b)return;const ph=phOf({me:1});b.style.cssText=ph?`background:url(${ph}) center/cover;color:transparent`:'';b.textContent=(U&&U.name?U.name[0]:'Y').toUpperCase()}
 const ALL=[{n:'Renee A.',i:'RA',c:'#5b2d9a',s:35,st:88},{n:'Marcus T.',i:'MT',c:'#7a3e9d',s:34,st:41},{n:'Omar B.',i:'OB',c:'#1f4f9e',s:33,st:62},{n:'Dana K.',i:'DK',c:'#2f5d8a',s:31,st:23},{n:'Jess W.',i:'JW',c:'#1d6a36',s:30,st:30},{n:'Priya S.',i:'PS',c:'#2e7d32',s:27,st:15}];
@@ -3050,7 +3083,7 @@ function tickBreath(){
     P.ev.forEach((ev,j)=>{if(el>=ev.t&&!BR.fired.has(j)){BR.fired.add(j);ev.fn()}});
     const k=Math.min(P.items.length-1,Math.max(0,Math.floor((el-1.2)/P.dwell)));const lk=$('vzLook');if(lk&&el>=1.2){if(lk.dataset.k!==String(k)){lk.dataset.k=k;lk.textContent=P.items[k].t;lk.hidden=false;lk.classList.remove('show');void lk.offsetWidth;lk.classList.add('show')}}
   }
-  if(BR.left<=0){clearInterval(BR.t);BR.on=false;BR.done=true;S.waited=TK;save();{const l2=$('vzLook');if(l2){l2.hidden=true;l2.dataset.k=''}const wv=$('wtVis');if(wv)wv.classList.remove('away')}glow('done',3);tx.textContent='Open your eyes and say thank you';{const b2=$('brBox');if(b2)b2.classList.add('done')}o.className='br-orb done';const bx=$('brBox');if(bx)bx.classList.remove('running');try{softChime()}catch(_){}return}
+  if(BR.left<=0){clearInterval(BR.t);BR.on=false;BR.done=true;S.waited=TK;save();{const l2=$('vzLook');if(l2){l2.hidden=true;l2.dataset.k=''}const wv=$('wtVis');if(wv)wv.classList.remove('away')}glow('done',3);tx.textContent='Open your eyes and say thank you';{const b2=$('brBox');if(b2)b2.classList.add('done')}o.className='br-orb done';const bx=$('brBox');if(bx)bx.classList.remove('running');try{bell(1)}catch(_){}return}
   const cyc=14,p=el%cyc;let acc=0,ph=PH[0],into=0;for(const x of PH){if(p<acc+x[1]){ph=x;into=p-acc;break}acc+=x[1]}
   tx.textContent=tx.dataset.run||'';o.className='br-orb '+(ph[2]?'big':'small');glow(ph[2]?'on big':'on small',ph[0]==='Hold'?0.4:ph[1]);o.style.transitionDuration=(ph[0]==='Hold'?0.4:ph[1])+'s';
 }
@@ -3241,7 +3274,7 @@ function drawRit(){
         ${tog('share','Share contact info with my Tribe','',false)}</div>
       <h2 style="margin:26px 0 12px">Settings</h2>
       <div class="ri-sec"><b>Appearance</b></div>
-      <div class="seg st-seg">${[['light','Light'],['dark','Dark'],['system','Auto']].map(([k,l])=>`<button type="button" data-theme="${k}" aria-pressed="${th===k}">${l}</button>`).join('')}</div>
+      <div class="thm" role="radiogroup" aria-label="Appearance">${[['light','Light'],['dark','Dark'],['two','Two tone'],['system','Auto']].map(([k,l])=>`<button type="button" class="thm-b" data-theme="${k}" aria-pressed="${th===k}"><span class="thm-pv thm-${k}" aria-hidden="true"><i></i><i></i><i></i><i></i>${k==='system'?'<span class="thm-half"><i></i><i></i><i></i><i></i></span>':''}</span><span class="thm-l">${l}</span></button>`).join('')}</div>
       <div class="ri-sec"><b>Mornings</b></div>
       <div class="st-card"><label class="st-f st-in"><span>Wake up time</span><input type="time" data-un="wake" value="${esc(u.wake||'05:30')}"></label>
         ${tog('remAm','Morning reminder','A nudge at your wake up time',true)}${tog('remPm','Evening score reminder','At 8:30 PM to close your day',true)}${tog('tribeN','Tribe notifications','Cheers, comments and challenges',true)}${tog('music','Ritual music','',true)}${tog('aiSum','Weekly win summary','AI adds up your wins and celebrates your week',true)}</div>
