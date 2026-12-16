@@ -2929,11 +2929,12 @@ function sharePost(o){S.posts=S.posts||[];if(o.id&&S.posts.some(x=>x.id===o.id&&
 function shared(id){return (S.posts||[]).some(x=>x.id===id&&x.day===TK)}
 /* ===== Community: real heroes, real posts. Sample people only fill in while the community is quiet. ===== */
 const CM={members:[],posts:[],comments:{},at:0,busy:false,ok:false,uid:null};
-const CM_FILL=5; /* keep at least this many other heroes visible; samples fill the gap and fade out as real ones arrive */
+const CM_PEOPLE=8,CM_POSTS=5,CM_RETIRE=20; /* samples fill to 8 people and 5 posts a day, and retire for good at 20 active heroes */
 const CMC=['#7a3e9d','#2f5d8a','#1d6a36','#b5520f','#5b2d9a','#1f4f9e','#9a3d5c','#2e7d32','#8a5a00','#3d5a80'];
 function cmColor(id){let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))|0;return CMC[Math.abs(h)%CMC.length]}
 function cmIni(n){return String(n||'?').trim().split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'?'}
 function cmPhoto(ph){return typeof ph==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(ph)?ph:null}
+function cmActive(r){return !!(r.up||(r.week_pts||0)>0||(r.streak||0)>0)}
 function cmPerson(r){const id=r.user_id||r.id;return {n:String(r.name||'A Morning Hero').slice(0,40),i:cmIni(r.name),c:cmColor(id),ph:cmPhoto(r.photo),real:1,key:'u:'+id,uid:id,
   st:r.streak||0,pts:r.week_pts||0,s:(r.week_pts||0)/60,up:!!r.up,at:r.wake||'',me:r.me?1:0}}
 /* where community data lives: Supabase when live, an in memory stand in for the preview */
@@ -2959,16 +2960,18 @@ async function cmLoad(force){if(CM.busy||(!force&&Date.now()-CM.at<45e3))return;
 function cmPaint(){try{callTiles();const pc=$('partnerCard');if(pc)pc.hidden=!samplesOn();const t=$('s-tribe');if(t&&!t.hidden)renderFeed();const b=$('s-board');if(b&&!b.hidden)renderBoard();syncUp();renderAside()}catch(e){}}
 /* other heroes: real first, samples only to fill the gap */
 function realOthers(){return CM.members.filter(r=>!r.me).map(cmPerson)}
-function samplesOn(){return realOthers().length<CM_FILL}
-function tribePeople(){const R=realOthers();const k=Math.max(0,CM_FILL-R.length);
+function activeOthers(){return CM.members.filter(r=>!r.me&&cmActive(r)).map(cmPerson)}
+function retired(){return activeOthers().length>=CM_RETIRE}
+function samplesOn(){return !retired()&&activeOthers().length<CM_PEOPLE}
+function tribePeople(){if(retired())return realOthers();const R=activeOthers();const k=Math.max(0,CM_PEOPLE-R.length);
   return R.concat(PEOPLE.slice(0,k).map(p=>({...p,up:minsOf(UPAT[p.n])<=nowMin(),at:UPAT[p.n],key:p.n})))}
-function allPeople(){const R=realOthers();const k=Math.max(0,6-R.length);return R.concat(ALL.slice(0,k).map(p=>({...p,key:p.n})))}
+function allPeople(){if(retired())return realOthers();const R=activeOthers();const k=Math.max(0,CM_PEOPLE-R.length);return R.concat(ALL.slice(0,k).map(p=>({...p,key:p.n})))}
 function realPosts(){const cut=Date.now()-36*36e5;return CM.posts.filter(r=>Date.parse(r.created_at)>cut).map(r=>{const who=cmPerson(r);if(r.me){who.n='You';who.me=1;who.c='#f26b1d'}
   return {id:r.id,real:1,key:r.key,day:r.day,who,type:r.kind,text:r.body,stars:r.stars,streak:r.streak,acts:r.acts,t:Date.parse(r.created_at),cheers:r.cheers||0,cheered:!!r.cheered,ncm:r.comments||0,ocm:r.ocomments||0}})}
 function allPosts(){const R=realPosts();const mineReal=new Set(R.filter(x=>x.who.me).map(x=>x.day+'|'+x.key));
   const mine=myPosts().filter(x=>!mineReal.has(x.day+'|'+x.id));
   const othersToday=R.filter(x=>!x.who.me&&Date.now()-x.t<24*36e5).length;
-  const k=Math.max(0,CM_FILL-othersToday);const samp=samplePosts().sort((a,b)=>b.t-a.t).slice(0,k);
+  const k=retired()?0:Math.max(0,CM_POSTS-othersToday);const samp=samplePosts().sort((a,b)=>b.t-a.t).slice(0,k);
   return R.concat(mine,samp).sort((a,b)=>b.t-a.t)}
 async function cmComments(id){try{CM.comments[id]=(await CMAPI.comments(id)).map(c=>{const who=cmPerson(c);if(c.me){who.me=1;who.c='#f26b1d'}return {who,text:c.body,t:Date.parse(c.created_at)}})}catch(e){}renderFeed()}
 setInterval(()=>{if(!document.hidden){const t=$('s-tribe'),b=$('s-board');cmLoad(!!((t&&!t.hidden)||(b&&!b.hidden)))}},60e3);
