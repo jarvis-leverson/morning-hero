@@ -1182,6 +1182,16 @@ body.mini .wrap{padding-bottom:170px}
 .mck{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--c);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .mrow.on .mck{background:var(--c)}.mrow.on .mt{color:#9a978f;text-decoration:line-through}
 .mt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mtm{font-size:12px;color:#8a877f}
+.msub .mck{border:1.5px solid var(--c);background:none;padding:0;cursor:pointer}.msub .mrow.on .mck{background:var(--c)}
+.msub .mrow.on .mt{color:var(--ink);text-decoration:none}
+#list .it:has(.msub){align-items:flex-start}#list .it:has(.msub)>.ck,#list .it:has(.msub)>.tag{margin-top:6px}#list .it:has(.msub)>.tm{margin-top:10px}
+.mx{flex:none;border:0;background:none;color:#b9b5ac;font-size:17px;line-height:1;padding:2px 4px;cursor:pointer}
+.madd{display:flex;align-items:center;gap:8px;margin-top:6px}
+.madd .min{flex:1;min-width:0;border:0;background:transparent;padding:6px 0;font:500 14px/1.3 Inter,sans-serif;color:var(--ink);outline:none;box-shadow:inset 0 -1.5px 0 var(--cb,#f6d9c4);caret-color:var(--c);-webkit-user-select:text;user-select:text}
+.madd .min:focus{box-shadow:inset 0 -1.5px 0 var(--c)}.madd .min::placeholder{color:#a8a59e;font-weight:400}
+.madd button{flex:none;border:1px solid #f6d9c4;background:#fdf1e8;color:#b5520f;font:600 13px Inter,sans-serif;padding:6px 14px;border-radius:999px;cursor:pointer}
+.mrec{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mrec .sgc{font-size:12.5px}
+.mtot{font:600 13px Inter,sans-serif;color:var(--ink);margin-top:8px}.mtot:empty{display:none}.mtot small{font-weight:400;color:#8a877f;margin-left:4px}
 .lay .ev.meal .et{font-size:12.5px}
 .ri-ym{display:block;font-size:11.5px;color:#8a877f;text-decoration:none!important;margin-top:1px}
 
@@ -2137,7 +2147,7 @@ function render(){
   const cal=isToday;$('lt').textContent='Actions · your top 5';$('cal').hidden=!cal;$('list').hidden=false;document.querySelector('.vt').hidden=true;
   document.querySelectorAll('.vt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
   if(cal)renderCal();if(typeof syncPeek==='function')syncPeek();if(typeof renderClose==='function')renderClose(isToday);
-  $('list').innerHTML=order.map(i=>{const on=dd.done.includes(i);return `<li class="it${on?' on':''}" data-i="${i}" style="--c:${HC[i][0]};--cb:${HC[i][1]}"><button type="button" class="ck" aria-pressed="${on}" aria-label="Mark ${esc(dd.acts[i])} done" ${isToday?'':'disabled'}>${CHK}</button><span class="tag">${H[i].L}</span><span class="tx"><span class="a${dd.acts[i]||(isToday&&mealOnly(i))?'':' ph0'}" data-e="${i}" ${isToday?'role="button" tabindex="0"':''} aria-label="${H[i].t} intention: ${esc(dd.acts[i]||'empty')}">${esc(dd.acts[i])||(isToday&&mealOnly(i)?'Meal plan':isToday?IP[i]:'')}</span><span class="h">${H[i].t}${i===1&&isToday&&mealsDone().n?` · <button type="button" class="mtag" data-mtog="1">${mealsDone().d} of ${mealsDone().n} meals${mealTotal()?' · ~'+mealTotal().toLocaleString()+' cal':''} ${mealsShow?'▴':'▾'}</button>`:''}</span>${i===1&&isToday&&mealsShow&&mealsDone().n?`<span class="msub">${S.meals.map((m,k)=>m.t&&m.t.trim()?`<button type="button" class="mrow${m.done?' on':''}" data-mchk="${k}"><span class="mck">${m.done?'✓':''}</span><span class="mt">Meal ${k+1} · ${esc(m.t)}</span><span class="mtm">${[m.kcal?'~'+m.kcal+' cal':'',m.time?tlabel(fromHM(m.time)):''].filter(Boolean).join(' · ')}</span></button>`:'').join('')}</span>`:''}</span>${isToday?`<span class="tm${S.times[i]?'':' tm0'}">${S.times[i]?fmt(S.times[i]):'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Unscheduled"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'}</span>`:''}</li>`}).join('');
+  $('list').innerHTML=order.map(i=>{const on=dd.done.includes(i);return `<li class="it${on?' on':''}" data-i="${i}" style="--c:${HC[i][0]};--cb:${HC[i][1]}"><button type="button" class="ck" aria-pressed="${on}" aria-label="Mark ${esc(dd.acts[i])} done" ${isToday?'':'disabled'}>${CHK}</button><span class="tag">${H[i].L}</span><span class="tx"><span class="a${dd.acts[i]||(isToday&&mealOnly(i))?'':' ph0'}" data-e="${i}" ${isToday?'role="button" tabindex="0"':''} aria-label="${H[i].t} intention: ${esc(dd.acts[i]||'empty')}">${esc(dd.acts[i])||(isToday&&mealOnly(i)?'Meal plan':isToday?IP[i]:'')}</span><span class="h">${H[i].t}${i===1&&isToday?` · <button type="button" class="mtag" data-mtog="1" aria-expanded="${mealsShow}"><span id="mLab">${mealLab()}</span> ${mealsShow?'▴':'▾'}</button>`:''}</span>${i===1&&isToday&&mealsShow?mealPanel():''}</span>${isToday?`<span class="tm${S.times[i]?'':' tm0'}">${S.times[i]?fmt(S.times[i]):'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Unscheduled"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'}</span>`:''}</li>`}).join('');
   {let g=null;try{g=localStorage.getItem('mh_guide')}catch(_){}if(g&&isToday&&g===TK){const nx=order.find(i=>!dd.done.includes(i)&&dd.acts[i]);if(nx==null||dd.done.length>=5){try{localStorage.removeItem('mh_guide')}catch(_){}}else{const li=$('list').querySelector('li[data-i="'+nx+'"]');if(li){li.classList.add('nx');li.dataset.hint=dd.done.length?(5-dd.done.length===1?'Last one. Check it off':'Nice. Now this one'):'Tap the circle when it’s done'}}}else if(g&&g!==TK){try{localStorage.removeItem('mh_guide')}catch(_){}}}
 }
 $('date').textContent='';
@@ -2178,9 +2188,13 @@ $('list').addEventListener('click',e=>{
   if(dragI){return}
   const mt=e.target.closest('[data-mtog]');if(mt){mealsShow=!mealsShow;render();return}
   const mc=e.target.closest('[data-mchk]');if(mc){mealCheck(+mc.dataset.mchk);return}
+  const md=e.target.closest('[data-mdel]');if(md){S.meals.splice(+md.dataset.mdel,1);save();render();return}
+  const mr=e.target.closest('[data-mrecl]');if(mr){logMeal(mr.dataset.mrecl);return}
+  if(e.target.closest('.msub'))return;
   const c=e.target.closest('.ck');if(c&&!c.disabled){toggle(+c.closest('.it').dataset.i);return}
   const sp=e.target.closest('span[data-e]');if(sp){editRow(+sp.dataset.e)}
 });
+$('list').addEventListener('submit',e=>{const f=e.target.closest('[data-madd]');if(!f)return;e.preventDefault();logMeal(f.m.value,true)});
 $('list').addEventListener('input',e=>{if(e.target.dataset.ed!=null){S.acts[+e.target.dataset.ed]=e.target.value;save()}});
 $('list').addEventListener('focusout',e=>{const t=e.target;if(t.dataset.ed==null)return;saveRow(t);setTimeout(()=>{if(!document.querySelector('#list input[data-ed]:focus')){rowEd=null;render()}},120)});
 $('list').addEventListener('keydown',e=>{const t=e.target;if(t.dataset.ed==null)return;
@@ -2352,7 +2366,7 @@ addEventListener('resize',placePeek);
 /* long press */
 let dragI=null,lp=null,ghost=null,hovH=null;
 $('list').addEventListener('pointerdown',e=>{
-  if(dKey(sel)!==TK)return;const row=e.target.closest('.it');if(!row||e.target.closest('.ck,input'))return;
+  if(dKey(sel)!==TK)return;const row=e.target.closest('.it');if(!row||e.target.closest('.ck,input,.msub,.mtag'))return;
   const i=+row.dataset.i,x0=e.clientX,y0=e.clientY;
   clearTimeout(lp);lp=setTimeout(()=>{lp=null;startDragI(i,row,x0,y0)},380);
   const mv=ev=>{if(Math.hypot(ev.clientX-x0,ev.clientY-y0)>8){clearTimeout(lp);lp=null;off()}};
@@ -3032,9 +3046,13 @@ let SMP;function getSample(){if(SMP!==undefined)return Promise.resolve(SMP);try{
 function kcalTxt(x){return x.kload?'…':x.kcal?'~'+x.kcal+' cal':''}
 function mealTotal(){return (S.meals||[]).reduce((a,m)=>a+(m.t&&m.kcal?m.kcal:0),0)}
 const kT={};
-function paintKcal(k){const m=S.meals[k];document.querySelectorAll('[data-mk="'+k+'"]').forEach(el=>el.textContent=m?kcalTxt(m):'');const t=document.getElementById('mTot');if(t){const n=mealTotal();t.innerHTML=n?'≈ '+n.toLocaleString()+' cal planned <small>AI estimate</small>':''}}
+function paintKcal(k){const m=S.meals[k];document.querySelectorAll('[data-mk="'+k+'"]').forEach(el=>el.textContent=m?kcalTxt(m):'');const t=document.getElementById('mTot');if(t){const n=mealTotal();t.innerHTML=n?'≈ '+n.toLocaleString()+' cal planned <small>AI estimate</small>':''}const l=document.getElementById('mTotL');if(l){const n=mealTotal();l.innerHTML=n?'≈ '+n.toLocaleString()+' cal today <small>AI estimate</small>':''}const lb=document.getElementById('mLab');if(lb)lb.textContent=mealLab()}
 function queueKcal(k){clearTimeout(kT[k]);kT[k]=setTimeout(()=>estKcal(k),1100)}
 async function estKcal(k){const m=S.meals[k];if(!m)return;const t=(m.t||'').trim();if(!t){m.kcal=null;paintKcal(k);return}if(m.kt===t&&m.kcal)return;
+  if(window.MH_LIVE){m.kload=true;paintKcal(k);
+    try{const tok=await gcalTok();if(tok){const r=await fetch(window.MH_CFG.url+'/functions/v1/kcal',{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key,'Content-Type':'application/json'},body:JSON.stringify({meal:t})});const j=await r.json();
+      if((S.meals[k]||{}).t&&S.meals[k].t.trim()===t&&'kcal' in j){m.kcal=j.kcal;m.kt=t}}}catch(e){}
+    m.kload=false;save();paintKcal(k);return}
   const sp=await getSample();if(!sp)return;m.kload=true;paintKcal(k);
   try{const r=await sp.json(`Estimate the calories in one typical single serving of this meal: "${t.replace(/"/g,"'")}". Reply with only JSON in the form {"kcal": 450}. Use a whole number. If it is not food, reply {"kcal": null}.`,{modelTier:'quick'});
     const v=r&&typeof r.kcal==='number'?Math.round(r.kcal):null;if((S.meals[k]||{}).t&&S.meals[k].t.trim()===t){m.kcal=v;m.kt=t}}
@@ -3043,6 +3061,15 @@ async function estKcal(k){const m=S.meals[k];if(!m)return;const t=(m.t||'').trim
 function redrawKeep(){const sc=$('ritB').scrollTop;drawRit();$('ritB').scrollTop=sc}
 function mealsDone(){const m=MEALS().filter(x=>x.t&&x.t.trim());return{n:m.length,d:m.filter(x=>x.done).length}}
 var mealsShow=false;
+function mealLab(){const n=mealsDone().n,t=mealTotal();return n?n+(n>1?' meals':' meal')+(t?' · ~'+t.toLocaleString()+' cal':''):'Log a meal'}
+function mealPanel(){const m=MEALS(),t=mealTotal();const rec=(S.mealHist||[]).filter(x=>!m.some(y=>y.t===x)).slice(0,4);
+  return `<span class="msub">${m.map((x,k)=>x.t&&x.t.trim()?`<span class="mrow${x.done?' on':''}"><button type="button" class="mck" data-mchk="${k}" aria-pressed="${!!x.done}" aria-label="Mark ${esc(x.t)} eaten">${x.done?'✓':''}</button><span class="mt">${esc(x.t)}</span><span class="mtm" data-mk="${k}">${kcalTxt(x)}</span><button type="button" class="mx" data-mdel="${k}" aria-label="Remove ${esc(x.t)}">×</button></span>`:'').join('')}
+   <form class="madd" data-madd="1"><input class="min" name="m" placeholder="What did you eat?" maxlength="60" autocomplete="off" enterkeyhint="done"><button type="submit">Add</button></form>
+   ${rec.length?`<span class="mrec">${rec.map(x=>`<button type="button" class="sgc" data-mrecl="${esc(x)}">${esc(x)}</button>`).join('')}</span>`:''}
+   <span class="mtot" id="mTotL">${t?'≈ '+t.toLocaleString()+' cal today <small>AI estimate</small>':''}</span></span>`}
+function logMeal(t,refocus){t=(t||'').trim();if(!t)return;const m=MEALS();let k=m.findIndex(x=>!x.t||!x.t.trim());const it={t,time:'',done:true,kcal:null};if(k>=0)m[k]=it;else{m.push(it);k=m.length-1}
+  S.mealHist=[t,...(S.mealHist||[]).filter(x=>x!==t)].slice(0,20);mealsShow=true;save();render();
+  if(refocus){const f=document.querySelector('#list .min');f&&f.focus()}estKcal(k)}
 
 /* ===== guided rituals: Start your morning / Close your day ===== */
 let R=null;

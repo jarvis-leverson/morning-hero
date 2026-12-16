@@ -1,0 +1,47 @@
+// Morning Hero · meal calorie estimate
+// POST { meal: "chicken and rice" } -> { kcal: 550 } (or { kcal: null } if not food)
+import { createClient } from "jsr:@supabase/supabase-js@2";
+
+const SB_URL = Deno.env.get("SUPABASE_URL")!;
+const SB_SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const KEY = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
+const MODEL = Deno.env.get("KCAL_MODEL") || "claude-haiku-5-5";
+
+const admin = createClient(SB_URL, SB_SERVICE, { auth: { persistSession: false } });
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  if (req.method !== "POST") return json({ error: "method" }, 405);
+  if (!KEY) return json({ error: "not_configured" }, 503);
+  const t = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  const { data: ud } = await admin.auth.getUser(t);
+  if (!ud?.user) return json({ error: "unauthorized" }, 401);
+
+  const b = await req.json().catch(() => ({}));
+  const meal = String(b.meal ?? "").replace(/[\u0000-\u001f"]/g, " ").trim().slice(0, 80);
+  if (!meal) return json({ kcal: null });
+
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "x-api-key": KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    body: JSON.stringify({
+      model: MODEL,
+      max_tokens: 30,
+      system: 'You estimate calories. Reply with only JSON like {"kcal": 450}: a whole number for one typical single serving of the meal described, including any amounts the person gives. If it is not food, reply {"kcal": null}.',
+      messages: [{ role: "user", content: meal }],
+    }),
+  });
+  if (!r.ok) { console.error("anthropic error", r.status, (await r.text()).slice(0, 200)); return json({ error: "ai_failed" }, 502); }
+  const out = await r.json();
+  const text = (out.content || []).map((c: any) => c.text || "").join("");
+  try {
+    const v = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)).kcal;
+    return json({ kcal: typeof v === "number" && v > 0 && v < 5000 ? Math.round(v) : null });
+  } catch (_) { return json({ kcal: null }); }
+});
