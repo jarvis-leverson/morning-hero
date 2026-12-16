@@ -1513,8 +1513,13 @@ html.dark .av2[style*="url("],html.dark .st-av[style*="url("],html.dark .me-btn[
 .thm-b[aria-pressed="true"] .thm-pv::after{content:"";z-index:2;position:absolute;right:6px;bottom:6px;width:16px;height:16px;border-radius:50%;background:#b5520f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 html.dark .thm-pv,html.two .thm-pv{filter:invert(1) hue-rotate(180deg)}
 /* two tone: dark page, white cards (experiment) */
-html.two{filter:invert(1) hue-rotate(180deg);background:#e4e6e8!important}
-html.two body{background:#e4e6e8!important}
+html.two{filter:invert(1) hue-rotate(180deg);background:#dfdedc!important}
+html.two body{background:#dfdedc!important;--bg:#dfdedc}
+html.two :is(.rit,.rit.pm,.drw,#onb.light,#upg){background:#dfdedc!important;--rbg:#dfdedc}
+html.two body.desk{background:#dfdedc}
+html.two .rit :is(.wn-list,.wn-med,.ri-row,.ri-yl),html.two .rit #cal{filter:invert(1) hue-rotate(180deg)}
+html.two .rit #cal{background:#fff;border-radius:16px;margin:0}
+html.two .tabs{background:rgba(243,243,243,.94)}
 html.two :is(#ritChip,.wc,.daydone,.pream,.yline,.wkrecap,.moncel,.schcard,.card:not(.card .card),.upstrip,.st-card){filter:invert(1) hue-rotate(180deg)}
 html.two :is(.av2,.st-av,.me-btn)[style*="url("]:not(:is(.wc,.card,.upstrip) *),html.two img:not(:is(.wc,.card,.upstrip,#ritChip) img),html.two video:not(:is(.wc,.card) video){filter:invert(1) hue-rotate(180deg)}
 
