@@ -1718,6 +1718,24 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
 .wn-w{flex:1;min-width:0;display:flex;flex-direction:column}.wn-w input{width:100%}
 .wn-s{font-size:11.5px;color:#c06a2c;padding:2px 2px 0;min-height:0}.wn-s:empty{display:none}
 .wn-list li.gh input::placeholder{color:#b9b5ad;font-style:italic}
+.wk-top{display:flex;align-items:center;justify-content:space-between}
+.wn-gh2{display:inline-flex;align-items:center;gap:5px;border:1px solid #e7e5df;background:#fff;color:#8a877f;font:600 12px Inter,sans-serif;letter-spacing:0;text-transform:none;padding:5px 10px;border-radius:999px;cursor:pointer}
+.wn-gh2[aria-pressed="true"]{background:#fdf1e8;border-color:#f6d9c4;color:#b5520f}
+.wn-sub{margin-bottom:16px!important}
+.wn-med{position:relative;margin:14px 0 4px;padding:44px 20px 22px;background:#fffaf6;border:1px solid #f6d9c4;border-radius:22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.wn-med .wm-p{margin:0 8px;font:500 16px/1.5 Inter,sans-serif;color:var(--ink);max-width:300px}
+.wn-med.running .wm-p,.wn-med.done .wm-p{color:#b5520f;font-weight:600}
+.wn-med .br-spk{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:none;color:#b9b5ac;display:flex;align-items:center;justify-content:center;padding:0;margin:0}
+.wm-len{display:flex;gap:8px}
+.wm-len button{border:1px solid #ece9e3;background:#fff;color:#6f6c65;font:600 13px Inter,sans-serif;padding:8px 13px;border-radius:999px;cursor:pointer}
+.wm-len button[aria-pressed="true"]{background:#fdf1e8;border-color:#f6d9c4;color:#b5520f}
+.wn-med.running .wm-len{display:none}
+.wm-pp{width:76px;height:76px;border-radius:50%;border:1px solid #f6d9c4;background:#fdf1e8;color:#b5520f;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 10px 28px rgba(181,82,15,.14);transition:transform .15s}
+.wm-pp:active{transform:scale(.96)}.wm-pp svg{width:30px;height:30px}.wm-pp .ip{margin-left:3px}.wm-pp .ipz{display:none}
+.wn-med.running .wm-pp .ip{display:none}.wn-med.running .wm-pp .ipz{display:block}
+.wm-time{font:500 15px/1 "Space Grotesk",sans-serif;color:#8a877f;letter-spacing:.02em}
+.wn-med.running .wm-time{font-size:34px;color:#b5520f}
+body.kb .wn-med{display:none}
 .wn-gh{display:block;border:0;background:none;color:#b5520f;font:500 13.5px Inter,sans-serif;padding:4px 0 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .wcw-list li div{display:flex;flex-direction:column}.wcw-list li small{font-size:11.5px;color:#c06a2c;margin-top:1px}
 body.dpre #s-today .wc,body.dpre #s-today #d3,body.dpre #s-today .prog,body.dpre #s-today #pmLine,body.dpre #s-today #yLine,body.dpre #resetBtn{display:none!important}
@@ -2471,10 +2489,14 @@ async function gcalLoad(force){
   const from=new Date(T0),to=new Date(T0);to.setDate(to.getDate()+1);
   const qs='events?from='+encodeURIComponent(from.toISOString())+'&to='+encodeURIComponent(to.toISOString());
   const ev=[],all=[];
+  /* a failed or partial answer keeps what we last showed instead of wiping it */
+  const keep=p=>{if(GCAL.day===TK){GCAL.ev.filter(e=>e.prov===p).forEach(e=>ev.push(e));(GCAL.allBy&&GCAL.allBy[p]||[]).forEach(t=>all.push(t))}};
   await Promise.all(Object.keys(GCAL.p).map(async p=>{try{
     const r=await fetch(GFN(p)+qs,{headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key}});
-    const P=GCAL.p[p];P.cfg=r.status!==503;const j=await r.json();P.on=!!j.connected;P.email=j.email||'';P.expired=!!j.expired;
-    (j.events||[]).forEach(e=>{if(e.allDay){all.push(e.t);return}const a=new Date(e.start),b=new Date(e.end);const st=a<from?0:a.getHours()+a.getMinutes()/60;const en=b>=to?24:b.getHours()+b.getMinutes()/60;if(st<24)ev.push({prov:p,id:e.id,cal:e.calId,t:e.t,s:st,d:Math.max(.25,en-st),ed:!!e.editable&&a>=from&&b<=to})})}catch(e){}}));
+    const P=GCAL.p[p];P.cfg=r.status!==503;const j=await r.json();
+    if(!r.ok||j.partial||(j.expired&&P.on&&!P.miss)){P.miss=j.expired?1:0;keep(p);return}
+    P.miss=0;P.on=!!j.connected;P.email=j.email||'';P.expired=!!j.expired;
+    (j.events||[]).forEach(e=>{if(e.allDay){all.push(e.t);return}const a=new Date(e.start),b=new Date(e.end);const st=a<from?0:a.getHours()+a.getMinutes()/60;const en=b>=to?24:b.getHours()+b.getMinutes()/60;if(st<24)ev.push({prov:p,id:e.id,cal:e.calId,t:e.t,s:st,d:Math.max(.25,en-st),ed:!!e.editable&&a>=from&&b<=to})})}catch(e){keep(p)}}));
   GCAL.ev=ev.sort((x,y)=>x.s-y.s);GCAL.all=all;GCAL.on=calOnList().length>0;GCAL.day=TK;GCAL.at=Date.now();GCAL.busy=false;
   try{render();if(document.querySelector('.gcset'))drawRit()}catch(e){}}
 async function gcalConnect(p){if(!window.MH_LIVE){GCAL.demo[p]=true;gcalLoad();toast('In the live app this opens '+(p==='outlook'?'Microsoft':'Google')+' sign in');return}
@@ -3017,7 +3039,8 @@ function wakeOff(){WAKE=false;try{if(WL){WL.release();WL=null}}catch(e){}try{if(
 document.addEventListener('visibilitychange',()=>{if(WAKE&&document.visibilityState==='visible'){WL=null;wakeOn()}});
 function startBreath(){wakeOn();if(BR.left<=0){BR.left=BR.len;BR.fired=null}const fresh=!BR.fired;if(fresh){planVision()}BR.on=true;BR.t0=Date.now()-(BR.len-BR.left)*1000;const bx=$('brBox');if(bx)bx.classList.add('running');tickBreath();BR.t=setInterval(tickBreath,200)}
 function pauseBreath(){wakeOff();glow('',1.5);BR.on=false;clearInterval(BR.t);hush();const bx=$('brBox');if(bx)bx.classList.remove('running');const tx0=$('brTx');if(tx0)tx0.textContent=tx0.dataset.run||'';{const l2=$('vzLook');if(l2){l2.hidden=true;l2.dataset.k=''}}const o=$('brOrb');if(o)o.className='br-orb'}
-function stopBreath(){wakeOff();glow('',0.3);BR.on=false;clearInterval(BR.t);hush();BR.len=180;BR.left=BR.len;BR.fired=null;BR.done=false;BR.started=0}
+function medLen(){return ([1,3,5,10].includes(S.medLen)?S.medLen:3)*60}
+function stopBreath(){wakeOff();glow('',0.3);BR.on=false;clearInterval(BR.t);hush();BR.len=medLen();BR.left=BR.len;BR.fired=null;BR.done=false;BR.started=0}
 function tickBreath(){
   const el=(Date.now()-BR.t0)/1000;BR.left=Math.max(0,BR.len-el);
   const tm=$('brTime'),tx=$('brTx'),o=$('brOrb');if(!tm){clearInterval(BR.t);return}
@@ -3027,7 +3050,7 @@ function tickBreath(){
     P.ev.forEach((ev,j)=>{if(el>=ev.t&&!BR.fired.has(j)){BR.fired.add(j);ev.fn()}});
     const k=Math.min(P.items.length-1,Math.max(0,Math.floor((el-1.2)/P.dwell)));const lk=$('vzLook');if(lk&&el>=1.2){if(lk.dataset.k!==String(k)){lk.dataset.k=k;lk.textContent=P.items[k].t;lk.hidden=false;lk.classList.remove('show');void lk.offsetWidth;lk.classList.add('show')}}
   }
-  if(BR.left<=0){clearInterval(BR.t);BR.on=false;BR.done=true;S.waited=TK;save();{const l2=$('vzLook');if(l2){l2.hidden=true;l2.dataset.k=''}const wv=$('wtVis');if(wv)wv.classList.remove('away')}glow('done',3);tx.textContent='Open your eyes and say thank you';o.className='br-orb done';const bx=$('brBox');if(bx)bx.classList.remove('running');try{softChime()}catch(_){}return}
+  if(BR.left<=0){clearInterval(BR.t);BR.on=false;BR.done=true;S.waited=TK;save();{const l2=$('vzLook');if(l2){l2.hidden=true;l2.dataset.k=''}const wv=$('wtVis');if(wv)wv.classList.remove('away')}glow('done',3);tx.textContent='Open your eyes and say thank you';{const b2=$('brBox');if(b2)b2.classList.add('done')}o.className='br-orb done';const bx=$('brBox');if(bx)bx.classList.remove('running');try{softChime()}catch(_){}return}
   const cyc=14,p=el%cyc;let acc=0,ph=PH[0],into=0;for(const x of PH){if(p<acc+x[1]){ph=x;into=p-acc;break}acc+=x[1]}
   tx.textContent=tx.dataset.run||'';o.className='br-orb '+(ph[2]?'big':'small');glow(ph[2]?'on big':'on small',ph[0]==='Hold'?0.4:ph[1]);o.style.transitionDuration=(ph[0]==='Hold'?0.4:ph[1])+'s';
 }
@@ -3095,13 +3118,13 @@ function openTour(){openRit('am',0);R.steps=['twel','tw','ti','plan','tfin'];R.t
 function openRit(mode,k){R={mode,k:k||0,steps:mode==='am'&&needY()?['intro','yday','wait','acts','plan','ready']:mode==='yd'?['yday']:null,ys:0,yt:'win',ydone:null,ysT:false};if(typeof k==='string')R.k=Math.max(0,(R.steps||stepsOf(mode)).indexOf(k));rit.hidden=false;document.body.classList.add('ritopen');if(['am','wt','pm','yd'].includes(mode)&&BR.snd&&!(U&&U.pr&&U.pr.music===false))droneOn();drawRit()}
 function endRit(done){
   if(!R)return;stopBreath();droneOff();if(activeH!==null)commitSlot();pendPick=null;
-  if(R.mode==='am'){if(done){S.ritDay=TK;S.ritAt=null}else if(R.k>0)S.ritAt={day:TK,k:R.k,st:(R.steps||stepsOf(R.mode))[R.k]}}
+  if(R.mode==='am'){if(done||R.k>0){S.amDays=S.amDays||{};S.amDays[TK]=1}if(done){S.ritDay=TK;S.ritAt=null}else if(R.k>0)S.ritAt={day:TK,k:R.k,st:(R.steps||stepsOf(R.mode))[R.k]}}
   R=null;ritHome();rit.hidden=true;document.body.classList.remove('ritopen');save();render();scrollTo(0,0);
 }
 function ritGo(d){const steps=R.steps||stepsOf(R.mode);if(activeH!==null)commitSlot();R.k=Math.max(0,Math.min(steps.length-1,R.k+d));drawRit()}
 function wantRow(t,i,ghost){return `<li${ghost?' class="gh"':''}><span class="wn-n">${i+1}</span><span class="wn-w"><input type="text" data-want value="${esc(t||'')}" maxlength="140" placeholder="${esc(ghost||['I’m so grateful now that...','I am...','I have...'][i%3])}" enterkeyhint="next" aria-label="Want ${i+1}"><small class="wn-s">${t?wStreakTxt(wantStreak(t)):''}</small></span></li>`}
 function wantRows(){const vs=todayWants(),pr=R.ghost?priorWants():[];const n=Math.max(vs.length,pr.length,1);let h='';for(let i=0;i<n;i++){const t=vs[i]?vs[i].t:'';h+=wantRow(t,i,!t&&pr[i]?pr[i]:'')}return h}
-function ghostBtn(){const pr=priorWants();return pr.length&&!todayWants().length?`<button type="button" class="wn-gh" data-r="ghost">${R.ghost?'Hide yesterday’s wants':'Need a reminder? Show yesterday’s wants'}</button>`:''}
+function ghostBtn(){const pr=priorWants();return pr.length&&(R.ghost||!todayWants().length)?`<button type="button" class="wn-gh2" data-r="ghost" aria-pressed="${!!R.ghost}" title="Show yesterday’s wants"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7.5V12l3 2"/></svg>Yesterday</button>`:''}
 function saveWants(){const L=$('wnList');if(!L)return;const ins=[...L.querySelectorAll('input')];S.vision=ins.map(x=>({t:x.value})).filter(x=>x.t.trim());S.wantsDay=TK;
   const h=WH();h[TK]=S.vision.map(x=>x.t.trim());Object.keys(h).sort().slice(0,-120).forEach(k=>delete h[k]);save();
   ins.forEach(x=>{const sm=x.closest('li').querySelector('.wn-s');if(sm)sm.textContent=wStreakTxt(wantStreak(x.value))})}
@@ -3118,12 +3141,16 @@ function badgeSVG(r,h,lock){const c=BADGE[r];const n=[0,3,5,7,9,11][r];const ray
 function xpTotal(){const L=S.xpLog||{};return XPSEED+Object.keys(L).reduce((a,k)=>a+(L[k]||0),0)}
 function rankOf(x){let r=0;RANKS.forEach((k,i)=>{if(x>=k[1])r=i});return r}
 function wonOn(d){const k=dKey(d);if(S.amPts&&S.amPts[k])return !!S.amPts[k].won;if(k===TK||d>T0)return false;return sample(d).done.length>=3}
-function streakFrom(d0){let n=0;const d=new Date(d0);for(let g=0;g<400;g++){if(!wonOn(d))break;n++;d.setDate(d.getDate()-1)}return n}
-function streakNow(){const y=new Date(T0);y.setDate(y.getDate()-1);return (wonOn(T0)?1:0)+streakFrom(y)}
+/* streak: any day you did the morning routine, even partly */
+function amOn(d){const k=dKey(d);if(d>T0)return false;if((S.amDays&&S.amDays[k])||(S.amPts&&S.amPts[k]))return true;
+  if(k===TK)return S.ritDay===TK||S.waited===TK||!!(S.ritAt&&S.ritAt.day===TK);
+  if(!window.MH_LIVE&&!(S.hist&&S.hist[k]))return wonOn(d);return false}
+function streakFrom(d0){let n=0;const d=new Date(d0);for(let g=0;g<400;g++){if(!amOn(d))break;n++;d.setDate(d.getDate()-1)}return n}
+function streakNow(){const y=new Date(T0);y.setDate(y.getDate()-1);return (amOn(T0)?1:0)+streakFrom(y)}
 function multFor(st){return st>=30?2:st>=7?1.5:1}
 function fiveDays(from,to){let n=0;const d=new Date(from);while(d<=to){const x=data(d);if(x&&(x.done||[]).length>=5)n++;d.setDate(d.getDate()+1)}return n}
 function weekStart(off){const d=new Date(T0);d.setDate(d.getDate()-((d.getDay()+6)%7)-7*(off||0));d.setHours(0,0,0,0);return d}
-function bestStreak(){let best=0,cur=0;const d=new Date(T0);d.setDate(d.getDate()-365);const st=U&&U.start?new Date(U.start+'T00:00'):null;while(d<=T0){if(!st||d>=st){if(wonOn(d)){cur++;best=Math.max(best,cur)}else if(dKey(d)!==TK)cur=0}d.setDate(d.getDate()+1)}return Math.max(best,streakNow())}
+function bestStreak(){let best=0,cur=0;const d=new Date(T0);d.setDate(d.getDate()-365);const st=U&&U.start?new Date(U.start+'T00:00'):null;while(d<=T0){if(!st||d>=st){if(amOn(d)){cur++;best=Math.max(best,cur)}else if(dKey(d)!==TK)cur=0}d.setDate(d.getDate()+1)}return Math.max(best,streakNow())}
 function weekStats(){let won=0,pts=0;const d=new Date(T0);const nd=((T0.getDay()+6)%7)+1;for(let i=0;i<nd;i++){const k=dKey(d);const w=wonOn(d);if(w)won++;pts+=(S.xpLog&&S.xpLog[k]!=null)?S.xpLog[k]:(w&&k!==TK?300:0);d.setDate(d.getDate()-1)}return{won,pts}}
 function rankBox(tot){const r=rankOf(tot),nx=RANKS[r+1];const base=RANKS[r][1];const pct=nx?Math.min(100,(tot-base)/(nx[1]-base)*100):100;
   return{r,name:RANKS[r][0],next:nx?nx[0]:null,nextAt:nx?nx[1]:null,pct,toNext:nx?nx[1]-tot:0,reward:nx?nx[2]:''}}
@@ -3183,14 +3210,16 @@ function drawRit(){
       <div class="nl" data-nl="yf">${nlRows('yf')}</div>
       <p class="ri-hint">Your fixes show up as suggestions for today’s intentions.</p>`;
       f=`<button type="button" class="rf-back" data-r="yskip">Skip, start fresh</button><button type="button" class="rf-next" data-r="yclose">Next</button>`}
-  else if(st==='wait'){
-      b=`<div class="ri-k">W · Wants</div><h2 class="wt-h">Write it. See it. Believe it.</h2><p class="ri-p wt-p">Write everything you want as if it’s already yours. Then close your eyes and say thank you.</p>
-      ${ghostBtn()}<ol class="wn-list" id="wnList">${wantRows()}</ol>
+  else if(st==='wait'){if(!BR.on&&!BR.done&&BR.left===BR.len){BR.len=BR.left=medLen()}const mL=Math.round(BR.len/60);
+      b=`<div class="ri-k wk-top"><span>${R.mode==='wt'?'W':'Step 1 of 3'}</span>${ghostBtn()}</div><h2 class="wt-h">Wants</h2><p class="ri-p wt-p wn-sub">Write everything you want to manifest in your life.</p>
+      <ol class="wn-list" id="wnList">${wantRows()}</ol>
       <button type="button" class="wn-add" data-r="wadd">+ Add a want</button>
-      <div class="wn-tm" id="brBox"><span id="brOrb" hidden></span><button type="button" class="br-spk" data-r="snd" aria-pressed="${BR.snd}" aria-label="${BR.snd?'Music on':'Music off'}">${SPK(BR.snd)}</button>
-        <div class="wn-c"><span class="br-time" id="brTime">${fmtT(Math.ceil(BR.left))}</span><span id="brTx" class="wn-tx" data-run="Sit with your vision for a few minutes and see it happening">${BR.done?'Open your eyes and say thank you':'Sit with your vision for a few minutes and see it happening'}</span></div>
-        <button type="button" class="wn-pp" data-r="breath" aria-label="Pause or play"><svg class="ip" viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg><svg class="ipz" viewBox="0 0 24 24"><path d="M8 6h3v12H8zM13 6h3v12h-3z" fill="currentColor"/></svg></button>
-        <span class="wn-ex"><button type="button" class="wn-ext" data-r="ext" data-m="1">+1 min</button><button type="button" class="wn-ext" data-r="ext" data-m="5">+5 min</button></span></div>`;
+      <section class="wn-med${BR.on?' running':''}${BR.done?' done':''}" id="brBox" aria-label="Gratitude meditation"><span id="brOrb" hidden></span>
+        <button type="button" class="br-spk" data-r="snd" aria-pressed="${BR.snd}" aria-label="${BR.snd?'Music on':'Music off'}">${SPK(BR.snd)}</button>
+        <p class="wm-p" id="brTx" data-run="Sink into the feeling that it’s already yours">${BR.done?'Open your eyes and say thank you':BR.on?'Sink into the feeling that it’s already yours':'Now close your eyes and say “Thank you!” Set the timer and sink into the feeling that it’s already yours.'}</p>
+        <div class="wm-len" role="group" aria-label="Minutes">${[1,3,5,10].map(m=>`<button type="button" data-blen="${m}" aria-pressed="${m===mL}">${m} min</button>`).join('')}</div>
+        <button type="button" class="wm-pp" data-r="breath" aria-label="${BR.on?'Pause':'Start meditation'}"><svg class="ip" viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg><svg class="ipz" viewBox="0 0 24 24"><path d="M8 6h3v12H8zM13 6h3v12h-3z" fill="currentColor"/></svg></button>
+        <span class="br-time wm-time" id="brTime">${fmtT(Math.ceil(BR.left))}</span></section>`;
       f=R.mode==='wt'?`<button type="button" class="rf-next" data-r="wtdone">Done</button>`:nav()}
   else if(st==='me'){const u=UP(),q=u.p,pr=u.pr,ph=q.photo,th=pr.theme||'light';const g=q.goals||['','',''];
       const fld=(k,lab,ph2,type)=>`<label class="st-f"><span>${lab}</span><input type="${type||'text'}" data-pf="${k}" value="${esc(q[k]||'')}" placeholder="${ph2}" autocomplete="off"></label>`;
@@ -3284,12 +3313,12 @@ function drawRit(){
     else if(st==='goal'){
       b=`<div class="ri-k">I · Set your intentions</div><h2>What would make today a win?</h2><p class="ri-p">One clear goal. Everything else lines up behind it.</p><input class="ri-in big" id="rGoal" value="${esc(S.goal)}" placeholder="Close the Acme deal" maxlength="90" autocomplete="off" enterkeyhint="next">`;f=nav()}
     else if(st==='acts'){const cy=(S.carry||[]);
-      b=`<div class="ri-k">I · Set your intentions</div><h2>Your top 5 priorities</h2><p class="ri-p">One for each habit. Choose the 5 that make this the most productive day possible.</p>${cy.length?`<div class="chips ri-cy"><span class="ck2">From last night’s fixes</span>${cy.map((t,k)=>`<button type="button" class="sgc cy" data-rcarry="${k}">＋ ${esc(t)}</button>`).join('')}</div>`:''}<div class="ri-acts">${H.map((h,i)=>`<${i===1?'div':'label'} class="ri-row${i===1?' ri-e':''}" style="--c:${HC[i][0]};--cb:${HC[i][1]}"><span class="ri-tag">${h.L}</span><span class="ri-f"><small>${h.t}</small><input class="ri-in" data-ract="${i}" value="${esc(S.acts[i])}" placeholder="${i===1&&(MEALS().length||mealsOpen)?'Optional: a discipline, like no sugar':IP[i]}" maxlength="80" autocomplete="off" enterkeyhint="next">${i===1?mealsHTML():''}</span></${i===1?'div':'label'}>`).join('')}</div>`;f=nav()}
+      b=`<div class="ri-k">Step 2 of 3</div><h2>Intentions</h2><p class="ri-p">Choose your top 5 priorities in your health, wealth and relationships.</p>${cy.length?`<div class="chips ri-cy"><span class="ck2">From last night’s fixes</span>${cy.map((t,k)=>`<button type="button" class="sgc cy" data-rcarry="${k}">＋ ${esc(t)}</button>`).join('')}</div>`:''}<div class="ri-acts">${H.map((h,i)=>`<${i===1?'div':'label'} class="ri-row${i===1?' ri-e':''}" style="--c:${HC[i][0]};--cb:${HC[i][1]}"><span class="ri-tag">${h.L}</span><span class="ri-f"><small>${h.t}</small><input class="ri-in" data-ract="${i}" value="${esc(S.acts[i])}" placeholder="${i===1&&(MEALS().length||mealsOpen)?'Optional: a discipline, like no sugar':IP[i]}" maxlength="80" autocomplete="off" enterkeyhint="next">${i===1?mealsHTML():''}</span></${i===1?'div':'label'}>`).join('')}</div>`;f=nav()}
     else if(st==='plan'){
-      b=R.tour?`<div class="ri-k">Step 3 · No Blank Space</div><h2>Give every intention a time</h2><p class="ri-p">If it’s not on the calendar, it’s not real. Tap the glowing hour, then type what you’ll do or drop in one of your intentions. Fill them one by one until every hour has a plan.</p><div id="ritCal"></div>`:`<div class="ri-k">N · No Blank Space</div><h2>Give every priority a time</h2><p class="ri-p">Tap a habit, then tap an hour. Fill the gaps with intention.</p><div id="ritCal"></div>`;
+      b=R.tour?`<div class="ri-k">Step 3 of 3</div><h2>No Blank Space</h2><p class="ri-p">If it’s not on your calendar, it won’t get done. Schedule every time slot so there’s no blank space.</p><div id="ritCal"></div>`:`<div class="ri-k">Step 3 of 3</div><h2>No Blank Space</h2><p class="ri-p">If it’s not on your calendar, it won’t get done. Schedule every time slot so there’s no blank space.</p><div id="ritCal"></div>`;
       const items=calItems(),oh=openHours(),full=oh.every(hr=>covered(hr,items));f=nav()}
     else if(st==='ready'){const sc=amScore();R.pts=sc;
-      const y=new Date(T0);y.setDate(y.getDate()-1);const sY=streakFrom(y);const stk=sc.won?sY+1:0;const mult=multFor(stk);const earned=Math.round(sc.pts*mult);
+      const y=new Date(T0);y.setDate(y.getDate()-1);const sY=streakFrom(y);const stk=sY+1;const mult=multFor(stk);const earned=Math.round(sc.pts*mult);
       const prevToday=(S.xpLog&&S.xpLog[TK])||0;const before=xpTotal()-prevToday,after=before+earned;const rb0=rankBox(before),rb1=rankBox(after);
       R.xp={earned,before,after,rb0,rb1,stk,mult,up:rb1.r>rb0.r};
       const row=(L,name,ok,pts,detail,go)=>`<li class="${ok?'on':'miss'}"><span class="rp-ck">${ok?'✓':''}</span><span class="rp-t"><b>${L} · ${name}</b><small>${detail}</small></span>${ok?`<em>+${pts}</em>`:`<button type="button" class="rp-fix" data-rgo="${go}">Finish</button>`}</li>`;
@@ -3307,7 +3336,7 @@ function drawRit(){
       b=`<div id="ritCls"></div>`;f=k<3?nav():`<button type="button" class="rf-back" data-r="back">Back</button><button type="button" class="rf-next dark" data-r="close">Close the day</button>`}
   }
   B.innerHTML=b;F.innerHTML=f;F.hidden=!f;
-  if(st==='wait'){const bx=$('brBox');if(BR.on){bx&&bx.classList.add('running')}else if(BR.done){const t=$('brTx');if(t)t.textContent='Open your eyes and say thank you'}else if(!BR.started){BR.started=1;setTimeout(startBreath,300)}}
+  if(st==='wait'){const bx=$('brBox');if(BR.on){bx&&bx.classList.add('running')}else if(BR.done){const t=$('brTx');if(t)t.textContent='Open your eyes and say thank you'}}
   if(st==='tw'&&!BR.on&&!BR.done){BR.len=20;BR.left=20}
   if(st==='ti'){tiHi();setTimeout(()=>{const x=rit.querySelector('.ti-row.nx .ri-in');if(x&&matchMedia('(min-width: 760px)').matches)x.focus({preventScroll:true})},60)}
   if(st==='ti'||st==='plan'){if(todayWants().length&&S.waited!==TK){S.waited=TK;save()}}
@@ -3317,7 +3346,7 @@ function drawRit(){
   if(st==='ready'){const sc=R.pts,el=$('rpN');let v=0;const tgt=R.xp.earned,stp=Math.max(5,Math.round(tgt/30));const it=setInterval(()=>{v=Math.min(tgt,v+stp);if(el)el.textContent=v;if(v>=tgt)clearInterval(it)},28);
     S.amPts=S.amPts||{};S.amPts[TK]={pts:sc.pts,won:sc.won};S.xpLog=S.xpLog||{};S.xpLog[TK]=R.xp.earned;save();syncRank();
     {const X=R.xp;setTimeout(()=>{const b=$('rkBar');if(b)b.style.width=X.rb1.pct+'%'},400);{const C=R.climb,rk=()=>{if(X.up){banner('New rank: '+X.rb1.name,'Unlocked: '+RANKS[X.rb1.r][2]);try{cannons()}catch(_){}}};if(C&&C.passed.length&&S.climbDay!==TK)setTimeout(()=>showClimb(null,X.up?X.rb1:null),700);else if(X.up)setTimeout(rk,1300)}}
-    if(sc.won){setTimeout(()=>{try{shower();chime&&chime(4)}catch(_){}},500);const MS=[3,7,14,21,30,50,75,100,150,200,365],sk=R.xp.stk;if(MS.includes(sk)&&S.msDay!==TK){S.msDay=TK;save();setTimeout(()=>{banner(sk+' day streak','You’ve won '+sk+' mornings in a row.');try{cannons()}catch(_){}},(R.climb&&R.climb.passed.length&&S.climbDay===TK)?400:1600)}}}
+    if(sc.won)setTimeout(()=>{try{shower();chime&&chime(4)}catch(_){}},500);{const MS=[3,7,14,21,30,50,75,100,150,200,365],sk=R.xp.stk;if(MS.includes(sk)&&S.msDay!==TK){S.msDay=TK;save();setTimeout(()=>{banner(sk+' day streak','You’ve shown up '+sk+' mornings in a row.');try{cannons()}catch(_){}},(R.climb&&R.climb.passed.length&&S.climbDay===TK)?400:1600)}}}
 }
 rit.addEventListener('click',e=>{
   const tc=e.target.closest('[data-tchk]');if(tc&&R&&R.tchk){const i=+tc.dataset.tchk;R.tchk.has(i)?R.tchk.delete(i):(R.tchk.add(i),(()=>{try{chime(R.tchk.size,R.tchk.size===5)}catch(_){}})());const sc=$('ritB').scrollTop;drawRit();$('ritB').scrollTop=sc;if(R.tchk.size===5){try{shower()}catch(_){}}return}
@@ -3330,7 +3359,9 @@ rit.addEventListener('click',e=>{
     save();redrawKeep();if(r==='madd'){const ins=rit.querySelectorAll('[data-meal]');ins[ins.length-1]&&ins[ins.length-1].focus()}return}
   const rg=e.target.closest('[data-rgo]');if(rg){const steps=R.steps||stepsOf(R.mode);const k=steps.indexOf(rg.dataset.rgo);if(k>=0){R.k=k;drawRit()}return}
   const yc=e.target.closest('[data-ychk]');if(yc){const i=+yc.dataset.ychk;R.ydone=R.ydone.includes(i)?R.ydone.filter(x=>x!==i):R.ydone.concat(i);const sc=$('ritB').scrollTop;drawRit();$('ritB').scrollTop=sc;return}
-  const bl=e.target.closest('[data-blen]');if(bl){stopBreath();BR.len=+bl.dataset.blen*60;BR.left=BR.len;drawRit();return}
+  const bl=e.target.closest('[data-blen]');if(bl){const m=+bl.dataset.blen;stopBreath();BR.len=m*60;BR.left=BR.len;
+    if(bl.closest('.wn-med')){S.medLen=m;save();const bx=$('brBox');bx.classList.remove('running','done');bx.querySelectorAll('[data-blen]').forEach(x=>x.setAttribute('aria-pressed',x===bl));$('brTime').textContent=fmtT(BR.len);const t=$('brTx');t.textContent='Now close your eyes and say “Thank you!” Set the timer and sink into the feeling that it’s already yours.';return}
+    drawRit();return}
   const rc=e.target.closest('[data-rcarry]');if(rc){const k=+rc.dataset.rcarry,t=S.carry[k];const i=S.acts.findIndex((a,i)=>!a&&!mealOnly(i));if(i>=0){S.acts[i]=t;S.carry.splice(k,1);save();drawRit()}return}
   const a=e.target.closest('[data-r]');if(!a)return;const r=a.dataset.r;
   if(r==='tinext'||r==='tiback'||r==='tiex'){rit.querySelectorAll('.ti-row .ri-in').forEach(x=>{S.acts[+x.dataset.ract]=x.value.trim()});
@@ -3340,7 +3371,7 @@ rit.addEventListener('click',e=>{
     ritGo(1);return}
   if(r==='next')ritGo(1);else if(r==='back')ritGo(-1);
   else if(r==='skip'){if(R.mode==='am')S.ritSkip=TK;else S.pmSkip=TK;endRit(false)}
-  else if(r==='breath'){if(BR.done){BR.len=60;BR.left=60;BR.done=false;BR.fired=null;const t=$('brTx');if(t)t.textContent=t.dataset.run||''}BR.on?pauseBreath():startBreath()}
+  else if(r==='breath'){{const bx=$('brBox');if(bx)bx.classList.remove('done')}if(BR.done){BR.len=medLen();BR.left=BR.len;BR.done=false;BR.fired=null;const t=$('brTx');if(t)t.textContent=t.dataset.run||''}BR.on?pauseBreath():startBreath()}
   else if(r==='ext'){const mm=+(a.dataset.m||1),sx=mm*60;if(BR.done||(!BR.on&&BR.left<=0)){BR.len=sx;BR.left=sx;BR.done=false;BR.fired=null;const t=$('brTx');if(t)t.textContent='';startBreath()}else{BR.len+=sx;BR.left+=sx;if(!BR.on){const tm=$('brTime');if(tm)tm.textContent=fmtT(Math.ceil(BR.left))}}toast(mm>1?'Added 5 minutes':'Added a minute')}
   else if(r==='wadd'){const L=$('wnList');addWant(L.lastElementChild)}
   else if(r==='ghost'){saveWants();R.ghost=!R.ghost;drawRit()}

@@ -1,5 +1,5 @@
 // Morning Hero · Outlook (Microsoft 365 / Outlook.com) two way sync via Microsoft Graph
-// Routes: POST start · GET callback · GET events · POST update · POST remove · POST sync · POST disconnect
+// Routes: POST start · GET callback · GET events · POST update · POST remove · POST sync · POST clear · POST disconnect
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
@@ -53,10 +53,24 @@ const MARK = "Planned in Morning Hero";
 const keyOf = (prev?: string) => { const m = /\[mh:([^\]]+)\]/.exec(prev || ""); return m ? m[1] : null; };
 const isOurs = (prev?: string) => (prev || "").includes(MARK);
 async function pool<T>(items: T[], n: number, fn: (x: T) => Promise<unknown>) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const x = items[i++]; try { await fn(x); } catch (_) { /* keep going */ } } })); }
-async function listView(H: Record<string, string>, base: string, from: string, to: string, select: string) {
+// Graph call with one retry when Microsoft throttles or hiccups
+async function gfetch(url: string, init: RequestInit) {
+  let r = await fetch(url, init);
+  if (r.status === 429 || r.status >= 500) {
+    const wait = Math.min(3000, (parseInt(r.headers.get("Retry-After") || "1") || 1) * 1000);
+    await new Promise((ok) => setTimeout(ok, wait));
+    r = await fetch(url, init);
+  }
+  return r;
+}
+async function listView(H: Record<string, string>, base: string, from: string, to: string, select: string, fails?: string[]) {
   let next: string | null = `${base}?startDateTime=${encodeURIComponent(from)}&endDateTime=${encodeURIComponent(to)}&$top=250&$select=${select}`;
   const out: any[] = []; let pages = 0;
-  while (next && pages < 12) { const r = await fetch(next, { headers: H }); if (!r.ok) break; const j = await r.json(); out.push(...(j.value || [])); next = j["@odata.nextLink"] || null; pages++; }
+  while (next && pages < 12) {
+    const r = await gfetch(next, { headers: H });
+    if (!r.ok) { fails?.push("view " + r.status); break; }
+    const j = await r.json(); out.push(...(j.value || [])); next = j["@odata.nextLink"] || null; pages++;
+  }
   return out;
 }
 const CATS: Record<string, { name: string; color: string }> = {
@@ -165,13 +179,15 @@ Deno.serve(async (req) => {
       if (gone >= ours.length) await admin.from("calendar_links").update({ cleaned_at: new Date().toISOString() }).eq("user_id", u.id).eq("provider", "outlook");
     }
     const mine = new Set(Object.values(l.cals || {}) as string[]);
-    const cals = ((await (await fetch(G + "/me/calendars?$select=id,name,canEdit,isDefaultCalendar&$top=50", { headers: H })).json()).value || []).filter((c: any) => !mine.has(c.id) && !String(c.name || "").startsWith("MH · ")).slice(0, 10);
-    const out: any[] = [];
+    const fails: string[] = [];
+    const cr = await gfetch(G + "/me/calendars?$select=id,name,canEdit,isDefaultCalendar&$top=50", { headers: H });
+    if (!cr.ok) { fails.push("calendars " + cr.status); console.error("outlook events failed", JSON.stringify({ fails })); return json({ connected: true, email: l.email, events: [], partial: true }); }
+    const cals = ((await cr.json()).value || []).filter((c: any) => !mine.has(c.id) && !String(c.name || "").startsWith("MH · ")).slice(0, 10);
+    const out: any[] = []; let skipped = 0;
     await Promise.all(cals.map(async (c: any) => {
-      const list = await listView(H, `${G}/me/calendars/${encodeURIComponent(c.id)}/calendarView`, from, to, "id,subject,start,end,isAllDay,showAs,isCancelled,responseStatus,type,bodyPreview");
+      const list = await listView(H, `${G}/me/calendars/${encodeURIComponent(c.id)}/calendarView`, from, to, "id,subject,start,end,isAllDay,showAs,isCancelled,responseStatus,type,bodyPreview", fails);
       for (const e of list) {
-        if (e.isCancelled || e.showAs === "free") continue;
-        if (e.responseStatus?.response === "declined") continue;
+        if (e.isCancelled || e.showAs === "free" || e.responseStatus?.response === "declined") { skipped++; continue; }
         if (isOurs(e.bodyPreview)) continue; // ours
         out.push({
           id: e.id, calId: c.id, t: e.subject || "Busy", cal: c.name || "",
@@ -181,7 +197,8 @@ Deno.serve(async (req) => {
         });
       }
     }));
-    return json({ connected: true, email: l.email, events: out });
+    console.log("outlook events", JSON.stringify({ day: from.slice(0, 10), cals: cals.length, shown: out.length, skipped, fails }));
+    return json({ connected: true, email: l.email, events: out, partial: fails.length > 0 });
   }
 
   if (route === "update" && req.method === "POST") {
