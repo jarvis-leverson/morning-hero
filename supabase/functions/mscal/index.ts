@@ -56,8 +56,8 @@ async function pool<T>(items: T[], n: number, fn: (x: T) => Promise<unknown>) { 
 // Graph call with one retry when Microsoft throttles or hiccups
 async function gfetch(url: string, init: RequestInit) {
   let r = await fetch(url, init);
-  if (r.status === 429 || r.status >= 500) {
-    const wait = Math.min(3000, (parseInt(r.headers.get("Retry-After") || "1") || 1) * 1000);
+  for (let i = 0; i < 3 && (r.status === 429 || r.status >= 500); i++) {
+    const wait = Math.min(4000, (parseInt(r.headers.get("Retry-After") || "0") || 1 + i) * 1000);
     await new Promise((ok) => setTimeout(ok, wait));
     r = await fetch(url, init);
   }
@@ -113,6 +113,8 @@ async function del(H: Record<string, string>, id: string) {
   }
   return false;
 }
+// Outlook's named calendar colors, used when a calendar has no exact hex color
+const OCOL: Record<string, string> = { auto: "#0f6cbd", lightBlue: "#4a9ae8", lightGreen: "#4caf50", lightOrange: "#f0883a", lightGray: "#8d9196", lightYellow: "#e3b505", lightTeal: "#1fa6a6", lightPink: "#e467a3", lightBrown: "#a87b50", lightRed: "#e5484d", maxColor: "#0f6cbd" };
 const utc = (s?: string) => (s ? (/[zZ]|[+-]\d\d:\d\d$/.test(s) ? s : s + "Z") : s);
 
 Deno.serve(async (req) => {
@@ -180,11 +182,12 @@ Deno.serve(async (req) => {
     }
     const mine = new Set(Object.values(l.cals || {}) as string[]);
     const fails: string[] = [];
-    const cr = await gfetch(G + "/me/calendars?$select=id,name,canEdit,isDefaultCalendar&$top=50", { headers: H });
+    const cr = await gfetch(G + "/me/calendars?$select=id,name,canEdit,isDefaultCalendar,color,hexColor&$top=50", { headers: H });
     if (!cr.ok) { fails.push("calendars " + cr.status); console.error("outlook events failed", JSON.stringify({ fails })); return json({ connected: true, email: l.email, events: [], partial: true }); }
     const cals = ((await cr.json()).value || []).filter((c: any) => !mine.has(c.id) && !String(c.name || "").startsWith("MH · ")).slice(0, 10);
     const out: any[] = []; let skipped = 0;
-    await Promise.all(cals.map(async (c: any) => {
+    // Outlook allows about 4 requests at once per mailbox, so read the calendars 2 at a time
+    await pool(cals, 2, async (c: any) => {
       const list = await listView(H, `${G}/me/calendars/${encodeURIComponent(c.id)}/calendarView`, from, to, "id,subject,start,end,isAllDay,showAs,isCancelled,responseStatus,type,bodyPreview", fails);
       for (const e of list) {
         if (e.isCancelled || e.showAs === "free" || e.responseStatus?.response === "declined") { skipped++; continue; }
@@ -194,9 +197,10 @@ Deno.serve(async (req) => {
           start: e.isAllDay ? e.start?.dateTime?.slice(0, 10) : utc(e.start?.dateTime),
           end: e.isAllDay ? e.end?.dateTime?.slice(0, 10) : utc(e.end?.dateTime),
           allDay: !!e.isAllDay, editable: !!c.canEdit, recurring: e.type === "occurrence",
+          color: c.hexColor || OCOL[c.color] || OCOL.auto,
         });
       }
-    }));
+    });
     console.log("outlook events", JSON.stringify({ day: from.slice(0, 10), cals: cals.length, shown: out.length, skipped, fails }));
     return json({ connected: true, email: l.email, events: out, partial: fails.length > 0 });
   }

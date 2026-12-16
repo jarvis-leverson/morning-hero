@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#f6f5f2">
-<script>/* set theme and the iPhone top bar color before first paint */(function(){try{var u=JSON.parse(localStorage.getItem('mh_user')||'{}'),t=(u.pr&&u.pr.theme)||'light',dk=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches),r=document.documentElement;if(dk)r.classList.add('dark');if(t==='two')r.classList.add('two');document.querySelector('meta[name=theme-color]').content=dk||t==='two'?'#22211f':'#f6f5f2'}catch(e){}})()</script>
+<script>/* set theme and the iPhone top bar color before first paint */(function(){try{var u=JSON.parse(localStorage.getItem('mh_user')||'{}'),t=(u.pr&&u.pr.theme)||'light',dk=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches),r=document.documentElement;if(dk)r.classList.add('dark');if(t==='two')r.classList.add('two');document.querySelector('meta[name=theme-color]').content=dk||t==='two'?'#22211f':'#f6f5f2';document.write('<meta name="apple-mobile-web-app-status-bar-style" content="'+(dk||t==='two'?'black-translucent':'default')+'">')}catch(e){document.write('<meta name="apple-mobile-web-app-status-bar-style" content="default">')}})()</script>
 <title>Morning Hero</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Morning Hero">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>window.MH_CFG={url:'https://avxwdbjzvwlzzswvihbx.supabase.co',key:'sb_publishable_wcb8BYzW4gzSJyazDWQ8ig_6FWz71Z9',site:'https://themorninghero.com'};window.MH_LIVE=!/^__/.test(window.MH_CFG.url);
 if(/[?&]demo\b/.test(location.search)){window.MH_DEMO=true;window.MH_LIVE=false;document.documentElement.classList.add('demo-boot');
  const m=new Map(),st={getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>{m.set(k,String(v))},removeItem:k=>{m.delete(k)},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}};
@@ -929,7 +928,7 @@ body.slotting .rit-b{padding-bottom:55vh}
 .at-cv{flex:none;transition:transform .2s}
 .at-sub.exp .at-cv{transform:rotate(180deg)}
 .at-b{padding:0 14px 6px}
-.nl.at-nl{padding:0;background:none;border:0;border-radius:0}
+.nl.at-nl{padding:0;background:none;border:0;border-radius:0}.nl.at-nl:focus-within{box-shadow:none;border-color:transparent}
 .at-row+.at-row{border-top:1px solid #f1efea}
 .at-row .nl-row{gap:10px}
 .at-ck{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #cfccc4;background:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
@@ -1806,6 +1805,8 @@ body.drecap #s-today .it:not(.on){opacity:.45}
 .gev .gG{flex:none;width:16px;height:16px;object-fit:contain;margin-top:1px}
 .gcset .gcI{width:26px;height:26px;object-fit:contain;flex:none;margin-right:-2px}.gcset>span{flex:1}
 .gcb .gbt button{display:inline-flex;align-items:center;gap:5px}.gcb .gbt button img{width:14px;height:14px;object-fit:contain}
+.lay .ev.gev[style*="--gc"]{background:var(--gbg)!important;border:1px solid var(--gc)!important;border:1px solid color-mix(in srgb,var(--gc) 55%,#fff)!important;border-radius:10px;padding:4px 6px 4px 8px;color:var(--ink,#1a1917)}
+.lay .ev.gev[style*="--gc"] .tt{color:#5d5a54}
 .gev.sel{box-shadow:0 0 0 2px #4a4843;z-index:3}.gev.ro{cursor:default}.gev:not(.ro){cursor:pointer}
 .gev [contenteditable]{outline:none;cursor:text;white-space:normal;border-radius:4px}.gev [contenteditable]:focus{background:rgba(255,255,255,.75);box-shadow:0 0 0 3px rgba(255,255,255,.75)}
 .gev .gdel{position:absolute;right:6px;top:5px;border:0;border-radius:7px;padding:4px 9px;background:#fff;color:#b3261e;font:600 12px Inter,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.12)}
@@ -2506,10 +2507,13 @@ const CALN={google:'Google Calendar',outlook:'Outlook'};
 const GFN=p=>window.MH_CFG.url+'/functions/v1/'+(p==='outlook'?'mscal':'gcal')+'/';
 async function gcalTok(){try{const r=await window.SB.auth.getSession();return r.data.session&&r.data.session.access_token}catch(e){return null}}
 const calOnList=()=>Object.keys(GCAL.p).filter(k=>GCAL.p[k].on);
+/* imported events take their source calendar's color */
+function gcol(c){if(!c)return '';const n=parseInt(c.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const m=v=>Math.round(255-(255-v)*.12);return `--gc:${c};--gbg:rgb(${m(r)},${m(g)},${m(b)});`}
+function gcache(){try{return JSON.parse(localStorage.getItem('mh_gcache')||'{}')}catch(e){return {}}}
 async function gcalLoad(force){
   if(!window.MH_LIVE){if(GCAL.demo===undefined)GCAL.demo={google:true,outlook:true};
     GCAL.p.google.on=GCAL.demo.google;GCAL.p.google.email='you@gmail.com';GCAL.p.outlook.on=GCAL.demo.outlook;GCAL.p.outlook.email='you@outlook.com';
-    GCAL.demoEv=GCAL.demoEv||[{prov:'google',id:'d1',t:'Team standup',s:9,d:.5,ed:true},{prov:'google',id:'d2',t:'Client call',s:11,d:1,ed:true},{prov:'outlook',id:'d3',t:'Lunch with Jane',s:12.5,d:1,ed:true},{prov:'google',id:'d4',t:'Podcast interview',s:15,d:1.5,ed:false},{prov:'outlook',id:'d5',t:'Board prep',s:17,d:1,ed:true}];
+    GCAL.demoEv=GCAL.demoEv||[{prov:'google',id:'d1',t:'Team standup',s:9,d:.5,ed:true,c:'#039be5'},{prov:'google',id:'d2',t:'Client call',s:11,d:1,ed:true,c:'#33b679'},{prov:'outlook',id:'d3',t:'Lunch with Jane',s:12.5,d:1,ed:true,c:'#0f6cbd'},{prov:'google',id:'d4',t:'Podcast interview',s:15,d:1.5,ed:false,c:'#8e24aa'},{prov:'outlook',id:'d5',t:'Board prep',s:17,d:1,ed:true,c:'#f0883a'}];
     GCAL.ev=GCAL.demoEv.filter(e=>GCAL.p[e.prov].on);GCAL.on=calOnList().length>0;GCAL.all=[];GCAL.day=TK;try{render();if(document.querySelector('.gcset'))drawRit()}catch(e){}return}
   if(GCAL.busy||!window.SB||(!force&&GCAL.day===TK&&Date.now()-GCAL.at<5*60e3))return;
   const tok=await gcalTok();if(!tok)return;GCAL.busy=true;
@@ -2517,13 +2521,19 @@ async function gcalLoad(force){
   const qs='events?from='+encodeURIComponent(from.toISOString())+'&to='+encodeURIComponent(to.toISOString());
   const ev=[],all=[];
   /* a failed or partial answer keeps what we last showed instead of wiping it */
-  const keep=p=>{if(GCAL.day===TK){GCAL.ev.filter(e=>e.prov===p).forEach(e=>ev.push(e));(GCAL.allBy&&GCAL.allBy[p]||[]).forEach(t=>all.push(t))}};
+  /* the last good list for a calendar: from this session, or saved on the phone from an earlier launch today */
+  const prevOf=p=>{if(GCAL.day===TK&&GCAL.ev.some(e=>e.prov===p))return GCAL.ev.filter(e=>e.prov===p);const c=gcache();return c.day===TK&&c[p]?c[p]:[]};
+  const keep=(p,got)=>{const ids=new Set((got||[]).map(e=>e.id));(got||[]).forEach(e=>ev.push(e));prevOf(p).forEach(e=>{if(!ids.has(e.id))ev.push(e)})};
+  const good={};
   await Promise.all(Object.keys(GCAL.p).map(async p=>{try{
     const r=await fetch(GFN(p)+qs,{headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key}});
     const P=GCAL.p[p];P.cfg=r.status!==503;const j=await r.json();
-    if(!r.ok||j.partial||(j.expired&&P.on&&!P.miss)){P.miss=j.expired?1:0;keep(p);return}
+    if(!r.ok||(j.expired&&P.on&&!P.miss)){P.miss=j.expired?1:0;keep(p);return}
+    const got=[];(j.events||[]).forEach(e=>{if(e.allDay){all.push(e.t);return}const a=new Date(e.start),b=new Date(e.end);const st=a<from?0:a.getHours()+a.getMinutes()/60;const en=b>=to?24:b.getHours()+b.getMinutes()/60;if(st<24)got.push({prov:p,id:e.id,cal:e.calId,t:e.t,s:st,d:Math.max(.25,en-st),ed:!!e.editable&&a>=from&&b<=to,c:/^#[0-9a-f]{6}$/i.test(e.color||'')?e.color:null})});
+    if(j.partial){P.miss=0;P.on=!!j.connected;P.email=j.email||P.email||'';P.expired=false;keep(p,got);return}
     P.miss=0;P.on=!!j.connected;P.email=j.email||'';P.expired=!!j.expired;
-    (j.events||[]).forEach(e=>{if(e.allDay){all.push(e.t);return}const a=new Date(e.start),b=new Date(e.end);const st=a<from?0:a.getHours()+a.getMinutes()/60;const en=b>=to?24:b.getHours()+b.getMinutes()/60;if(st<24)ev.push({prov:p,id:e.id,cal:e.calId,t:e.t,s:st,d:Math.max(.25,en-st),ed:!!e.editable&&a>=from&&b<=to})})}catch(e){keep(p)}}));
+    got.forEach(e=>ev.push(e));if(P.on)good[p]=got}catch(e){keep(p)}}));
+  try{const c=gcache();const n=c.day===TK?c:{day:TK};Object.keys(good).forEach(p=>n[p]=good[p]);Object.keys(GCAL.p).forEach(p=>{if(!GCAL.p[p].on)delete n[p]});localStorage.setItem('mh_gcache',JSON.stringify(n))}catch(e){}
   GCAL.ev=ev.sort((x,y)=>x.s-y.s);GCAL.all=all;GCAL.on=calOnList().length>0;GCAL.day=TK;GCAL.at=Date.now();GCAL.busy=false;
   try{render();if(document.querySelector('.gcset'))drawRit()}catch(e){}}
 async function gcalConnect(p){if(!window.MH_LIVE){GCAL.demo[p]=true;gcalLoad();toast('In the live app this opens '+(p==='outlook'?'Microsoft':'Google')+' sign in');return}
@@ -2531,7 +2541,7 @@ async function gcalConnect(p){if(!window.MH_LIVE){GCAL.demo[p]=true;gcalLoad();t
   try{const r=await fetch(GFN(p)+'start',{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key}});const j=await r.json();if(j.url){location.href=j.url;return}toast(j.error==='not_configured'?CALN[p]+' is coming soon':'Could not connect right now')}catch(e){toast('Could not connect right now')}}
 async function gcalOff(p){if(!window.MH_LIVE){GCAL.demo[p]=false;gcalLoad();toast(CALN[p]+' disconnected');return}
   const tok=await gcalTok();if(!tok)return;try{await fetch(GFN(p)+'disconnect',{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key}})}catch(e){}
-  GCAL.p[p].on=false;GCAL.ev=GCAL.ev.filter(e=>e.prov!==p);GCAL.on=calOnList().length>0;try{localStorage.removeItem('mh_gpush_'+p)}catch(e){}
+  GCAL.p[p].on=false;GCAL.ev=GCAL.ev.filter(e=>e.prov!==p);GCAL.on=calOnList().length>0;try{localStorage.removeItem('mh_gpush_'+p);const c=gcache();delete c[p];localStorage.setItem('mh_gcache',JSON.stringify(c))}catch(e){}
   render();try{if(document.querySelector('.gcset'))drawRit()}catch(e){}toast(CALN[p]+' disconnected')}
 const hISO=x=>new Date(T0.getTime()+Math.round(x*60)*60000).toISOString();
 async function gcalPost(p,path,body){const tok=await gcalTok();if(!tok)return {ok:false};try{const r=await fetch(GFN(p)+path,{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key,'Content-Type':'application/json'},body:JSON.stringify(body)});return await r.json()}catch(e){return {ok:false}}}
@@ -2589,7 +2599,7 @@ function evHTML(o){
   const sel=selId===o.id,top=(o.s-H0)*ROW,ht=o.d*ROW-2,w=100/o.n,l=o.c*w;
   const tm=`${tlabel(o.s)} – ${tlabel(o.s+o.d)}`;
   const tall=ht>=36;
-  if(o.gk!=null){const g=GCAL.ev[o.gk],ed=g.ed;return `<div class="ev gev${tall?'':' short'}${sel?' sel':''}${ed?'':' ro'}" data-id="${o.id}" title="${esc(g.t)} · ${CALN[g.prov]}${ed?'':' (view only)'}" style="top:${top}px;height:${ht}px;left:calc(${l}% + 1px);width:calc(${w}% - 3px)"><img class="gG" src="${CALI[g.prov]}" alt="${CALN[g.prov]}"><span class="tx2"><span class="et"${sel&&ed?` contenteditable="true" spellcheck="false" data-gt="${o.gk}"`:''}>${esc(g.t)}</span>${tall?`<span class="tt">${tm}</span>`:''}</span>${sel&&ed?`<button type="button" class="rx" data-gdel="${o.gk}" aria-label="Delete from ${CALN[g.prov]}">×</button><i class="hdl t" data-hdl="top"></i><i class="hdl b" data-hdl="bot"></i>`:''}</div>`}
+  if(o.gk!=null){const g=GCAL.ev[o.gk],ed=g.ed;return `<div class="ev gev${tall?'':' short'}${sel?' sel':''}${ed?'':' ro'}" data-id="${o.id}" title="${esc(g.t)} · ${CALN[g.prov]}${ed?'':' (view only)'}" style="${gcol(g.c)}top:${top}px;height:${ht}px;left:calc(${l}% + 1px);width:calc(${w}% - 3px)"><img class="gG" src="${CALI[g.prov]}" alt="${CALN[g.prov]}"><span class="tx2"><span class="et"${sel&&ed?` contenteditable="true" spellcheck="false" data-gt="${o.gk}"`:''}>${esc(g.t)}</span>${tall?`<span class="tt">${tm}</span>`:''}</span>${sel&&ed?`<button type="button" class="rx" data-gdel="${o.gk}" aria-label="Delete from ${CALN[g.prov]}">×</button><i class="hdl t" data-hdl="top"></i><i class="hdl b" data-hdl="bot"></i>`:''}</div>`}
   if(o.i!=null){const i=o.i,on=S.done.includes(i);
     return `<div class="ev${on?' on':''}${sel?' sel':''}${tall?'':' short'}" data-ci="${i}" data-id="${o.id}" style="top:${top}px;height:${ht}px;left:calc(${l}% + 1px);width:calc(${w}% - 3px);--c:${HC[i][0]};--cb:${HC[i][1]}"><span class="L">${H[i].L}</span><span class="tx2"><span class="et">${esc(S.acts[i]||H[i].t)}</span>${tall?`<span class="tt">${tm}</span>`:''}</span><button type="button" class="cc" data-check="${i}" aria-label="${on?'Mark not done':'Mark done'}: ${esc(S.acts[i]||H[i].t)}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>${sel?`<button type="button" class="rx" data-unsch="${i}" aria-label="Unschedule">×</button><i class="hdl t" data-hdl="top"></i><i class="hdl b" data-hdl="bot"></i>`:''}</div>`}
   if(o.mk!=null){const m=S.meals[o.mk],on=!!m.done;
@@ -3630,7 +3640,7 @@ monc.addEventListener('click',e=>{if(e.target.closest('.mc-x')){S.monSeen=TK;sav
 const wkc=document.createElement('button');wkc.type='button';wkc.id='wkRecap';wkc.className='wkrecap';$('wcW').before(wkc);wkc.addEventListener('click',()=>openRit('rank',0));
 function syncWk(){const show=false;wkc.hidden=!show;if(show){const w=weekStats();wkc.innerHTML=`<span class="wr-t"><b>Your week</b><small>${w.won} of 7 mornings won · ${w.pts.toLocaleString()} points · #${weekRank()} in your Tribe</small></span><span class="yl-go">View ›</span>`}}
 const _render2=render;render=function(){_render2();try{syncPm();syncMon();syncUp();syncRank();syncWk();syncWC();syncY();syncFab()}catch(e){console.warn(e)}};
-setTimeout(()=>gcalLoad(true),1800);setInterval(()=>{if(!document.hidden)gcalLoad()},10*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)gcalLoad()});{let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(Date.now()-hidAt>20*60e3){renderCal.did=0;try{render()}catch(e){}}})}try{DESK.addEventListener('change',deskLayout)}catch(e){}deskLayout();setInterval(()=>{if(DESK.matches)renderAside()},60000);
+try{const c=gcache();if(window.MH_LIVE&&c.day===TK&&!GCAL.ev.length){GCAL.ev=Object.keys(GCAL.p).flatMap(p=>c[p]||[]).sort((x,y)=>x.s-y.s);Object.keys(GCAL.p).forEach(p=>{if(c[p])GCAL.p[p].on=true});GCAL.on=calOnList().length>0;GCAL.day=TK}}catch(e){}setTimeout(()=>gcalLoad(true),1800);setInterval(()=>{if(!document.hidden)gcalLoad()},10*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)gcalLoad()});{let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(Date.now()-hidAt>20*60e3){renderCal.did=0;try{render()}catch(e){}}})}try{DESK.addEventListener('change',deskLayout)}catch(e){}deskLayout();setInterval(()=>{if(DESK.matches)renderAside()},60000);
 
 /* keep full screen flows above the on screen keyboard */
 (function(){const vv=window.visualViewport;if(!vv)return;let raf=0;

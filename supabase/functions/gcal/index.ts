@@ -137,6 +137,8 @@ Deno.serve(async (req) => {
   const H = { Authorization: "Bearer " + at, "Content-Type": "application/json" };
   const mine = new Set(Object.values(link.cals || {}) as string[]);
 
+  // Google's fixed event colors (Lavender, Sage, Grape, Flamingo, Banana, Tangerine, Peacock, Graphite, Blueberry, Basil, Tomato)
+  const GEV: Record<string, string> = { "1": "#7986cb", "2": "#33b679", "3": "#8e24aa", "4": "#e67c73", "5": "#f6bf26", "6": "#f4511e", "7": "#039be5", "8": "#616161", "9": "#3f51b5", "10": "#0b8043", "11": "#d50000" };
   if (route === "events") {
     const from = url.searchParams.get("from"), to = url.searchParams.get("to");
     if (!from || !to) return json({ error: "range" }, 400);
@@ -156,6 +158,7 @@ Deno.serve(async (req) => {
           id: e.id, calId: c.id, t: e.summary || "Busy", cal: c.summaryOverride || c.summary || "",
           start: e.start?.dateTime || e.start?.date, end: e.end?.dateTime || e.end?.date,
           allDay: !e.start?.dateTime, editable: c.accessRole === "owner" || c.accessRole === "writer", recurring: !!e.recurringEventId,
+          color: GEV[e.colorId] || c.backgroundColor || null,
         });
       }
     }));
