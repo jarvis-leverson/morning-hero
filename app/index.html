@@ -1654,6 +1654,16 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
 .wcw-list li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f0eee9;font-size:15.5px;line-height:1.35}
 .wcw-list li:last-child{border-bottom:0}
 .wcw-list li span{width:22px;height:22px;border-radius:50%;background:#fdf1e8;color:#b5520f;font:600 11.5px "Space Grotesk",sans-serif;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.wcw-list li.wcw-e{align-items:center}
+.wcw-list li.wcw-e div{flex:1;min-width:0}
+.wcw-in{border:0;background:transparent;font:inherit;color:inherit;width:100%;padding:2px 0;outline:0;border-radius:0;box-shadow:inset 0 -1.5px 0 transparent;transition:box-shadow .15s;caret-color:#b5520f}
+.wcw-in:focus{box-shadow:inset 0 -1.5px 0 #e9a877}
+.wcw-in::placeholder{color:#aaa69e}
+.wcw-x{border:0;background:none;color:#b4b0a8;font-size:18px;line-height:1;padding:2px 4px;flex:none;cursor:pointer}
+.wcw-add{display:flex;gap:10px;align-items:center;border:0;background:none;color:#b5520f;font:600 14px Inter,sans-serif;padding:8px 16px 2px;cursor:pointer}
+.wcw-add i{width:22px;height:22px;border-radius:50%;border:1.5px dashed #f0c3a2;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px}
+.wcw-row2{display:flex;gap:8px}.wcw-row2 .wcw-go{flex:1}
+.wcw-go.sec{background:#fff;border-color:#ebe8e2;color:#55524b}
 .wcw-empty{margin:0;padding:12px 16px;color:#77746d;font-size:14.5px}
 .wcw-act{padding:6px 16px 14px}
 .wcw-go{width:100%;border:1px solid #f6d9c4;background:#fdf1e8;color:#b5520f;border-radius:12px;padding:11px;font:600 14.5px Inter,sans-serif}
@@ -1762,6 +1772,9 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
 .wm-time{font:500 15px/1 "Space Grotesk",sans-serif;color:#8a877f;letter-spacing:.02em}
 .wn-med.running .wm-time{font-size:34px;color:#b5520f}
 body.kb .wn-med{display:none}
+body.kb .rit:has(#wnList) .rit-f{display:none}
+@keyframes wmNudge{0%,100%{transform:scale(1);box-shadow:0 10px 28px rgba(181,82,15,.14)}50%{transform:scale(1.08);box-shadow:0 0 0 10px rgba(242,107,29,.12),0 10px 28px rgba(181,82,15,.2)}}
+.wn-med.nudge .wm-pp{animation:wmNudge 1.1s ease-in-out 3}
 .wn-gh{display:block;border:0;background:none;color:#b5520f;font:500 13.5px Inter,sans-serif;padding:4px 0 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .wcw-list li div{display:flex;flex-direction:column}.wcw-list li small{font-size:11.5px;color:#c06a2c;margin-top:1px}
 body.dpre #s-today .wc,body.dpre #s-today #d3,body.dpre #s-today .prog,body.dpre #s-today #pmLine,body.dpre #s-today #yLine,body.dpre #resetBtn{display:none!important}
@@ -1964,7 +1977,7 @@ html.demo-boot body{visibility:hidden}
         <div class="tiles" aria-hidden="true" id="callTiles"></div>
         <a class="btn" href="#" id="joinCall">Join the call</a>
       </div>
-      <div class="card">
+      <div class="card" id="partnerCard">
         <div class="row"><div class="av av2" style="--pc:#2f5d8a">DK</div><div><div class="lbl" style="margin:0">Accountability partner</div><b>Dana K.</b> <span class="soft" style="font-size:13px">· 4 of 5 stars today</span></div></div>
         <button class="btn ghost" type="button" style="margin-top:12px" data-cheer-partner>Send Dana a cheer</button>
       </div>
@@ -2810,7 +2823,7 @@ function grand(){
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
 S.cheers=S.cheers||{};S.scope=S.scope||'tribe';
 const tabs=[...document.querySelectorAll('.tab')];
-function go(t){tabs.forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t?'page':'false'));document.querySelectorAll('.screen').forEach(x=>x.hidden=x.id!=='s-'+t);scrollTo(0,0);if(t==='board')renderBoard();if(t==='prog'){renderProg();renderChal()}if(t==='tribe'){renderFeed();S.cSeen=Date.now();save();try{syncUp()}catch(e){}}if(t==='today')render()}
+function go(t){tabs.forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t?'page':'false'));document.querySelectorAll('.screen').forEach(x=>x.hidden=x.id!=='s-'+t);scrollTo(0,0);if(t==='board')renderBoard();if(t==='prog'){renderProg();renderChal()}if(t==='tribe'){renderFeed();S.cSeen=Date.now();S.cmSeen=S.cmSeen||{};realPosts().filter(x=>x.who.me).forEach(x=>S.cmSeen[x.id]=x.ocm);save();try{syncUp()}catch(e){}cmLoad(true)}if(t==='board')cmLoad(true);if(t==='today')render()}
 tabs.forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
 const HL=['H','E','R','O','S'];
@@ -2828,13 +2841,13 @@ const PROF={'Dana K.':{city:'Carlsbad, CA',role:'Realtor, Keller Williams',about
  'Tasha R.':{city:'Chula Vista, CA',role:'Life coach',about:'Helping women find their morning and their voice.',ints:['Coaching','Health','Faith'],ig:'coachtasha',share:1}};
 const INTS=['Fitness','Running','Health','Nutrition','Business','Sales','Real estate','Leadership','Coaching','Faith','Family','Reading','Mindset','Finance','Creativity','Travel'];
 function UP(){U=U||{};U.p=U.p||{};U.pr=U.pr||{};return U}
-function phOf(p){return p&&p.me&&U&&U.p&&U.p.photo?U.p.photo:null}
+function phOf(p){if(p&&p.ph)return p.ph;return p&&p.me&&U&&U.p&&U.p.photo?U.p.photo:null}
 function phSt(p){const ph=phOf(p);return ph?`;background:url(${ph}) center/cover;color:transparent;box-shadow:none`:''}
 function applyTheme(){const t=(U&&U.pr&&U.pr.theme)||'light';const dk=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',dk);document.documentElement.classList.toggle('two',t==='two');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk||t==='two'?'#22211f':'#f6f5f2'}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}
 function syncMe(){const b=$('meBtn');if(!b)return;const ph=phOf({me:1});b.style.cssText=ph?`background:url(${ph}) center/cover;color:transparent`:'';b.textContent=(U&&U.name?U.name[0]:'Y').toUpperCase()}
 const ALL=[{n:'Renee A.',i:'RA',c:'#5b2d9a',s:35,st:88},{n:'Marcus T.',i:'MT',c:'#7a3e9d',s:34,st:41},{n:'Omar B.',i:'OB',c:'#1f4f9e',s:33,st:62},{n:'Dana K.',i:'DK',c:'#2f5d8a',s:31,st:23},{n:'Jess W.',i:'JW',c:'#1d6a36',s:30,st:30},{n:'Priya S.',i:'PS',c:'#2e7d32',s:27,st:15}];
-$('callTiles').innerHTML=[{i:'JL',c:'#f26b1d'}].concat(PEOPLE).concat([{i:'+9',c:'#8a877f'},{i:'+',c:'#8a877f'}]).slice(0,8).map(p=>`<span style="--tc:${p.c};background:color-mix(in srgb,${p.c} 13%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,${p.c} 28%,#fff)">${p.i}</span>`).join('');
+function callTiles(){const P=tribePeople();const more=Math.max(0,P.length-5);$('callTiles').innerHTML=[{i:'JL',c:'#f26b1d'}].concat(P.slice(0,5)).concat(more?[{i:'+'+more,c:'#8a877f'}]:[]).concat([{i:'+',c:'#8a877f'}]).slice(0,8).map(p=>`<span style="--tc:${p.c};background:color-mix(in srgb,${p.c} 13%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,${p.c} 28%,#fff)">${p.i}</span>`).join('');}setTimeout(callTiles,0);
 function nextCall(){const now=new Date(),t=new Date(now);t.setHours(5,0,0,0);if(t<=now)t.setDate(t.getDate()+1);while(t.getDay()===0||t.getDay()===6)t.setDate(t.getDate()+1);const m=Math.floor((t-now)/60000);$('callIn').textContent='in '+Math.floor(m/60)+'h '+(m%60)+'m'}
 nextCall();const callTimer=setInterval(nextCall,30000);
 $('joinCall').addEventListener('click',e=>{e.preventDefault();toast('Opens the live call link')});
@@ -2845,7 +2858,7 @@ function postHTML(p,me){const on=!!S.cheers[p.n];const count=(p.ch||3)+(on?1:0);
 const UPAT={'Dana K.':'4:52','Marcus T.':'4:45','Priya S.':'5:18','Chris L.':'6:05','Tasha R.':''};
 const minsOf=t=>{if(!t)return 9999;const[h,m]=t.split(':').map(Number);return h*60+m};
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
-function tribeUp(){const nm=nowMin();const ppl=PEOPLE.map(p=>({...p,up:minsOf(UPAT[p.n])<=nm,at:UPAT[p.n]}));const me={n:'You',i:(U&&U.name?U.name[0].toUpperCase():'Y'),c:'#f26b1d',up:S.waited===TK||amDone(),me:1};return [me,...ppl]}
+function tribeUp(){const ppl=tribePeople();const me={n:'You',i:(U&&U.name?U.name[0].toUpperCase():'Y'),c:'#f26b1d',up:S.waited===TK||amDone(),me:1};return [me,...ppl]}
 function upStrip(){const L=tribeUp();const n=L.filter(x=>x.up).length;
   return `<div class="up-avs">${L.map(x=>`<span class="up-av${x.up?' on':''}${x.me?' me':''}" style="--ac:${x.c}" title="${esc(x.n)}${x.up?' is up':''}">${esc(x.i)}</span>`).join('')}</div><span class="up-t"><b>${n} of ${L.length}</b> up</span>`}
 /* ===== desktop layout ===== */
@@ -2864,7 +2877,7 @@ function renderAside(){const a=$('dAside');if(!a||!DESK.matches)return;
   const now=new Date(),live=now.getDay()%6!==0&&now.getHours()===5;
   const up=tribeUp().filter(x=>!x.me&&x.up);
   const rows=boardRows('tribe').slice(0,5);
-  const feed=samplePosts().concat(myPosts()).sort((x,y)=>y.t-x.t).slice(0,4);
+  const feed=allPosts().slice(0,4);
   const line=x=>x.type==='am'?'won the morning.':x.type==='five'?'had a five star day.':esc(x.text||'shared a win.');
   a.innerHTML=`<section class="dCall"><div class="dTiles">${['You'].concat(up.map(x=>x.n.split(' ')[0])).slice(0,6).map((n,i)=>`<span style="background:${['#5a3d2b','#2f4a5c','#4a3b5c','#3b5240','#5c4a2f','#3a3a46'][i]}">${esc(n)}</span>`).join('')}</div>
    <div class="dCb"><div class="dLive">${live?'● LIVE NOW · 5 AM TRIBE CALL':'NEXT TRIBE CALL'}</div><b>${live?esc(up.slice(0,2).map(x=>x.n.split(' ')[0]).join(', '))+(up.length>2?' and '+(up.length-2)+' others are on':' are on'):'Weekdays at 5 AM · '+esc(($('callIn')||{}).textContent||'')}</b>
@@ -2881,55 +2894,105 @@ function samplePosts(){const nm=nowMin(),out=[];
   return out}
 function myPosts(){return (S.posts||[]).filter(x=>x.day===TK).map(x=>({...x,who:{n:'You',i:(U&&U.name?U.name[0].toUpperCase():'Y'),c:'#f26b1d',me:1}}))}
 function ago(t){const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?'now':m<60?m+'m':Math.floor(m/60)+'h'}
-function postCard(x){const TH=threadHTML(x);const on=!!S.cheers[x.id];const cnt=(x.base||0)+(on?1:0);const w=x.who;
+function postCard(x){const TH=threadHTML(x);const on=x.real?!!x.cheered:!!S.cheers[x.id];const cnt=x.real?x.cheers:(x.base||0)+(on?1:0);const w=x.who;
   let body='';
   if(x.type==='am')body=`<p class="pc-h">${w.me?'You':esc(w.n.split(' ')[0])} won the morning</p><div class="pc-meta"><span class="pc-stk">${'<svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg>'}<b>${x.streak||0}</b> day streak</span></div>${x.acts&&x.acts.length?`<ul class="pc-acts">${x.acts.map((a,i)=>a?`<li style="--c:${HC[i][0]};--cb:${HC[i][1]}"><span class="ri-tag sm">${H[i].L}</span>${esc(a)}</li>`:'').join('')}</ul>`:''}`;
   else if(x.type==='win')body=`<p class="pc-h">${w.me?'Your':esc(w.n.split(' ')[0])+'’s'} win today</p><blockquote class="pc-q">${esc(x.text)}</blockquote>${x.stars?`<div class="pc-stars">${'★'.repeat(x.stars)}<i>${'★'.repeat(5-x.stars)}</i></div>`:''}`;
   else if(x.type==='five')body=`<p class="pc-h">${w.me?'You':esc(w.n.split(' ')[0])} had a five star day</p><div class="pc-stars">★★★★★</div>`;
-  return `<article class="pc${w.me?' mine':''}"><div class="pc-top"><span class="av av2" style="--pc:${w.c}${phSt(w)}">${esc(w.i)}</span><span class="pc-who">${esc(w.n)}</span><span class="pc-ago">${ago(x.t)}</span></div>${body}<div class="pc-acts2">${TH.btn}${w.me?'<span class="pc-you">Shared with your Tribe</span>':''}<button type="button" class="pc-cheer${on?' on':''}" data-cheer="${esc(x.id)}" aria-pressed="${on}" ${w.me?'hidden':''}><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg><span>${cnt?cnt:''} ${cnt===1?'cheer':'cheers'}</span></button></div>${TH.box}</article>`}
+  return `<article class="pc${w.me?' mine':''}"><div class="pc-top"><span class="av av2" style="--pc:${w.c}${phSt(w)}">${esc(w.i)}</span><span class="pc-who" data-pp="${w.me?'me':esc(w.key||w.n)}" role="button">${esc(w.n)}</span><span class="pc-ago">${ago(x.t)}</span></div>${body}<div class="pc-acts2">${TH.btn}${w.me?'<span class="pc-you">Shared with your Tribe</span>':''}<button type="button" class="pc-cheer${on?' on':''}" data-cheer="${esc(x.id)}" aria-pressed="${on}" ${w.me?'hidden':''}><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg><span>${cnt?cnt:''} ${cnt===1?'cheer':'cheers'}</span></button></div>${TH.box}</article>`}
 var OPENC=new Set();
 const QUICK=['Let’s go','Proud of you','Keep stacking wins'];
 function sampleComments(x){const P=PEOPLE,k=x.id.length+(x.id.charCodeAt(x.id.length-1)||0),out=[];
   if(x.who.me){const a=P[1],b=P[0];out.push({who:a,text:'Love this. Let’s go!',t:x.t+6e5});if(x.type!=='am')out.push({who:b,text:'That’s how it’s done.',t:x.t+15e5});return out.filter(c=>c.t<=Date.now())}
   const pick=P.filter(p=>p.n!==x.who.n);const lines=['Let’s go!','Strong start.','You’re on fire this week.','Proud of you.','That’s the standard.'];
   const n=x.type==='am'?k%3:1+(k%2);for(let i=0;i<n;i++){const w=pick[(k+i*2)%pick.length];out.push({who:w,text:lines[(k+i)%lines.length],t:x.t+(i+1)*7e5})}return out.filter(c=>c.t<=Date.now())}
-function commentsOf(x){S.comments=S.comments||{};const me={n:'You',i:(U&&U.name?U.name[0].toUpperCase():'Y'),c:'#f26b1d',me:1};return sampleComments(x).concat((S.comments[x.id]||[]).map(c=>({who:me,text:c.text,t:c.t}))).sort((a,b)=>a.t-b.t)}
-function unreadC(){const seen=S.cSeen||0;return myPosts().reduce((n,x)=>n+sampleComments(x).filter(c=>c.t>seen).length,0)}
+function commentsOf(x){if(x.real)return CM.comments[x.id]||[];S.comments=S.comments||{};const me={n:'You',i:(U&&U.name?U.name[0].toUpperCase():'Y'),c:'#f26b1d',me:1};return sampleComments(x).concat((S.comments[x.id]||[]).map(c=>({who:me,text:c.text,t:c.t}))).sort((a,b)=>a.t-b.t)}
+function unreadC(){const seen=S.cSeen||0;S.cmSeen=S.cmSeen||{};const real=realPosts().filter(x=>x.who.me).reduce((n,x)=>n+Math.max(0,x.ocm-(S.cmSeen[x.id]||0)),0);return real+myPosts().reduce((n,x)=>n+sampleComments(x).filter(c=>c.t>seen).length,0)}
 const BUB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 function threadHTML(x){const cs=commentsOf(x),open=OPENC.has(x.id);
-  const btn=`<button type="button" class="pc-cm${open?' on':''}" data-cm="${esc(x.id)}" aria-expanded="${open}">${BUB}<span>${cs.length?cs.length+' ':''}${cs.length===1?'comment':'comments'}</span></button>`;
+  const nc=x.real&&!CM.comments[x.id]?x.ncm:cs.length;const btn=`<button type="button" class="pc-cm${open?' on':''}" data-cm="${esc(x.id)}" aria-expanded="${open}">${BUB}<span>${nc?nc+' ':''}${nc===1?'comment':'comments'}</span></button>`;
   if(!open)return {btn,box:''};
   return {btn,box:`<div class="pc-th">${cs.map(c=>`<div class="cm${c.who.me?' me':''}"><span class="av2" style="--pc:${c.who.c};width:26px;height:26px;font-size:10px${phSt(c.who)}">${esc(c.who.i)}</span><div class="cm-b"><b>${esc(c.who.me?'You':c.who.n)}</b> ${esc(c.text)}<small>${ago(c.t)}</small></div></div>`).join('')}
     ${x.who.me?'':`<div class="cm-q">${QUICK.map(q=>`<button type="button" data-cq="${esc(x.id)}">${esc(q)}</button>`).join('')}</div>`}
     <form class="cm-f" data-cf="${esc(x.id)}"><input type="text" maxlength="200" placeholder="${x.who.me?'Reply':'Encourage '+esc(x.who.n.split(' ')[0])}" aria-label="Write a comment"><button type="submit">Send</button></form></div>`}}
-function addComment(id,text){text=(text||'').trim();if(!text)return;S.comments=S.comments||{};(S.comments[id]=S.comments[id]||[]).push({text,t:Date.now()});save();renderFeed();toast('Comment posted')}
-function renderFeed(){$('upTribe').innerHTML=upStrip();const all=myPosts().concat(samplePosts()).sort((a,b)=>b.t-a.t);
+function addComment(id,text){text=(text||'').trim().slice(0,500);if(!text)return;if(CM.posts.some(r=>r.id===id)){const rp=CM.posts.find(r=>r.id===id);rp.comments=(rp.comments||0)+1;CMAPI.comment(id,text).then(()=>{toast('Comment posted');cmComments(id)}).catch(()=>toast('Could not post that comment'));return}S.comments=S.comments||{};(S.comments[id]=S.comments[id]||[]).push({text,t:Date.now()});save();renderFeed();toast('Comment posted')}
+function renderFeed(){$('upTribe').innerHTML=upStrip();const all=allPosts();
   $('feed').innerHTML=all.length?all.map(postCard).join(''):'<div class="card" style="text-align:center"><p class="soft">No posts yet today. Win your morning and share it to get things started.</p></div>'}
-$('feed').addEventListener('click',e=>{const m=e.target.closest('[data-cm]');if(m){const id=m.dataset.cm;OPENC.has(id)?OPENC.delete(id):OPENC.add(id);renderFeed();return}
+$('feed').addEventListener('click',e=>{const m=e.target.closest('[data-cm]');if(m){const id=m.dataset.cm;OPENC.has(id)?OPENC.delete(id):OPENC.add(id);renderFeed();if(OPENC.has(id)&&CM.posts.some(r=>r.id===id))cmComments(id);return}
   const q=e.target.closest('[data-cq]');if(q){addComment(q.dataset.cq,q.textContent);return}
-  const c=e.target.closest('[data-cheer]');if(c&&!c.disabled){const id=c.dataset.cheer;S.cheers[id]=!S.cheers[id];save();renderFeed();if(S.cheers[id])toast('Cheer sent')}});
+  const c=e.target.closest('[data-cheer]');if(c&&!c.disabled){const id=c.dataset.cheer;const rp=CM.posts.find(r=>r.id===id);
+    if(rp){rp.cheered=!rp.cheered;rp.cheers=Math.max(0,(rp.cheers||0)+(rp.cheered?1:-1));renderFeed();if(rp.cheered)toast('Cheer sent');CMAPI.cheer(id,rp.cheered).catch(()=>{rp.cheered=!rp.cheered;rp.cheers+=rp.cheered?1:-1;renderFeed();toast('Could not send that cheer')});return}
+    S.cheers[id]=!S.cheers[id];save();renderFeed();if(S.cheers[id])toast('Cheer sent')}
+  const pp=e.target.closest('[data-pp]');if(pp){openPerson(pp.dataset.pp)}});
 $('feed').addEventListener('submit',e=>{const f=e.target.closest('[data-cf]');if(!f)return;e.preventDefault();addComment(f.dataset.cf,f.querySelector('input').value)});
-function sharePost(o){S.posts=S.posts||[];if(o.id&&S.posts.some(x=>x.id===o.id&&x.day===TK)){S.posts=S.posts.filter(x=>!(x.id===o.id&&x.day===TK));save();return false}S.posts.push({...o,day:TK,t:Date.now()});save();return true}
+function sharePost(o){S.posts=S.posts||[];if(o.id&&S.posts.some(x=>x.id===o.id&&x.day===TK)){S.posts=S.posts.filter(x=>!(x.id===o.id&&x.day===TK));save();CMAPI.unpost(o.id).then(()=>cmLoad(true)).catch(()=>{});return false}S.posts.push({...o,day:TK,t:Date.now()});save();CMAPI.post(o).then(()=>cmLoad(true)).catch(()=>toast('Saved here. It will reach your Tribe when you are back online'));return true}
 function shared(id){return (S.posts||[]).some(x=>x.id===id&&x.day===TK)}
+/* ===== Community: real heroes, real posts. Sample people only fill in while the community is quiet. ===== */
+const CM={members:[],posts:[],comments:{},at:0,busy:false,ok:false,uid:null};
+const CM_FILL=5; /* keep at least this many other heroes visible; samples fill the gap and fade out as real ones arrive */
+const CMC=['#7a3e9d','#2f5d8a','#1d6a36','#b5520f','#5b2d9a','#1f4f9e','#9a3d5c','#2e7d32','#8a5a00','#3d5a80'];
+function cmColor(id){let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))|0;return CMC[Math.abs(h)%CMC.length]}
+function cmIni(n){return String(n||'?').trim().split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'?'}
+function cmPhoto(ph){return typeof ph==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(ph)?ph:null}
+function cmPerson(r){const id=r.user_id||r.id;return {n:String(r.name||'A Morning Hero').slice(0,40),i:cmIni(r.name),c:cmColor(id),ph:cmPhoto(r.photo),real:1,key:'u:'+id,uid:id,
+  st:r.streak||0,pts:r.week_pts||0,s:(r.week_pts||0)/60,up:!!r.up,at:r.wake||'',me:r.me?1:0}}
+/* where community data lives: Supabase when live, an in memory stand in for the preview */
+const CMAPI=window.MH_LIVE?{
+  async uid(){if(CM.uid)return CM.uid;const r=await window.SB.auth.getSession();return CM.uid=r.data.session&&r.data.session.user.id},
+  async members(){const r=await window.SB.rpc('tribe_members',{p_day:TK});if(r.error)throw r.error;return r.data||[]},
+  async feed(){const r=await window.SB.rpc('tribe_feed',{p_since:new Date(Date.now()-36*36e5).toISOString()});if(r.error)throw r.error;return r.data||[]},
+  async post(o){const u=await this.uid();if(!u)return;const r=await window.SB.from('posts').upsert({user_id:u,day:TK,key:o.id,kind:o.type,body:o.text||null,stars:o.stars||null,streak:o.streak||null,acts:o.acts||null},{onConflict:'user_id,day,key'});if(r.error)throw r.error},
+  async unpost(key){const u=await this.uid();if(!u)return;await window.SB.from('posts').delete().eq('user_id',u).eq('day',TK).eq('key',key)},
+  async cheer(id,on){const u=await this.uid();if(!u)return;const r=on?await window.SB.from('cheers').insert({post_id:id,user_id:u}):await window.SB.from('cheers').delete().eq('post_id',id).eq('user_id',u);if(r.error&&r.error.code!=='23505')throw r.error},
+  async comments(id){const r=await window.SB.rpc('post_comments',{p_post:id});if(r.error)throw r.error;return r.data||[]},
+  async comment(id,text){const u=await this.uid();if(!u)return;const r=await window.SB.from('comments').insert({post_id:id,user_id:u,body:text});if(r.error)throw r.error}
+}:(()=>{/* preview: behaves like a brand new community where you are the only real hero (tests can seed window.CMSEED) */
+  const D=window.CMSEED||{members:[],posts:[],comments:{}};const me='me-local';const nm=()=>(U&&U.name)||'You';
+  const meRow=()=>({id:me,name:nm(),photo:U&&U.p&&U.p.photo,wake:U&&U.wake,streak:streakNow(),week_pts:weekStats().pts,up:S.waited===TK||amDone(),me:true});
+  const myRows=()=>(S.posts||[]).filter(x=>x.day===TK).map(x=>({id:'p-'+x.day+'-'+x.id,user_id:me,day:x.day,key:x.id,kind:x.type,body:x.text||null,stars:x.stars||null,streak:x.streak||null,acts:x.acts||null,created_at:new Date(x.t).toISOString(),name:nm(),photo:U&&U.p&&U.p.photo,cheers:0,cheered:false,comments:(D.comments['p-'+x.day+'-'+x.id]||[]).length,ocomments:0,me:true}));
+  return {async uid(){return me},async members(){return [meRow()].concat(D.members)},async feed(){return myRows().concat(D.posts.map(p=>({...p,comments:(D.comments[p.id]||[]).length})))},
+    async post(){},async unpost(){},async cheer(id,on){const p=D.posts.find(x=>x.id===id);if(p){p.cheers+=on?1:-1;p.cheered=on}},
+    async comments(id){return D.comments[id]||[]},async comment(id,text){(D.comments[id]=D.comments[id]||[]).push({id:'c'+Date.now(),user_id:me,body:text,created_at:new Date().toISOString(),name:nm(),photo:U&&U.p&&U.p.photo,me:true})}}})();
+async function cmLoad(force){if(CM.busy||(!force&&Date.now()-CM.at<45e3))return;CM.busy=true;
+  try{const [m,f]=await Promise.all([CMAPI.members(),CMAPI.feed()]);CM.members=m;CM.posts=f;CM.ok=true;CM.at=Date.now()}catch(e){}
+  CM.busy=false;cmPaint()}
+function cmPaint(){try{callTiles();const pc=$('partnerCard');if(pc)pc.hidden=!samplesOn();const t=$('s-tribe');if(t&&!t.hidden)renderFeed();const b=$('s-board');if(b&&!b.hidden)renderBoard();syncUp();renderAside()}catch(e){}}
+/* other heroes: real first, samples only to fill the gap */
+function realOthers(){return CM.members.filter(r=>!r.me).map(cmPerson)}
+function samplesOn(){return realOthers().length<CM_FILL}
+function tribePeople(){const R=realOthers();const k=Math.max(0,CM_FILL-R.length);
+  return R.concat(PEOPLE.slice(0,k).map(p=>({...p,up:minsOf(UPAT[p.n])<=nowMin(),at:UPAT[p.n],key:p.n})))}
+function allPeople(){const R=realOthers();const k=Math.max(0,6-R.length);return R.concat(ALL.slice(0,k).map(p=>({...p,key:p.n})))}
+function realPosts(){const cut=Date.now()-36*36e5;return CM.posts.filter(r=>Date.parse(r.created_at)>cut).map(r=>{const who=cmPerson(r);if(r.me){who.n='You';who.me=1;who.c='#f26b1d'}
+  return {id:r.id,real:1,key:r.key,day:r.day,who,type:r.kind,text:r.body,stars:r.stars,streak:r.streak,acts:r.acts,t:Date.parse(r.created_at),cheers:r.cheers||0,cheered:!!r.cheered,ncm:r.comments||0,ocm:r.ocomments||0}})}
+function allPosts(){const R=realPosts();const mineReal=new Set(R.filter(x=>x.who.me).map(x=>x.day+'|'+x.key));
+  const mine=myPosts().filter(x=>!mineReal.has(x.day+'|'+x.id));
+  const othersToday=R.filter(x=>!x.who.me&&Date.now()-x.t<24*36e5).length;
+  const k=Math.max(0,CM_FILL-othersToday);const samp=samplePosts().sort((a,b)=>b.t-a.t).slice(0,k);
+  return R.concat(mine,samp).sort((a,b)=>b.t-a.t)}
+async function cmComments(id){try{CM.comments[id]=(await CMAPI.comments(id)).map(c=>{const who=cmPerson(c);if(c.me){who.me=1;who.c='#f26b1d'}return {who,text:c.body,t:Date.parse(c.created_at)}})}catch(e){}renderFeed()}
+setInterval(()=>{if(!document.hidden){const t=$('s-tribe'),b=$('s-board');cmLoad(!!((t&&!t.hidden)||(b&&!b.hidden)))}},60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)cmLoad()});
+setTimeout(()=>cmLoad(true),2200);
 /* ===== leaderboard model ===== */
 function todayPts(p){return UPAT[p.n]!=null&&minsOf(UPAT[p.n])<=nowMin()?300:0}
 function boardRows(scope){const mePts=weekStats().pts,meToday=(S.xpLog&&S.xpLog[TK])||0;
-  const ppl=(scope==='all'?ALL:PEOPLE).map((p,k)=>({...p,k,pts:p.s*60,ypts:p.s*60-todayPts(p)}));
+  const ppl=(scope==='all'?allPeople():tribePeople()).map((p,k)=>({...p,k,pts:p.real?p.pts:p.s*60,ypts:p.real?p.pts:p.s*60-todayPts(p)}));
   const me={n:'You',i:(U&&U.name?U.name[0].toUpperCase():'Y'),c:'#f26b1d',me:1,st:streakNow(),pts:mePts,ypts:mePts-meToday};
   const rows=ppl.concat([me]);const yr=[...rows].sort((a,b)=>b.ypts-a.ypts);rows.sort((a,b)=>b.pts-a.pts);
   rows.forEach((r,i)=>{r.rank=i+1;r.move=(yr.indexOf(r)+1)-(i+1)});return rows}
 function weekEnds(){const d=new Date();const m=new Date(d);m.setHours(24,0,0,0);while(m.getDay()!==1)m.setDate(m.getDate()+1);const ms=m-d;const h=Math.floor(ms/3.6e6);return h>=24?Math.floor(h/24)+'d '+(h%24)+'h':h+'h '+Math.floor(ms%3.6e6/6e4)+'m'}
 const LASTW={n:'Marcus T.',i:'MT',c:'#7a3e9d',pts:2160,myRank:3};
-function weekRank(){const me=weekStats().pts;return 1+PEOPLE.filter(p=>p.s*60>me).length}
+function weekRank(){const me=weekStats().pts;return 1+tribePeople().filter(p=>(p.real?p.pts:p.s*60)>me).length}
 function renderBoard(){
   const me={n:'You',i:'Y',c:'#141414',s:Math.round(weekStats().pts/60),st:streakNow(),me:1,pts:weekStats().pts};
-  const list=(S.scope==='tribe'?PEOPLE:ALL).concat([me]).sort((a,b)=>b.s-a.s);const top=list.slice(0,3),order=[top[1],top[0],top[2]];
+  const list=(S.scope==='tribe'?tribePeople():allPeople()).concat([me]).sort((a,b)=>b.s-a.s);const LW=samplesOn()?LASTW:{n:'\u0000'};const top=list.slice(0,3),order=[top[1],top[0],top[2]];
   const av=(p,sz)=>`<span class="av2${p.me?' me':''}" style="--pc:${p.me?'#f26b1d':p.c};width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.36)}px${phSt(p)}">${esc(p.me?((U&&U.name?U.name[0]:'Y').toUpperCase()):p.i)}</span>`;
   const P=p=>(p.pts!=null?p.pts:p.s*60);
-  $('podium').innerHTML=order.map((p,k)=>p?`<div class="pod p${[2,1,3][k]}${p.me?' me':''}" data-pp="${p.me?'me':esc(p.n)}" role="button">${av(p,k===1?58:48)}<div class="nm">${esc(p.me?'You':p.n.split(' ')[0])}</div><div class="blk"><span class="pl">${['2nd','1st','3rd'][k]}</span><b>${P(p).toLocaleString()}</b></div></div>`:'').join('');
+  $('podium').innerHTML=order.map((p,k)=>p?`<div class="pod p${[2,1,3][k]}${p.me?' me':''}" data-pp="${p.me?'me':esc(p.key||p.n)}" role="button">${av(p,k===1?58:48)}<div class="nm">${esc(p.me?'You':p.n.split(' ')[0])}</div><div class="blk"><span class="pl">${['2nd','1st','3rd'][k]}</span><b>${P(p).toLocaleString()}</b></div></div>`:'').join('');
   const mv=boardRows(S.scope);const mvOf=p=>{const r=mv.find(x=>x.n===p.n);return r?r.move:0};
-  $('race').innerHTML=`<span class="rc-t">Week ends in <b>${weekEnds()}</b></span><span class="rc-w"><svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/><rect x="5.2" y="18.6" width="13.6" height="2" rx="1" fill="currentColor"/></svg>Last week · ${esc(LASTW.n.split(' ')[0])}</span>`;
-  $('lb').innerHTML=list.map((p,k)=>`<li class="${p.me?'me':''}" data-pp="${p.me?'me':esc(p.n)}" role="button" tabindex="0"><span class="rk">${k+1}</span>${av(p,34)}<span class="nm"><span class="nmt">${esc(p.me?'You':p.n)}</span>${p.n===LASTW.n?'<svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/><rect x="5.2" y="18.6" width="13.6" height="2" rx="1" fill="currentColor"/></svg>':''}</span>${(m=>m>0?`<span class="mv up">▲${m}</span>`:m<0?`<span class="mv dn">▼${-m}</span>`:'<span class="mv">–</span>')(mvOf(p))}<span class="fl"><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg>${p.st}</span><span class="st">${P(p).toLocaleString()}</span></li>`).join('');
+  $('race').innerHTML=`<span class="rc-t">Week ends in <b>${weekEnds()}</b></span>${samplesOn()?`<span class="rc-w"><svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/><rect x="5.2" y="18.6" width="13.6" height="2" rx="1" fill="currentColor"/></svg>Last week · ${esc(LASTW.n.split(' ')[0])}</span>`:''}`;
+  $('lb').innerHTML=list.map((p,k)=>`<li class="${p.me?'me':''}" data-pp="${p.me?'me':esc(p.key||p.n)}" role="button" tabindex="0"><span class="rk">${k+1}</span>${av(p,34)}<span class="nm"><span class="nmt">${esc(p.me?'You':p.n)}</span>${p.n===LW.n&&!p.real?'<svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/><rect x="5.2" y="18.6" width="13.6" height="2" rx="1" fill="currentColor"/></svg>':''}</span>${(m=>m>0?`<span class="mv up">▲${m}</span>`:m<0?`<span class="mv dn">▼${-m}</span>`:'<span class="mv">–</span>')(mvOf(p))}<span class="fl"><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg>${p.st}</span><span class="st">${P(p).toLocaleString()}</span></li>`).join('');
   {const rows=boardRows(S.scope),me=rows.find(r=>r.me),ab=rows[me.rank-2],nx=ab?Math.max(1,ab.pts-me.pts+1):0;
    $('lbMe').innerHTML=`<div class="lbl" style="margin:0">This week</div><div class="lbm-r"><b>#${me.rank}</b><span>of ${rows.length}${me.move>0?` <em class="up">▲ ${me.move}</em>`:me.move<0?` <em class="dn">▼ ${-me.move}</em>`:''}</span></div>
     <p>${ab?`<b>${nx.toLocaleString()}</b> points to pass ${esc(ab.n.split(' ')[0])}`:'You’re leading. Hold the top spot.'}</p><p class="lbm-e">Race ends in <b>${weekEnds()}</b></p>`}
@@ -2939,7 +3002,7 @@ function renderBoard(){
 }
 function trRace(){const el=$('trRace');if(!el)return;const rows=boardRows('tribe').slice(0,5);
   el.innerHTML=`<div class="lbl" style="margin:0 0 8px">This week’s race</div>${rows.map(r=>`<div class="trr${r.me?' me':''}"><span class="rk">${r.rank}</span><span class="av2" style="--pc:${r.me?'#f26b1d':r.c};width:28px;height:28px;font-size:11px${phSt(r)}">${esc(r.me?(U&&U.name?U.name[0].toUpperCase():'Y'):r.i)}</span><span class="nm">${r.me?'You':esc(r.n)}</span><b>${r.pts.toLocaleString()}</b></div>`).join('')}<button type="button" class="trr-all" data-dgo="board">See the full leaderboard</button>`}
-function openPerson(n){if(n==='me'){openRit('rank',0);return}const p=PEOPLE.concat(ALL).find(x=>x.n===n);if(!p)return;R_P=p;openRit('pp',0)}
+function openPerson(n){if(n==='me'){openRit('rank',0);return}const p=n.startsWith('u:')?realOthers().find(x=>x.key===n):PEOPLE.concat(ALL).find(x=>x.n===n);if(!p)return;R_P=p;openRit('pp',0)}
 var R_P=null;
 ['lb','podium'].forEach(id=>$(id).addEventListener('click',e=>{const r=e.target.closest('[data-pp]');if(r)openPerson(r.dataset.pp)}));
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.scope=b.dataset.scope;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));save();renderBoard()});
@@ -3302,11 +3365,11 @@ function drawRit(){
         <button type="button" class="st-row" data-replay><span><b>Sign out</b><small>You can sign back in with your email</small></span></button></div>
       <p class="st-foot"><a href="https://themorninghero.com/?home" target="_blank" rel="noopener">Website</a> · <a href="https://themorninghero.com/privacy.html" target="_blank" rel="noopener">Privacy</a></p>`;
       f=`<button type="button" class="rf-next" data-r="rkdone">Done</button>`}
-  else if(st==='person'){const p=R_P,pts=p.s*60,r=rankOf(XPSEED*3+pts*6),days=['M','T','W','T','F','S','S'],nd=((T0.getDay()+6)%7)+1;const ch=S.cheers['pp-'+p.n],cl=S.chal&&S.chal[p.n];
-      b=`<div class="pp-hero"><span class="av2" style="--pc:${p.c};width:72px;height:72px;font-size:26px">${esc(p.i)}</span><div><h2>${esc(p.n)}</h2><div class="pp-sub">${badgeSVG(r,22)}<span>${RANKS[r][0]}</span>${p.n===LASTW.n?'<span class="pp-crn"><svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/><rect x="5.2" y="18.6" width="13.6" height="2" rx="1" fill="currentColor"/></svg>Won last week</span>':''}</div></div></div>
-      <div class="wk-card"><div class="wk-g"><div><b>${pts.toLocaleString()}</b><span>points this week</span></div><div><b class="pp-st"><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg>${p.st}</b><span>day streak</span></div><div><b>#${boardRows('tribe').findIndex(x=>x.n===p.n)+1||'–'}</b><span>in your Tribe</span></div></div></div>
+  else if(st==='person'){const p=R_P,pts=p.real?p.pts:p.s*60,r=rankOf(XPSEED*3+pts*6),days=['M','T','W','T','F','S','S'],nd=((T0.getDay()+6)%7)+1;const ch=S.cheers['pp-'+p.n],cl=S.chal&&S.chal[p.n];
+      b=`<div class="pp-hero"><span class="av2" style="--pc:${p.c};width:72px;height:72px;font-size:26px${phSt(p)}">${esc(p.i)}</span><div><h2>${esc(p.n)}</h2><div class="pp-sub">${badgeSVG(r,22)}<span>${RANKS[r][0]}</span>${!p.real&&p.n===LASTW.n?'<span class="pp-crn"><svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/><rect x="5.2" y="18.6" width="13.6" height="2" rx="1" fill="currentColor"/></svg>Won last week</span>':''}</div></div></div>
+      <div class="wk-card"><div class="wk-g"><div><b>${pts.toLocaleString()}</b><span>points this week</span></div><div><b class="pp-st"><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg>${p.st}</b><span>day streak</span></div><div><b>#${boardRows('tribe').findIndex(x=>(x.key||x.n)===(p.key||p.n))+1||'–'}</b><span>in your Tribe</span></div></div></div>
       ${(q=>q?`<div class="pf-card"><div class="pf-meta">${[q.role,q.city].filter(Boolean).map(esc).join(' · ')}</div>${q.about?`<p class="pf-about">${esc(q.about)}</p>`:''}${q.ints&&q.ints.length?`<div class="pf-ints">${q.ints.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${q.share&&(q.ig||q.li)?`<div class="pf-con">${q.ig?`<span class="pf-link">Instagram <b>@${esc(q.ig)}</b></span>`:''}${q.li?`<span class="pf-link">LinkedIn <b>${esc(q.li)}</b></span>`:''}</div>`:''}</div>`:'')(PROF[p.n])}
-      <div class="ri-sec"><b>Mornings this week</b></div><div class="pp-days">${days.map((d,i)=>`<span class="${i<nd?(((p.s+i)%5)?'won':'miss'):'fut'}"><i></i>${d}</span>`).join('')}</div>
+      ${p.real?'':`<div class="ri-sec"><b>Mornings this week</b></div><div class="pp-days">${days.map((d,i)=>`<span class="${i<nd?(((p.s+i)%5)?'won':'miss'):'fut'}"><i></i>${d}</span>`).join('')}</div>`}
       <div class="pp-act"><button type="button" class="sh-btn${ch?' done':''}" data-r="ppcheer">${ch?'Cheer sent ✓':'Send a cheer'}</button><button type="button" class="sh-btn${cl?' done':''}" data-r="ppchal">${cl?'Challenge sent ✓':'Challenge to a 7 day duel'}</button></div>`;
       f=`<button type="button" class="rf-next" data-r="rkdone">Done</button>`}
   else if(st==='rank'){const tot=xpTotal(),rb=rankBox(tot),stk=streakNow(),wk=weekStats();
@@ -3574,10 +3637,25 @@ function wcState(){
   const c=today?CL():null,eve=new Date().getHours()>=18;
   return{today,nI,nN,tot:oh.length,c,eve,woke:S.waited===TK}
 }
-function wantsBody(){const b=$('wcWb');if(!b)return;const vs=todayWants();
-  b.innerHTML=(vs.length?`<ol class="wcw-list">${vs.map((x,i)=>{const n=wantStreak(x.t);return `<li><span>${i+1}</span><div>${esc(x.t)}${n>=2?`<small>Written ${n} days in a row</small>`:''}</div></li>`}).join('')}</ol>`:`<p class="wcw-empty">Today’s page is blank. Writing your wants by hand, every morning, is what keeps them alive.</p>`)+
-  `<div class="wcw-act"><button type="button" class="wcw-go" data-wgo>${vs.length?(S.waited===TK?'Sit with them again':'Start Wants'):'Write today’s wants'}</button></div>`}
-document.addEventListener('click',e=>{if(e.target.closest('[data-wgo]'))openRit('wt',0)});
+/* Wants on the Today screen: edit them right here, no meditation needed */
+function wcwRow(t,i){const n=wantStreak(t);return `<li class="wcw-e"><span>${i+1}</span><div><input class="wcw-in" value="${esc(t)}" placeholder="Something you want to manifest" maxlength="160" enterkeyhint="next" aria-label="Want ${i+1}">${n>=2?`<small>Written ${n} days in a row</small>`:''}</div><button type="button" class="wcw-x" data-wx aria-label="Remove">×</button></li>`}
+function wantsBody(force){const b=$('wcWb');if(!b)return;if(!force&&b.contains(document.activeElement))return;const vs=todayWants();const pr=vs.length?[]:priorWants();
+  b.innerHTML=`<ol class="wcw-list" id="wcwL">${(vs.length?vs.map(x=>x.t):['']).map((t,i)=>wcwRow(t,i)).join('')}</ol>`+
+  `<button type="button" class="wcw-add" data-wadd><i>+</i>Add a want</button>`+
+  `<div class="wcw-act"><div class="wcw-row2">${pr.length?`<button type="button" class="wcw-go sec" data-wprev>Use yesterday’s</button>`:''}<button type="button" class="wcw-go" data-wgo>${S.waited===TK?'Sit with them again':'Sit with them'}</button></div></div>`}
+function wcwSave(){const L=$('wcwL');if(!L)return;const v=[...L.querySelectorAll('.wcw-in')].map(x=>x.value.trim()).filter(Boolean);
+  S.vision=v.map(t=>({t}));S.wantsDay=TK;const h=WH();if(v.length)h[TK]=v.slice();else delete h[TK];save()}
+function wcwNum(){const L=$('wcwL');if(L)[...L.children].forEach((li,i)=>{li.querySelector('span').textContent=i+1})}
+function wcwAdd(after){const L=$('wcwL');if(!L)return;const t=document.createElement('template');t.innerHTML=wcwRow('',0);const li=t.content.firstChild;
+  if(after&&after.nextSibling)L.insertBefore(li,after.nextSibling);else L.appendChild(li);wcwNum();const inp=li.querySelector('input');try{inp.focus({preventScroll:true})}catch(e){inp.focus()}keepVis&&keepVis(inp)}
+let wcwT=null;
+document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('wcw-in')){clearTimeout(wcwT);wcwT=setTimeout(wcwSave,400)}});
+document.addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('wcw-in')&&e.key==='Enter'){e.preventDefault();wcwSave();if(e.target.value.trim())wcwAdd(e.target.closest('li'));else e.target.blur()}});
+document.addEventListener('focusout',e=>{if(!(e.target.classList&&e.target.classList.contains('wcw-in')))return;setTimeout(()=>{const b=$('wcWb');if(b&&b.contains(document.activeElement))return;wcwSave();wantsBody(1);try{syncWC()}catch(x){}},150)});
+document.addEventListener('click',e=>{if(e.target.closest('[data-wgo]')){wcwSave();openRit('wt',0);return}
+  if(e.target.closest('[data-wadd]')){const L=$('wcwL');const ins=L?[...L.querySelectorAll('.wcw-in')]:[];const empty=ins.find(x=>!x.value.trim());if(empty)empty.focus();else wcwAdd();return}
+  if(e.target.closest('[data-wprev]')){S.vision=priorWants().map(t=>({t}));S.wantsDay=TK;WH()[TK]=S.vision.map(x=>x.t);save();wantsBody(1);try{syncWC()}catch(x){}toast('Yesterday’s wants added. Edit anything that changed');return}
+  const x=e.target.closest('[data-wx]');if(x){const li=x.closest('li');const L=$('wcwL');if(L.children.length>1)li.remove();else li.querySelector('input').value='';wcwNum();wcwSave();wantsBody(1);try{syncWC()}catch(z){}}});
 function syncWC(){
   const st=wcState(),{today}=st;
   const fill={W:st.woke,I:st.nI>0||!today,N:st.nN>0,S:!!(st.c&&(st.c.done||st.c.open))};
@@ -3645,11 +3723,17 @@ try{const c=gcache();if(window.MH_LIVE&&c.day===TK&&!GCAL.ev.length){GCAL.ev=Obj
 /* keep full screen flows above the on screen keyboard */
 (function(){const vv=window.visualViewport;if(!vv)return;let raf=0;
  function fit(){raf=0;const ae=document.activeElement,typing=!!ae&&(/^(INPUT|TEXTAREA)$/.test(ae.tagName)||ae.isContentEditable),kb=typing&&(window.innerHeight-vv.height)>120;
-  const r=document.documentElement.style;r.setProperty('--vvh',vv.height+'px');r.setProperty('--vvt',vv.offsetTop+'px');document.body.classList.toggle('kb',kb);
+  const r=document.documentElement.style;r.setProperty('--vvh',vv.height+'px');r.setProperty('--vvt',vv.offsetTop+'px');const was=document.body.classList.contains('kb');document.body.classList.toggle('kb',kb);
+  /* keyboard just closed on Wants: bring the meditation back into view so it invites you in before Next */
+  if(was&&!kb){const m=document.getElementById('brBox');if(m&&m.classList.contains('wn-med')&&!m.classList.contains('running')&&!m.classList.contains('done')&&!BR.done){setTimeout(()=>{if(document.body.classList.contains('kb'))return;m.scrollIntoView({behavior:'smooth',block:'end'});m.classList.remove('nudge');void m.offsetWidth;m.classList.add('nudge')},120)}}
   if(kb){const a=document.activeElement,b=a&&a.closest&&a.closest('.rit-b,.ob');if(b){const ar=a.getBoundingClientRect(),br=b.getBoundingClientRect();if(ar.bottom>br.bottom-12||ar.top<br.top)a.scrollIntoView({block:'center'})}}}
  const q=()=>{if(!raf)raf=requestAnimationFrame(fit)};vv.addEventListener('resize',q);vv.addEventListener('scroll',q);document.addEventListener('focusin',()=>setTimeout(q,60));document.addEventListener('focusout',()=>setTimeout(q,60));})();
 render();
 if(window.MH_DEMO){document.body.classList.add('demo');try{openTour()}catch(e){}requestAnimationFrame(()=>document.documentElement.classList.remove('demo-boot'));setTimeout(()=>document.documentElement.classList.remove('demo-boot'),1500)}
+/* new day while the app sits open: reload so it starts the new morning instead of showing yesterday */
+(function(){function chk(){const d=new Date();d.setHours(0,0,0,0);if(dKey(d)===TK)return;
+  const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&ae.value)return;location.reload()}
+ setInterval(chk,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});addEventListener('focus',chk);addEventListener('pageshow',chk)})();
 window.mhApply=r=>{if(!r||r.day!==TK)return false;Object.assign(S,r);try{renderCal.did=0}catch(e){}render();return true};
 }
 </script>
@@ -3680,16 +3764,19 @@ window.mhApply=r=>{if(!r||r.day!==TK)return false;Object.assign(S,r);try{renderC
    await onSession(r.data.session)}catch(err){const m=String(err.message||err);$a('auErr').textContent=/registered/i.test(m)?'That email already has an account. Sign in instead.':/invalid/i.test(m)?'That email and password don’t match.':m}
   finally{$a('auGo').disabled=false}};
  let tmr=null,busy=false;
- const lts=()=>+(localStorage.getItem('mh_ts')||0);let dirty=false;
+ const lts=()=>+(localStorage.getItem('mh_ts')||0);let dirty=false,base=0;
+ function takeRemote(st){KEYS.forEach(k=>{if(st[k]!=null)_set.call(localStorage,k,st[k])});_set.call(localStorage,'mh_ts',String(+st._ts||0));base=+st._ts||0}
  function snapshot(){const st={};KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v)st[k]=v}catch(e){}});st._ts=String(lts());return st}
  async function push(){if(!UID||busy)return;busy=true;try{let u={};try{u=JSON.parse(localStorage.getItem('mh_user')||'{}')}catch(e){}
   let stk=0,wk=0;try{stk=streakNow();wk=weekStats().pts}catch(e){}
-  const wasDirty=dirty;dirty=false;const row={name:u.name||null,wake:u.wake||null,last_seen:new Date().toISOString(),streak:stk,week_pts:wk,onboarded:!!u.start,profile:u.p||null};if(wasDirty)row.state=snapshot();const {error}=await sb.from('heroes').update(row).eq('id',UID);if(error&&wasDirty)dirty=true}catch(e){}busy=false}
+  if(dirty){const {data:cur}=await sb.from('heroes').select('state').eq('id',UID).maybeSingle();const st=cur&&cur.state;const rt=+(st&&st._ts||0);
+   if(rt>base&&rt!==lts()){dirty=false;busy=false;takeRemote(st);try{toast('Updated with your plan from your other device')}catch(e){}setTimeout(()=>location.reload(),900);return}}
+  const wasDirty=dirty;dirty=false;const row={name:u.name||null,wake:u.wake||null,last_seen:new Date().toISOString(),streak:stk,week_pts:wk,onboarded:!!u.start,profile:u.p||null};if(wasDirty)row.state=snapshot();const {error}=await sb.from('heroes').update(row).eq('id',UID);if(error&&wasDirty)dirty=true;else if(wasDirty)base=+row.state._ts}catch(e){}busy=false}
  /* live sync across devices: newest saved state wins */
  function applyRemote(st){if(!st||dirty||busy)return;const rt=+(st._ts||0);if(!rt||rt<=lts())return;
   const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
   if(document.querySelector('.rit:not([hidden]),#onb:not([hidden])'))return;
-  KEYS.forEach(k=>{if(st[k]!=null)_set.call(localStorage,k,st[k])});_set.call(localStorage,'mh_ts',String(rt));
+  takeRemote(st);
   let r=null;try{r=JSON.parse(st.mh_min||'null')}catch(e){}
   let ok=false;try{ok=window.mhApply&&window.mhApply(r)}catch(e){}if(!ok)location.reload()}
  async function pull(){if(!UID||dirty||busy||document.hidden)return;try{const {data}=await sb.from('heroes').select('state').eq('id',UID).maybeSingle();applyRemote(data&&data.state)}catch(e){}}
@@ -3704,7 +3791,10 @@ window.mhApply=r=>{if(!r||r.day!==TK)return false;Object.assign(S,r);try{renderC
    const st=row&&row.state||{};Object.keys(st).forEach(k=>{if(k!=='_ts')_set.call(localStorage,k,st[k])});if(st._ts)_set.call(localStorage,'mh_ts',String(st._ts));
    if(!st.mh_user){const nm=(row&&row.name)||sess.user.user_metadata.name||'';_set.call(localStorage,'mh_user',JSON.stringify({email:sess.user.email,name:nm}))}
    location.reload();return}
-  A.hidden=true;document.body.classList.remove('authwait');applyRemote(row&&row.state);push();live();markSite(row&&row.name||sess.user.user_metadata.name||sess.user.email)}
+  const rs=row&&row.state;base=+(rs&&rs._ts||0);
+  if(rs&&+(rs._ts||0)>lts()){takeRemote(rs);location.reload();return}
+  if(lts()>base)dirty=true;
+  A.hidden=true;document.body.classList.remove('authwait');push();live();markSite(row&&row.name||sess.user.user_metadata.name||sess.user.email)}
  function siteCookie(k,v,age){if(!/themorninghero\.com$/.test(location.hostname))return;document.cookie=k+'='+v+'; domain=.themorninghero.com; path=/; max-age='+age+'; secure; samesite=lax'}
  function markSite(nm){const i=(String(nm||'').trim()[0]||'').toUpperCase();siteCookie('mh_in','1',31536000);siteCookie('mh_ini',encodeURIComponent(i),31536000)}
  window.mhSignOut=async()=>{await push();await sb.auth.signOut();clearLocal();siteCookie('mh_in','',0);siteCookie('mh_ini','',0);location.href='https://themorninghero.com/'};
