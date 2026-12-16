@@ -40,8 +40,12 @@ Deno.serve(async (req) => {
   if (!r.ok) { console.error("anthropic error", r.status, (await r.text()).slice(0, 200)); return json({ error: "ai_failed" }, 502); }
   const out = await r.json();
   const text = (out.content || []).map((c: any) => c.text || "").join("");
-  try {
-    const v = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)).kcal;
-    return json({ kcal: typeof v === "number" && v > 0 && v < 5000 ? Math.round(v) : null });
-  } catch (_) { return json({ kcal: null }); }
+  let v: unknown = null;
+  try { v = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)).kcal; } catch (_) {
+    const n = text.replace(/,/g, "").match(/\d{2,4}/);
+    v = n ? Number(n[0]) : null;
+  }
+  const kcal = typeof v === "number" && v > 0 && v < 5000 ? Math.round(v) : null;
+  console.log("kcal", JSON.stringify({ meal, text: text.slice(0, 120), kcal }));
+  return json({ kcal });
 });
