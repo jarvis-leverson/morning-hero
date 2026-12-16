@@ -27,25 +27,31 @@ Deno.serve(async (req) => {
   const meal = String(b.meal ?? "").replace(/[\u0000-\u001f"]/g, " ").trim().slice(0, 80);
   if (!meal) return json({ kcal: null });
 
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "x-api-key": KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({
-      model: MODEL,
-      max_tokens: 30,
-      system: 'You estimate calories. Reply with only JSON like {"kcal": 450}: a whole number for one typical single serving of the meal described, including any amounts the person gives. If it is not food, reply {"kcal": null}.',
-      messages: [{ role: "user", content: meal }],
-    }),
-  });
-  if (!r.ok) { console.error("anthropic error", r.status, (await r.text()).slice(0, 200)); return json({ error: "ai_failed" }, 502); }
-  const out = await r.json();
-  const text = (out.content || []).map((c: any) => c.text || "").join("");
-  let v: unknown = null;
-  try { v = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)).kcal; } catch (_) {
-    const n = text.replace(/,/g, "").match(/\d{2,4}/);
-    v = n ? Number(n[0]) : null;
-  }
-  const kcal = typeof v === "number" && v > 0 && v < 5000 ? Math.round(v) : null;
-  console.log("kcal", JSON.stringify({ meal, text: text.slice(0, 120), kcal }));
+  const SYS = 'You estimate calories. Reply with only JSON like {"kcal": 450}: a whole number for the food described, using any amounts the person gives, otherwise one typical serving. If it is not food, reply {"kcal": null}. No other text.';
+  const ask = async () => {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "x-api-key": KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+      body: JSON.stringify({ model: MODEL, max_tokens: 400, system: SYS, messages: [{ role: "user", content: meal }] }),
+    });
+    if (!r.ok) { console.error("anthropic error", r.status, (await r.text()).slice(0, 200)); return { text: "", stop: "http_" + r.status, types: "" }; }
+    const out = await r.json();
+    const blocks = out.content || [];
+    return { text: blocks.map((c: any) => c.type === "text" ? c.text || "" : "").join(""), stop: out.stop_reason, types: blocks.map((c: any) => c.type).join(",") };
+  };
+  const parse = (text: string): number | null => {
+    let v: unknown = null;
+    try { v = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)).kcal; } catch (_) {
+      const n = text.replace(/,/g, "").match(/\d{2,4}/);
+      v = n ? Number(n[0]) : null;
+    }
+    return typeof v === "number" && v > 0 && v < 5000 ? Math.round(v) : null;
+  };
+  let res = await ask();
+  let kcal = parse(res.text);
+  const notFood = /"kcal"\s*:\s*null/.test(res.text);
+  if (kcal === null && !notFood) { console.log("kcal retry", JSON.stringify({ meal, ...res, text: res.text.slice(0, 120) })); res = await ask(); kcal = parse(res.text); }
+  const text = res.text;
+  console.log("kcal", JSON.stringify({ meal, text: text.slice(0, 120), stop: res.stop, types: res.types, kcal }));
   return json({ kcal });
 });

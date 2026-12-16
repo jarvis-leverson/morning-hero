@@ -1185,6 +1185,7 @@ body.mini .wrap{padding-bottom:170px}
 .msub .mck{border:1.5px solid var(--c);background:none;padding:0;cursor:pointer}.msub .mrow.on .mck{background:var(--c)}
 .msub .mrow.on .mt{color:var(--ink);text-decoration:none}
 #list .it:has(.msub){align-items:flex-start}#list .it:has(.msub)>.ck,#list .it:has(.msub)>.tag{margin-top:6px}#list .it:has(.msub)>.tm{margin-top:10px}
+.mest{border:0;background:none;padding:0;font:600 12px Inter,sans-serif;color:var(--c);cursor:pointer}
 .mx{flex:none;border:0;background:none;color:#b9b5ac;font-size:17px;line-height:1;padding:2px 4px;cursor:pointer}
 .madd{display:flex;align-items:center;gap:8px;margin-top:6px}
 .madd .min{flex:1;min-width:0;border:0;background:transparent;padding:6px 0;font:500 14px/1.3 Inter,sans-serif;color:var(--ink);outline:none;box-shadow:inset 0 -1.5px 0 var(--cb,#f6d9c4);caret-color:var(--c);-webkit-user-select:text;user-select:text}
@@ -2178,15 +2179,18 @@ function toggle(i){
   if(!was){const el=document.querySelector((S.view==='cal'?'.ev[data-ci="':'.it[data-i="')+i+'"]');reward(i,el)}
 }
 let rowEd=null;
+function keepVis(el){let n=0,last=-1;const vv=window.visualViewport;const chk=()=>{if(!el.isConnected||document.activeElement!==el)return;const h=vv?vv.height:innerHeight;
+  if(h===last||++n>12){const r=el.getBoundingClientRect();if(r.bottom>h-24||r.top<70)window.scrollBy(0,r.top-h*0.38);return}last=h;setTimeout(chk,80)};setTimeout(chk,80)}
 function editRow(i){
   if(dKey(sel)!==TK)return;const sp=document.querySelector('#list [data-e="'+i+'"]');if(!sp)return;
   const inp=document.createElement('input');inp.className='a';inp.value=S.acts[i]||'';inp.placeholder=IP[i];inp.maxLength=80;inp.setAttribute('enterkeyhint','next');inp.dataset.ed=i;inp.autocomplete='off';
-  sp.replaceWith(inp);rowEd=i;inp.focus();
+  sp.replaceWith(inp);rowEd=i;try{inp.focus({preventScroll:true})}catch(_){inp.focus()}keepVis(inp);
 }
 function saveRow(inp){const i=+inp.dataset.ed;S.acts[i]=inp.value.trim();save()}
 $('list').addEventListener('click',e=>{
   if(dragI){return}
-  const mt=e.target.closest('[data-mtog]');if(mt){mealsShow=!mealsShow;render();return}
+  const mt=e.target.closest('[data-mtog]');if(mt){mealsShow=!mealsShow;render();if(mealsShow)(S.meals||[]).forEach((m,k)=>{if(m.t&&m.t.trim()&&!m.kcal&&!m.kload)estKcal(k)});return}
+  const me=e.target.closest('[data-mest]');if(me){estKcal(+me.dataset.mest);return}
   const mc=e.target.closest('[data-mchk]');if(mc){mealCheck(+mc.dataset.mchk);return}
   const md=e.target.closest('[data-mdel]');if(md){S.meals.splice(+md.dataset.mdel,1);save();render();return}
   const mr=e.target.closest('[data-mrecl]');if(mr){logMeal(mr.dataset.mrecl);return}
@@ -3046,7 +3050,7 @@ let SMP;function getSample(){if(SMP!==undefined)return Promise.resolve(SMP);try{
 function kcalTxt(x){return x.kload?'…':x.kcal?'~'+x.kcal+' cal':''}
 function mealTotal(){return (S.meals||[]).reduce((a,m)=>a+(m.t&&m.kcal?m.kcal:0),0)}
 const kT={};
-function paintKcal(k){const m=S.meals[k];document.querySelectorAll('[data-mk="'+k+'"]').forEach(el=>el.textContent=m?kcalTxt(m):'');const t=document.getElementById('mTot');if(t){const n=mealTotal();t.innerHTML=n?'≈ '+n.toLocaleString()+' cal planned <small>AI estimate</small>':''}const l=document.getElementById('mTotL');if(l){const n=mealTotal();l.innerHTML=n?'≈ '+n.toLocaleString()+' cal today <small>AI estimate</small>':''}const lb=document.getElementById('mLab');if(lb)lb.textContent=mealLab()}
+function paintKcal(k){const m=S.meals[k];document.querySelectorAll('[data-mk="'+k+'"]').forEach(el=>{const v=m?kcalTxt(m):'';if(!v&&m&&el.classList.contains('mtm'))el.innerHTML='<button type="button" class="mest" data-mest="'+k+'">Estimate</button>';else el.textContent=v});const t=document.getElementById('mTot');if(t){const n=mealTotal();t.innerHTML=n?'≈ '+n.toLocaleString()+' cal planned <small>AI estimate</small>':''}const l=document.getElementById('mTotL');if(l){const n=mealTotal();l.innerHTML=n?'≈ '+n.toLocaleString()+' cal today <small>AI estimate</small>':''}const lb=document.getElementById('mLab');if(lb)lb.textContent=mealLab()}
 function queueKcal(k){clearTimeout(kT[k]);kT[k]=setTimeout(()=>estKcal(k),1100)}
 async function estKcal(k){const m=S.meals[k];if(!m)return;const t=(m.t||'').trim();if(!t){m.kcal=null;paintKcal(k);return}if(m.kt===t&&m.kcal)return;
   if(window.MH_LIVE){m.kload=true;paintKcal(k);
@@ -3065,7 +3069,7 @@ function mealsDone(){const m=MEALS().filter(x=>x.t&&x.t.trim());return{n:m.lengt
 var mealsShow=false;
 function mealLab(){const n=mealsDone().n,t=mealTotal();return n?n+(n>1?' meals':' meal')+(t?' · ~'+t.toLocaleString()+' cal':''):'Log a meal'}
 function mealPanel(){const m=MEALS(),t=mealTotal();const rec=(S.mealHist||[]).filter(x=>!m.some(y=>y.t===x)).slice(0,4);
-  return `<span class="msub">${m.map((x,k)=>x.t&&x.t.trim()?`<span class="mrow${x.done?' on':''}"><button type="button" class="mck" data-mchk="${k}" aria-pressed="${!!x.done}" aria-label="Mark ${esc(x.t)} eaten">${x.done?'✓':''}</button><span class="mt">${esc(x.t)}</span><span class="mtm" data-mk="${k}">${kcalTxt(x)}</span><button type="button" class="mx" data-mdel="${k}" aria-label="Remove ${esc(x.t)}">×</button></span>`:'').join('')}
+  return `<span class="msub">${m.map((x,k)=>x.t&&x.t.trim()?`<span class="mrow${x.done?' on':''}"><button type="button" class="mck" data-mchk="${k}" aria-pressed="${!!x.done}" aria-label="Mark ${esc(x.t)} eaten">${x.done?'✓':''}</button><span class="mt">${esc(x.t)}</span><span class="mtm" data-mk="${k}">${kcalTxt(x)||`<button type="button" class="mest" data-mest="${k}">Estimate</button>`}</span><button type="button" class="mx" data-mdel="${k}" aria-label="Remove ${esc(x.t)}">×</button></span>`:'').join('')}
    <form class="madd" data-madd="1"><input class="min" name="m" placeholder="What did you eat?" maxlength="60" autocomplete="off" enterkeyhint="done"><button type="submit">Add</button></form>
    ${rec.length?`<span class="mrec">${rec.map(x=>`<button type="button" class="sgc" data-mrecl="${esc(x)}">${esc(x)}</button>`).join('')}</span>`:''}
    <span class="mtot" id="mTotL">${t?'≈ '+t.toLocaleString()+' cal today <small>AI estimate</small>':''}</span></span>`}
