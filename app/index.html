@@ -818,7 +818,7 @@ body:has(.peek) .wrap{padding-bottom:100px}
 .rit.pm{background:#f3f2f7}
 body.ritopen{overflow:hidden;background:#f6f5f2}
 /* typing in the morning flow: hide Back and Next so the keyboard has room; they come back when you tap done */
-.rit.typing:is(.st-wait,.st-acts) .rit-f{display:none}
+.rit.typing.st-acts .rit-f{display:none}
 /* while the morning flow is open, hide the page underneath so nothing shows through the keyboard bar */
 body.ritopen>*:not(#rit):not(#toast):not(script):not(style){visibility:hidden}
 html.two body.ritopen{background:#dfdedc}
@@ -838,6 +838,10 @@ body.slotting .rit-b{padding-bottom:55vh}
 .rit-f[hidden]{display:none}
 .rf-back{flex:none;border:1px solid #e0ddd6;background:#fff;border-radius:14px;padding:14px 18px;font-weight:600;font-size:15px;color:var(--ink)}
 .rf-next{flex:1;border:0;background:#f26b1d;color:#fff;border-radius:14px;padding:14px;font:600 16px Inter,sans-serif}
+.wsb{list-style:none;margin:12px 0 18px;padding:0;display:flex;flex-direction:column;gap:9px}
+.wsb li{border:0!important;padding:0!important;min-height:0;display:flex;gap:11px;align-items:flex-start;font:400 15px/1.45 Inter,sans-serif;color:#6f6c65}
+.wsb i{flex:none;width:22px;height:22px;border-radius:50%;background:#fdf1e8;border:1px solid #f6d9c4;color:#b5520f;font:700 12px/20px Inter,sans-serif;font-style:normal;text-align:center;margin-top:1px}
+.wsb b{color:var(--ink);font-weight:600}
 .rf-sit{display:flex;align-items:center;justify-content:center;gap:8px}.rf-sit svg{width:19px;height:19px}
 .wt-pick{flex:1;display:flex;flex-direction:column;gap:10px}
 .wt-pick>span{font:600 13px Inter,sans-serif;color:#8a877f;text-align:center}
@@ -1682,7 +1686,8 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
 .wcw-list li.wcw-e{align-items:center}
 .wcw-list li.wcw-e div{flex:1;min-width:0}
 .wcw-in{border:0;background:transparent;font:inherit;color:inherit;width:100%;padding:2px 0;outline:0;border-radius:0;box-shadow:inset 0 -1.5px 0 transparent;transition:box-shadow .15s;caret-color:#b5520f}
-.wcw-in:focus{box-shadow:inset 0 -1.5px 0 #e9a877}
+.wcw-in:focus,.wcw-in:focus-visible{box-shadow:inset 0 -1.5px 0 #e9a877;outline:none!important;border:0!important;border-radius:0}
+#wnList input:focus-visible,.at-in:focus-visible{outline:none!important}
 .wcw-in::placeholder{color:#aaa69e}
 .wcw-x{border:0;background:none;color:#b4b0a8;font-size:18px;line-height:1;padding:2px 4px;flex:none;cursor:pointer}
 .wcw-add{display:flex;gap:10px;align-items:center;border:0;background:none;color:#b5520f;font:600 14px Inter,sans-serif;padding:8px 16px 2px;cursor:pointer}
@@ -3359,12 +3364,12 @@ function drawRit(){
       <p class="ri-hint">Your fixes show up as suggestions for today’s intentions.</p>`;
       f=`<button type="button" class="rf-back" data-r="yskip">Skip, start fresh</button><button type="button" class="rf-next" data-r="yclose">Next</button>`}
   else if(st==='wait'){if(!BR.on&&!BR.done&&BR.left===BR.len){BR.len=BR.left=medLen()}const mL=Math.round(BR.len/60);
-      b=`<div class="ri-k wk-top"><span>${R.mode==='wt'?'W':'Step 1 of 3'}</span>${ghostBtn()}</div><h2 class="wt-h">Wants</h2><p class="ri-p wt-p wn-sub">Write everything you want to manifest in your life. Then close your eyes, say “Thank you!” and feel it as if it has already happened.</p>
+      b=`<div class="ri-k wk-top"><span>${R.mode==='wt'?'W':'Step 1 of 3'}</span>${ghostBtn()}</div><h2 class="wt-h">Wants</h2><ol class="wsb"><li><i>1</i><span><b>Write it.</b> Write everything you want.</span></li><li><i>2</i><span><b>See it.</b> Close your eyes and see it.</span></li><li><i>3</i><span><b>Believe it.</b> Say thank you. It’s already done.</span></li></ol>
       <ol class="wn-list" id="wnList">${wantRows()}</ol>
       <button type="button" class="wn-add" data-r="wadd">+ Add a want</button>
       <section class="wn-med${BR.on?' running':''}${BR.done?' done':''}" id="brBox" aria-label="Gratitude meditation"><span id="brOrb" hidden></span>
         <button type="button" class="br-spk" data-r="snd" aria-pressed="${BR.snd}" aria-label="${BR.snd?'Music on':'Music off'}">${SPK(BR.snd)}</button>
-        <p class="wm-p" id="brTx" data-run="Close your eyes. Say thank you. Feel it as if it has already happened.">${BR.done?'Open your eyes and say thank you':'Close your eyes. Say thank you. Feel it as if it has already happened.'}</p>
+        <p class="wm-p" id="brTx" data-run="Close your eyes and see it happening. Say thank you and believe that it’s already done.">${BR.done?'Open your eyes and say thank you':'Close your eyes and see it happening. Say thank you and believe that it’s already done.'}</p>
         <div class="wm-len" role="group" aria-label="Minutes">${[1,3,5,10].map(m=>`<button type="button" data-blen="${m}" aria-pressed="${m===mL}">${m} min</button>`).join('')}</div>
         <button type="button" class="wm-pp" data-r="breath" aria-label="${BR.on?'Pause':'Start meditation'}"><svg class="ip" viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg><svg class="ipz" viewBox="0 0 24 24"><path d="M8 6h3v12H8zM13 6h3v12h-3z" fill="currentColor"/></svg></button>
         <span class="br-time wm-time" id="brTime">${fmtT(Math.ceil(BR.left))}</span></section>`;
