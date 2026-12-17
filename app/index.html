@@ -818,7 +818,7 @@ body:has(.peek) .wrap{padding-bottom:100px}
 .rit.pm{background:#f3f2f7}
 body.ritopen{overflow:hidden;background:#f6f5f2}
 /* typing in the morning flow: hide Back and Next so the keyboard has room; they come back when you tap done */
-.rit.typing .rit-f{display:none}
+.rit.typing:is(.st-wait,.st-acts) .rit-f{display:none}
 /* while the morning flow is open, hide the page underneath so nothing shows through the keyboard bar */
 body.ritopen>*:not(#rit):not(#toast):not(script):not(style){visibility:hidden}
 html.two body.ritopen{background:#dfdedc}
@@ -3551,7 +3551,10 @@ rit.addEventListener('keydown',e=>{const t=e.target;if(!t.matches||!t.matches('[
 rit.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('[data-want]')){const li=e.target.closest('li');if(li)li.classList.toggle('gh',!e.target.value&&!!e.target.placeholder&&R.ghost);saveWants()}});
 const isField=t=>t&&t.matches&&t.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,[contenteditable="true"]');
 rit.addEventListener('focusin',e=>{if(isField(e.target))rit.classList.add('typing')});
-rit.addEventListener('focusout',()=>{setTimeout(()=>{if(!isField(document.activeElement)||!rit.contains(document.activeElement))rit.classList.remove('typing')},60)});
+const typChk=()=>{if(!isField(document.activeElement)||!rit.contains(document.activeElement))rit.classList.remove('typing')};
+rit.addEventListener('focusout',()=>setTimeout(typChk,60));
+rit.addEventListener('pointerup',()=>setTimeout(typChk,250));
+setInterval(()=>{if(!rit.hidden)typChk()},1000);
 rit.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;
   if(t.classList.contains('ri-li')){e.preventDefault();const all=[...rit.querySelectorAll('.ri-li')];const k=all.indexOf(t);if(all[k+1])all[k+1].focus();else t.blur();return}
   if(t.id==='rGoal'){e.preventDefault();ritGo(1);return}
