@@ -817,6 +817,8 @@ body:has(.peek) .wrap{padding-bottom:100px}
 .rit[hidden]{display:none}
 .rit.pm{background:#f3f2f7}
 body.ritopen{overflow:hidden;background:#f6f5f2}
+/* typing in the morning flow: hide Back and Next so the keyboard has room; they come back when you tap done */
+.rit.typing .rit-f{display:none}
 /* while the morning flow is open, hide the page underneath so nothing shows through the keyboard bar */
 body.ritopen>*:not(#rit):not(#toast):not(script):not(style){visibility:hidden}
 html.two body.ritopen{background:#dfdedc}
@@ -3177,7 +3179,7 @@ async function wakeOn(){WAKE=true;try{if('wakeLock' in navigator){if(!WL){WL=awa
 function wakeOff(){WAKE=false;try{if(WL){WL.release();WL=null}}catch(e){}try{if(WV)WV.pause()}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(WAKE&&document.visibilityState==='visible'){WL=null;wakeOn()}});
 /* Wants footer: until you have sat with your wants, the big button invites you into the meditation instead of Next */
-function wtFoot(){const sat=BR.on||BR.done||S.waited===TK;const fin=R.mode==='wt'?'wtdone':'next';
+function wtFoot(){const sat=BR.on||BR.done;const fin=R.mode==='wt'?'wtdone':'next';
   if(sat)return R.mode==='wt'?`<button type="button" class="rf-next" data-r="wtdone">Done</button>`:`<button type="button" class="rf-back" data-r="back">Back</button><button type="button" class="rf-next" data-r="next">Next</button>`;
   if(WT_PICK){const cur=Math.round(medLen()/60);return `<div class="wt-pick"><span>How long?</span><div>${[1,3,5,10].map(m=>`<button type="button" data-r="wlen" data-m="${m}" class="${m===cur?'on':''}">${m} min</button>`).join('')}</div></div>`}
   return `<button type="button" class="rf-back" data-r="${fin}">Skip</button><button type="button" class="rf-next rf-sit" data-r="wsit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2M9.5 3h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Set timer</button>`}
@@ -3339,7 +3341,7 @@ function amScore(){const items=calItems(),oh=openHours(),fl=oh.filter(hr=>covere
   const pts=(w?100:0)+(i?100:0)+(n?100:0);return{w,i,n,bonus,done,won:done===3,pts,nI,nT,fl,tot:oh.length}}
 function drawRit(){
   {const s0=(R.steps||stepsOf(R.mode))[R.k];if(s0!=='wait')stopBreath()}const steps=R.steps||stepsOf(R.mode),st=steps[R.k],B=$('ritB'),F=$('ritF');ritHome();B.scrollTop=0;
-  rit.className='rit '+R.mode+' st-'+st+(R.tour?' tour':'');
+  rit.className='rit '+R.mode+' st-'+st+(R.tour?' tour':'')+(rit.contains(document.activeElement)&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)?' typing':'');
   const L=R.tour?[['W',['tw']],['I',['ti']],['N',['plan']]]:(R.mode==='wt'||R.mode==='rank'||R.mode==='vis'||R.mode==='pp'||R.mode==='me')?[]:R.mode==='am'?[['W',['wait']],['I',['acts']],['N',['plan']]]:[['Score',['score']],['Wins',['wins']],['Fixes',['fixes']]];
   $('ritDots').innerHTML=(st==='intro'||st==='twel'||st==='tfin')?'':L.map(([l,ks])=>{const cur=ks.includes(st),dn=st==='ready'?ks.length>0:ks.length&&ks.every(x=>steps.indexOf(x)<R.k);return `<span class="${cur?'cur':dn?'done':''}${!ks.length?' later':''}">${l}</span>`}).join('');
   $('ritX').textContent=st==='intro'?'':R.mode==='wt'||R.mode==='yd'?'Close':'Exit';$('ritX').hidden=st==='intro'||st==='twel';
@@ -3547,6 +3549,9 @@ rit.addEventListener('keydown',e=>{const t=e.target;if(!t.matches||!t.matches('[
   if(e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();addWant(li)}
   else if(e.key==='Backspace'&&!t.value&&$('wnList').children.length>1){e.preventDefault();e.stopImmediatePropagation();const pv=li.previousElementSibling||li.nextElementSibling;li.remove();renumW();saveWants();const pi=pv&&pv.querySelector('input');if(pi){pi.focus();pi.setSelectionRange(pi.value.length,pi.value.length)}}},true);
 rit.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('[data-want]')){const li=e.target.closest('li');if(li)li.classList.toggle('gh',!e.target.value&&!!e.target.placeholder&&R.ghost);saveWants()}});
+const isField=t=>t&&t.matches&&t.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,[contenteditable="true"]');
+rit.addEventListener('focusin',e=>{if(isField(e.target))rit.classList.add('typing')});
+rit.addEventListener('focusout',()=>{setTimeout(()=>{if(!isField(document.activeElement)||!rit.contains(document.activeElement))rit.classList.remove('typing')},60)});
 rit.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;
   if(t.classList.contains('ri-li')){e.preventDefault();const all=[...rit.querySelectorAll('.ri-li')];const k=all.indexOf(t);if(all[k+1])all[k+1].focus();else t.blur();return}
   if(t.id==='rGoal'){e.preventDefault();ritGo(1);return}
