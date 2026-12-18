@@ -507,6 +507,7 @@ body{background:linear-gradient(180deg,#ffe3cc 0,#fdf0e4 200px,#f6f4ef 380px) no
 .obProg{display:flex;align-items:center;gap:10px}.obProg div{flex:1;height:6px;border-radius:99px;background:#e4d9c9;overflow:hidden}.obProg i{display:block;height:100%;background:#f26b1d}.obProg span{font-size:12.5px;font-weight:700;color:#69635a}
 .obTip{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e4d9c9;border-radius:16px;padding:14px;margin-top:16px}
 .obTip b{display:block;font-size:15px}.obTip span{font-size:13.5px;line-height:1.45;color:#4a453e}
+.obOpt{font-weight:500;color:#9a8f80;font-size:12px;margin-left:4px}.obChk{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:13.5px;line-height:1.4;color:#5f574c;cursor:pointer}.obChk input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:#e8601c}
 .obSteps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
 .obSteps li{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e4d9c9;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:600;border-bottom:1px solid #e4d9c9}
 .obSteps li b{flex:none;width:30px;height:30px;border-radius:9px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
@@ -2168,6 +2169,8 @@ html.demo-boot body{visibility:hidden}
   <h1 id="ob2h" style="margin-top:22px">A little about you</h1>
   <p class="obP">So your mornings fit your life.</p>
   <div class="obF"><label for="obNm">First name</label><input class="obIn" id="obNm" autocomplete="given-name" placeholder="Your first name"></div>
+  <div class="obF"><label for="obPh">Mobile number <span class="obOpt">optional</span></label><input class="obIn" id="obPh" type="tel" inputmode="tel" autocomplete="tel" placeholder="(619) 555 1234" maxlength="20"></div>
+  <label class="obChk" for="obSms"><input type="checkbox" id="obSms"><span>Text me a personal welcome and the occasional WIN reminder from Jarvis. Reply STOP anytime.</span></label>
   <div class="obF"><label for="obWk">What time do you usually wake up?</label><input class="obIn" id="obWk" type="time" value="05:30"></div>
   <div class="obF"><label for="obEnd">What time do you wrap up your day?</label><input class="obIn" id="obEnd" type="time" value="21:00"></div>
   <select id="obSrc" hidden><option value="app" selected>app</option></select>
@@ -3158,6 +3161,8 @@ function obShow(n){['ob1','ob2','obV','ob3'].forEach((id,k)=>$(id).hidden=k!==n-
 function openOnb(){const keep=U&&U.email?{email:U.email,name:U.name}:{};U=U&&U.start?U:keep;$('onb').hidden=false;document.body.style.overflow='hidden';if(U.email&&!U.start){if(U.name)$('obNm').value=U.name;obShow(2)}else obShow(1)}
 $('ob1').addEventListener('submit',e=>{e.preventDefault();const v=$('obEm').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){$('obE1').textContent='Enter a valid email so I can send your book.';$('obEm').focus();return}$('obE1').textContent='';U.email=v;saveU();obShow(2)});
 $('ob2').addEventListener('submit',e=>{e.preventDefault();const n=$('obNm').value.trim();if(!n){$('obE2').textContent='Add your first name.';$('obNm').focus();return}if(!$('obSrc').value){$('obE2').textContent='Let me know how you found me.';$('obSrc').focus();return}
+ const ph=$('obPh').value.replace(/[^\d+]/g,''),pd=ph.replace(/\D/g,'');if(ph&&(pd.length<10||pd.length>15)){$('obE2').textContent='Check your mobile number, or leave it blank.';$('obPh').focus();return}if(ph&&!$('obSms').checked){$('obE2').textContent='Check the box so Jarvis can text you, or leave the number blank.';$('obSms').focus();return}
+ if(ph){U.phone=ph.slice(0,20);U.sms=true;U.smsAt=new Date().toISOString()}
  $('obE2').textContent='';U.name=n.slice(0,40);U.wake=$('obWk').value||'05:30';U.end=$('obEnd').value||'21:00';U.src=$('obSrc').value;U.start=U.start||TK.split('-').map((x,i)=>i?String(x).padStart(2,'0'):x).join('-');U.joined=U.joined||new Date().toISOString();saveU();$('onb').hidden=true;document.body.style.overflow='';greet();renderChal();go('today');setTimeout(()=>{try{openTour()}catch(e){}},200)});
 $('obV').addEventListener('submit',e=>{e.preventDefault();const v=VIS();for(let k=v.length-1;k>=0;k--){if(!v[k].t||!v[k].t.trim()){v.splice(k,1);VOX.splice(k,1)}}if(v.length){S.wantsDay=TK;WH()[TK]=v.map(x=>x.t.trim())}save();saveVox();obShow(4)});
 $('obVskip').addEventListener('click',()=>obShow(4));
@@ -3943,7 +3948,7 @@ window.mhApply=r=>{if(!r||r.day!==TK)return false;Object.assign(S,r);try{renderC
   let stk=0,wk=0;try{stk=streakNow();wk=weekStats().pts}catch(e){}
   if(dirty){const {data:cur}=await sb.from('heroes').select('state').eq('id',UID).maybeSingle();const st=cur&&cur.state;const rt=+(st&&st._ts||0);
    if(rt>base&&rt!==lts()){dirty=false;busy=false;takeRemote(st);try{toast('Updated with your plan from your other device')}catch(e){}setTimeout(()=>location.reload(),900);return}}
-  const wasDirty=dirty;dirty=false;const row={name:u.name||null,wake:u.wake||null,last_seen:new Date().toISOString(),streak:stk,week_pts:wk,onboarded:!!u.start,profile:u.p||null};if(wasDirty)row.state=snapshot();const {error}=await sb.from('heroes').update(row).eq('id',UID);if(error&&wasDirty)dirty=true;else if(wasDirty)base=+row.state._ts}catch(e){}busy=false}
+  const wasDirty=dirty;dirty=false;const row={name:u.name||null,wake:u.wake||null,last_seen:new Date().toISOString(),streak:stk,week_pts:wk,onboarded:!!u.start,profile:u.p||null};if(u.phone){row.phone=u.phone;row.sms_ok=!!u.sms;row.sms_at=u.smsAt||null}if(wasDirty)row.state=snapshot();const {error}=await sb.from('heroes').update(row).eq('id',UID);if(error&&wasDirty)dirty=true;else if(wasDirty)base=+row.state._ts}catch(e){}busy=false}
  /* live sync across devices: newest saved state wins */
  function applyRemote(st){if(!st||dirty||busy)return;const rt=+(st._ts||0);if(!rt||rt<=lts())return;
   const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
