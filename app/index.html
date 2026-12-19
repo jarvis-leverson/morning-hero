@@ -822,7 +822,7 @@ body.ritopen{overflow:hidden;background:#f6f5f2}
 /* typing in the morning flow: hide Back and Next so the keyboard has room; they come back when you tap done */
 .rit.typing.st-acts .rit-f{display:none}
 /* while the morning flow is open, hide the page underneath so nothing shows through the keyboard bar */
-body.ritopen>*:not(#rit):not(#toast):not(#winFx):not(#calPk):not(#pfAsk):not(#a2Gd):not(#bdUn):not(#hud):not(.banner):not(canvas):not(script):not(style){visibility:hidden}
+body.ritopen>*:not(#rit):not(#toast):not(#winFx):not(#calPk):not(#pfAsk):not(#a2Gd):not(#bdUn):not(#hud):not(#hsSh):not(.banner):not(canvas):not(script):not(style){visibility:hidden}
 html.two body.ritopen{background:#dfdedc}
 .rit-top{flex:none;display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 18px 6px;min-height:34px}
 .rit-dots{flex:1;display:flex;gap:6px}
@@ -910,6 +910,40 @@ body.slotting .rit-b{padding-bottom:55vh}
 .shd-t b{display:block;font-weight:600;color:#1d1b18}.shd-t small{font-size:12px;color:#8a877f}
 #wcIb .shd{padding:8px 14px 12px}
 .pc-bdg{display:flex;align-items:center;gap:12px;margin-top:6px}.pc-bdg b{font:600 15px Inter,sans-serif}
+/* Morning Huddle schedule */
+.hs{padding:18px 16px 14px}.hs-h{display:flex;align-items:flex-start;gap:10px}.hs-h>div{flex:1;min-width:0}.hs-h h3{font-size:22px;margin:4px 0 0;letter-spacing:-.4px}
+.hs-host{flex:none;border:1px solid #f6d9c4;background:#fdf1e8;color:#b5520f;border-radius:999px;padding:8px 13px;font:600 13px Inter,sans-serif;cursor:pointer}
+.hs-live{margin-top:14px;border-radius:18px;background:linear-gradient(160deg,#2a1f18,#1d1b18);color:#fff;padding:14px}
+.hs-live .hs-lt{display:flex;align-items:center;gap:12px}.hs-live .hs-lt>span:last-child{flex:1;min-width:0}.hs-live b{display:block;font:700 17px Inter,sans-serif}.hs-live small{font:500 13px Inter,sans-serif;opacity:.75}
+.hs-live .hd-live{font:700 11px Inter,sans-serif;letter-spacing:1.2px;color:#ff9a55!important;margin-bottom:2px}
+.hs-ppl{display:flex;margin:12px 0 2px}.hs-ppl .av2{width:30px;height:30px;font-size:11px;margin-right:-7px;box-shadow:0 0 0 2px #1d1b18}
+.hs-live .hs-btn{margin-top:12px;width:100%}.hs-live .hd-end{color:#bdb8ae;display:block;margin:6px auto 0}
+.hs-days{display:flex;gap:8px;overflow-x:auto;margin:16px -16px 4px;padding:0 16px 4px;scrollbar-width:none}.hs-days::-webkit-scrollbar{display:none}
+.hs-days button{flex:none;min-width:54px;border:1px solid #ebe8e2;background:#fff;border-radius:14px;padding:7px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;font:600 11.5px Inter,sans-serif;color:#8a877f;cursor:pointer}
+.hs-days button b{font:700 17px Inter,sans-serif;color:#1d1b18}.hs-days button[aria-pressed="true"]{background:#fdf1e8;border-color:#f2b48c;color:#b5520f}.hs-days button[aria-pressed="true"] b{color:#b5520f}
+.hs-days button i{width:5px;height:5px;border-radius:50%;background:#f26b1d;margin-top:2px}.hs-days button i.off{background:transparent}
+.hs-s{display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid #f1efea}.hs-s:first-child{border-top:0}
+.hs-tm{flex:none;width:68px}.hs-tm b{display:block;font:700 15px Inter,sans-serif;white-space:nowrap}.hs-tm small{font:500 12px Inter,sans-serif;color:#8a877f}
+.hs-m{flex:1;min-width:0}.hs-m>b{display:block;font:600 15px Inter,sans-serif}
+.hs-c{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:3px 0;font:500 13px Inter,sans-serif;color:#4a4843;cursor:pointer}.hs-c .av2{width:22px;height:22px;font-size:9px}
+.hs-m small{display:block;font:500 12.5px Inter,sans-serif;color:#8a877f}.hs-m small a{color:#b5520f;text-decoration:none;font-weight:600;cursor:pointer}
+.hs-a{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.hs-btn{border:1px solid #f6d9c4;background:#fdf1e8;color:#b5520f;border-radius:999px;padding:8px 14px;font:600 13.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.hs-btn.on{background:#fff;color:#2e8b3a;border-color:#cfe6d2}.hs-btn.go{background:#f26b1d;color:#fff;border-color:#f26b1d}
+.hs-btn[disabled]{opacity:.6}
+.hs-none{margin:14px 0 4px;text-align:center;font:500 13.5px Inter,sans-serif;color:#8a877f}
+.hss .cpk-c{max-height:86vh;overflow:auto}.hss h3{margin:6px 0 2px}.hss .hss-sub{margin:0 0 10px;font:500 14px Inter,sans-serif;color:#6f6c65}
+.hss .hss-b{width:100%;border:1px solid #f6d9c4;border-radius:14px;padding:13px;background:#fdf1e8;color:#b5520f;font:600 15.5px Inter,sans-serif;cursor:pointer;margin-top:8px;text-align:center;text-decoration:none;display:block;box-sizing:border-box}
+.hss .hss-b.dk{background:#1d1b18;color:#fff;border-color:#1d1b18}.hss .hss-x{border:0;background:none;color:#6f6c65;font:600 14px Inter,sans-serif;min-height:44px;cursor:pointer;width:100%}
+.hss .hss-k{font:700 11px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#b5520f;margin:4px 0 0}
+.hss .hss-hero{display:flex;flex-direction:column;align-items:center;text-align:center}.hss .hss-hero .av2{width:84px;height:84px;font-size:28px}
+.hss .hss-about{font:400 14.5px/1.5 Inter,sans-serif;color:#4a4843;margin:8px 0}.hss .hss-stat{font:600 13px Inter,sans-serif;color:#b5520f}
+.hss .hss-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #f1efea;text-align:left}.hss .hss-row .av2{width:34px;height:34px;font-size:12px}.hss .hss-row span{flex:1}
+.hss form{display:flex;flex-direction:column;gap:10px;text-align:left;margin-top:8px}.hss label{display:flex;flex-direction:column;gap:4px;font:600 12.5px Inter,sans-serif;color:#6f6c65}
+.hss input[type=text],.hss input[type=date],.hss input[type=time],.hss select{font:500 16px Inter,sans-serif;padding:11px 12px;border:1px solid #e6e2db;border-radius:12px;background:#fff;color:#1d1b18}
+.hss .hss-chk{flex-direction:row;align-items:center;gap:10px;font:500 14.5px Inter,sans-serif;color:#1d1b18}
+.hss .hss-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pp-coach{margin:10px auto 0;display:block;border:1px solid #f6d9c4;background:#fdf1e8;color:#b5520f;border-radius:999px;padding:9px 16px;font:600 13.5px Inter,sans-serif;cursor:pointer}
 /* live Morning Huddle */
 .call .tiles span.ph{background-size:cover!important;background-position:center!important;color:transparent!important}
 .call.live{box-shadow:0 0 0 2px #f26b1d inset}
@@ -2156,12 +2190,7 @@ html.demo-boot body{visibility:hidden}
       <div class="upstrip" id="upTribe"></div>
       <div id="pfNudgeR"></div>
       <div class="dg"><div class="dg-side">
-      <div class="card dk call" id="callCard">
-        <div class="row"><div class="lbl" style="margin:0">Live call</div><span class="sp"></span><span style="font-size:12px;font-weight:700;color:#ff9a55" id="callIn"></span></div>
-        <h3 style="font-size:24px;margin-top:4px" id="callH">5:00 AM Morning Huddle</h3>
-        <div class="tiles" aria-hidden="true" id="callTiles"></div>
-        <div class="hd-btns" id="callBtns"></div>
-      </div>
+      <div class="card hs" id="hudSec"></div>
       <div class="card" id="partnerCard">
         <div class="row"><div class="av av2" style="--pc:#2f5d8a">DK</div><div><div class="lbl" style="margin:0">Accountability partner</div><b>Dana K.</b> <span class="soft" style="font-size:13px">· 4 of 5 stars today</span></div></div>
         <button class="btn ghost" type="button" style="margin-top:12px" data-cheer-partner>Send Dana a cheer</button>
@@ -3078,51 +3107,96 @@ function applyTheme(){const t=(U&&U.pr&&U.pr.theme)||'light';const dk=t==='dark'
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}
 function syncMe(){const b=$('meBtn');if(!b)return;const ph=phOf({me:1});b.style.cssText=ph?`background:url(${ph}) center/cover;color:transparent`:'';b.textContent=(U&&U.name?U.name[0]:'Y').toUpperCase()}
 const ALL=[{n:'Renee A.',i:'RA',c:'#5b2d9a',s:35,st:88},{n:'Marcus T.',i:'MT',c:'#7a3e9d',s:34,st:41},{n:'Omar B.',i:'OB',c:'#1f4f9e',s:33,st:62},{n:'Dana K.',i:'DK',c:'#2f5d8a',s:31,st:23},{n:'Jess W.',i:'JW',c:'#1d6a36',s:30,st:30},{n:'Priya S.',i:'PS',c:'#2e7d32',s:27,st:15}];
-/* ===== Live Morning Huddle (Daily video, hosted by a facilitator) ===== */
-let HUD={live:null,host:false,ready:true,at:0},hudFrame=null,hudIn=false,hudBusy=false;
+/* ===== Morning Huddles: a class schedule with coaches, reservations and live Daily video ===== */
+let HS={sessions:[],coaches:{},coach:false,admin:false,me:'',ready:true,coach_ids:[],at:0},hsDay='',hudFrame=null,hudIn=null,hudBusy=false;
 const HUD_STUB=!window.MH_LIVE;
-async function hudApi(action){if(HUD_STUB){await new Promise(r=>setTimeout(r,250));const st=window.__hudS=window.__hudS||{live:null};
-    if(action==='start'){st.live={started_at:new Date().toISOString(),host_name:(U&&U.name)||'Jarvis',people:[]};return{url:'stub',token:'',host:true}}
-    if(action==='join')return st.live?{url:'stub',token:''}:{error:'not_live'};if(action==='end'){st.live=null;return{ok:true}}
-    return{live:st.live&&{...st.live,people:hudIn?[{id:'me',name:(U&&U.name)||'You',photo:U&&U.p&&U.p.photo}]:[]},host:true,ready:true}}
-  const tok=await gcalTok();if(!tok)return{error:'auth'};const r=await fetch(window.MH_CFG.url+'/functions/v1/huddle',{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key,'Content-Type':'application/json'},body:JSON.stringify({action})});
+function hsStub(){const st=window.__hs=window.__hs||(()=>{const L=[],now=new Date();for(let k=0;k<9;k++){const d=new Date(now);d.setDate(now.getDate()+k);if(d.getDay()===0||d.getDay()===6)continue;
+    const t=new Date(d.toLocaleString('en-US',{timeZone:'America/Los_Angeles'}));const off=d.getTime()-t.getTime();const st0=new Date(d.getFullYear(),d.getMonth(),d.getDate(),5,0,0);const at=new Date(st0.getTime()+off);
+    if(at.getTime()+30*60e3<Date.now())continue;L.push({id:'s'+k,series:'ser1',title:'Morning Huddle',starts_at:at.toISOString(),duration:30,status:'scheduled',coach:'jl',regs:[12,9,14,7,11,10,13,8,6][k],mine:false,run:true})}
+    return{sessions:L,coaches:{jl:{id:'jl',name:'Jarvis Leverson',photo:null,role:'Peak performance coach',city:'San Diego, CA',about:'Win the morning, win the day. I’ll see you at 5.',led:42}},coach:true,admin:true,me:'jl',ready:true,coach_ids:['jl']}})();return st}
+async function hsApi(action,data){if(HUD_STUB){await new Promise(r=>setTimeout(r,200));const st=hsStub(),f=id=>st.sessions.find(x=>x.id===id);
+    if(action==='schedule')return JSON.parse(JSON.stringify({...st,sessions:st.sessions.map(x=>x.status==='live'?{...x,people:hudIn?[{id:'me',name:(U&&U.name)||'You',photo:U&&U.p&&U.p.photo}]:[]}:x)}));
+    if(action==='reserve'||action==='unreserve'){const x=f(data.id);if(x&&x.mine!==(action==='reserve')){x.mine=!x.mine;x.regs+=x.mine?1:-1}return{ok:true}}
+    if(action==='start'){const x=f(data.id);x.status='live';return{url:'stub',token:''}}if(action==='join')return{url:'stub',token:'',id:data.id};if(action==='end'){const x=f(data.id);if(x)x.status='ended';return{ok:true}}
+    if(action==='regs')return{people:[{id:'a',name:'Laura Mendez'},{id:'b',name:'Charlie Diaz'},{id:'c',name:'DaVon Reed'}]};
+    if(action==='create'){st.sessions.push({id:'n'+Date.now(),title:data.title,starts_at:data.starts_at,duration:data.duration,status:'scheduled',coach:'jl',regs:0,mine:false,run:true});st.sessions.sort((a,b)=>a.starts_at.localeCompare(b.starts_at));return{ok:true}}
+    if(action==='cancel'){const x=f(data.id);if(x)x.status='canceled';st.sessions=st.sessions.filter(y=>y.status!=='canceled');return{ok:true}}
+    if(action==='set_coach')return{ok:true};return{error:'action'}}
+  const tok=await gcalTok();if(!tok)return{error:'auth'};const r=await fetch(window.MH_CFG.url+'/functions/v1/huddle',{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key,'Content-Type':'application/json'},body:JSON.stringify({action,...(data||{})})});
   try{return await r.json()}catch(e){return{error:'server'}}}
-function nextHuddle(){const now=new Date(),t=new Date(now);t.setHours(5,0,0,0);if(t<=now)t.setDate(t.getDate()+1);while(t.getDay()===0||t.getDay()===6)t.setDate(t.getDate()+1);
-  const td=t.toDateString()===now.toDateString(),tm=new Date(now);tm.setDate(now.getDate()+1);return td?'Today 5:00 AM':t.toDateString()===tm.toDateString()?'Tomorrow 5:00 AM':t.toLocaleDateString('en-US',{weekday:'long'})+' 5:00 AM'}
-function callTiles(){const el=$('callTiles');if(!el)return;const L=HUD.live;
-  if(L){const P=L.people||[];const tiles=P.slice(0,7).map(p=>{const ph=p.photo&&/^data:image\/|^https:\/\//.test(p.photo)?p.photo:'';return`<span class="${ph?'ph':''}" style="--tc:#f26b1d;background:${ph?`url(${ph}) center/cover`:'color-mix(in srgb,#f26b1d 13%,#fff)'};box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#f26b1d 28%,#fff)">${esc(cmIni(p.name))}</span>`});
-    if(P.length>7)tiles.push(`<span style="--tc:#8a877f;background:#f4f3ef">+${P.length-7}</span>`);el.innerHTML=tiles.join('');el.hidden=!P.length;return}
-  el.hidden=false;const P=tribePeople();const more=Math.max(0,P.length-5);el.innerHTML=[{i:'JL',c:'#f26b1d'}].concat(P.slice(0,5)).concat(more?[{i:'+'+more,c:'#8a877f'}]:[]).concat([{i:'+',c:'#8a877f'}]).slice(0,8).map(p=>`<span style="--tc:${p.c};background:color-mix(in srgb,${p.c} 13%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,${p.c} 28%,#fff)">${p.i}</span>`).join('')}
-function hudPaint(){try{const L=HUD.live,n=L?(L.people||[]).length:0;const card=$('callCard');if(!card)return;card.classList.toggle('live',!!L);
-  $('callIn').innerHTML=L?'<span class="hd-live"><i></i>LIVE NOW</span>':esc(nextHuddle());$('callH').textContent=L?'Morning Huddle':'5:00 AM Morning Huddle';callTiles();
-  let b='';if(L){b=hudIn?`<button type="button" class="btn hd-go" data-hud="show">Back to the huddle</button>`:`<button type="button" class="btn hd-go" data-hud="join"${hudBusy?' disabled':''}>${hudBusy?'Joining…':'Join the huddle'}</button>`;
-    b+=`<p class="hd-note">${n?`${n} ${n===1?'hero is':'heroes are'} on${L.host_name?' with '+esc(L.host_name.split(' ')[0]):''}`:`Hosted by ${esc((L.host_name||'Morning Hero').split(' ')[0])}`}</p>`;if(HUD.host)b+=`<button type="button" class="hd-end" data-hud="end">End huddle for everyone</button>`}
-  else if(HUD.host)b=HUD.ready?`<button type="button" class="btn hd-go" data-hud="start"${hudBusy?' disabled':''}>${hudBusy?'Starting…':'Start huddle'}</button><p class="hd-note">Everyone in the app can join once you start</p>`:`<p class="hd-note">Video isn’t set up yet. Add the Daily key in Supabase.</p>`;
-  else b=`<a class="btn ghost" href="#" aria-disabled="true" data-hud="wait">Starts ${esc(nextHuddle().replace('Today ','at ').replace(' 5:00 AM',' at 5:00 AM'))}</a>`;
-  $('callBtns').innerHTML=b;
-  const t=$('hudT');if(t){const h=L&&!hudIn?`<button type="button" class="hd-strip" data-hud="join"><span class="hd-live" aria-hidden="true"><i></i></span><span><b>Morning Huddle is live</b><small>${n?`${n} ${n===1?'hero':'heroes'} on now`:'Hosted by '+esc((L.host_name||'Morning Hero').split(' ')[0])}</small></span><em>Join</em></button>`:'';if(t.innerHTML!==h)t.innerHTML=h}}catch(e){}}
-async function hudPoll(){if(hudBusy)return;try{if(window.MH_LIVE&&!(await gcalTok()))return}catch(e){return}const r=await hudApi('status');if(r&&!r.error){HUD={live:r.live||null,host:!!r.host,ready:r.ready!==false,at:Date.now()};if(!HUD.live&&hudIn&&!HUD_STUB)hudLeave(true);hudPaint()}}
+const hsT=iso=>new Date(iso).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const hsK=iso=>dKey(new Date(iso));
+function hsDayLbl(k){const d=new Date(k+'T12:00'),t=dKey(new Date()),tm=new Date();tm.setDate(tm.getDate()+1);return k===t?'Today':k===dKey(tm)?'Tomorrow':d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}
+function hsAv(c,cls){const ph=c&&c.photo&&/^data:image\/|^https:\/\//.test(c.photo)?c.photo:'';return`<span class="av av2${cls?' '+cls:''}" style="--pc:#f26b1d${ph?`;background:url(${ph}) center/cover;color:transparent`:''}">${esc(cmIni(c&&c.name))}</span>`}
+const hsCoach=s=>HS.coaches[s.coach]||{name:'Coach',id:s.coach};
+const hsLive=()=>HS.sessions.find(s=>s.status==='live');
+function hsCanStart(s){return s.run&&s.status==='scheduled'&&Date.parse(s.starts_at)-Date.now()<=15*60e3}
+function hsBtn(s){if(s.status==='live')return hudIn===s.id?`<button type="button" class="hs-btn go" data-hs="show">Open</button>`:`<button type="button" class="hs-btn go" data-hs="join" data-id="${s.id}">Join</button>`;
+  if(hsCanStart(s))return`<button type="button" class="hs-btn go" data-hs="start" data-id="${s.id}"${hudBusy?' disabled':''}>Start</button>`;
+  return s.mine?`<button type="button" class="hs-btn on" data-hs="unres" data-id="${s.id}" aria-label="Reserved. Tap to cancel">Reserved ✓</button>`:`<button type="button" class="hs-btn" data-hs="res" data-id="${s.id}">Reserve</button>`}
+function hsRow(s){const c=hsCoach(s);return`<div class="hs-s"><div class="hs-tm"><b>${hsT(s.starts_at)}</b><small>${s.duration} min</small></div><div class="hs-m"><b>${esc(s.title)}</b><button type="button" class="hs-c" data-hs="coach" data-id="${esc(c.id)}">${hsAv(c)}${esc(c.name)}</button><small>${s.regs} going${s.mine?` · <a data-hs="cal" data-id="${s.id}">Add to calendar</a>`:''}${s.run?` · <a data-hs="regs" data-id="${s.id}">Who’s coming</a> · <a data-hs="cancel" data-id="${s.id}">Cancel</a>`:''}</small></div><div class="hs-a">${hsBtn(s)}</div></div>`}
+function hsPaint(){try{const el=$('hudSec');if(!el)return;const L=HS.sessions.filter(s=>s.status!=='ended'),live=hsLive();
+  const days=[...new Set(L.filter(s=>s.status!=='live').map(s=>hsK(s.starts_at)))];if(!days.includes(hsDay))hsDay=days[0]||'';
+  let h=`<div class="hs-h"><div><div class="lbl" style="margin:0">Morning Huddles</div><h3>Live calls with a coach</h3></div>${HS.coach?'<button type="button" class="hs-host" data-hs="host">+ Host</button>':''}</div>`;
+  if(live){const c=hsCoach(live),P=live.people||[];h+=`<div class="hs-live"><div class="hs-lt">${hsAv(c)}<span><span class="hd-live"><i></i>LIVE NOW</span><b>${esc(live.title)}</b><small>with ${esc(c.name.split(' ')[0])}${P.length?` · ${P.length} on`:''}</small></span></div>${P.length?`<div class="hs-ppl">${P.slice(0,8).map(p=>hsAv(p)).join('')}</div>`:''}${hudIn===live.id?`<button type="button" class="btn hd-go hs-btn" data-hs="show">Back to the huddle</button>`:`<button type="button" class="btn hd-go hs-btn" data-hs="join" data-id="${live.id}"${hudBusy?' disabled':''}>${hudBusy?'Joining…':'Join the huddle'}</button>`}${live.run?`<button type="button" class="hd-end" data-hs="end" data-id="${live.id}">End huddle for everyone</button>`:''}</div>`}
+  if(days.length){h+=`<div class="hs-days" role="tablist">${days.map(k=>{const d=new Date(k+'T12:00');return`<button type="button" role="tab" data-hsday="${k}" aria-pressed="${k===hsDay}">${k===dKey(new Date())?'Today':d.toLocaleDateString('en-US',{weekday:'short'})}<b>${d.getDate()}</b><i class="${L.some(s=>s.mine&&hsK(s.starts_at)===k)?'':'off'}"></i></button>`}).join('')}</div>`;
+    h+=`<div class="hs-list">${L.filter(s=>s.status!=='live'&&hsK(s.starts_at)===hsDay).map(hsRow).join('')}</div>`}
+  else if(!live)h+=`<p class="hs-none">${HS.at?'No huddles on the schedule yet':'Loading the schedule…'}</p>`;
+  if(HS.coach&&!HS.ready)h+=`<p class="hd-note">Video isn’t set up yet. Add the Daily key in Supabase.</p>`;
+  el.innerHTML=h;
+  const t=$('hudT');if(t){const mine=L.find(s=>s.mine&&s.status==='scheduled'&&Date.parse(s.starts_at)-Date.now()<15*60e3&&Date.parse(s.starts_at)-Date.now()>-30*60e3);let x='';
+    if(live&&hudIn!==live.id){const n=(live.people||[]).length;x=`<button type="button" class="hd-strip" data-hs="join" data-id="${live.id}"><span class="hd-live" aria-hidden="true"><i></i></span><span><b>${esc(live.title)} is live</b><small>${n?`${n} ${n===1?'hero':'heroes'} on now`:'with '+esc(hsCoach(live).name.split(' ')[0])}</small></span><em>Join</em></button>`}
+    else if(mine){const m=Math.max(0,Math.round((Date.parse(mine.starts_at)-Date.now())/6e4));x=`<button type="button" class="hd-strip" data-hs="go"><span><b>Your huddle ${m?'starts in '+m+' min':'is about to start'}</b><small>${esc(mine.title)} with ${esc(hsCoach(mine).name.split(' ')[0])}</small></span><em>Open</em></button>`}
+    if(t.innerHTML!==x)t.innerHTML=x}}catch(e){}}
+async function hsLoad(){if(hudBusy)return;try{if(window.MH_LIVE&&!(await gcalTok()))return}catch(e){return}const r=await hsApi('schedule');if(r&&!r.error&&r.sessions){HS={...r,at:Date.now()};if(hudIn&&!HS.sessions.some(s=>s.id===hudIn&&s.status==='live')&&!HUD_STUB){hudLeave(true);toast('The huddle has ended')}hsPaint();hsDeep()}}
+function hsDeep(){try{const q=new URLSearchParams(location.search).get('huddle');if(!q||window.__hsDeep)return;window.__hsDeep=1;history.replaceState(null,'',location.pathname);go('tribe');setTimeout(()=>{const el=$('hudSec');if(el)el.scrollIntoView({block:'start'});const live=hsLive();if(live&&(q==='live'||q===live.id))hudGo('join',live.id)},400)}catch(e){}}
+function hsSheet(html){const o=$('hsSh');if(o)o.remove();const d=document.createElement('div');d.id='hsSh';d.className='cpk hss';d.setAttribute('role','dialog');d.innerHTML=`<div class="cpk-c">${html}</div>`;
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.hss-x'))d.remove()});document.body.appendChild(d);return d}
+function hsCal(kind,id){if(HUD_STUB){toast('In the real app this adds it to your calendar');return}window.open(window.MH_CFG.url+'/functions/v1/huddle?'+kind+'='+encodeURIComponent(id),'_blank')}
+function hsReserved(s){const c=hsCoach(s);const d=hsSheet(`<div class="hss-hero">${hsAv(c)}<p class="hss-k">You’re in</p><h3>${esc(s.title)}</h3><p class="hss-sub">${esc(hsDayLbl(hsK(s.starts_at)))} at ${hsT(s.starts_at)} with ${esc(c.name.split(' ')[0])}</p></div>
+  <button type="button" class="hss-b dk" data-k="one">Add to my calendar</button>${s.series?'<button type="button" class="hss-b" data-k="all">Add every weekday huddle</button>':''}<button type="button" class="hss-x">Done</button>`);
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;if(b.dataset.k==='one')hsCal('ics',s.id);else hsCal('series',s.series);d.remove()})}
+function hsCoachSheet(id){const c=HS.coaches[id];if(!c)return;const up=HS.sessions.filter(s=>s.coach===id&&s.status==='scheduled').slice(0,5);
+  hsSheet(`<div class="hss-hero">${hsAv(c)}<h3>${esc(c.name)}</h3><p class="hss-sub">${esc([c.role,c.city].filter(Boolean).join(' · ')||'Morning Hero coach')}</p>${c.about?`<p class="hss-about">${esc(c.about)}</p>`:''}<p class="hss-stat">${c.led} ${c.led===1?'huddle':'huddles'} led</p></div>
+  ${up.length?`<div style="margin-top:10px">${up.map(s=>`<div class="hss-row"><span><b>${esc(hsDayLbl(hsK(s.starts_at)))}</b><br><small>${hsT(s.starts_at)} · ${esc(s.title)}</small></span>${hsBtn(s)}</div>`).join('')}</div>`:''}<button type="button" class="hss-x">Close</button>`)}
+function hsHost(){const tm=new Date();tm.setDate(tm.getDate()+1);const d=hsSheet(`<p class="hss-k">Host a huddle</p><h3>New session</h3><form id="hsF"><label>Title<input type="text" name="t" value="Morning Huddle" maxlength="60" required></label>
+  <div class="hss-2"><label>Date<input type="date" name="d" value="${dKey(tm)}" min="${dKey(new Date())}" required></label><label>Time<input type="time" name="h" value="05:00" required></label></div>
+  <label>Length<select name="m"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label>
+  <label class="hss-chk"><input type="checkbox" name="r"> Repeat every weekday</label><button type="submit" class="hss-b dk">Add to the schedule</button></form><button type="button" class="hss-x">Cancel</button>`);
+  d.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,dt=new Date(f.d.value+'T'+f.h.value);if(isNaN(dt)||dt<new Date()){toast('Pick a time in the future');return}
+    const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Adding…';const r=await hsApi('create',{title:f.t.value.trim()||'Morning Huddle',starts_at:dt.toISOString(),duration:+f.m.value,repeat:f.r.checked,tz:Intl.DateTimeFormat().resolvedOptions().timeZone});
+    if(r&&r.ok){d.remove();toast(f.r.checked?'Added every weekday':'Huddle added');hsDay=dKey(dt);hsLoad()}else{b.disabled=false;b.textContent='Add to the schedule';toast('Couldn’t add that huddle')}})}
+async function hsRegs(id){const s=HS.sessions.find(x=>x.id===id);const d=hsSheet(`<p class="hss-k">Who’s coming</p><h3>${esc(s?s.title:'Huddle')}</h3><p class="hss-sub">${s?esc(hsDayLbl(hsK(s.starts_at)))+' at '+hsT(s.starts_at):''}</p><div id="hsR"><p class="hss-sub">Loading…</p></div><button type="button" class="hss-x">Close</button>`);
+  const r=await hsApi('regs',{id});const P=(r&&r.people)||[];const el=d.querySelector('#hsR');if(el)el.innerHTML=P.length?P.map(p=>`<div class="hss-row">${hsAv(p)}<span>${esc(p.name)}</span></div>`).join(''):'<p class="hss-sub">No one has reserved yet.</p>'}
+async function hsCancel(id){const s=HS.sessions.find(x=>x.id===id);if(!s)return;const d=hsSheet(`<h3>Cancel this huddle?</h3><p class="hss-sub">${esc(hsDayLbl(hsK(s.starts_at)))} at ${hsT(s.starts_at)}${s.regs?` · ${s.regs} reserved`:''}</p><button type="button" class="hss-b dk" data-k="one">Cancel this one</button>${s.series?'<button type="button" class="hss-b" data-k="all">Stop the whole weekday series</button>':''}<button type="button" class="hss-x">Keep it</button>`);
+  d.addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b)return;b.disabled=true;const r=await hsApi('cancel',{id,series:b.dataset.k==='all'});d.remove();toast(r&&r.ok?'Huddle canceled':'Couldn’t cancel it');hsLoad()})}
 function hudDaily(){return new Promise((ok,no)=>{if(window.DailyIframe)return ok(window.DailyIframe);const sc=document.createElement('script');sc.src='https://unpkg.com/@daily-co/daily-js';sc.crossOrigin='anonymous';sc.onload=()=>window.DailyIframe?ok(window.DailyIframe):no(new Error('daily'));sc.onerror=no;document.head.appendChild(sc)})}
 function hudBox(){let d=$('hud');if(d)return d;d=document.createElement('div');d.id='hud';d.className='full';d.setAttribute('role','dialog');d.setAttribute('aria-label','Morning Huddle');
   d.innerHTML=`<div class="hud-f" id="hudF"></div><span class="hud-live" aria-hidden="true"><i></i>LIVE</span><button type="button" class="hud-tap" aria-label="Open the huddle"></button><button type="button" class="hud-min">Minimize</button><button type="button" class="hud-x">Leave</button>`;
   d.querySelector('.hud-tap').addEventListener('click',()=>d.classList.add('full'));d.querySelector('.hud-min').addEventListener('click',()=>d.classList.remove('full'));d.querySelector('.hud-x').addEventListener('click',()=>hudLeave());
   document.body.appendChild(d);return d}
-async function hudGo(action){if(hudBusy)return;if(hudIn){hudBox().classList.add('full');return}hudBusy=true;hudPaint();
-  try{const r=await hudApi(action);if(!r||r.error||!r.url){toast(r&&r.error==='not_live'?'The huddle has ended':r&&r.error==='not_configured'?'Video isn’t set up yet':'Couldn’t reach the huddle. Try again');hudBusy=false;hudPoll();return}
-    const d=hudBox();d.classList.add('full');hudIn=true;
+async function hudGo(action,id){if(hudBusy)return;if(hudIn){hudBox().classList.add('full');return}hudBusy=true;hsPaint();
+  try{const r=await hsApi(action,{id});if(!r||r.error||!r.url){toast(r&&r.error==='not_live'?'That huddle isn’t live right now':r&&r.error==='too_early'?'You can start 15 minutes before':r&&r.error==='not_configured'?'Video isn’t set up yet':'Couldn’t reach the huddle. Try again');hudBusy=false;hsLoad();return}
+    const d=hudBox();d.classList.add('full');hudIn=r.id||id;
     if(HUD_STUB||r.url==='stub'){d.classList.add('stub');$('hudF').innerHTML='<div class="hud-ph"><b>Morning Huddle</b><small>Live video shows here in the real app</small></div>'}
     else{const DI=await hudDaily();hudFrame=DI.createFrame($('hudF'),{showLeaveButton:true,showFullscreenButton:false,iframeStyle:{width:'100%',height:'100%',border:'0'}});
-      hudFrame.on('left-meeting',()=>hudLeave(true));hudFrame.on('error',()=>{toast('The video call hit a problem');hudLeave(true)});await hudFrame.join({url:r.url,token:r.token})}
+      hudFrame.on('left-meeting',e=>{hudLeave(true);setTimeout(hsLoad,600)});hudFrame.on('meeting-session-state-updated',()=>{});hudFrame.on('error',()=>{toast('The video call hit a problem');hudLeave(true)});await hudFrame.join({url:r.url,token:r.token})}
     buzz&&buzz([20,30])}
   catch(e){toast('Couldn’t start the video. Check camera and mic access');hudLeave(true)}
-  hudBusy=false;setTimeout(hudPoll,1500);hudPaint()}
-async function hudLeave(quiet){const f=hudFrame;hudFrame=null;hudIn=false;try{if(f){try{await f.leave()}catch(_){}f.destroy()}}catch(e){}const d=$('hud');if(d)d.remove();hudPaint();if(!quiet)setTimeout(hudPoll,800)}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-hud]');if(!b)return;e.preventDefault();const a=b.dataset.hud;
-  if(a==='join')hudGo('join');else if(a==='show'){const d=$('hud');if(d)d.classList.add('full')}else if(a==='start')hudGo('start');
-  else if(a==='wait')toast('Huddles go live weekdays at 5:00 AM');
-  else if(a==='end'){if(!confirmEnd())return;hudBusy=true;hudPaint();await hudApi('end');hudBusy=false;await hudLeave(true);HUD.live=null;hudPaint();toast('Huddle ended');setTimeout(hudPoll,1000)}});
-function confirmEnd(){const b=document.querySelector('[data-hud="end"]');if(b&&b.dataset.sure)return true;if(b){b.dataset.sure='1';b.textContent='Tap again to end for everyone';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='End huddle for everyone'}},4000)}return false}
-setTimeout(()=>{hudPaint();hudPoll()},1200);setInterval(()=>{if(!document.hidden)hudPoll()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hudPoll()});
+  hudBusy=false;setTimeout(hsLoad,1500);hsPaint()}
+async function hudLeave(quiet){const f=hudFrame;hudFrame=null;hudIn=null;try{if(f){try{await f.leave()}catch(_){}f.destroy()}}catch(e){}const d=$('hud');if(d)d.remove();hsPaint();if(!quiet)setTimeout(hsLoad,800)}
+document.addEventListener('click',async e=>{const dy=e.target.closest('[data-hsday]');if(dy){hsDay=dy.dataset.hsday;hsPaint();return}
+  const b=e.target.closest('[data-hs]');if(!b)return;e.preventDefault();const a=b.dataset.hs,id=b.dataset.id,s=HS.sessions.find(x=>x.id===id);
+  if(a==='join'){const o=$('hsSh');if(o)o.remove();hudGo('join',id)}else if(a==='start'){const o=$('hsSh');if(o)o.remove();hudGo('start',id)}
+  else if(a==='show'){const d=$('hud');if(d)d.classList.add('full')}
+  else if(a==='go'){go('tribe');setTimeout(()=>{const el=$('hudSec');if(el)el.scrollIntoView({block:'start'})},200)}
+  else if(a==='res'||a==='unres'){if(!s)return;const on=a==='res';s.mine=on;s.regs+=on?1:-1;hsPaint();if($('hsSh'))hsCoachSheet(s.coach);const r=await hsApi(on?'reserve':'unreserve',{id});if(!r||!r.ok){s.mine=!on;s.regs+=on?-1:1;hsPaint();toast('Couldn’t save that. Try again');return}if(on)hsReserved(s);else toast('Reservation canceled')}
+  else if(a==='cal')hsCal('ics',id);else if(a==='coach')hsCoachSheet(id);else if(a==='host')hsHost();else if(a==='regs')hsRegs(id);else if(a==='cancel')hsCancel(id);
+  else if(a==='end'){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to end for everyone';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='End huddle for everyone'}},4000);return}
+    hudBusy=true;hsPaint();if(hudFrame&&hudIn===id){try{await hudFrame.updateParticipants({'*':{eject:true}})}catch(_){}}const r=await hsApi('end',{id});hudBusy=false;await hudLeave(true);if(r&&r.ok){const x=HS.sessions.find(y=>y.id===id);if(x)x.status='ended';hsPaint();toast('Huddle ended for everyone')}else toast(r&&r.error==='auth'?'Your sign in expired. Sign out and back in, then end it again':'Couldn’t end the huddle. Try again');hsLoad()}
+  else if(a==='mkcoach'){const on=b.dataset.on==='1';b.disabled=true;const r=await hsApi('set_coach',{user:id,on});if(r&&r.ok){toast(on?'They can host huddles now':'Coach access removed');HS.coach_ids=on?[...HS.coach_ids,id]:HS.coach_ids.filter(x=>x!==id);b.dataset.on=on?'0':'1';b.textContent=on?'Remove coach':'Make coach'}else toast('Couldn’t change that');b.disabled=false}});
+function callTiles(){}
+setTimeout(()=>{hsPaint();hsLoad()},1200);setInterval(()=>{if(!document.hidden&&(hudIn||Date.now()-HS.at>28000))hsLoad()},hudIn?10000:30000);setInterval(()=>{if(hudIn&&!document.hidden&&Date.now()-HS.at>9000)hsLoad()},10000);setInterval(hsPaint,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hsLoad()});
 document.querySelector('[data-cheer-partner]').addEventListener('click',e=>{e.target.textContent='Cheer sent to Dana';e.target.disabled=true});
 function postHTML(p,me){const on=!!S.cheers[p.n];const count=(p.ch||3)+(on?1:0);
   return `<div class="card post"><div class="av av2" style="--pc:${p.c}">${esc(p.i)}</div><div style="flex:1"><div class="row" style="gap:8px"><span class="who">${esc(p.n)}</span>${p.d===5?'<span class="badge5">★ Five star day</span>':''}<span class="sp"></span><span class="when">${me?'You':p.d+' of 5 ★'}</span></div><p style="font-weight:600;font-size:15px;margin-top:4px">${esc(p.g)}</p><ul>${p.a.map((a,i)=>`<li><b>${HL[i]}</b><span>${esc(a)}</span></li>`).join('')}</ul><div class="acts"><button type="button" class="cheer" data-cheer="${esc(p.n)}" aria-pressed="${on}">Cheer · ${count}</button><button type="button" class="cheer" data-comment>Comment</button></div></div></div>`}
@@ -3774,7 +3848,7 @@ function drawRit(){
   else if(st==='person'){const p=R_P,pts=p.real?p.pts:p.s*60,r=rankOf(XPSEED*3+pts*6),days=['M','T','W','T','F','S','S'],nd=((T0.getDay()+6)%7)+1;const ch=S.cheers['pp-'+p.n],cl=S.chal&&S.chal[p.n];
       b=`<div class="pp-hero"><span class="av2" style="--pc:${p.c};width:72px;height:72px;font-size:26px${phSt(p)}">${esc(p.i)}</span><div><h2>${esc(p.n)}</h2><div class="pp-sub">${badgeSVG(r,22)}<span>${RANKS[r][0]}</span>${!p.real&&p.n===LASTW.n?'<span class="pp-crn"><svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/><rect x="5.2" y="18.6" width="13.6" height="2" rx="1" fill="currentColor"/></svg>Won last week</span>':''}</div></div></div>
       <div class="wk-card"><div class="wk-g"><div><b>${pts.toLocaleString()}</b><span>points this week</span></div><div><b class="pp-st"><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg>${p.st}</b><span>day streak</span></div><div><b>#${boardRows('tribe').findIndex(x=>(x.key||x.n)===(p.key||p.n))+1||'–'}</b><span>in your Tribe</span></div></div></div>
-      ${(q=>q?`<div class="pf-card"><div class="pf-meta">${[q.role,q.city].filter(Boolean).map(esc).join(' · ')}</div>${q.about?`<p class="pf-about">${esc(q.about)}</p>`:''}${q.ints&&q.ints.length?`<div class="pf-ints">${q.ints.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${q.share&&(q.ig||q.li)?`<div class="pf-con">${q.ig?`<span class="pf-link">Instagram <b>@${esc(q.ig)}</b></span>`:''}${q.li?`<span class="pf-link">LinkedIn <b>${esc(q.li)}</b></span>`:''}</div>`:''}</div>`:'')(PROF[p.n]||p.pf)}${p.bd?(L=>L.length?`<div class="pp-bd">${L.map(id=>`<button type="button" class="tr-b" data-bd="${id}" aria-label="${esc(BDI[id][1])}">${bdSVG(id,48)}</button>`).join('')}</div>`:'')(Object.keys(p.bd).filter(k=>BDI[k]).sort((a,b)=>String(p.bd[b]).localeCompare(String(p.bd[a]))).slice(0,3)):''}${p.real&&p.since?`<p class="pp-since">Morning Hero since ${esc(new Date(p.since).toLocaleDateString('en-US',{month:'long',year:'numeric'}))}</p>`:''}
+      ${(q=>q?`<div class="pf-card"><div class="pf-meta">${[q.role,q.city].filter(Boolean).map(esc).join(' · ')}</div>${q.about?`<p class="pf-about">${esc(q.about)}</p>`:''}${q.ints&&q.ints.length?`<div class="pf-ints">${q.ints.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${q.share&&(q.ig||q.li)?`<div class="pf-con">${q.ig?`<span class="pf-link">Instagram <b>@${esc(q.ig)}</b></span>`:''}${q.li?`<span class="pf-link">LinkedIn <b>${esc(q.li)}</b></span>`:''}</div>`:''}</div>`:'')(PROF[p.n]||p.pf)}${p.bd?(L=>L.length?`<div class="pp-bd">${L.map(id=>`<button type="button" class="tr-b" data-bd="${id}" aria-label="${esc(BDI[id][1])}">${bdSVG(id,48)}</button>`).join('')}</div>`:'')(Object.keys(p.bd).filter(k=>BDI[k]).sort((a,b)=>String(p.bd[b]).localeCompare(String(p.bd[a]))).slice(0,3)):''}${HS.admin&&p.real&&p.uid&&!p.me?`<button type="button" class="pp-coach" data-hs="mkcoach" data-id="${esc(p.uid)}" data-on="${HS.coach_ids.includes(p.uid)?'0':'1'}">${HS.coach_ids.includes(p.uid)?'Remove coach':'Make coach'}</button>`:''}${p.real&&p.since?`<p class="pp-since">Morning Hero since ${esc(new Date(p.since).toLocaleDateString('en-US',{month:'long',year:'numeric'}))}</p>`:''}
       ${p.real?'':`<div class="ri-sec"><b>Mornings this week</b></div><div class="pp-days">${days.map((d,i)=>`<span class="${i<nd?(((p.s+i)%5)?'won':'miss'):'fut'}"><i></i>${d}</span>`).join('')}</div>`}
       <div class="pp-act"><button type="button" class="sh-btn${ch?' done':''}" data-r="ppcheer">${ch?'Cheer sent ✓':'Send a cheer'}</button><button type="button" class="sh-btn${cl?' done':''}" data-r="ppchal">${cl?'Challenge sent ✓':'Challenge to a 7 day duel'}</button></div>`;
       f=`<button type="button" class="rf-next" data-r="rkdone">Done</button>`}

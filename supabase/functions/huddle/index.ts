@@ -1,21 +1,32 @@
-// Morning Hero · live Morning Huddle on Daily
-// POST { action: "status" | "start" | "join" | "end" }
-// Facilitators (heroes.facilitator) start and end the huddle. Any signed in hero can join while it is live.
+// Morning Hero · Morning Huddles on Daily
+// POST { action, ... } with the hero's session token:
+//   schedule                     upcoming sessions, coaches, my reservations, who is live
+//   reserve / unreserve {id}     save or drop a spot
+//   regs {id}                    coach: who reserved
+//   start {id} / end {id}        coach: open or close the video room
+//   join {id}                    any hero, while the session is live
+//   create {title, starts_at, duration, repeat}   coach: one time or every weekday
+//   cancel {id}                  coach: cancel one session (repeating ones keep going)
+//   set_coach {user, on}         admin only
+// GET ?ics=<session id> or ?series=<series id>  calendar file, no sign in needed
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const SB_SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const DAILY = Deno.env.get("DAILY_API_KEY") ?? "";
 const API = "https://api.daily.co/v1";
-const MAX_HOURS = 3;
+const APP = "https://app.themorninghero.com";
+const ADMINS = ["jarvis@themorninghero.com"];
+const EARLY_MIN = 15; // coaches can open the room this many minutes early
 
 const admin = createClient(SB_URL, SB_SERVICE, { auth: { persistSession: false } });
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
 };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
+const errText = (e: unknown) => (e instanceof Error ? e.message : (() => { try { return JSON.stringify(e); } catch { return String(e); } })());
 
 async function daily(path: string, method = "GET", body?: unknown) {
   const r = await fetch(API + path, {
@@ -29,20 +40,21 @@ async function daily(path: string, method = "GET", body?: unknown) {
   if (!r.ok) throw new Error("daily " + method + " " + path + " " + r.status + " " + t.slice(0, 200));
   return j;
 }
+const must = <T>(r: { data: T; error: unknown }) => { if (r.error) throw r.error; return r.data; };
 
-async function liveRow() {
-  const { data } = await admin.from("huddles").select("*").is("ended_at", null).order("started_at", { ascending: false }).limit(1);
-  const h = data && data[0];
-  if (!h) return null;
-  if (Date.now() - Date.parse(h.started_at) > MAX_HOURS * 3600e3) {
-    await admin.from("huddles").update({ ended_at: new Date().toISOString() }).eq("id", h.id);
-    try { await daily("/rooms/" + h.room, "DELETE"); } catch (_) { /* already gone */ }
-    return null;
+// close rooms that ran long or were forgotten
+async function tidy() {
+  const { data } = await admin.from("huddle_sessions").select("id,room,starts_at,duration,status,started_at").eq("status", "live");
+  for (const s of data || []) {
+    const end = Math.max(Date.parse(s.starts_at), Date.parse(s.started_at || s.starts_at)) + (s.duration + 90) * 60e3;
+    if (Date.now() > end) {
+      await admin.from("huddle_sessions").update({ status: "ended", ended_at: new Date().toISOString() }).eq("id", s.id);
+      if (s.room) { try { await daily("/rooms/" + s.room, "DELETE"); } catch (_) { /* gone */ } }
+    }
   }
-  return h;
 }
 
-async function people(room: string) {
+async function presence(room: string) {
   try {
     const p = await daily("/rooms/" + room + "/presence");
     const L: any[] = (p && p.data) || [];
@@ -54,13 +66,8 @@ async function people(room: string) {
     }
     const seen = new Set<string>();
     return L.filter((x) => { const k = x.userId || x.id; if (seen.has(k)) return false; seen.add(k); return true; })
-      .map((x) => {
-        const h = map[x.userId];
-        return { id: x.userId || x.id, name: (h && h.name) || x.userName || "A Morning Hero", photo: (h && h.profile && h.profile.photo) || null };
-      });
-  } catch (_) {
-    return [];
-  }
+      .map((x) => { const h = map[x.userId]; return { id: x.userId || x.id, name: (h && h.name) || x.userName || "A Morning Hero", photo: (h && h.profile && h.profile.photo) || null }; });
+  } catch (_) { return []; }
 }
 
 async function token(room: string, uid: string, name: string, owner: boolean, exp: number) {
@@ -70,66 +77,200 @@ async function token(room: string, uid: string, name: string, owner: boolean, ex
   return t.token as string;
 }
 
+const icsDate = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+const icsEsc = (s: string) => String(s || "").replace(/[\\;,]/g, (m) => "\\" + m).replace(/\n/g, "\\n");
+function icsWrap(ev: string[]) {
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Morning Hero//Huddles//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", ...ev, "END:VCALENDAR"].join("\r\n") + "\r\n";
+}
+function icsResp(body: string, name: string) {
+  return new Response(body, { headers: { ...cors, "Content-Type": "text/calendar; charset=utf-8", "Content-Disposition": `inline; filename="${name}.ics"` } });
+}
+
+async function ics(url: URL) {
+  const sid = url.searchParams.get("ics"), ser = url.searchParams.get("series");
+  const uuid = /^[0-9a-f-]{36}$/i;
+  if (sid && uuid.test(sid)) {
+    const s = await admin.from("huddle_sessions").select("id,title,starts_at,duration,coach").eq("id", sid).maybeSingle();
+    if (!s.data) return new Response("not found", { status: 404, headers: cors });
+    const c = await admin.from("heroes").select("name").eq("id", s.data.coach).maybeSingle();
+    const st = new Date(s.data.starts_at), en = new Date(st.getTime() + s.data.duration * 60e3);
+    const who = c.data && c.data.name ? " with " + String(c.data.name).split(" ")[0] : "";
+    const link = APP + "/?huddle=" + s.data.id;
+    return icsResp(icsWrap(["BEGIN:VEVENT", "UID:" + s.data.id + "@themorninghero.com", "DTSTAMP:" + icsDate(new Date()), "DTSTART:" + icsDate(st), "DTEND:" + icsDate(en),
+      "SUMMARY:" + icsEsc(s.data.title + who), "DESCRIPTION:" + icsEsc("Join live from the Morning Hero app: " + link), "URL:" + link, "LOCATION:" + link,
+      "BEGIN:VALARM", "TRIGGER:-PT10M", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(s.data.title + " starts in 10 minutes"), "END:VALARM", "END:VEVENT"]), "morning-huddle");
+  }
+  if (ser && uuid.test(ser)) {
+    const s = await admin.from("huddle_series").select("*").eq("id", ser).maybeSingle();
+    if (!s.data) return new Response("not found", { status: 404, headers: cors });
+    const c = await admin.from("heroes").select("name").eq("id", s.data.coach).maybeSingle();
+    const map = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
+    const next = await admin.from("huddle_sessions").select("starts_at").eq("series_id", ser).gte("starts_at", new Date().toISOString()).order("starts_at").limit(1);
+    const first = next.data && next.data[0] ? new Date(next.data[0].starts_at) : new Date();
+    const local = new Intl.DateTimeFormat("en-CA", { timeZone: s.data.tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(first).replace(/-/g, "");
+    const hm = String(s.data.start_local).slice(0, 5).replace(":", "");
+    const endMin = parseInt(hm.slice(0, 2)) * 60 + parseInt(hm.slice(2)) + s.data.duration;
+    const ehm = String(Math.floor(endMin / 60) % 24).padStart(2, "0") + String(endMin % 60).padStart(2, "0");
+    const who = c.data && c.data.name ? " with " + String(c.data.name).split(" ")[0] : "";
+    const link = APP + "/?huddle=live";
+    return icsResp(icsWrap(["BEGIN:VEVENT", "UID:series-" + s.data.id + "@themorninghero.com", "DTSTAMP:" + icsDate(new Date()),
+      `DTSTART;TZID=${s.data.tz}:${local}T${hm}00`, `DTEND;TZID=${s.data.tz}:${local}T${ehm}00`,
+      "RRULE:FREQ=WEEKLY;BYDAY=" + (s.data.days as number[]).map((d) => map[d]).join(","),
+      "SUMMARY:" + icsEsc(s.data.title + who), "DESCRIPTION:" + icsEsc("Join live from the Morning Hero app: " + link), "URL:" + link, "LOCATION:" + link,
+      "BEGIN:VALARM", "TRIGGER:-PT10M", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(s.data.title + " starts in 10 minutes"), "END:VALARM", "END:VEVENT"]), "morning-huddles");
+  }
+  return new Response("missing", { status: 400, headers: cors });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  const url = new URL(req.url);
+  if (req.method === "GET") { try { return await ics(url); } catch (e) { console.error("huddle ics", errText(e)); return new Response("error", { status: 500, headers: cors }); } }
   if (req.method !== "POST") return json({ error: "method" }, 405);
+
   const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   const { data: u } = await admin.auth.getUser(jwt);
   const user = u && u.user;
   if (!user) return json({ error: "auth" }, 401);
   let body: any = {};
   try { body = await req.json(); } catch (_) { /* empty */ }
-  const action = String(body.action || "status");
-
+  const action = String(body.action || "schedule");
+  const isAdmin = ADMINS.includes(String(user.email || "").toLowerCase());
   const { data: me } = await admin.from("heroes").select("id,name,facilitator").eq("id", user.id).maybeSingle();
-  const host = !!(me && me.facilitator);
+  const coach = !!(me && me.facilitator) || isAdmin;
   const name = ((me && me.name) || (user.email || "Hero").split("@")[0]).trim();
+  const sessionOf = async (id: string) => {
+    if (!/^[0-9a-f-]{36}$/i.test(String(id || ""))) return null;
+    const r = await admin.from("huddle_sessions").select("*").eq("id", id).maybeSingle();
+    return r.data;
+  };
+  const canRun = (s: any) => isAdmin || (coach && s.coach === user.id);
 
   try {
-    if (action === "status") {
-      const h = await liveRow();
-      if (!h || !DAILY) return json({ live: null, host, ready: !!DAILY });
-      return json({ live: { id: h.id, started_at: h.started_at, host_name: h.host_name, people: await people(h.room) }, host, ready: true });
+    if (action === "schedule") {
+      await admin.rpc("huddle_fill");
+      await tidy();
+      const from = new Date(Date.now() - 3 * 3600e3).toISOString(), to = new Date(Date.now() + 8 * 864e5).toISOString();
+      const ses = must(await admin.from("huddle_sessions").select("id,series_id,coach,title,starts_at,duration,status,room").gte("starts_at", from).lte("starts_at", to).neq("status", "canceled").order("starts_at"));
+      const list = (ses as any[]).filter((s) => s.status === "live" || Date.parse(s.starts_at) + s.duration * 60e3 > Date.now() - 15 * 60e3 || s.status === "scheduled" && Date.parse(s.starts_at) > Date.now() - 60 * 60e3);
+      const ids = list.map((s) => s.id);
+      const regs = ids.length ? must(await admin.from("huddle_regs").select("session_id,user_id").in("session_id", ids)) as any[] : [];
+      const coachIds = [...new Set(list.map((s) => s.coach))];
+      const { data: allCoaches } = await admin.from("heroes").select("id").eq("facilitator", true);
+      const cIds = [...new Set([...coachIds, ...((allCoaches || []).map((x: any) => x.id))])];
+      const ch = cIds.length ? must(await admin.from("heroes").select("id,name,profile").in("id", cIds)) as any[] : [];
+      const led = cIds.length ? must(await admin.from("huddle_sessions").select("coach").in("coach", cIds).eq("status", "ended")) as any[] : [];
+      const coaches: Record<string, any> = {};
+      ch.forEach((h) => { const p = h.profile || {}; coaches[h.id] = { id: h.id, name: h.name || "Coach", photo: p.photo || null, role: p.role || "", city: p.city || "", about: p.about || "", led: led.filter((x) => x.coach === h.id).length }; });
+      const out = [];
+      for (const s of list) {
+        const r = regs.filter((x) => x.session_id === s.id);
+        out.push({ id: s.id, series: s.series_id, title: s.title, starts_at: s.starts_at, duration: s.duration, status: s.status, coach: s.coach, regs: r.length, mine: r.some((x) => x.user_id === user.id), run: canRun(s), people: s.status === "live" && s.room ? await presence(s.room) : undefined });
+      }
+      return json({ sessions: out, coaches, coach, admin: isAdmin, me: user.id, ready: !!DAILY, coach_ids: (allCoaches || []).map((x: any) => x.id) });
     }
+
+    if (action === "reserve" || action === "unreserve") {
+      const s = await sessionOf(body.id);
+      if (!s || s.status === "canceled" || s.status === "ended") return json({ error: "not_found" }, 404);
+      if (action === "reserve") must(await admin.from("huddle_regs").upsert({ session_id: s.id, user_id: user.id }, { onConflict: "session_id,user_id" }));
+      else must(await admin.from("huddle_regs").delete().eq("session_id", s.id).eq("user_id", user.id));
+      return json({ ok: true });
+    }
+
+    if (action === "regs") {
+      const s = await sessionOf(body.id);
+      if (!s || !canRun(s)) return json({ error: "not_allowed" }, 403);
+      const r = must(await admin.from("huddle_regs").select("user_id,created_at").eq("session_id", s.id).order("created_at")) as any[];
+      const hs = r.length ? must(await admin.from("heroes").select("id,name,profile").in("id", r.map((x) => x.user_id))) as any[] : [];
+      return json({ people: r.map((x) => { const h = hs.find((y) => y.id === x.user_id) || {}; return { id: x.user_id, name: h.name || "A Morning Hero", photo: (h.profile && h.profile.photo) || null }; }) });
+    }
+
+    if (action === "create") {
+      if (!coach) return json({ error: "not_coach" }, 403);
+      const title = String(body.title || "Morning Huddle").trim().slice(0, 60) || "Morning Huddle";
+      const duration = Math.max(10, Math.min(180, parseInt(body.duration) || 30));
+      const st = new Date(String(body.starts_at || ""));
+      if (isNaN(st.getTime()) || st.getTime() < Date.now() - 5 * 60e3) return json({ error: "time" }, 400);
+      if (body.repeat) {
+        const tz = /^[A-Za-z_]+\/[A-Za-z_\/]+$/.test(String(body.tz || "")) ? String(body.tz) : "America/Los_Angeles";
+        const parts = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(st);
+        must(await admin.from("huddle_series").insert({ coach: user.id, title, days: [1, 2, 3, 4, 5], start_local: parts, tz, duration }));
+        await admin.rpc("huddle_fill");
+      } else {
+        must(await admin.from("huddle_sessions").insert({ coach: user.id, title, starts_at: st.toISOString(), duration }));
+      }
+      return json({ ok: true });
+    }
+
+    if (action === "cancel") {
+      const s = await sessionOf(body.id);
+      if (!s || !canRun(s)) return json({ error: "not_allowed" }, 403);
+      if (s.status === "live") return json({ error: "live" }, 409);
+      must(await admin.from("huddle_sessions").update({ status: "canceled" }).eq("id", s.id));
+      if (body.series && s.series_id) {
+        must(await admin.from("huddle_series").update({ active: false }).eq("id", s.series_id));
+        must(await admin.from("huddle_sessions").update({ status: "canceled" }).eq("series_id", s.series_id).eq("status", "scheduled"));
+      }
+      return json({ ok: true });
+    }
+
+    if (action === "set_coach") {
+      if (!isAdmin) return json({ error: "not_admin" }, 403);
+      if (!/^[0-9a-f-]{36}$/i.test(String(body.user || ""))) return json({ error: "user" }, 400);
+      must(await admin.from("heroes").update({ facilitator: !!body.on }).eq("id", body.user));
+      return json({ ok: true });
+    }
+
     if (!DAILY) return json({ error: "not_configured" }, 503);
 
     if (action === "start") {
-      if (!host) return json({ error: "not_facilitator" }, 403);
-      let h = await liveRow();
-      const exp = Math.floor(Date.now() / 1000) + MAX_HOURS * 3600;
-      if (!h) {
-        const room = "mh-" + new Date().toISOString().slice(0, 10) + "-" + crypto.randomUUID().slice(0, 6);
+      const s = await sessionOf(body.id);
+      if (!s || !canRun(s)) return json({ error: "not_allowed" }, 403);
+      if (s.status === "canceled" || s.status === "ended") return json({ error: "over" }, 409);
+      if (Date.parse(s.starts_at) - Date.now() > EARLY_MIN * 60e3) return json({ error: "too_early" }, 409);
+      const exp = Math.floor(Date.parse(s.starts_at) / 1000) + Math.max(3 * 3600, (s.duration + 120) * 60);
+      let room = s.room, url = s.url;
+      if (!room) {
+        room = "mh-" + s.id.slice(0, 8) + "-" + crypto.randomUUID().slice(0, 4);
         const r = await daily("/rooms", "POST", {
-          name: room,
-          privacy: "private",
+          name: room, privacy: "private",
           properties: { exp, eject_at_room_exp: true, enable_prejoin_ui: false, enable_knocking: false, enable_chat: true, enable_people_ui: true, max_participants: 100 },
         });
-        const ins = await admin.from("huddles").insert({ room, url: r.url, host: user.id, host_name: name }).select().single();
-        if (ins.error) throw ins.error;
-        h = ins.data;
+        url = r.url;
       }
-      return json({ url: h.url, token: await token(h.room, user.id, name, true, exp), host: true });
+      must(await admin.from("huddle_sessions").update({ status: "live", room, url, started_at: s.started_at || new Date().toISOString() }).eq("id", s.id));
+      return json({ url, token: await token(room!, user.id, name, true, exp), host: true });
     }
 
     if (action === "join") {
-      const h = await liveRow();
-      if (!h) return json({ error: "not_live" }, 409);
-      const exp = Math.floor(Date.parse(h.started_at) / 1000) + MAX_HOURS * 3600;
-      return json({ url: h.url, token: await token(h.room, user.id, name, host, exp), host });
+      let s = body.id === "live" ? null : await sessionOf(body.id);
+      if (body.id === "live") { const r = await admin.from("huddle_sessions").select("*").eq("status", "live").order("started_at", { ascending: false }).limit(1); s = r.data && r.data[0]; }
+      if (!s || s.status !== "live" || !s.room) return json({ error: "not_live" }, 409);
+      await admin.from("huddle_regs").upsert({ session_id: s.id, user_id: user.id }, { onConflict: "session_id,user_id" });
+      const exp = Math.floor(Date.parse(s.starts_at) / 1000) + Math.max(3 * 3600, (s.duration + 120) * 60);
+      const own = canRun(s);
+      return json({ id: s.id, url: s.url, token: await token(s.room, user.id, name, own, exp), host: own });
     }
 
     if (action === "end") {
-      if (!host) return json({ error: "not_facilitator" }, 403);
-      const h = await liveRow();
-      if (h) {
-        await admin.from("huddles").update({ ended_at: new Date().toISOString() }).eq("id", h.id);
-        try { await daily("/rooms/" + h.room, "DELETE"); } catch (_) { /* already gone */ }
+      const s = await sessionOf(body.id);
+      if (!s || !canRun(s)) return json({ error: "not_allowed" }, 403);
+      must(await admin.from("huddle_sessions").update({ status: "ended", ended_at: new Date().toISOString() }).eq("id", s.id));
+      if (s.room) {
+        // remove everyone still in the call, then close the room
+        try {
+          const p = await daily("/rooms/" + s.room + "/presence");
+          const ids = ((p && p.data) || []).map((x: any) => x.id).filter(Boolean);
+          if (ids.length) await daily("/rooms/" + s.room + "/eject", "POST", { ids });
+        } catch (e) { console.error("huddle eject", errText(e)); }
+        try { await daily("/rooms/" + s.room, "DELETE"); } catch (_) { /* gone */ }
       }
       return json({ ok: true });
     }
     return json({ error: "action" }, 400);
   } catch (e) {
-    console.error("huddle", action, String(e));
+    console.error("huddle", action, errText(e));
     return json({ error: "server" }, 500);
   }
 });
