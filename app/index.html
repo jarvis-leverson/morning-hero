@@ -822,7 +822,7 @@ body.ritopen{overflow:hidden;background:#f6f5f2}
 /* typing in the morning flow: hide Back and Next so the keyboard has room; they come back when you tap done */
 .rit.typing.st-acts .rit-f{display:none}
 /* while the morning flow is open, hide the page underneath so nothing shows through the keyboard bar */
-body.ritopen>*:not(#rit):not(#toast):not(#winFx):not(#calPk):not(.banner):not(canvas):not(script):not(style){visibility:hidden}
+body.ritopen>*:not(#rit):not(#toast):not(#winFx):not(#calPk):not(#pfAsk):not(#a2Gd):not(.banner):not(canvas):not(script):not(style){visibility:hidden}
 html.two body.ritopen{background:#dfdedc}
 .rit-top{flex:none;display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 18px 6px;min-height:34px}
 .rit-dots{flex:1;display:flex;gap:6px}
@@ -1568,9 +1568,28 @@ body{min-height:100vh;min-height:100dvh}
 .pf-ints{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pf-ints span{background:#f6f5f2;border-radius:99px;padding:4px 10px;font-size:12.5px;color:#5d5a54;font-weight:600}
 .pf-con{display:flex;flex-direction:column;gap:4px;margin-top:10px;padding-top:10px;border-top:1px solid #f0eee9;font-size:13.5px;color:#77746d}.pf-con b{color:#b5520f}
 /* dark mode */
+/* profile: onboarding photo, nudge card, first post ask */
+.pfa-av{width:104px;height:104px;border-radius:50%;background:#fdf1e8;color:#b5520f;border:1.5px dashed #f2b48c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:22px auto 0;cursor:pointer;font:600 13px Inter,sans-serif;background-size:cover;background-position:center}
+.pfa-av b{font:600 30px/1 Inter,sans-serif}
+.pfa-av.has{border:0;color:transparent}.pfa-av.has b,.pfa-av.has span{display:none}
+.pfa-cap{display:block;text-align:center;font:500 13px Inter,sans-serif;color:#8a877f;margin-top:8px}
+#onb textarea.obIn{height:auto;min-height:76px;padding:13px 15px;resize:none;line-height:1.4}
+.pfn{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #f6d9c4;border-radius:18px;padding:13px 12px 13px 14px;margin:12px 0 4px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;box-sizing:border-box}
+.pfn-r{position:relative;width:46px;height:46px;flex:none}
+.pfn-r svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.pfn-r .st-av{position:absolute;inset:5px;width:auto;height:auto;font-size:15px;border-width:1px}
+.pfn-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pfn-t b{font:600 15px Inter,sans-serif}.pfn-t small{font:400 13px/1.35 Inter,sans-serif;color:#6f6c65}
+.pfn-go{flex:none;background:#fdf1e8;color:#b5520f;border:1px solid #f6d9c4;border-radius:999px;padding:8px 13px;font:600 13px Inter,sans-serif}
+.pfn-x{flex:none;border:0;background:none;color:#a29e96;font-size:20px;line-height:1;width:28px;height:28px;cursor:pointer;padding:0}
+.pfk-av{width:88px;height:88px;margin:4px auto 6px}
+.pfk-go{margin-top:6px;border:1px solid #f6d9c4;border-radius:14px;padding:14px;background:#fdf1e8;color:#b5520f;font:600 16px Inter,sans-serif;cursor:pointer;text-align:center}
+.pfk-no{border:0;background:none;color:#6f6c65;font:600 14px Inter,sans-serif;min-height:44px;cursor:pointer}
+.cpk-c.pfk{text-align:center}
+.pp-since{margin:10px 2px 0;font:400 13px Inter,sans-serif;color:#8a877f;text-align:center}
 html.dark{filter:invert(.9) hue-rotate(180deg);background:#22211f!important}
 html.dark body{background:#f6f5f2;min-height:100vh}
-html.dark .av2[style*="url("],html.dark .st-av[style*="url("],html.dark .me-btn[style*="url("],html.dark img,html.dark video{filter:invert(1) hue-rotate(180deg)}
+html.dark .av2[style*="url("],html.dark .st-av[style*="url("],html.dark .up-av[style*="url("],html.dark .pfa-av[style*="url("],html.dark .me-btn[style*="url("],html.dark img,html.dark video{filter:invert(1) hue-rotate(180deg)}
 /* appearance picker */
 .thm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:2px 0 8px}
 .thm-b{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;font:600 13px/1.2 Inter,sans-serif;color:#6f6c65;text-align:center}
@@ -1828,6 +1847,25 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
 .wm-go{border:0;border-radius:14px;background:#f26b1d;color:#fff;font:600 16px Inter,sans-serif;padding:14px 26px;cursor:pointer}
 .a2hs{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:80;background:#fff;border:1px solid #f6d9c4;border-radius:18px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:14px;transform:translateY(20px);opacity:0;transition:.3s}
 .a2hs.on{transform:none;opacity:1}.a2-in{display:flex;gap:12px;align-items:center}.a2-in img{border-radius:12px;flex:none}.a2-in b{font-size:15px}.a2-in p{margin:3px 0 0;font-size:13.5px;color:#5d5d58;line-height:1.4}.a2-in p svg{vertical-align:-3px;color:#2f80d1}
+.a2g{position:fixed;inset:0;z-index:91;background:rgba(20,18,15,.38);display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top) + 14px) 12px 0;animation:wfxIn .2s ease}
+.a2g-c{width:100%;max-width:440px;background:#fff;border-radius:22px;padding:20px 18px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.a2g-i{border-radius:14px}.a2g-c h3{margin:10px 0 4px;font:700 21px "Inter Display",Inter,sans-serif;letter-spacing:-.4px}
+.a2g-c p{margin:4px 0 6px;font:400 14px/1.45 Inter,sans-serif;color:#6f6c65}
+.a2s{list-style:none;margin:10px 0 4px;padding:0;width:100%;display:flex;flex-direction:column;gap:8px;text-align:left}
+.a2s li{display:flex;align-items:center;gap:11px;border:1px solid #ebe8e2;border-radius:14px;padding:10px 12px}
+.a2n{flex:none;width:26px;height:26px;border-radius:50%;background:#fdf1e8;color:#b5520f;font:700 13px Inter,sans-serif;display:flex;align-items:center;justify-content:center}
+.a2t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.a2t b{font:600 14.5px Inter,sans-serif}.a2t small{font:400 12.5px/1.35 Inter,sans-serif;color:#8a877f}
+.a2v{flex:none}.a2c{font-style:normal;display:inline-flex;align-items:center;gap:5px;background:#f1efea;color:#2f80d1;border-radius:9px;padding:6px 9px;font:600 13px Inter,sans-serif;min-width:20px;justify-content:center}
+.a2c.a2d{color:#1d1b18;letter-spacing:1px;font-size:15px}.a2c.a2b{color:#2f80d1}
+.a2-cp{margin-top:8px;width:100%;border:1px solid #f6d9c4;border-radius:14px;padding:13px;background:#fdf1e8;color:#b5520f;font:600 15px Inter,sans-serif;cursor:pointer}
+.a2g-x{margin-top:10px;width:100%;border:0;border-radius:14px;padding:13px;background:#1d1b18;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+.a2g-c.yay .a2g-x{background:#fdf1e8;color:#b5520f;border:1px solid #f6d9c4}
+.a2ar{position:fixed;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));color:#f26b1d;background:#fff;border-radius:50%;padding:6px;display:flex;animation:a2bob 1s ease-in-out infinite;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.a2ar.mid{right:auto;left:50%;margin-left:-23px}
+@keyframes a2bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.a2ar{animation:none}}
+.a2-row{width:100%;display:flex;align-items:center;gap:12px;border:0;background:none;padding:12px 2px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.a2-row img{border-radius:9px;flex:none}.a2-row span{flex:1;display:flex;flex-direction:column}.a2-row b{font:600 15px Inter,sans-serif}.a2-row small{font:400 12.5px Inter,sans-serif;color:#8a877f}.a2-row i{font-style:normal;color:#b5520f;font-size:20px}
 .a2-b{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.a2-b button{border:0;border-radius:10px;padding:9px 14px;font:600 14px Inter,sans-serif;cursor:pointer;background:#f1efea;color:#4a4843}.a2-b .a2-go{background:#fdf1e8;color:#b5520f}
 .wn-w{flex:1;min-width:0;display:flex;flex-direction:column}.wn-w input{width:100%}
 .wn-s{font-size:11.5px;color:#c06a2c;padding:2px 2px 0;min-height:0}.wn-s:empty{display:none}
@@ -2028,6 +2066,7 @@ html.demo-boot body{visibility:hidden}
 
   <div class="tRow"><h1 id="title">Today</h1><span id="chal" class="chal" hidden></span></div>
   <p class="sub" id="date"></p>
+  <div id="pfNudgeT"></div>
 
   <div class="wkwrap"><div class="wks" id="week" tabindex="0" aria-label="Days. Swipe for earlier weeks"></div></div>
 
@@ -2062,6 +2101,7 @@ html.demo-boot body{visibility:hidden}
     <section class="screen" id="s-tribe" hidden aria-labelledby="t-tribe">
       <h1 id="t-tribe" style="font-size:28px;margin:4px 2px 14px">Your Tribe</h1>
       <div class="upstrip" id="upTribe"></div>
+      <div id="pfNudgeR"></div>
       <div class="dg"><div class="dg-side">
       <div class="card dk call">
         <div class="row"><div class="lbl" style="margin:0">Live call</div><span class="sp"></span><span style="font-size:12px;font-weight:700;color:#ff9a55" id="callIn"></span></div>
@@ -2178,7 +2218,7 @@ html.demo-boot body{visibility:hidden}
   <p class="obFine">New here? This creates your account. Already have one? You’ll be signed in.</p>
  </form>
  <form class="obs" id="ob2" hidden novalidate>
-  <div class="obProg"><div><i style="width:50%"></i></div><span>Step 2 of 4</span></div>
+  <div class="obProg"><div><i style="width:50%"></i></div><span>Step 1 of 2</span></div>
   <h1 id="ob2h" style="margin-top:22px">A little about you</h1>
   <p class="obP">So your mornings fit your life.</p>
   <div class="obF"><label for="obNm">First name</label><input class="obIn" id="obNm" autocomplete="given-name" placeholder="Your first name"></div>
@@ -2190,6 +2230,18 @@ html.demo-boot body{visibility:hidden}
   <div class="obErr" id="obE2" role="alert"></div>
   <div class="obGap"></div>
   <button class="obBtn" type="submit">Continue</button>
+ </form>
+ <form class="obs" id="obPf" hidden novalidate>
+  <div class="obProg"><div><i style="width:100%"></i></div><span>Step 2 of 2</span></div>
+  <h1 style="margin-top:22px">Put a face to your name</h1>
+  <p class="obP">Your Tribe cheers you on every morning. Help them see who they’re cheering for.</p>
+  <label class="pfa-av" id="obAv"><b>+</b><span>Add photo</span><input type="file" accept="image/*" id="obAvF" hidden></label>
+  <span class="pfa-cap" id="obAvC">A clear photo of your face works best</span>
+  <div class="obF"><label for="obCity">City</label><input class="obIn" id="obCity" autocomplete="address-level2" placeholder="San Diego, CA" maxlength="60"></div>
+  <div class="obF"><label for="obWhy">Why I’m a Morning Hero</label><textarea class="obIn" id="obWhy" rows="2" maxlength="200" placeholder="What you’re chasing, who you’re doing it for"></textarea></div>
+  <div class="obGap"></div>
+  <button class="obBtn" type="submit">Continue</button>
+  <button class="obLink" type="button" id="obPfSkip">I’ll do this later</button>
  </form>
  <form class="obs" id="obV" hidden novalidate>
   <div class="obProg"><div><i style="width:75%"></i></div><span>Step 3 of 4</span></div>
@@ -2285,7 +2337,7 @@ function renderWeek(){
   const el=$('week');const keep=el.scrollLeft;el.innerHTML=h;
   const goWeek=()=>{el.scrollLeft=8*el.clientWidth};if(!renderWeek.did){renderWeek.did=1;requestAnimationFrame(goWeek)}else el.scrollLeft=keep;
 }
-function render(){
+function render(){try{pfPaint()}catch(e){}
   renderWeek();try{trRace()}catch(e){}try{renderMini()}catch(e){}
   const isToday=dKey(sel)===TK;const dd=data(sel);
   $('title').textContent=isToday?'Today':sel>T0?'Upcoming':sel.toLocaleDateString(undefined,{weekday:'long'});
@@ -2989,7 +3041,7 @@ const minsOf=t=>{if(!t)return 9999;const[h,m]=t.split(':').map(Number);return h*
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 function tribeUp(){const ppl=tribePeople();const me={n:'You',i:(U&&U.name?U.name[0].toUpperCase():'Y'),c:'#f26b1d',up:S.waited===TK||amDone(),me:1};return [me,...ppl]}
 function upStrip(){const L=tribeUp();const n=L.filter(x=>x.up).length;
-  return `<div class="up-avs">${L.map(x=>`<span class="up-av${x.up?' on':''}${x.me?' me':''}" style="--ac:${x.c}" title="${esc(x.n)}${x.up?' is up':''}">${esc(x.i)}</span>`).join('')}</div><span class="up-t"><b>${n} of ${L.length}</b> up</span>`}
+  return `<div class="up-avs">${L.map(x=>`<span class="up-av${x.up?' on':''}${x.me?' me':''}" style="--ac:${x.c}${phOf(x)?`;background:url(${phOf(x)}) center/cover;color:transparent`:''}" title="${esc(x.n)}${x.up?' is up':''}">${esc(x.i)}</span>`).join('')}</div><span class="up-t"><b>${n} of ${L.length}</b> up</span>`}
 /* ===== desktop layout ===== */
 const DESK=matchMedia('(min-width: 1280px)');
 const DESK3=true;
@@ -3028,7 +3080,7 @@ function postCard(x){const TH=threadHTML(x);const on=x.real?!!x.cheered:!!S.chee
   if(x.type==='am')body=`<p class="pc-h">${w.me?'You':esc(w.n.split(' ')[0])} won the morning</p><div class="pc-meta"><span class="pc-stk">${'<svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg>'}<b>${x.streak||0}</b> day streak</span></div>${x.acts&&x.acts.length?`<ul class="pc-acts">${x.acts.map((a,i)=>a?`<li style="--c:${HC[i][0]};--cb:${HC[i][1]}"><span class="ri-tag sm">${H[i].L}</span>${esc(a)}</li>`:'').join('')}</ul>`:''}`;
   else if(x.type==='win')body=`<p class="pc-h">${w.me?'Your':esc(w.n.split(' ')[0])+'’s'} win today</p><blockquote class="pc-q">${esc(x.text)}</blockquote>${x.stars?`<div class="pc-stars">${'★'.repeat(x.stars)}<i>${'★'.repeat(5-x.stars)}</i></div>`:''}`;
   else if(x.type==='five')body=`<p class="pc-h">${w.me?'You':esc(w.n.split(' ')[0])} had a five star day</p><div class="pc-stars">★★★★★</div>`;
-  return `<article class="pc${w.me?' mine':''}"><div class="pc-top"><span class="av av2" style="--pc:${w.c}${phSt(w)}">${esc(w.i)}</span><span class="pc-who" data-pp="${w.me?'me':esc(w.key||w.n)}" role="button">${esc(w.n)}</span><span class="pc-ago">${ago(x.t)}</span></div>${body}<div class="pc-acts2">${TH.btn}${w.me?'<span class="pc-you">Shared with your Tribe</span>':''}<button type="button" class="pc-cheer${on?' on':''}" data-cheer="${esc(x.id)}" aria-pressed="${on}" ${w.me?'hidden':''}><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg><span>${cnt?cnt:''} ${cnt===1?'cheer':'cheers'}</span></button></div>${TH.box}</article>`}
+  return `<article class="pc${w.me?' mine':''}"><div class="pc-top"><span class="av av2" style="--pc:${w.c}${phSt(w)}" data-pp="${w.me?'me':esc(w.key||w.n)}" role="button" aria-label="${esc(w.n)}">${esc(w.i)}</span><span class="pc-who" data-pp="${w.me?'me':esc(w.key||w.n)}" role="button">${esc(w.n)}</span><span class="pc-ago">${ago(x.t)}</span></div>${body}<div class="pc-acts2">${TH.btn}${w.me?'<span class="pc-you">Shared with your Tribe</span>':''}<button type="button" class="pc-cheer${on?' on':''}" data-cheer="${esc(x.id)}" aria-pressed="${on}" ${w.me?'hidden':''}><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg><span>${cnt?cnt:''} ${cnt===1?'cheer':'cheers'}</span></button></div>${TH.box}</article>`}
 var OPENC=new Set();
 const QUICK=['Let’s go','Proud of you','Keep stacking wins'];
 function sampleComments(x){const P=PEOPLE,k=x.id.length+(x.id.charCodeAt(x.id.length-1)||0),out=[];
@@ -3044,8 +3096,8 @@ function threadHTML(x){const cs=commentsOf(x),open=OPENC.has(x.id);
   return {btn,box:`<div class="pc-th">${cs.map(c=>`<div class="cm${c.who.me?' me':''}"><span class="av2" style="--pc:${c.who.c};width:26px;height:26px;font-size:10px${phSt(c.who)}">${esc(c.who.i)}</span><div class="cm-b"><b>${esc(c.who.me?'You':c.who.n)}</b> ${esc(c.text)}<small>${ago(c.t)}</small></div></div>`).join('')}
     ${x.who.me?'':`<div class="cm-q">${QUICK.map(q=>`<button type="button" data-cq="${esc(x.id)}">${esc(q)}</button>`).join('')}</div>`}
     <form class="cm-f" data-cf="${esc(x.id)}"><input type="text" maxlength="200" placeholder="${x.who.me?'Reply':'Encourage '+esc(x.who.n.split(' ')[0])}" aria-label="Write a comment"><button type="submit">Send</button></form></div>`}}
-function addComment(id,text){text=(text||'').trim().slice(0,500);if(!text)return;if(CM.posts.some(r=>r.id===id)){const rp=CM.posts.find(r=>r.id===id);rp.comments=(rp.comments||0)+1;CMAPI.comment(id,text).then(()=>{toast('Comment posted');cmComments(id)}).catch(()=>toast('Could not post that comment'));return}S.comments=S.comments||{};(S.comments[id]=S.comments[id]||[]).push({text,t:Date.now()});save();renderFeed();toast('Comment posted')}
-function renderFeed(){$('upTribe').innerHTML=upStrip();const all=allPosts();
+function addComment(id,text){text=(text||'').trim().slice(0,500);if(!text)return;setTimeout(pfAsk,700);if(CM.posts.some(r=>r.id===id)){const rp=CM.posts.find(r=>r.id===id);rp.comments=(rp.comments||0)+1;CMAPI.comment(id,text).then(()=>{toast('Comment posted');cmComments(id)}).catch(()=>toast('Could not post that comment'));return}S.comments=S.comments||{};(S.comments[id]=S.comments[id]||[]).push({text,t:Date.now()});save();renderFeed();toast('Comment posted')}
+function renderFeed(){$('upTribe').innerHTML=upStrip();pfPaint();const all=allPosts();
   $('feed').innerHTML=all.length?all.map(postCard).join(''):'<div class="card" style="text-align:center"><p class="soft">No posts yet today. Win your morning and share it to get things started.</p></div>'}
 $('feed').addEventListener('click',e=>{const m=e.target.closest('[data-cm]');if(m){const id=m.dataset.cm;OPENC.has(id)?OPENC.delete(id):OPENC.add(id);renderFeed();if(OPENC.has(id)&&CM.posts.some(r=>r.id===id))cmComments(id);return}
   const q=e.target.closest('[data-cq]');if(q){addComment(q.dataset.cq,q.textContent);return}
@@ -3054,7 +3106,7 @@ $('feed').addEventListener('click',e=>{const m=e.target.closest('[data-cm]');if(
     S.cheers[id]=!S.cheers[id];save();renderFeed();if(S.cheers[id])toast('Cheer sent')}
   const pp=e.target.closest('[data-pp]');if(pp){openPerson(pp.dataset.pp)}});
 $('feed').addEventListener('submit',e=>{const f=e.target.closest('[data-cf]');if(!f)return;e.preventDefault();addComment(f.dataset.cf,f.querySelector('input').value)});
-function sharePost(o){S.posts=S.posts||[];if(o.id&&S.posts.some(x=>x.id===o.id&&x.day===TK)){S.posts=S.posts.filter(x=>!(x.id===o.id&&x.day===TK));save();CMAPI.unpost(o.id).then(()=>cmLoad(true)).catch(()=>{});return false}S.posts.push({...o,day:TK,t:Date.now()});save();CMAPI.post(o).then(()=>cmLoad(true)).catch(()=>toast('Saved here. It will reach your Tribe when you are back online'));return true}
+function sharePost(o){S.posts=S.posts||[];if(o.id&&S.posts.some(x=>x.id===o.id&&x.day===TK)){S.posts=S.posts.filter(x=>!(x.id===o.id&&x.day===TK));save();CMAPI.unpost(o.id).then(()=>cmLoad(true)).catch(()=>{});return false}S.posts.push({...o,day:TK,t:Date.now()});save();setTimeout(pfAsk,900);CMAPI.post(o).then(()=>cmLoad(true)).catch(()=>toast('Saved here. It will reach your Tribe when you are back online'));return true}
 function shared(id){return (S.posts||[]).some(x=>x.id===id&&x.day===TK)}
 /* ===== Community: real heroes, real posts. Sample people only fill in while the community is quiet. ===== */
 const CM={members:[],posts:[],comments:{},at:0,busy:false,ok:false,uid:null};
@@ -3065,7 +3117,8 @@ function cmIni(n){return String(n||'?').trim().split(/\s+/).filter(Boolean).map(
 function cmPhoto(ph){return typeof ph==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(ph)?ph:null}
 function cmActive(r){return !!(r.up||(r.week_pts||0)>0||(r.streak||0)>0)}
 function cmPerson(r){const id=r.user_id||r.id;return {n:String(r.name||'A Morning Hero').slice(0,40),i:cmIni(r.name),c:cmColor(id),ph:cmPhoto(r.photo),real:1,key:'u:'+id,uid:id,
-  st:r.streak||0,pts:r.week_pts||0,s:(r.week_pts||0)/60,up:!!r.up,at:r.wake||'',me:r.me?1:0}}
+  st:r.streak||0,pts:r.week_pts||0,s:(r.week_pts||0)/60,up:!!r.up,at:r.wake||'',me:r.me?1:0,pf:cmPf(r),since:r.joined||''}}
+function cmPf(r){const t=x=>typeof x==='string'?x.trim().slice(0,200):'';const q={city:t(r.city).slice(0,60),role:t(r.role).slice(0,60),about:t(r.about)};return q.city||q.role||q.about?q:null}
 /* where community data lives: Supabase when live, an in memory stand in for the preview */
 const CMAPI=window.MH_LIVE?{
   async uid(){if(CM.uid)return CM.uid;const r=await window.SB.auth.getSession();return CM.uid=r.data.session&&r.data.session.user.id},
@@ -3134,6 +3187,21 @@ function renderBoard(){
 }
 function trRace(){const el=$('trRace');if(!el)return;const rows=boardRows('tribe').slice(0,5);
   el.innerHTML=`<div class="lbl" style="margin:0 0 8px">This week’s race</div>${rows.map(r=>`<div class="trr${r.me?' me':''}"><span class="rk">${r.rank}</span><span class="av2" style="--pc:${r.me?'#f26b1d':r.c};width:28px;height:28px;font-size:11px${phSt(r)}">${esc(r.me?(U&&U.name?U.name[0].toUpperCase():'Y'):r.i)}</span><span class="nm">${r.me?'You':esc(r.n)}</span><b>${r.pts.toLocaleString()}</b></div>`).join('')}<button type="button" class="trr-all" data-dgo="board">See the full leaderboard</button>`}
+/* ===== profile completeness: nudge card + first post ask ===== */
+function pfMiss(){const q=(U&&U.p)||{};return [!q.photo&&'photo',!(q.city||'').trim()&&'city',!(q.about||'').trim()&&'about'].filter(Boolean)}
+function pfNudge(){if(!U||!U.start)return'';const m=pfMiss();if(!m.length||(U.pfHide&&Date.now()<U.pfHide))return'';
+  const done=3-m.length,C=2*Math.PI*21,ph=U.p&&U.p.photo,ini=esc((U.name||'Y')[0].toUpperCase());
+  const sub=m.includes('photo')?'Add your photo so the Tribe knows who’s cheering':m.includes('about')?'Add your why so the Tribe knows what you’re chasing':'Add your city so nearby heroes can find you';
+  return `<div class="pfn" role="button" tabindex="0" data-pfgo="1"><span class="pfn-r"><svg viewBox="0 0 46 46" width="46" height="46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="#f6d9c4" stroke-width="3"/><circle cx="23" cy="23" r="21" fill="none" stroke="#b5520f" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(C*done/3).toFixed(1)} ${C.toFixed(1)}"/></svg><span class="st-av" style="${ph?`background:url(${ph}) center/cover;color:transparent`:''}">${ini}</span></span><span class="pfn-t"><b>Put a face to your name</b><small>${sub}</small></span><button type="button" class="pfn-x" data-pfx="1" aria-label="Hide for now">×</button></div>`}
+function pfPaint(){try{const h=pfNudge();['pfNudgeT','pfNudgeR'].forEach(id=>{const el=$(id);if(el&&el.innerHTML!==h)el.innerHTML=h})}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-pfx]')){e.stopPropagation();UP().pfHide=Date.now()+3*864e5;saveU();pfPaint();return}if(e.target.closest('[data-pfgo]'))openRit('me',0)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-pfgo]')){e.preventDefault();openRit('me',0)}});
+function pfAsk(){if(!U||!U.start||U.pfAsked||(U.p&&U.p.photo)||$('pfAsk'))return;UP().pfAsked=Date.now();saveU();
+  const d=document.createElement('div');d.id='pfAsk';d.className='cpk';d.setAttribute('role','dialog');d.setAttribute('aria-label','Add your photo');
+  d.innerHTML=`<div class="cpk-c pfk"><label class="pfa-av pfk-av"><b>+</b><span>Add photo</span><input type="file" accept="image/*" hidden></label><h3>Let your Tribe see you</h3><p>A face makes every cheer feel real. Add a photo so the heroes cheering you on know who you are.</p><label class="pfk-go">Add my photo<input type="file" accept="image/*" hidden></label><button type="button" class="pfk-no">Not now</button></div>`;
+  const close=()=>d.remove();d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.pfk-no'))close()});
+  d.addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;phFile(f).then(u=>{UP().p.photo=u;saveU();syncMe();pfPaint();close();toast('Photo added');try{if(!$('s-tribe').hidden)renderFeed()}catch(_){}}).catch(()=>toast('That photo didn’t load. Try another one'))});
+  document.body.appendChild(d)}
 function openPerson(n){if(n==='me'){openRit('rank',0);return}const p=n.startsWith('u:')?realOthers().find(x=>x.key===n):PEOPLE.concat(ALL).find(x=>x.n===n);if(!p)return;R_P=p;openRit('pp',0)}
 var R_P=null;
 ['lb','podium'].forEach(id=>$(id).addEventListener('click',e=>{const r=e.target.closest('[data-pp]');if(r)openPerson(r.dataset.pp)}));
@@ -3181,14 +3249,20 @@ function renderChal(){const d=chalDay(),c=$('chal');if(!c)return;if(U&&!U.plan&&
  const cc=$('chalCard');if(!cc)return;if(!U){cc.hidden=true;return}cc.hidden=false;
  if(U.plan&&U.plan!=='coach'){cc.innerHTML=`<div class="lbl" style="margin:0">Your plan</div><b style="font-size:17px">${esc(PLAN[U.plan])}</b><p class="soft" style="font-size:13px;margin-top:4px">Thanks for being a Morning Hero.</p><button type="button" class="txtbtn gray" data-replay>Replay onboarding (demo)</button>`;return}
  const n=Math.min(7,Math.max(0,d));cc.innerHTML=`<div class="lbl" style="margin:0">7 Day Challenge</div><b style="font-size:17px">${d>7?'Challenge complete':'Day '+n+' of 7'}</b><div class="dots" aria-hidden="true">${[1,2,3,4,5,6,7].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</div><button type="button" class="btn sm" data-plans>See plans</button> <button type="button" class="txtbtn gray" data-replay>Replay onboarding (demo)</button>`}
-function obShow(n){['ob1','ob2','obV','ob3'].forEach((id,k)=>$(id).hidden=k!==n-1);if(n===3)$('obVz').innerHTML=visionHTML();const o=$('onb');o.classList.remove('dark');o.classList.add('light');o.scrollTop=0;
- const f=n===3?null:$(['obEm','obNm',null,'obGo'][n-1]);if(f)setTimeout(()=>f.focus({preventScroll:true}),50)}
+function obShow(n){['ob1','ob2','obV','ob3','obPf'].forEach((id,k)=>$(id).hidden=k!==n-1);$('obSkip').hidden=n===5;if(n===5)pfObFill();if(n===3)$('obVz').innerHTML=visionHTML();const o=$('onb');o.classList.remove('dark');o.classList.add('light');o.scrollTop=0;
+ const f=n===3||n===5?null:$(['obEm','obNm',null,'obGo'][n-1]);if(f)setTimeout(()=>f.focus({preventScroll:true}),50)}
 function openOnb(){const keep=U&&U.email?{email:U.email,name:U.name}:{};U=U&&U.start?U:keep;$('onb').hidden=false;document.body.style.overflow='hidden';if(U.email&&!U.start){if(U.name)$('obNm').value=U.name;obShow(2)}else obShow(1)}
 $('ob1').addEventListener('submit',e=>{e.preventDefault();const v=$('obEm').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){$('obE1').textContent='Enter a valid email so I can send your book.';$('obEm').focus();return}$('obE1').textContent='';U.email=v;saveU();obShow(2)});
 $('ob2').addEventListener('submit',e=>{e.preventDefault();const n=$('obNm').value.trim();if(!n){$('obE2').textContent='Add your first name.';$('obNm').focus();return}if(!$('obSrc').value){$('obE2').textContent='Let me know how you found me.';$('obSrc').focus();return}
  const ph=$('obPh').value.replace(/[^\d+]/g,''),pd=ph.replace(/\D/g,'');if(ph&&(pd.length<10||pd.length>15)){$('obE2').textContent='Check your mobile number, or leave it blank.';$('obPh').focus();return}if(ph&&!$('obSms').checked){$('obE2').textContent='Check the box so Jarvis can text you, or leave the number blank.';$('obSms').focus();return}
  if(ph){U.phone=ph.slice(0,20);U.sms=true;U.smsAt=new Date().toISOString()}
- $('obE2').textContent='';U.name=n.slice(0,40);U.wake=$('obWk').value||'05:30';U.end=$('obEnd').value||'21:00';U.src=$('obSrc').value;U.start=U.start||TK.split('-').map((x,i)=>i?String(x).padStart(2,'0'):x).join('-');U.joined=U.joined||new Date().toISOString();saveU();$('onb').hidden=true;document.body.style.overflow='';greet();renderChal();go('today');setTimeout(()=>{try{openTour()}catch(e){}},200)});
+ $('obE2').textContent='';U.name=n.slice(0,40);U.wake=$('obWk').value||'05:30';U.end=$('obEnd').value||'21:00';U.src=$('obSrc').value;U.start=U.start||TK.split('-').map((x,i)=>i?String(x).padStart(2,'0'):x).join('-');U.joined=U.joined||new Date().toISOString();saveU();obShow(5)});
+function obDone(){$('onb').hidden=true;document.body.style.overflow='';greet();renderChal();syncMe();go('today');setTimeout(()=>{try{openTour()}catch(e){}},200)}
+function pfObFill(){const q=UP().p;$('obCity').value=q.city||'';$('obWhy').value=q.about||'';pfObAv()}
+function pfObAv(){const ph=UP().p.photo,a=$('obAv');a.classList.toggle('has',!!ph);a.style.backgroundImage=ph?`url(${ph})`:'';$('obAvC').textContent=ph?'Looking good. Tap to change it':'A clear photo of your face works best'}
+$('obAvF').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)phFile(f).then(u=>{UP().p.photo=u;saveU();pfObAv()}).catch(()=>{$('obAvC').textContent='That photo didn’t load. Try another one'});e.target.value=''});
+$('obPf').addEventListener('submit',e=>{e.preventDefault();const q=UP().p,c=$('obCity').value.trim(),w=$('obWhy').value.trim();if(c)q.city=c.slice(0,60);if(w)q.about=w.slice(0,200);saveU();obDone()});
+$('obPfSkip').addEventListener('click',()=>obDone());
 $('obV').addEventListener('submit',e=>{e.preventDefault();const v=VIS();for(let k=v.length-1;k>=0;k--){if(!v[k].t||!v[k].t.trim()){v.splice(k,1);VOX.splice(k,1)}}if(v.length){S.wantsDay=TK;WH()[TK]=v.map(x=>x.t.trim())}save();saveVox();obShow(4)});
 $('obVskip').addEventListener('click',()=>obShow(4));
 $('obGo').addEventListener('click',()=>{U.start=U.start||TK.split('-').map((x,i)=>i?String(x).padStart(2,'0'):x).join('-');U.joined=U.joined||new Date().toISOString();saveU();$('onb').hidden=true;document.body.style.overflow='';greet();renderChal();go('today');setTimeout(()=>{try{openRit('am',0)}catch(e){}},250)});
@@ -3410,7 +3484,8 @@ function rankBox(tot){const r=rankOf(tot),nx=RANKS[r+1];const base=RANKS[r][1];c
 function syncRank(){try{const tot=xpTotal(),rb=rankBox(tot);$('rankN').innerHTML=badgeSVG(rb.r,26);$('rankN').setAttribute('aria-label','Rank: '+rb.name);$('rankN').title=rb.name;$('streak').textContent=streakNow();
   const ln=$('lvlName');const lb=$('lvlBadge');if(lb)lb.innerHTML=badgeSVG(rb.r,52);if(ln){ln.textContent=rb.name;$('lvlBar').style.width=rb.pct+'%';$('lvlNext').textContent=rb.next?(rb.toNext.toLocaleString()+' points to '+rb.next):'Top rank reached'}}catch(e){}}
 $('rankN').addEventListener('click',()=>openRit('rank',0));$('hStk').addEventListener('click',()=>openRit('rank',0));$('meBtn').addEventListener('click',()=>openRit('me',0));syncMe();applyTheme();
-rit.addEventListener('change',e=>{const t=e.target;if(t.dataset.pf!=null&&t.tagName==='SELECT'){UP().p[t.dataset.pf]=t.value;saveU();return}if(t.matches('[data-photo]')&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),z=240;c.width=c.height=z;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);UP().p.photo=c.toDataURL('image/jpeg',.82);saveU();syncMe();redrawKeep();toast('Photo updated')};im.src=fr.result};fr.readAsDataURL(t.files[0])}});
+function phFile(file){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const c=document.createElement('canvas'),z=240;c.width=c.height=z;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);ok(c.toDataURL('image/jpeg',.82))};im.src=fr.result};fr.readAsDataURL(file)})}
+rit.addEventListener('change',e=>{const t=e.target;if(t.dataset.pf!=null&&t.tagName==='SELECT'){UP().p[t.dataset.pf]=t.value;saveU();return}if(t.matches('[data-photo]')&&t.files&&t.files[0]){phFile(t.files[0]).then(u=>{UP().p.photo=u;saveU();syncMe();pfPaint();redrawKeep();toast('Photo updated')}).catch(()=>toast('That photo didn’t load. Try another one'))}});
 rit.addEventListener('click',e=>{if(e.target.closest('[data-replay]')){endRit(false);return}const i=e.target.closest('[data-int]');if(i){const q=UP().p;q.ints=q.ints||[];const t=i.dataset.int;q.ints=q.ints.includes(t)?q.ints.filter(x=>x!==t):q.ints.concat(t);saveU();i.setAttribute('aria-pressed',q.ints.includes(t));return}
   const th=e.target.closest('[data-theme]');if(th){UP().pr.theme=th.dataset.theme;saveU();applyTheme();rit.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',b===th));return}
   const tg=e.target.closest('[data-tog]');if(tg){const k=tg.dataset.tog,pr=UP().pr;const on=tg.getAttribute('aria-pressed')!=='true';pr[k]=on;saveU();tg.setAttribute('aria-pressed',on);tg.querySelector('.sw').classList.toggle('on',on);if(k==='music'&&typeof BR!=='undefined')BR.snd=on;return}});$('lvlCard').addEventListener('click',()=>openRit('rank',0));
@@ -3530,7 +3605,7 @@ function drawRit(){
       <div class="st-card">
         <label class="st-f"><span>Name</span><input type="text" data-un="name" value="${esc(u.name||'')}" placeholder="Your first name" maxlength="40"></label>
         ${fld('city','City','San Diego, CA')}${fld('role','What you do','Realtor, founder, coach...')}
-        <label class="st-f"><span>About me</span><textarea data-pf="about" rows="2" maxlength="200" placeholder="A line your Tribe will see">${esc(q.about||'')}</textarea></label>
+        <label class="st-f"><span>Why I’m a Morning Hero</span><textarea data-pf="about" rows="2" maxlength="200" placeholder="A line your Tribe will see">${esc(q.about||'')}</textarea></label>
         <label class="st-f"><span>Age range</span><select data-pf="age"><option value="">Prefer not to say</option>${['18 to 24','25 to 34','35 to 44','45 to 54','55 to 64','65 plus'].map(x=>`<option${q.age===x?' selected':''}>${x}</option>`).join('')}</select></label>
       </div>
       <div class="ri-sec"><b>My goals</b><small>What you're building toward this year</small></div>
@@ -3541,6 +3616,7 @@ function drawRit(){
       <div class="st-card">${fld('phone','Phone','(619) 555 0123','tel')}${fld('ig','Instagram','yourhandle')}${fld('li','LinkedIn','yourname')}
         ${tog('share','Share contact info with my Tribe','',false)}</div>
       <h2 style="margin:26px 0 12px">Settings</h2>
+      ${a2Standalone()?'':`<div class="st-card"><button type="button" class="a2-row" data-a2gd="1"><img src="${A2IMG}" alt="" width="36" height="36"><span><b>Add to Home Screen</b><small>Open Morning Hero like an app</small></span><i aria-hidden="true">›</i></button></div>`}
       <div class="ri-sec"><b>Appearance</b></div>
       <div class="thm" role="radiogroup" aria-label="Appearance">${[['light','Light'],['dark','Dark'],['two','Two tone'],['system','Auto']].map(([k,l])=>`<button type="button" class="thm-b" data-theme="${k}" aria-pressed="${th===k}"><span class="thm-pv thm-${k}" aria-hidden="true"><i></i><i></i><i></i><i></i>${k==='system'?'<span class="thm-half"><i></i><i></i><i></i><i></i></span>':''}</span><span class="thm-l">${l}</span></button>`).join('')}</div>
       <div class="ri-sec"><b>Mornings</b></div>
@@ -3557,7 +3633,7 @@ function drawRit(){
   else if(st==='person'){const p=R_P,pts=p.real?p.pts:p.s*60,r=rankOf(XPSEED*3+pts*6),days=['M','T','W','T','F','S','S'],nd=((T0.getDay()+6)%7)+1;const ch=S.cheers['pp-'+p.n],cl=S.chal&&S.chal[p.n];
       b=`<div class="pp-hero"><span class="av2" style="--pc:${p.c};width:72px;height:72px;font-size:26px${phSt(p)}">${esc(p.i)}</span><div><h2>${esc(p.n)}</h2><div class="pp-sub">${badgeSVG(r,22)}<span>${RANKS[r][0]}</span>${!p.real&&p.n===LASTW.n?'<span class="pp-crn"><svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5.5l4.3 6.6 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/><rect x="5.2" y="18.6" width="13.6" height="2" rx="1" fill="currentColor"/></svg>Won last week</span>':''}</div></div></div>
       <div class="wk-card"><div class="wk-g"><div><b>${pts.toLocaleString()}</b><span>points this week</span></div><div><b class="pp-st"><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg>${p.st}</b><span>day streak</span></div><div><b>#${boardRows('tribe').findIndex(x=>(x.key||x.n)===(p.key||p.n))+1||'–'}</b><span>in your Tribe</span></div></div></div>
-      ${(q=>q?`<div class="pf-card"><div class="pf-meta">${[q.role,q.city].filter(Boolean).map(esc).join(' · ')}</div>${q.about?`<p class="pf-about">${esc(q.about)}</p>`:''}${q.ints&&q.ints.length?`<div class="pf-ints">${q.ints.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${q.share&&(q.ig||q.li)?`<div class="pf-con">${q.ig?`<span class="pf-link">Instagram <b>@${esc(q.ig)}</b></span>`:''}${q.li?`<span class="pf-link">LinkedIn <b>${esc(q.li)}</b></span>`:''}</div>`:''}</div>`:'')(PROF[p.n])}
+      ${(q=>q?`<div class="pf-card"><div class="pf-meta">${[q.role,q.city].filter(Boolean).map(esc).join(' · ')}</div>${q.about?`<p class="pf-about">${esc(q.about)}</p>`:''}${q.ints&&q.ints.length?`<div class="pf-ints">${q.ints.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${q.share&&(q.ig||q.li)?`<div class="pf-con">${q.ig?`<span class="pf-link">Instagram <b>@${esc(q.ig)}</b></span>`:''}${q.li?`<span class="pf-link">LinkedIn <b>${esc(q.li)}</b></span>`:''}</div>`:''}</div>`:'')(PROF[p.n]||p.pf)}${p.real&&p.since?`<p class="pp-since">Morning Hero since ${esc(new Date(p.since).toLocaleDateString('en-US',{month:'long',year:'numeric'}))}</p>`:''}
       ${p.real?'':`<div class="ri-sec"><b>Mornings this week</b></div><div class="pp-days">${days.map((d,i)=>`<span class="${i<nd?(((p.s+i)%5)?'won':'miss'):'fut'}"><i></i>${d}</span>`).join('')}</div>`}
       <div class="pp-act"><button type="button" class="sh-btn${ch?' done':''}" data-r="ppcheer">${ch?'Cheer sent ✓':'Send a cheer'}</button><button type="button" class="sh-btn${cl?' done':''}" data-r="ppchal">${cl?'Challenge sent ✓':'Challenge to a 7 day duel'}</button></div>`;
       f=`<button type="button" class="rf-next" data-r="rkdone">Done</button>`}
@@ -3757,12 +3833,45 @@ function syncPre(){const today=dKey(sel)===TK,started=S.acts.some(Boolean)||S.do
 pre.addEventListener('click',e=>{if(e.target.closest('[data-pskip]')){S.selfPlan=TK;save();render()}});
 /* One time tip: add Morning Hero to the home screen */
 let a2hsEvt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();a2hsEvt=e});
-function maybeA2HS(){try{if(localStorage.getItem('mh_a2hs'))return;const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(sa){localStorage.setItem('mh_a2hs','installed');return}
-  const touch=matchMedia('(pointer: coarse)').matches;if(!touch||!U||!U.start)return;if(document.querySelector('.rit:not([hidden]),#onb:not([hidden]),#upg:not([hidden]),#auth:not([hidden])'))return;
-  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);localStorage.setItem('mh_a2hs','shown');
-  const el=document.createElement('div');el.className='a2hs';el.innerHTML=`<div class="a2-in"><img src="data:image/png;base64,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" alt="" width="52" height="52"><div><b>Put Morning Hero on your home screen</b><p>${a2hsEvt?'One tap and it opens like an app, full screen.':ios?'Tap <b>Share</b> <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> below, then <b>Add to Home Screen</b>.':'Open your browser menu, then tap <b>Add to Home screen</b>.'}</p></div></div><div class="a2-b">${a2hsEvt?'<button type="button" class="a2-go">Add it</button>':''}<button type="button" class="a2-x">${a2hsEvt?'Not now':'Got it'}</button></div>`;
+const A2IMG='data:image/png;base64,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';
+function a2Env(){const ua=navigator.userAgent||'',ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  if(!ios)return {ios:false,kind:a2hsEvt?'prompt':'android'};
+  if(/CriOS/.test(ua))return {ios:true,kind:'chrome'};
+  if(/FxiOS|EdgiOS|OPiOS/.test(ua))return {ios:true,kind:'other'};
+  if(!/Safari\//.test(ua)||/Instagram|FBAN|FBAV|FB_IAB|Line\/|LinkedInApp|Snapchat|TikTok|GSA\//.test(ua))return {ios:true,kind:'inapp'};
+  const v=+((ua.match(/Version\/(\d+)/)||[])[1]||0);return {ios:true,kind:'safari',old:v>0&&v<26}}
+const a2Standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function a2St(){try{const v=localStorage.getItem('mh_a2hs');if(v==='installed')return {done:1};if(v==='shown')return {n:1,last:''};return JSON.parse(v||'null')||{n:0,last:''}}catch(e){return {n:0,last:''}}}
+function maybeA2HS(){try{if(a2Standalone()){localStorage.setItem('mh_a2hs','installed');a2Yay();return}
+  const st=a2St();if(st.done)return;
+  const touch=matchMedia('(pointer: coarse)').matches;if(!touch||!U||!U.start)return;if(document.querySelector('.rit:not([hidden]),#onb:not([hidden]),#upg:not([hidden]),#auth:not([hidden]),#a2Gd,.a2hs'))return;
+  const d=chalDay();if(st.n>=3||st.last===TK||d<[1,2,4][st.n])return;
+  localStorage.setItem('mh_a2hs',JSON.stringify({n:st.n+1,last:TK}));
+  const E=a2Env(),pr=E.kind==='prompt';
+  const el=document.createElement('div');el.className='a2hs';el.innerHTML=`<div class="a2-in"><img src="${A2IMG}" alt="" width="52" height="52"><div><b>Put Morning Hero on your home screen</b><p>${E.kind==='inapp'?'Open it in Safari first, then it takes about 20 seconds.':'It opens like an app, full screen, right when you wake up.'}</p></div></div><div class="a2-b"><button type="button" class="a2-x">Not now</button>${pr?'<button type="button" class="a2-go">Add it</button>':'<button type="button" class="a2-go">Show me how</button>'}</div>`;
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
-  el.addEventListener('click',async e=>{if(e.target.closest('.a2-go')&&a2hsEvt){a2hsEvt.prompt();try{await a2hsEvt.userChoice}catch(x){}a2hsEvt=null}if(e.target.closest('.a2-go,.a2-x')){el.classList.remove('on');setTimeout(()=>el.remove(),300)}})}catch(e){}}
+  const close=()=>{el.classList.remove('on');setTimeout(()=>el.remove(),300)};
+  el.addEventListener('click',async e=>{if(e.target.closest('.a2-go')){if(pr&&a2hsEvt){a2hsEvt.prompt();try{const c=await a2hsEvt.userChoice;if(c&&c.outcome==='accepted')localStorage.setItem('mh_a2hs','installed')}catch(x){}a2hsEvt=null}else a2Guide();close()}else if(e.target.closest('.a2-x'))close()})}catch(e){}}
+const A2SH='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const A2PL='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function a2Guide(){if($('a2Gd'))return;const E=a2Env();const step=(n,t,sub,vis)=>`<li><span class="a2n">${n}</span><span class="a2t"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>${vis?`<span class="a2v">${vis}</span>`:''}</li>`;
+  let h,body,arrow='';
+  if(E.kind==='inapp'){h='Open this in Safari first';body=`<p>You’re inside another app’s browser, and it can’t add to your home screen. Open Morning Hero in Safari, then come back to this guide.</p><ol class="a2s">${step(1,'Tap the ••• or the compass icon','Usually at the top or bottom of this screen')}${step(2,'Tap Open in Safari','Or tap Copy link below and paste it into Safari')}</ol><button type="button" class="a2-cp">Copy link</button>`}
+  else if(E.kind==='chrome'){h='Add it from Chrome';body=`<ol class="a2s">${step(1,'Tap Share in the address bar','Top right, next to the web address','<i class="a2c">'+A2SH+'</i>')}${step(2,'Tap Add to Home Screen','Scroll down if you don’t see it','<i class="a2c">'+A2PL+'</i>')}${step(3,'Tap Add','Morning Hero shows up next to your other apps','<i class="a2c a2b">Add</i>')}</ol>`}
+  else if(E.kind==='safari'){h='Add it in 3 taps';const first=E.old?step(1,'Tap Share','The square with the arrow, at the bottom of Safari','<i class="a2c">'+A2SH+'</i>'):step(1,'Tap ••• next to the address bar','At the bottom of your screen','<i class="a2c a2d">•••</i>')+step(2,'Tap Share','Near the top of the menu','<i class="a2c">'+A2SH+' Share</i>');const o=E.old?1:2;
+    body=`<ol class="a2s">${first}${step(o+1,'Scroll down, tap Add to Home Screen','Don’t see it? Tap Edit Actions at the bottom and add it','<i class="a2c">'+A2PL+'</i>')}${step(o+2,'Tap Add','Leave Open as Web App on','<i class="a2c a2b">Add</i>')}</ol>`;
+    h=E.old?'Add it in 3 taps':'Add it in 4 quick taps';arrow=`<div class="a2ar${E.old?' mid':''}" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 3v16M5 13l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`}
+  else if(E.ios){h='Open this in Safari';body=`<p>Adding to your home screen works best from Safari. Copy the link, paste it into Safari, then tap Show me how again from Settings.</p><button type="button" class="a2-cp">Copy link</button>`}
+  else{h='Add it to your home screen';body=`<ol class="a2s">${step(1,'Tap ⋮ in your browser','Top right of the screen','<i class="a2c a2d">⋮</i>')}${step(2,'Tap Add to Home screen','It may say Install app','<i class="a2c">'+A2PL+'</i>')}${step(3,'Tap Add','Morning Hero shows up next to your other apps','<i class="a2c a2b">Add</i>')}</ol>`}
+  const d=document.createElement('div');d.id='a2Gd';d.className='a2g';d.setAttribute('role','dialog');d.setAttribute('aria-label',h);
+  d.innerHTML=`<div class="a2g-c"><img src="${A2IMG}" alt="" width="56" height="56" class="a2g-i"><h3>${h}</h3>${body}<button type="button" class="a2g-x">Got it</button></div>${arrow}`;
+  d.addEventListener('click',async e=>{if(e.target===d||e.target.closest('.a2g-x')){d.remove();return}
+    const c=e.target.closest('.a2-cp');if(c){const u=location.origin+'/';try{await navigator.clipboard.writeText(u);c.textContent='Link copied'}catch(x){c.textContent=u}}});
+  document.body.appendChild(d)}
+function a2Yay(){try{if(!U||!U.start||U.homeAt)return;U.homeAt=Date.now();saveU();setTimeout(()=>{const d=document.createElement('div');d.id='a2Gd';d.className='a2g';d.setAttribute('role','dialog');d.setAttribute('aria-label','You’re all set');
+  d.innerHTML=`<div class="a2g-c yay"><img src="${A2IMG}" alt="" width="64" height="64" class="a2g-i"><h3>You’re all set</h3><p>Morning Hero is on your home screen. Tap it first thing tomorrow and win your morning.</p><button type="button" class="a2g-x">Let’s go</button></div>`;
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.a2g-x'))d.remove()});document.body.appendChild(d);try{claps()}catch(x){}},1200)}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-a2gd]'))a2Guide()});
 setTimeout(maybeA2HS,6000);
 const _renderPre=render;render=function(){_renderPre();try{syncPre()}catch(e){}};
 $('resetBtn').addEventListener('click',()=>{S.ritDay=null;S.ritAt=null;S.ritSkip=null;S.waited=null;save();render();openRit('am',0)});
