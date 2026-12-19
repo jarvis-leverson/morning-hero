@@ -962,6 +962,13 @@ body.slotting .rit-b{padding-bottom:55vh}
 .hss .hss-mi{display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid #f1efea;background:none;padding:14px 4px;font:500 15.5px Inter,sans-serif;color:#1d1b18;cursor:pointer;text-align:left}.hss .hss-mi:first-of-type{border-top:0}.hss .hss-mi.bad{color:#c0392b}
 .hss textarea{font:500 16px Inter,sans-serif;padding:11px 12px;border:1px solid #e6e2db;border-radius:12px;background:#fff;color:#1d1b18;resize:none}
 html.dark .hs-t{filter:invert(1) hue-rotate(180deg)}
+/* calendar sync strip + chooser */
+.gcw .gsy{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin-right:auto;font-weight:600;font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.gcw .gsy i{font-style:normal;color:#b5520f;font-size:16px;line-height:1}
+.gall{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:#8a877f}
+.cpk-ok{font-style:normal;color:#2e8b3a;font-weight:600}
+.cpk-o i.cpk-df{width:auto;height:auto;flex:none;font-style:normal;font:600 12.5px Inter,sans-serif;color:#b5520f;border:1px solid #f6d9c4;background:#fdf1e8;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.cpk-o.on i.cpk-df{background:#b5520f;color:#fff;border-color:#b5520f}
+.cpk-o.sm b{font-weight:500}
 /* huddle in the journey */
 .obHdL{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;text-align:left}
 #onb .obHdL li{position:relative;padding:0 0 0 30px;border:0;margin:0;line-height:1.35}.obHdL li::before{content:'';position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:#fdf1e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23b5520f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
@@ -2888,15 +2895,15 @@ async function gcalPush(){if(!window.MH_LIVE||!GCAL.on||gPushBusy||!window.SB)re
   }catch(e){}gPushBusy=false}
 setInterval(gcalPush,4000);
 function gcbHTML(){const on=calOnList(),off=Object.keys(GCAL.p).filter(k=>!GCAL.p[k].on);
-  const tg=calOut(),left=on.length?`<span class="gdot"></span><span>${on.length>1?'2 calendars synced':'Synced with '+(on[0]==='outlook'?'Outlook':'Google')}${GCAL.all.length?` · All day: ${esc(GCAL.all.slice(0,2).join(', '))}`:''}</span><button type="button" class="gto" data-gpick>${tg?'Plan to '+(tg==='outlook'?'Outlook':'Google'):'Plan stays here'}</button>`:`<span>See your meetings here</span>`;
+  const tg=calOut(),left=on.length?`<span class="gdot"></span><button type="button" class="gsy" data-gpick aria-label="Calendar sync settings">${on.length>1?on.length+' calendars synced':'Synced with '+(on[0]==='outlook'?'Outlook':'Google')}<i aria-hidden="true">›</i></button>${GCAL.all.length?`<span class="gall">All day: ${esc(GCAL.all.slice(0,2).join(', '))}</span>`:''}`:`<span>See your meetings here</span>`;
   const btns=(on.length?`<button type="button" class="ln" data-gcr aria-label="Refresh calendars">Refresh</button>`:'')+off.map(k=>`<button type="button" class="${on.length?'ln':''}" data-gc="${k}"><img src="${CALI[k]}" alt="">${GCAL.p[k].expired?'Reconnect ':on.length?'':'Connect '}${k==='outlook'?'Outlook':'Google'}</button>`).join('');
   return `<div class="gcb${on.length?' on':''}">${left}<span class="gbt">${btns}</span></div>`}
 /* ask which calendar gets the plan when more than one is connected */
 function calPick(){if($('calPk'))return;const on=calOnList();if(!on.length)return;const t=calOut();
   const d=document.createElement('div');d.id='calPk';d.className='cpk';d.setAttribute('role','dialog');d.setAttribute('aria-label','Choose a calendar');
-  d.innerHTML=`<div class="cpk-c"><h3>Where should your plan go?</h3><p>Your intentions and planned blocks get added to this calendar, in their own colors. Meetings from every connected calendar still show here.</p>
-   ${on.map(k=>`<button type="button" class="cpk-o${t===k?' on':''}" data-cpk="${k}"><img src="${CALI[k]}" alt=""><span><b>${CALN[k]}</b><small>${esc(GCAL.p[k].email||'')}</small></span><i>${t===k?'✓':''}</i></button>`).join('')}
-   <button type="button" class="cpk-o${t?'':' on'}" data-cpk="none"><span class="cpk-n"></span><span><b>Don’t send it anywhere</b><small>Keep my plan in Morning Hero only</small></span><i>${t?'':'✓'}</i></button>
+  d.innerHTML=`<div class="cpk-c"><h3>Calendar sync</h3><p>Meetings from ${on.length>1?'all your calendars':'your calendar'} show up here. Your intentions and planned blocks go to your default calendar, in their own colors.</p>
+   ${on.map(k=>`<button type="button" class="cpk-o${t===k?' on':''}" data-cpk="${k}" aria-pressed="${t===k}"><img src="${CALI[k]}" alt=""><span><b>${CALN[k]}</b><small><em class="cpk-ok">Synced</em>${GCAL.p[k].email?' · '+esc(GCAL.p[k].email):''}</small></span><i class="cpk-df">${t===k?'Default':'Make default'}</i></button>`).join('')}
+   <button type="button" class="cpk-o sm${t?'':' on'}" data-cpk="none"><span class="cpk-n"></span><span><b>No default</b><small>Keep my plan in Morning Hero only</small></span><i>${t?'':'✓'}</i></button>
    <button type="button" class="cpk-x" data-cpk="close">Done</button></div>`;
   document.body.appendChild(d);
   d.addEventListener('click',e=>{const b=e.target.closest('[data-cpk]');if(!b&&e.target!==d)return;const v=b?b.dataset.cpk:'close';U.calAsked=1;saveU();
@@ -2937,7 +2944,8 @@ function evHTML(o){
 function renderCal(){
   const un=H.map((h,i)=>i).filter(i=>!S.times[i]&&!mealOnly(i));
   const um=unMeals();
-  $('uns').innerHTML=(typeof pendPick==='string'&&pendPick[0]==='T')?'<span class="k">Now tap an hour for '+esc(pname(pendPick))+'</span><button type="button" class="c at-cx" data-pcancel>Cancel</button>':(un.length||um.length)?(pendPick!=null?'<span class="k">Now tap an hour for '+esc(pname(pendPick))+'</span>':'<span class="k">Tap one, then tap an hour to place it</span>')+un.map(i=>`<button type="button" class="c${pendPick===i?' pend':''}" data-pend="${i}" style="--c:${HC[i][0]};--cb:${HC[i][1]}">${esc(S.acts[i]||H[i].t)}</button>`).join('')+um.map(k=>`<button type="button" class="c${pendPick==='m'+k?' pend':''}" data-pend="m${k}" style="--c:${HC[1][0]};--cb:${HC[1][1]}">${esc(S.meals[k].t)}</button>`).join(''):'';
+  const unsToday=!$('cal').closest('#rit')&&pendPick==null;
+  $('uns').innerHTML=unsToday?'':(typeof pendPick==='string'&&pendPick[0]==='T')?'<span class="k">Now tap an hour for '+esc(pname(pendPick))+'</span><button type="button" class="c at-cx" data-pcancel>Cancel</button>':(un.length||um.length)?(pendPick!=null?'<span class="k">Now tap an hour for '+esc(pname(pendPick))+'</span>':'<span class="k">Tap one, then tap an hour to place it</span>')+un.map(i=>`<button type="button" class="c${pendPick===i?' pend':''}" data-pend="${i}" style="--c:${HC[i][0]};--cb:${HC[i][1]}">${esc(S.acts[i]||H[i].t)}</button>`).join('')+um.map(k=>`<button type="button" class="c${pendPick==='m'+k?' pend':''}" data-pend="m${k}" style="--c:${HC[1][0]};--cb:${HC[1][1]}">${esc(S.meals[k].t)}</button>`).join(''):'';
   {const gb=$('gcb');if(gb)gb.innerHTML=gcbHTML()}
   const now=new Date(),nh=now.getHours()+now.getMinutes()/60;let rows='';
   for(let hr=H0;hr<H1;hr++)rows+=`<div class="hr2${hr+1<=nh?' past':''}" style="height:${ROW}px"><span class="hl">${H12(hr)}</span><div class="slot" data-h="${hr}" role="button" tabindex="0" aria-label="${H12(hr)}, tap to add"></div></div>`;
@@ -4224,7 +4232,7 @@ $('wcIb').append($('carry'),$('list'));
 const atSec=document.createElement('div');atSec.className='at-sub';atSec.id='atSub';
 atSec.innerHTML=`<button type="button" class="at-tg" id="atTg" aria-expanded="false"></button><div class="at-b" id="atB" hidden><div class="nl at-nl" id="atList"></div></div>`;
 $('wcIb').appendChild(atSec);
-{const w=document.createElement('div');w.id='shdWrap';$('wcIb').appendChild(w);setTimeout(()=>{try{w.innerHTML=shdHTML()}catch(e){}},0)}
+
 let atOpen=null,atPro=null,atExp=false;try{atExp=localStorage.getItem('mh_atx')==='1'}catch(e){}
 const atId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const atGet=id=>(S.tasks||[]).find(x=>x.id===id);
