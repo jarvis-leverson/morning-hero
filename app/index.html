@@ -3956,7 +3956,7 @@ window.mhApply=r=>{if(!r||r.day!==TK)return false;Object.assign(S,r);try{renderC
  $a('auSw').onclick=()=>showAuth(mode==='up'?'in':'up');
  $a('auFg').onclick=async()=>{const em=$a('auEm').value.trim();if(!em){$a('auErr').textContent='Enter your email first, then tap Forgot password.';return}
   await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin});$a('auErr').textContent='Check your email for a link to reset your password.'};
- $a('auF').onsubmit=async e=>{e.preventDefault();const em=$a('auEm').value.trim(),pw=$a('auPw').value,nm=$a('auNm').value.trim();
+ $a('auF').onsubmit=async e=>{e.preventDefault();let em=$a('auEm').value.trim();const pw=$a('auPw').value,nm=$a('auNm').value.trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$a('auErr').textContent='Enter a valid email.';return}
   if(pw.length<6){$a('auErr').textContent='Your password needs at least 6 characters.';return}
   if(mode==='up'&&!nm){$a('auErr').textContent='Add your first name.';return}
