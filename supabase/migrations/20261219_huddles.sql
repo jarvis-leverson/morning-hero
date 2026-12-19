@@ -13,3 +13,4 @@ create table if not exists public.huddles (
 );
 alter table public.huddles enable row level security;
 -- No client policies: only the huddle edge function (service role) reads and writes this table.
+grant select, insert, update, delete on public.huddles to service_role;
