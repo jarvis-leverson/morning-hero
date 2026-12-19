@@ -7,6 +7,7 @@
 //   join {id}                    any hero, while the session is live
 //   create {title, starts_at, duration, repeat}   coach: one time or every weekday
 //   cancel {id}                  coach: cancel one session (repeating ones keep going)
+//   edit {id, title, blurb, all} coach: rename a session, or every session on that weekday
 //   set_coach {user, on}         admin only
 // GET ?ics=<session id> or ?series=<series id>  calendar file, no sign in needed
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -151,10 +152,14 @@ Deno.serve(async (req) => {
       await admin.rpc("huddle_fill");
       await tidy();
       const from = new Date(Date.now() - 3 * 3600e3).toISOString(), to = new Date(Date.now() + 8 * 864e5).toISOString();
-      const ses = must(await admin.from("huddle_sessions").select("id,series_id,coach,title,starts_at,duration,status,room").gte("starts_at", from).lte("starts_at", to).neq("status", "canceled").order("starts_at"));
+      const ses = must(await admin.from("huddle_sessions").select("id,series_id,coach,title,blurb,starts_at,duration,status,room,started_at").gte("starts_at", from).lte("starts_at", to).neq("status", "canceled").order("starts_at"));
       const list = (ses as any[]).filter((s) => s.status === "live" || Date.parse(s.starts_at) + s.duration * 60e3 > Date.now() - 15 * 60e3 || s.status === "scheduled" && Date.parse(s.starts_at) > Date.now() - 60 * 60e3);
       const ids = list.map((s) => s.id);
-      const regs = ids.length ? must(await admin.from("huddle_regs").select("session_id,user_id").in("session_id", ids)) as any[] : [];
+      const regs = ids.length ? must(await admin.from("huddle_regs").select("session_id,user_id,created_at").in("session_id", ids).order("created_at")) as any[] : [];
+      const gIds = [...new Set(regs.map((x) => x.user_id))];
+      const gp = gIds.length ? must(await admin.from("heroes").select("id,name,profile").in("id", gIds)) as any[] : [];
+      const gm: Record<string, any> = {};
+      gp.forEach((h) => (gm[h.id] = { id: h.id, name: h.name || "A Morning Hero", photo: (h.profile && h.profile.photo) || null }));
       const coachIds = [...new Set(list.map((s) => s.coach))];
       const { data: allCoaches } = await admin.from("heroes").select("id").eq("facilitator", true);
       const cIds = [...new Set([...coachIds, ...((allCoaches || []).map((x: any) => x.id))])];
@@ -165,7 +170,8 @@ Deno.serve(async (req) => {
       const out = [];
       for (const s of list) {
         const r = regs.filter((x) => x.session_id === s.id);
-        out.push({ id: s.id, series: s.series_id, title: s.title, starts_at: s.starts_at, duration: s.duration, status: s.status, coach: s.coach, regs: r.length, mine: r.some((x) => x.user_id === user.id), run: canRun(s), people: s.status === "live" && s.room ? await presence(s.room) : undefined });
+        const going = r.filter((x) => x.user_id !== s.coach).sort((a, b) => (a.user_id === user.id ? -1 : b.user_id === user.id ? 1 : 0)).slice(0, 8).map((x) => gm[x.user_id]).filter(Boolean);
+        out.push({ id: s.id, series: s.series_id, title: s.title, blurb: s.blurb || "", starts_at: s.starts_at, started_at: s.started_at, duration: s.duration, status: s.status, coach: s.coach, regs: r.filter((x) => x.user_id !== s.coach).length, going, mine: r.some((x) => x.user_id === user.id), run: canRun(s), people: s.status === "live" && s.room ? await presence(s.room) : undefined });
       }
       return json({ sessions: out, coaches, coach, admin: isAdmin, me: user.id, ready: !!DAILY, coach_ids: (allCoaches || []).map((x: any) => x.id) });
     }
@@ -180,7 +186,7 @@ Deno.serve(async (req) => {
 
     if (action === "regs") {
       const s = await sessionOf(body.id);
-      if (!s || !canRun(s)) return json({ error: "not_allowed" }, 403);
+      if (!s) return json({ error: "not_found" }, 404);
       const r = must(await admin.from("huddle_regs").select("user_id,created_at").eq("session_id", s.id).order("created_at")) as any[];
       const hs = r.length ? must(await admin.from("heroes").select("id,name,profile").in("id", r.map((x) => x.user_id))) as any[] : [];
       return json({ people: r.map((x) => { const h = hs.find((y) => y.id === x.user_id) || {}; return { id: x.user_id, name: h.name || "A Morning Hero", photo: (h.profile && h.profile.photo) || null }; }) });
@@ -190,15 +196,16 @@ Deno.serve(async (req) => {
       if (!coach) return json({ error: "not_coach" }, 403);
       const title = String(body.title || "Morning Huddle").trim().slice(0, 60) || "Morning Huddle";
       const duration = Math.max(10, Math.min(180, parseInt(body.duration) || 30));
+      const blurb = String(body.blurb || "").trim().slice(0, 160) || null;
       const st = new Date(String(body.starts_at || ""));
       if (isNaN(st.getTime()) || st.getTime() < Date.now() - 5 * 60e3) return json({ error: "time" }, 400);
       if (body.repeat) {
         const tz = /^[A-Za-z_]+\/[A-Za-z_\/]+$/.test(String(body.tz || "")) ? String(body.tz) : "America/Los_Angeles";
         const parts = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(st);
-        must(await admin.from("huddle_series").insert({ coach: user.id, title, days: [1, 2, 3, 4, 5], start_local: parts, tz, duration }));
+        must(await admin.from("huddle_series").insert({ coach: user.id, title, blurb, days: [1, 2, 3, 4, 5], start_local: parts, tz, duration }));
         await admin.rpc("huddle_fill");
       } else {
-        must(await admin.from("huddle_sessions").insert({ coach: user.id, title, starts_at: st.toISOString(), duration }));
+        must(await admin.from("huddle_sessions").insert({ coach: user.id, title, blurb, starts_at: st.toISOString(), duration }));
       }
       return json({ ok: true });
     }
@@ -211,6 +218,25 @@ Deno.serve(async (req) => {
       if (body.series && s.series_id) {
         must(await admin.from("huddle_series").update({ active: false }).eq("id", s.series_id));
         must(await admin.from("huddle_sessions").update({ status: "canceled" }).eq("series_id", s.series_id).eq("status", "scheduled"));
+      }
+      return json({ ok: true });
+    }
+
+    if (action === "edit") {
+      const s = await sessionOf(body.id);
+      if (!s || !canRun(s)) return json({ error: "not_allowed" }, 403);
+      const title = String(body.title || "").trim().slice(0, 60) || s.title;
+      const blurb = String(body.blurb || "").trim().slice(0, 160) || null;
+      if (body.all && s.series_id) {
+        const ser = must(await admin.from("huddle_series").select("themes,tz").eq("id", s.series_id).single()) as any;
+        const dow = new Date(new Date(s.starts_at).toLocaleString("en-US", { timeZone: ser.tz })).getDay();
+        const themes = { ...(ser.themes || {}), [String(dow)]: { t: title, b: blurb || "" } };
+        must(await admin.from("huddle_series").update({ themes }).eq("id", s.series_id));
+        const fut = must(await admin.from("huddle_sessions").select("id,starts_at").eq("series_id", s.series_id).in("status", ["scheduled", "live"]).gte("starts_at", new Date(Date.parse(s.starts_at) - 60e3).toISOString())) as any[];
+        const same = fut.filter((x) => new Date(new Date(x.starts_at).toLocaleString("en-US", { timeZone: ser.tz })).getDay() === dow).map((x) => x.id);
+        if (same.length) must(await admin.from("huddle_sessions").update({ title, blurb }).in("id", same));
+      } else {
+        must(await admin.from("huddle_sessions").update({ title, blurb }).eq("id", s.id));
       }
       return json({ ok: true });
     }
