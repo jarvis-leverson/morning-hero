@@ -3961,6 +3961,8 @@ window.mhApply=r=>{if(!r||r.day!==TK)return false;Object.assign(S,r);try{renderC
   if(pw.length<6){$a('auErr').textContent='Your password needs at least 6 characters.';return}
   if(mode==='up'&&!nm){$a('auErr').textContent='Add your first name.';return}
   $a('auGo').disabled=true;$a('auErr').textContent='';
+  /* test@test.com always makes a brand new practice account (kept out of the community and the command center) */
+  if(mode==='up'&&/^test@test\.com$/i.test(em))em='test+'+Date.now().toString(36)+'@test.com';
   try{let r=mode==='up'?await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm,source:'app'}}}):await sb.auth.signInWithPassword({email:em,password:pw});
    if(r.error)throw r.error;if(!r.data.session){$a('auErr').textContent='Check your email to confirm your account, then sign in.';return}
    await onSession(r.data.session)}catch(err){const m=String(err.message||err);$a('auErr').textContent=/registered/i.test(m)?'That email already has an account. Sign in instead.':/invalid/i.test(m)?'That email and password don’t match.':m}
