@@ -193,6 +193,19 @@ Deno.serve(async (req) => {
     if (action === "reserve" || action === "unreserve") {
       const s = await sessionOf(body.id);
       if (!s || s.status === "canceled" || s.status === "ended") return json({ error: "not_found" }, 404);
+      if (s.series_id) {
+        // one seat covers every session in the series
+        const since = new Date(Date.now() - 3 * 3600e3).toISOString();
+        if (action === "reserve") {
+          must(await admin.from("huddle_members").upsert({ series_id: s.series_id, user_id: user.id }, { onConflict: "series_id,user_id" }));
+          await admin.rpc("huddle_fill");
+        } else {
+          must(await admin.from("huddle_members").delete().eq("series_id", s.series_id).eq("user_id", user.id));
+          const fut = must(await admin.from("huddle_sessions").select("id").eq("series_id", s.series_id).in("status", ["scheduled", "live"]).gte("starts_at", since)) as any[];
+          if (fut.length) must(await admin.from("huddle_regs").delete().eq("user_id", user.id).in("session_id", fut.map((x) => x.id)));
+        }
+        return json({ ok: true, series: true });
+      }
       if (action === "reserve") must(await admin.from("huddle_regs").upsert({ session_id: s.id, user_id: user.id }, { onConflict: "session_id,user_id" }));
       else must(await admin.from("huddle_regs").delete().eq("session_id", s.id).eq("user_id", user.id));
       return json({ ok: true });

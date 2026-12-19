@@ -3178,7 +3178,7 @@ function hsStub(){const st=window.__hs=window.__hs||(()=>{const L=[],now=new Dat
     return{sessions:L,coaches:{jl:{id:'jl',name:'Jarvis Leverson',photo:null,role:'Peak performance coach',city:'San Diego, CA',about:'Win the morning, win the day. I’ll see you at 5.',led:42}},coach:true,admin:true,me:'jl2',ready:true,coach_ids:['jl']}})();return st}
 async function hsApi(action,data){if(HUD_STUB){await new Promise(r=>setTimeout(r,200));const st=hsStub(),f=id=>st.sessions.find(x=>x.id===id);
     if(action==='schedule')return JSON.parse(JSON.stringify({...st,sessions:st.sessions.map(x=>x.status==='live'?{...x,people:[{id:'jl',name:'Jarvis Leverson'}].concat(hudIn?[{id:'jl2',name:(U&&U.name)||'You'}]:[]).concat([{id:'a',name:'Laura Mendez'},{id:'b',name:'DaVon Reed'},{id:'c',name:'Charlie Diaz'},{id:'d',name:'Leila Shah'},{id:'e',name:'Marcus Tate'}])}:x)}));
-    if(action==='reserve'||action==='unreserve'){const x=f(data.id);if(x&&x.mine!==(action==='reserve')){x.mine=!x.mine;x.regs+=x.mine?1:-1;x.going=x.mine?[{id:'jl2',name:(U&&U.name)||'You',photo:U&&U.p&&U.p.photo}].concat(x.going||[]):(x.going||[]).filter(p=>p.id!=='jl2')}return{ok:true}}
+    if(action==='reserve'||action==='unreserve'){const x0=f(data.id);for(const x of st.sessions.filter(y=>y===x0||(x0&&x0.series&&y.series===x0.series)))if(x&&x.mine!==(action==='reserve')){x.mine=!x.mine;x.regs+=x.mine?1:-1;x.going=x.mine?[{id:'jl2',name:(U&&U.name)||'You',photo:U&&U.p&&U.p.photo}].concat(x.going||[]):(x.going||[]).filter(p=>p.id!=='jl2')}return{ok:true}}
     if(action==='edit'){const x=f(data.id);if(x){x.title=data.title||x.title;x.blurb=data.blurb}return{ok:true}}
     if(action==='start'){const x=f(data.id);x.status='live';x.started_at=new Date().toISOString();return{url:'stub',token:''}}if(action==='join')return{url:'stub',token:'',id:data.id};if(action==='end'){const x=f(data.id);if(x)x.status='ended';return{ok:true}}
     if(action==='regs')return{people:[{id:'a',name:'Laura Mendez'},{id:'b',name:'Charlie Diaz'},{id:'c',name:'DaVon Reed'}]};
@@ -3216,17 +3216,15 @@ function hsSeatsHTML(s){const c=hsCoach(s),G=(s.going||[]).filter(p=>p.id!==s.co
   const d=hsK(s.starts_at),tm=new Date();tm.setDate(tm.getDate()+1);const dl=d===dKey(new Date())?'':d===dKey(tm)?'Tomorrow':new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'long'});
   const btn=hsCanStart(s)?`<button type="button" class="hs2-go hot" data-hs="start" data-id="${s.id}"${hudBusy?' disabled':''}>Start the call</button>`:s.mine?`<button type="button" class="hs2-go on" data-hs="unres" data-id="${s.id}" aria-label="Reserved. Tap to cancel">Reserved ✓</button>`:`<button type="button" class="hs2-go" data-hs="res" data-id="${s.id}">Save my seat</button>`;
   return`<div class="hs2-h"><div class="lbl">${dl?'Next live call · '+esc(dl):'Next live call'}</div><span id="hsCd" data-at="${esc(s.starts_at)}">${hsCdTxt(s.starts_at)}</span></div>
-  <h3 class="hs2-t">${hsT(s.starts_at)} ${esc(s.title)}</h3>${s.blurb?`<p class="hs2-b">${esc(s.blurb)}</p>`:''}
+  <h3 class="hs2-t">${hsT(s.starts_at)} ${esc(s.title)}</h3><p class="hs2-b">${s.series?'Every weekday':esc(hsDayLbl(hsK(s.starts_at)))} · ${s.duration} min with ${esc(hsFirst(c.name))}${s.blurb?'<br>'+esc(s.blurb):''}</p>
   ${hsGrid([hsTile(c,{coach:1,label:c.name+' · Coach'})].concat(shown.map(p=>hsTile(p,{me:p.id===HS.me,label:p.name}))),s,extra)}
-  ${s.regs||hsStreak()>=2?`<p class="hs2-cap">${hsStreak()>=2?`<b style="color:#b5520f">${hsStreak()} huddle streak</b> · `:''}${s.mine?'Your seat is saved'+(s.regs>1?` with ${s.regs-1} other ${s.regs===2?'hero':'heroes'}`:''):s.regs?`${s.regs} ${s.regs===1?'hero is':'heroes are'} coming`:''}</p>`:''}
+  ${s.regs||hsStreak()>=2?`<p class="hs2-cap">${hsStreak()>=2?`<b style="color:#b5520f">${hsStreak()} huddle streak</b> · `:''}${s.mine?(s.series?'You’re in every weekday':'Your seat is saved')+(s.regs>1?` with ${s.regs-1} other ${s.regs===2?'hero':'heroes'}`:''):s.regs?`${s.regs} ${s.regs===1?'hero is':'heroes are'} in`:''}</p>`:''}
   <div class="hs2-bar">${btn}<button type="button" class="hs-dots" data-hs="menu" data-id="${s.id}" aria-label="More options">•••</button></div>`}
 function hsPaint(){try{const el=$('hudSec');if(!el)return;const L=HS.sessions.filter(s=>s.status!=='ended'),live=hsLive(),up=L.filter(s=>s.status!=='live');
-  const days=[...new Set(up.map(s=>hsK(s.starts_at)))];if(!days.includes(hsDay))hsDay=days[0]||'';const dayS=up.filter(s=>hsK(s.starts_at)===hsDay);if(!dayS.some(s=>s.id===hsSel))hsSel=(dayS[0]||{}).id||'';const sel=dayS.find(s=>s.id===hsSel);
+  const seen=new Set(live&&live.series?[live.series]:[]),nexts=[];up.forEach(s=>{const k=s.series||s.id;if(seen.has(k))return;seen.add(k);nexts.push(s)});const sel=nexts[0];
   let h='';
   if(live)h+=hsLiveHTML(live);
-  if(sel){if(live)h+=`<div style="height:1px;background:#f1efea;margin:18px 0 2px"></div>`;h+=hsSeatsHTML(sel)}
-  if(days.length>1||dayS.length>1){h+=`<div class="hs-days" role="tablist">${days.map(k=>{const d=new Date(k+'T12:00');return`<button type="button" role="tab" data-hsday="${k}" aria-pressed="${k===hsDay}">${k===dKey(new Date())?'Today':d.toLocaleDateString('en-US',{weekday:'short'})}<b>${d.getDate()}</b><i class="${up.some(s=>s.mine&&hsK(s.starts_at)===k)?'':'off'}"></i></button>`}).join('')}</div>`;
-    if(dayS.length>1)h+=`<div class="hs-tms">${dayS.map(s=>`<button type="button" data-hssel="${s.id}" aria-pressed="${s.id===hsSel}">${hsT(s.starts_at)} · ${esc(hsFirst(hsCoach(s).name))}</button>`).join('')}</div>`}
+  nexts.slice(0,3).forEach((x,n)=>{if(live||n)h+=`<div style="height:1px;background:#f1efea;margin:18px 0 14px"></div>`;h+=hsSeatsHTML(x)});
   if(HS.coach)h+=`<div style="text-align:center;margin-top:10px"><button type="button" class="hs-host" data-hs="host">+ Host a huddle</button></div>`;
   if(!live&&!sel)h=`<div class="hs2-h"><div class="lbl">Live calls</div></div><h3 class="hs2-t">Morning Huddle</h3>`+h+`<p class="hs-none">${HS.at?'No huddles on the schedule yet':'Loading the schedule…'}</p>`;
   if(HS.coach&&!HS.ready)h+=`<p class="hd-note">Video isn’t set up yet. Add the Daily key in Supabase.</p>`;
@@ -3241,15 +3239,14 @@ function hsClose(){try{const el=$('clHud');if(!el)return;const s=hsNext();if(!s)
   el.innerHTML=`<div class="cl-hd">${hsAv(c)}<span><b>${s.mine?'You’re in for '+dl+' huddle':'See you at '+dl+' huddle?'}</b><small>${hsT(s.starts_at)} · ${esc(s.title)} with ${esc(hsFirst(c.name))}</small></span>${s.mine?'<span class="hs-btn on" style="flex:none">Reserved ✓</span>':`<button type="button" class="hs-btn" style="flex:none" data-hs="res" data-id="${s.id}">Reserve</button>`}</div>`}catch(e){}}
 function hsMenu(id){const s=HS.sessions.find(x=>x.id===id);if(!s)return;const dw=new Date(s.starts_at).toLocaleDateString('en-US',{weekday:'long'});
   const d=hsSheet(`<p class="hss-k">${esc(hsDayLbl(hsK(s.starts_at)))} at ${hsT(s.starts_at)}</p><h3 style="margin-bottom:8px">${esc(s.title)}</h3>
-  <button type="button" class="hss-mi" data-k="cal">Add to my calendar</button>
-  ${s.series?'<button type="button" class="hss-mi" data-k="all">Add every weekday huddle</button>':''}
+  <button type="button" class="hss-mi" data-k="${s.series?'all':'cal'}">${s.series?'Add every weekday to my calendar':'Add to my calendar'}</button>
   <button type="button" class="hss-mi" data-k="regs">Who’s coming (${s.regs})</button>
-  ${s.mine&&!s.run?'<button type="button" class="hss-mi bad" data-k="unres">Cancel my spot</button>':''}
+  ${s.mine&&!s.run?`<button type="button" class="hss-mi bad" data-k="unres">${s.series?'Leave this huddle':'Cancel my spot'}</button>`:''}
   ${s.run?`<button type="button" class="hss-mi" data-k="edit">Edit title and theme</button><button type="button" class="hss-mi bad" data-k="cancel">Cancel this huddle</button>`:''}
   <button type="button" class="hss-x">Close</button>`);
   d.addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;d.remove();
     if(k==='cal')hsCal('ics',s.id);else if(k==='all')hsCal('series',s.series);else if(k==='regs')hsRegs(s.id);else if(k==='edit')hsEdit(s.id);else if(k==='cancel')hsCancel(s.id);
-    else if(k==='unres'){s.mine=false;s.regs--;s.going=(s.going||[]).filter(p=>p.id!==HS.me);hsPaint();const r=await hsApi('unreserve',{id:s.id});toast(r&&r.ok?'Your spot is canceled':'Couldn’t cancel. Try again');hsLoad()}})}
+    else if(k==='unres'){hsSetMine(s,false);hsPaint();const r=await hsApi('unreserve',{id:s.id});toast(r&&r.ok?(s.series?'You left this huddle':'Your spot is canceled'):'Couldn’t do that. Try again');hsLoad()}})}
 function hsEdit(id){const s=HS.sessions.find(x=>x.id===id);if(!s)return;const dw=new Date(s.starts_at).toLocaleDateString('en-US',{weekday:'long'});
   const d=hsSheet(`<p class="hss-k">Edit huddle</p><h3>${esc(hsDayLbl(hsK(s.starts_at)))} at ${hsT(s.starts_at)}</h3><form id="hsE"><label>Title<input type="text" name="t" value="${esc(s.title)}" maxlength="60" placeholder="${esc(dw)} Mindset" required></label>
   <label>What it’s about<textarea name="b" rows="2" maxlength="160" placeholder="Set the tone for your whole week before the world wakes up">${esc(s.blurb||'')}</textarea></label>
@@ -3261,9 +3258,10 @@ function hsDeep(){try{const q=new URLSearchParams(location.search).get('huddle')
 function hsSheet(html){const o=$('hsSh');if(o)o.remove();const d=document.createElement('div');d.id='hsSh';d.className='cpk hss';d.setAttribute('role','dialog');d.innerHTML=`<div class="cpk-c">${html}</div>`;
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.hss-x'))d.remove()});document.body.appendChild(d);return d}
 function hsCal(kind,id){if(HUD_STUB){toast('In the real app this adds it to your calendar');return}window.open(window.MH_CFG.url+'/functions/v1/huddle?'+kind+'='+encodeURIComponent(id),'_blank')}
-function hsReserved(s){const c=hsCoach(s);const d=hsSheet(`<div class="hss-hero">${hsAv(c)}<p class="hss-k">You’re in</p><h3>${esc(s.title)}</h3><p class="hss-sub">${esc(hsDayLbl(hsK(s.starts_at)))} at ${hsT(s.starts_at)} with ${esc(c.name.split(' ')[0])}</p></div>
-  <button type="button" class="hss-b dk" data-k="one">Add to my calendar</button>${s.series?'<button type="button" class="hss-b" data-k="all">Add every weekday huddle</button>':''}<button type="button" class="hss-x">Done</button>`);
-  d.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;if(b.dataset.k==='one')hsCal('ics',s.id);else hsCal('series',s.series);d.remove()})}
+function hsSetMine(s,on){const meP={id:HS.me,name:(U&&U.name)||'You',photo:U&&U.p&&U.p.photo};HS.sessions.filter(x=>x===s||(s.series&&x.series===s.series&&x.status!=='ended')).forEach(x=>{if(x.mine===on)return;x.mine=on;x.regs+=on?1:-1;x.going=on?[meP].concat((x.going||[]).filter(p=>p.id!==HS.me)):(x.going||[]).filter(p=>p.id!==HS.me)})}
+function hsReserved(s){const c=hsCoach(s);const d=hsSheet(`<div class="hss-hero">${hsAv(c)}<p class="hss-k">You’re in</p><h3>${esc(s.title)}</h3><p class="hss-sub">${s.series?'Every weekday':esc(hsDayLbl(hsK(s.starts_at)))} at ${hsT(s.starts_at)} with ${esc(c.name.split(' ')[0])}</p></div>
+  <button type="button" class="hss-b dk" data-k="cal">${s.series?'Add every weekday to my calendar':'Add to my calendar'}</button><button type="button" class="hss-x">Done</button>`);
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;if(s.series)hsCal('series',s.series);else hsCal('ics',s.id);d.remove()})}
 function hsCoachSheet(id){const c=HS.coaches[id];if(!c)return;const up=HS.sessions.filter(s=>s.coach===id&&s.status==='scheduled').slice(0,5);
   hsSheet(`<div class="hss-hero">${hsAv(c)}<h3>${esc(c.name)}</h3><p class="hss-sub">${esc([c.role,c.city].filter(Boolean).join(' · ')||'Morning Hero coach')}</p>${c.about?`<p class="hss-about">${esc(c.about)}</p>`:''}<p class="hss-stat">${c.led} ${c.led===1?'huddle':'huddles'} led</p></div>
   ${up.length?`<div style="margin-top:10px">${up.map(s=>`<div class="hss-row"><span><b>${esc(hsDayLbl(hsK(s.starts_at)))}</b><br><small>${hsT(s.starts_at)} · ${esc(s.title)}</small></span>${hsBtn(s)}</div>`).join('')}</div>`:''}<button type="button" class="hss-x">Close</button>`)}
@@ -3302,7 +3300,7 @@ document.addEventListener('click',async e=>{const dy=e.target.closest('[data-hsd
   if(a==='join'){const o=$('hsSh');if(o)o.remove();hudGo('join',id)}else if(a==='start'){const o=$('hsSh');if(o)o.remove();hudGo('start',id)}
   else if(a==='show'){const d=$('hud');if(d)d.classList.add('full')}
   else if(a==='go'){go('tribe');setTimeout(()=>{const el=$('hudSec');if(el)el.scrollIntoView({block:'start'})},200)}
-  else if(a==='res'||a==='unres'){if(!s)return;const on=a==='res';if(s.mine===on)return;s.mine=on;s.regs+=on?1:-1;const meP={id:HS.me,name:(U&&U.name)||'You',photo:U&&U.p&&U.p.photo};s.going=on?[meP].concat((s.going||[]).filter(p=>p.id!==HS.me)):(s.going||[]).filter(p=>p.id!==HS.me);hsPaint();if($('hsSh'))hsCoachSheet(s.coach);const r=await hsApi(on?'reserve':'unreserve',{id});if(!r||!r.ok){s.mine=!on;s.regs+=on?-1:1;hsPaint();toast('Couldn’t save that. Try again');return}if(on)hsReserved(s);else toast('Reservation canceled')}
+  else if(a==='res'||a==='unres'){if(!s)return;const on=a==='res';if(s.mine===on)return;hsSetMine(s,on);hsPaint();if($('hsSh'))$('hsSh').remove();const r=await hsApi(on?'reserve':'unreserve',{id});if(!r||!r.ok){hsSetMine(s,!on);hsPaint();toast('Couldn’t save that. Try again');return}if(on)hsReserved(s);else toast(s.series?'You left this huddle':'Reservation canceled');setTimeout(hsLoad,800)}
   else if(a==='menu')hsMenu(id);else if(a==='cal')hsCal('ics',id);else if(a==='coach')hsCoachSheet(id);else if(a==='host')hsHost();else if(a==='regs')hsRegs(id);else if(a==='cancel')hsCancel(id);
   else if(a==='end'){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to end for everyone';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='End huddle for everyone'}},4000);return}
     hudBusy=true;hsPaint();if(hudFrame&&hudIn===id){try{await hudFrame.updateParticipants({'*':{eject:true}})}catch(_){}}const r=await hsApi('end',{id});hudBusy=false;await hudLeave(true);if(r&&r.ok){const x=HS.sessions.find(y=>y.id===id);if(x)x.status='ended';hsPaint();toast('Huddle ended for everyone')}else toast(r&&r.error==='auth'?'Your sign in expired. Sign out and back in, then end it again':'Couldn’t end the huddle. Try again');hsLoad()}
