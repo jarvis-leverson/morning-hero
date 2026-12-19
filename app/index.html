@@ -8,12 +8,12 @@
 <meta property="og:title" content="Morning Hero">
 <meta property="og:description" content="Win the morning. Win the day. The 5 minute morning that plans your whole day.">
 <meta property="og:url" content="https://app.themorninghero.com/">
-<meta property="og:image" content="https://app.themorninghero.com/og-share.jpg">
+<meta property="og:image" content="https://app.themorninghero.com/og-share-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
 <meta property="og:image:alt" content="Win the morning. Win the day.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://app.themorninghero.com/og-share.jpg">
+<meta name="twitter:image" content="https://app.themorninghero.com/og-share-2.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#f6f5f2">
 <script>/* set theme and the iPhone top bar color before first paint */(function(){try{var u=JSON.parse(localStorage.getItem('mh_user')||'{}'),t=(u.pr&&u.pr.theme)||'light',dk=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches),r=document.documentElement;if(dk)r.classList.add('dark');if(t==='two')r.classList.add('two');document.querySelector('meta[name=theme-color]').content=dk||t==='two'?'#22211f':'#f6f5f2';document.write('<meta name="apple-mobile-web-app-status-bar-style" content="'+(dk||t==='two'?'black-translucent':'default')+'">')}catch(e){document.write('<meta name="apple-mobile-web-app-status-bar-style" content="default">')}})()</script>
@@ -822,7 +822,7 @@ body.ritopen{overflow:hidden;background:#f6f5f2}
 /* typing in the morning flow: hide Back and Next so the keyboard has room; they come back when you tap done */
 .rit.typing.st-acts .rit-f{display:none}
 /* while the morning flow is open, hide the page underneath so nothing shows through the keyboard bar */
-body.ritopen>*:not(#rit):not(#toast):not(#winFx):not(.banner):not(canvas):not(script):not(style){visibility:hidden}
+body.ritopen>*:not(#rit):not(#toast):not(#winFx):not(#calPk):not(.banner):not(canvas):not(script):not(style){visibility:hidden}
 html.two body.ritopen{background:#dfdedc}
 .rit-top{flex:none;display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 18px 6px;min-height:34px}
 .rit-dots{flex:1;display:flex;gap:6px}
@@ -1909,6 +1909,19 @@ body.drecap #s-today .it:not(.on){opacity:.45}
 
 .gdot{width:8px;height:8px;border-radius:50%;background:#1aa260;flex:none}
 .gcset{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gto{flex:none;white-space:nowrap;border:0;background:none;padding:0 2px;font:inherit;color:#b5520f;font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.cpk{position:fixed;inset:0;z-index:90;background:rgba(20,18,15,.38);display:flex;align-items:flex-end;justify-content:center;animation:wfxIn .2s ease}
+.cpk-c{width:100%;max-width:480px;background:#fff;border-radius:22px 22px 0 0;padding:22px 18px calc(env(safe-area-inset-bottom) + 16px);display:flex;flex-direction:column;gap:8px}
+@media(min-width:760px){.cpk{align-items:center}.cpk-c{border-radius:22px}}
+.cpk-c h3{margin:0;font:700 21px "Inter Display",Inter,sans-serif;letter-spacing:-.4px}
+.cpk-c p{margin:0 0 8px;font:400 14px/1.45 Inter,sans-serif;color:#6f6c65}
+.cpk-o{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid #ebe8e2;background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}
+.cpk-o img,.cpk-n{width:28px;height:28px;object-fit:contain;flex:none}.cpk-n{border-radius:8px;background:#f1efea}
+.cpk-o span{flex:1;display:flex;flex-direction:column}.cpk-o b{font:600 15px Inter,sans-serif}.cpk-o small{font:400 12.5px Inter,sans-serif;color:#8a877f}
+.cpk-o span.cpk-n{flex:0 0 28px;display:block}
+.cpk-o i{font-style:normal;color:#b5520f;font-weight:700;width:18px;text-align:center}
+.cpk-o.on{background:#fdf1e8;border-color:#f6d9c4}
+.cpk-x{margin-top:6px;border:0;border-radius:14px;padding:14px;background:#1d1b18;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
 .gcout{display:flex;flex-direction:column;align-items:stretch!important;gap:10px}.gco{display:flex;gap:6px;flex-wrap:wrap}
 .gco button{flex:1;border:1px solid #e7e5df;border-radius:10px;padding:9px 10px;background:#fff;color:#4a4843;font:600 13.5px Inter,sans-serif;cursor:pointer}.gco button.on{background:#fdf1e8;border-color:#f6d9c4;color:#b5520f}
 .gcBtn{border:0;border-radius:10px;padding:8px 14px;background:#fdf1e8;color:#b5520f;font:600 13.5px Inter,sans-serif;cursor:pointer}.gcBtn.off{background:#f1efea;color:#5d5d58}
@@ -2653,7 +2666,7 @@ async function gcalLoad(force){
   try{const c=gcache();const n=c.day===TK?c:{day:TK};Object.keys(good).forEach(p=>n[p]=good[p]);Object.keys(GCAL.p).forEach(p=>{if(!GCAL.p[p].on)delete n[p]});localStorage.setItem('mh_gcache',JSON.stringify(n))}catch(e){}
   GCAL.ev=ev.sort((x,y)=>x.s-y.s);GCAL.all=all;GCAL.on=calOnList().length>0;GCAL.day=TK;GCAL.at=Date.now();GCAL.busy=false;
   try{render();if(document.querySelector('.gcset'))drawRit()}catch(e){}}
-async function gcalConnect(p){if(!window.MH_LIVE){GCAL.demo[p]=true;gcalLoad();toast('In the live app this opens '+(p==='outlook'?'Microsoft':'Google')+' sign in');return}
+async function gcalConnect(p){try{if(U){delete U.calAsked;saveU()}}catch(e){}if(!window.MH_LIVE){GCAL.demo[p]=true;gcalLoad();toast('In the live app this opens '+(p==='outlook'?'Microsoft':'Google')+' sign in');return}
   const tok=await gcalTok();if(!tok){toast('Sign in first');return}
   try{const r=await fetch(GFN(p)+'start',{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key}});const j=await r.json();if(j.url){location.href=j.url;return}toast(j.error==='not_configured'?CALN[p]+' is coming soon':'Could not connect right now')}catch(e){toast('Could not connect right now')}}
 async function gcalOff(p){if(!window.MH_LIVE){GCAL.demo[p]=false;gcalLoad();toast(CALN[p]+' disconnected');return}
@@ -2674,7 +2687,7 @@ function gcalPlan(){const it=[];
   (S.events||[]).forEach((e,k)=>{if(e&&e.t)it.push({k:'c'+k,cat:'plan',t:e.t,start:hISO(e.h),end:hISO(e.h+(e.d||1))})});
   (S.meals||[]).forEach((m,k)=>{if(m.t&&m.time){const s0=fromHM(m.time);it.push({k:'m'+k,cat:'eat',t:'Meal '+(k+1)+' · '+m.t,start:hISO(s0),end:hISO(s0+(m.d||1))})}});
   return it}
-function calOut(){const on=calOnList();const v=U&&U.calOut;if(v==='none')return null;if(v&&on.includes(v))return v;return on.includes('google')?'google':on[0]||null}
+function calOut(){const on=calOnList();let v=null;try{v=U&&U.calOut}catch(e){}if(v==='none')return null;if(v&&on.includes(v))return v;return on.includes('google')?'google':on[0]||null}
 function setCalOut(v){const prev=calOut();U.calOut=v;saveU();try{localStorage.removeItem('mh_gpush_'+v);localStorage.removeItem('mh_gclr_'+v)}catch(e){}
   if(prev&&prev!==v){try{localStorage.removeItem('mh_gclr_'+prev)}catch(e){}}
   toast(v==='none'?'Your plan stays in Morning Hero':'Sending your plan to '+CALN[v]);try{if(document.querySelector('.gcset'))drawRit()}catch(e){}gcalPush()}
@@ -2690,9 +2703,21 @@ async function gcalPush(){if(!window.MH_LIVE||!GCAL.on||gPushBusy||!window.SB)re
   }catch(e){}gPushBusy=false}
 setInterval(gcalPush,4000);
 function gcbHTML(){const on=calOnList(),off=Object.keys(GCAL.p).filter(k=>!GCAL.p[k].on);
-  const left=on.length?`<span class="gdot"></span><span>Synced with ${on.map(k=>k==='outlook'?'Outlook':'Google').join(' and ')}${GCAL.all.length?` · All day: ${esc(GCAL.all.slice(0,2).join(', '))}`:''}</span>`:`<span>See your meetings here</span>`;
+  const tg=calOut(),left=on.length?`<span class="gdot"></span><span>${on.length>1?'2 calendars synced':'Synced with '+(on[0]==='outlook'?'Outlook':'Google')}${GCAL.all.length?` · All day: ${esc(GCAL.all.slice(0,2).join(', '))}`:''}</span><button type="button" class="gto" data-gpick>${tg?'Plan to '+(tg==='outlook'?'Outlook':'Google'):'Plan stays here'}</button>`:`<span>See your meetings here</span>`;
   const btns=(on.length?`<button type="button" class="ln" data-gcr aria-label="Refresh calendars">Refresh</button>`:'')+off.map(k=>`<button type="button" class="${on.length?'ln':''}" data-gc="${k}"><img src="${CALI[k]}" alt="">${GCAL.p[k].expired?'Reconnect ':on.length?'':'Connect '}${k==='outlook'?'Outlook':'Google'}</button>`).join('');
   return `<div class="gcb${on.length?' on':''}">${left}<span class="gbt">${btns}</span></div>`}
+/* ask which calendar gets the plan when more than one is connected */
+function calPick(){if($('calPk'))return;const on=calOnList();if(!on.length)return;const t=calOut();
+  const d=document.createElement('div');d.id='calPk';d.className='cpk';d.setAttribute('role','dialog');d.setAttribute('aria-label','Choose a calendar');
+  d.innerHTML=`<div class="cpk-c"><h3>Where should your plan go?</h3><p>Your intentions and planned blocks get added to this calendar, in their own colors. Meetings from every connected calendar still show here.</p>
+   ${on.map(k=>`<button type="button" class="cpk-o${t===k?' on':''}" data-cpk="${k}"><img src="${CALI[k]}" alt=""><span><b>${CALN[k]}</b><small>${esc(GCAL.p[k].email||'')}</small></span><i>${t===k?'✓':''}</i></button>`).join('')}
+   <button type="button" class="cpk-o${t?'':' on'}" data-cpk="none"><span class="cpk-n"></span><span><b>Don’t send it anywhere</b><small>Keep my plan in Morning Hero only</small></span><i>${t?'':'✓'}</i></button>
+   <button type="button" class="cpk-x" data-cpk="close">Done</button></div>`;
+  document.body.appendChild(d);
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-cpk]');if(!b&&e.target!==d)return;const v=b?b.dataset.cpk:'close';U.calAsked=1;saveU();
+    if(v!=='close'&&v!==(calOut()||'none'))setCalOut(v);d.remove();try{render()}catch(_){}})}
+setInterval(()=>{try{if(window.MH_LIVE&&calOnList().length>1&&!(U&&(U.calOut||U.calAsked))&&!document.body.classList.contains('ritopen'))calPick()}catch(e){}},5000);
+document.addEventListener('click',e=>{if(e.target.closest('[data-gpick]')){e.stopPropagation();calPick()}},true);
 function calSetHTML(){const on=calOnList(),t=calOut();
   const pick=on.length?`<div class="st-row st-ro gcout"><span><b>Send my plan to</b><small>Your intentions and tasks show up here, color coded. Meetings from every connected calendar still show in No Blank Space.</small></span><div class="gco">${[...on,'none'].map(k=>`<button type="button" data-gout="${k}" class="${(t||'none')===k?'on':''}">${k==='none'?'Don’t send':k==='outlook'?'Outlook':'Google'}</button>`).join('')}</div></div>`:'';
   return calSetHTML0()+pick}
