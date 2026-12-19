@@ -43,6 +43,18 @@ async function daily(path: string, method = "GET", body?: unknown) {
 }
 const must = <T>(r: { data: T; error: unknown }) => { if (r.error) throw r.error; return r.data; };
 
+// one recap post in the Tribe feed, from the coach: "14 heroes showed up"
+async function recap(s: any) {
+  try {
+    const { data } = await admin.from("huddle_attend").select("user_id,created_at").eq("session_id", s.id).neq("user_id", s.coach).order("created_at");
+    const ids = (data || []).map((x: any) => x.user_id);
+    if (!ids.length) return;
+    const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(s.starts_at));
+    await admin.from("posts").upsert({ user_id: s.coach, day, key: "huddle-" + s.id.slice(0, 8), kind: "huddle", body: String(s.title || "Morning Huddle").slice(0, 120), streak: ids.length, acts: ids.slice(0, 5) }, { onConflict: "user_id,day,key" });
+  } catch (e) { console.error("huddle recap", errText(e)); }
+}
+const attend = (sid: string, uid: string) => admin.from("huddle_attend").upsert({ session_id: sid, user_id: uid }, { onConflict: "session_id,user_id" });
+
 // close rooms that ran long or were forgotten
 async function tidy() {
   const { data } = await admin.from("huddle_sessions").select("id,room,starts_at,duration,status,started_at").eq("status", "live");
@@ -51,6 +63,8 @@ async function tidy() {
     if (Date.now() > end) {
       await admin.from("huddle_sessions").update({ status: "ended", ended_at: new Date().toISOString() }).eq("id", s.id);
       if (s.room) { try { await daily("/rooms/" + s.room, "DELETE"); } catch (_) { /* gone */ } }
+      const full = await admin.from("huddle_sessions").select("id,coach,title,starts_at").eq("id", s.id).maybeSingle();
+      if (full.data) await recap(full.data);
     }
   }
 }
@@ -266,6 +280,7 @@ Deno.serve(async (req) => {
         url = r.url;
       }
       must(await admin.from("huddle_sessions").update({ status: "live", room, url, started_at: s.started_at || new Date().toISOString() }).eq("id", s.id));
+      await attend(s.id, user.id);
       return json({ url, token: await token(room!, user.id, name, true, exp), host: true });
     }
 
@@ -274,6 +289,7 @@ Deno.serve(async (req) => {
       if (body.id === "live") { const r = await admin.from("huddle_sessions").select("*").eq("status", "live").order("started_at", { ascending: false }).limit(1); s = r.data && r.data[0]; }
       if (!s || s.status !== "live" || !s.room) return json({ error: "not_live" }, 409);
       await admin.from("huddle_regs").upsert({ session_id: s.id, user_id: user.id }, { onConflict: "session_id,user_id" });
+      await attend(s.id, user.id);
       const exp = Math.floor(Date.parse(s.starts_at) / 1000) + Math.max(3 * 3600, (s.duration + 120) * 60);
       const own = canRun(s);
       return json({ id: s.id, url: s.url, token: await token(s.room, user.id, name, own, exp), host: own });
@@ -292,6 +308,7 @@ Deno.serve(async (req) => {
         } catch (e) { console.error("huddle eject", errText(e)); }
         try { await daily("/rooms/" + s.room, "DELETE"); } catch (_) { /* gone */ }
       }
+      await recap(s);
       return json({ ok: true });
     }
     return json({ error: "action" }, 400);

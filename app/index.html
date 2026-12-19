@@ -953,7 +953,7 @@ body.slotting .rit-b{padding-bottom:55vh}
 .hs-t.wide{aspect-ratio:16/8}.hs-t.sp{box-shadow:inset 0 0 0 2px #f2a64c}
 .hs-t .hs-f{width:44%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 14px Inter,sans-serif}.hs-t.wide .hs-f{width:22%;font-size:20px}
 .hs-t small{position:absolute;left:5px;bottom:4px;max-width:calc(100% - 10px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 10.5px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.5);border-radius:6px;padding:1px 6px}
-.hs-t.more .hs-f{background:#3d3a36;color:#fff;font-size:13px}.hs-t.seat{background:transparent;box-shadow:inset 0 0 0 1.5px #e3ded6;cursor:pointer}.hs-t.seat .hs-f{color:#b5520f;font-size:20px}
+.hs-t.more .hs-f{background:#3d3a36;color:#fff;font-size:13px}.hs-t.seat{background:#faf8f5;box-shadow:inset 0 0 0 1.5px #ece7e0}button.hs-t.seat{cursor:pointer}.hs-t.seat .hs-f{width:auto;color:#d8cfc4;font-size:20px;font-weight:500}html.dark .hs-t.seat{filter:none}
 .hs-cap{margin:10px 0 0;font:500 13.5px Inter,sans-serif;color:#6f6c65}
 .hs-bar{display:flex;gap:8px;margin-top:10px}.hs-bar .hs-btn{flex:1;padding:12px 14px;font-size:15px}
 .hs-dots{flex:none;width:46px;border:1px solid #e3ded6;background:#fff;border-radius:999px;font:700 16px/1 Inter,sans-serif;color:#4a4843;cursor:pointer;letter-spacing:1px}
@@ -962,6 +962,28 @@ body.slotting .rit-b{padding-bottom:55vh}
 .hss .hss-mi{display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid #f1efea;background:none;padding:14px 4px;font:500 15.5px Inter,sans-serif;color:#1d1b18;cursor:pointer;text-align:left}.hss .hss-mi:first-of-type{border-top:0}.hss .hss-mi.bad{color:#c0392b}
 .hss textarea{font:500 16px Inter,sans-serif;padding:11px 12px;border:1px solid #e6e2db;border-radius:12px;background:#fff;color:#1d1b18;resize:none}
 html.dark .hs-t{filter:invert(1) hue-rotate(180deg)}
+/* huddle in the journey */
+.obHdL{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;text-align:left}
+#onb .obHdL li{position:relative;padding:0 0 0 30px;border:0;margin:0;line-height:1.35}.obHdL li::before{content:'';position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:#fdf1e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23b5520f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.obHdL b{display:block;font:600 15px Inter,sans-serif;color:#1d1b18}#onb .obHdL span{display:block;font:400 14px/1.4 Inter,sans-serif;color:#6f6c65}
+.obHd{margin-top:18px;border:1px solid #f1e4d8;border-radius:20px;padding:16px;background:#fff;text-align:left}
+.obHd .hs-g{margin-top:10px}.obHd>b{display:block;font:700 18px Inter,sans-serif;margin-top:2px}.obHd>small{font:500 13.5px Inter,sans-serif;color:#6f6c65}.obHd .k{font:600 12.5px Inter,sans-serif;color:#b5520f}
+.cl-hd{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 12px 12px 14px;border:1px solid #f6d9c4;border-radius:16px;background:#fff}.cl-hd>span:not(.av){flex:1;min-width:0}.cl-hd>.av{flex:none;width:40px;height:40px}.cl-hd b{display:block;font:600 15px Inter,sans-serif}.cl-hd small{font:500 13px Inter,sans-serif;color:#6f6c65}
+.pc-hd{display:flex;align-items:center;gap:10px;margin-top:8px}.pc-hd .fp{display:flex}.pc-hd .fp .av2{width:30px;height:30px;font-size:11px;margin-right:-8px;box-shadow:0 0 0 2px #fff}.pc-hd small{font:500 13px Inter,sans-serif;color:#6f6c65;margin-left:6px}
+/* huddle card, classic look */
+.hs2-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.hs2-h .lbl{margin:0}.hs2-h span{font:700 13px Inter,sans-serif;color:#d2792f;white-space:nowrap}
+.hs2-h .hs-lt{color:#c33d2a}
+.hs2-t{margin:4px 0 0;font:700 24px/1.2 "Inter Display",Inter,sans-serif;letter-spacing:-.5px}
+.hs2-b{margin:4px 0 0;font:400 14px/1.45 Inter,sans-serif;color:#6f6c65}
+.hs2-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.hs2-g>*{aspect-ratio:4/3;border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 16px "Space Grotesk",Inter,sans-serif;background-size:cover;background-position:center;padding:0;border:0;position:relative}
+.hs2-g .me{outline:2px solid #f26b1d;outline-offset:1px}
+.hs2-g .seat{background:#f4f3ef;box-shadow:inset 0 0 0 1.5px #e9e6e0;color:#a29e96;font-size:18px;font-weight:500}.hs2-g button.seat{cursor:pointer}.hs2-g .more{background:#f4f3ef;box-shadow:inset 0 0 0 1.5px #e9e6e0;color:#8a877f}
+.hs2-cap{margin:-4px 0 12px;font:500 13.5px Inter,sans-serif;color:#6f6c65}
+.hs2-bar{display:flex;gap:8px}.hs2-bar .hs2-go{flex:1}
+.hs2-go{display:block;width:100%;border:1px solid #f6d9c4;background:#fdf1e8;color:#b5520f;border-radius:16px;padding:15px;font:600 17px Inter,sans-serif;cursor:pointer}
+.hs2-go.on{background:#fff;color:#2e8b3a;border-color:#cfe6d2}.hs2-go.hot{background:#f26b1d;color:#fff;border-color:#f26b1d}
+.hs2-bar .hs-dots{border-radius:16px;width:54px}
 /* live Morning Huddle */
 .call .tiles span.ph{background-size:cover!important;background-position:center!important;color:transparent!important}
 .call.live{box-shadow:0 0 0 2px #f26b1d inset}
@@ -2208,7 +2230,7 @@ html.demo-boot body{visibility:hidden}
       <div class="upstrip" id="upTribe"></div>
       <div id="pfNudgeR"></div>
       <div class="dg"><div class="dg-side">
-      <div class="card hs" id="hudSec"></div>
+      <div class="card dk call hs" id="hudSec"></div>
       <div class="card" id="partnerCard">
         <div class="row"><div class="av av2" style="--pc:#2f5d8a">DK</div><div><div class="lbl" style="margin:0">Accountability partner</div><b>Dana K.</b> <span class="soft" style="font-size:13px">· 4 of 5 stars today</span></div></div>
         <button class="btn ghost" type="button" style="margin-top:12px" data-cheer-partner>Send Dana a cheer</button>
@@ -2339,6 +2361,20 @@ html.demo-boot body{visibility:hidden}
   <div class="obGap"></div>
   <button class="obBtn" type="submit">Continue</button>
   <button class="obLink" type="button" id="obPfSkip">I’ll do this later</button>
+ </form>
+ <form class="obs" id="obHuddle" hidden novalidate>
+  <div class="obProg"><div><i style="width:100%"></i></div><span>Last step</span></div>
+  <h1 style="margin-top:22px">Don’t win alone. Win together.</h1>
+  <p class="obP" id="obHdSub">Every weekday at 5:00 AM, heroes come together on a live Morning Huddle and do the Win the Morning ritual as one.</p>
+  <ul class="obHdL">
+   <li><b>A live coach guides you</b><span>Walk through your morning ritual step by step, together.</span></li>
+   <li><b>Your mornings stick</b><span>When the Tribe is waiting for you, getting up early gets easier.</span></li>
+   <li><b>Your morning comes first</b><span>Make space for what matters before the day can drown it out.</span></li>
+  </ul>
+  <div id="obHdC"></div>
+  <div class="obGap"></div>
+  <button class="obBtn" type="submit" id="obHdGo">Save my seat</button>
+  <button class="obLink" type="button" id="obHdSkip">Maybe later</button>
  </form>
  <form class="obs" id="obV" hidden novalidate>
   <div class="obProg"><div><i style="width:75%"></i></div><span>Step 3 of 4</span></div>
@@ -2538,7 +2574,7 @@ function renderClose(isToday){
   const el=$('cls');$('clsHd').hidden=!isToday;el.hidden=!isToday;renderCarry(isToday);if(!isToday)return;
   const c=CL(),n=S.done.length,hr=new Date().getHours(),evening=hr>=18;
   if(c.done){const w=c.wins.filter(Boolean).length,f=c.fixes.filter(x=>x.t).length;
-    el.className='clsc closed';el.innerHTML=`<div class="cl-sum"><span class="cl-moon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><b>Day closed</b><span class="cl-st">${'★'.repeat(c.stars)}<i>${'★'.repeat(5-c.stars)}</i></span><small>${w} win${w===1?'':'s'} · ${f} fix${f===1?'':'es'}</small></div><button type="button" class="txtbtn gray" data-cl="reopen">Reopen</button></div>`;return}
+    el.className='clsc closed';el.innerHTML=`<div class="cl-sum"><span class="cl-moon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><b>Day closed</b><span class="cl-st">${'★'.repeat(c.stars)}<i>${'★'.repeat(5-c.stars)}</i></span><small>${w} win${w===1?'':'s'} · ${f} fix${f===1?'':'es'}</small></div><button type="button" class="txtbtn gray" data-cl="reopen">Reopen</button></div><div id="clHud"></div>`;hsClose();return}
   if(false){el.className='clsc locked';el.innerHTML=`<div class="cl-lock"><span class="cl-moon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><b>Close your day</b><small>Unlocks at 6 PM. Score it, name your wins and fixes.</small></div><button type="button" class="txtbtn" data-cl="open">Open early</button></div>`;return}
   c.stars=n;const N=n;if(!c.wins.length)c.wins=[''];
   const done=S.done.map(i=>S.acts[i]||H[i].t).filter(t=>!c.wins.includes(t));
@@ -3154,42 +3190,47 @@ function hsBtn(s){if(s.status==='live')return hudIn===s.id?`<button type="button
   if(hsCanStart(s))return`<button type="button" class="hs-btn go" data-hs="start" data-id="${s.id}"${hudBusy?' disabled':''}>Start</button>`;
   return s.mine?`<button type="button" class="hs-btn on" data-hs="unres" data-id="${s.id}" aria-label="Reserved. Tap to cancel">Reserved ✓</button>`:`<button type="button" class="hs-btn" data-hs="res" data-id="${s.id}">Reserve</button>`}
 let hsSel='';
-function hsTile(p,o){o=o||{};const ph=p&&p.photo&&/^data:image\/|^https:\/\//.test(p.photo)?p.photo:'';const c=cmColor((p&&p.id)||'x');
-  return`<div class="hs-t${o.sp?' sp':''}${o.wide?' wide':''}"${ph?` style="background-image:url(${ph})"`:''}>${ph?'':`<span class="hs-f" style="background:color-mix(in srgb,${c} 22%,#fff);color:${c}">${esc(cmIni(p&&p.name))}</span>`}${o.label?`<small>${esc(o.label)}</small>`:''}</div>`}
+function hsTile(p,o){o=o||{};const ph=p&&p.photo&&/^data:image\/|^https:\/\//.test(p.photo)?p.photo:'';const c=(o.coach?'#f26b1d':cmColor((p&&p.id)||'x'));
+  return`<span class="${o.me?'me':''}" style="color:${c};background:${ph?`url(${ph}) center/cover`:`color-mix(in srgb,${c} 13%,#fff)`};box-shadow:inset 0 0 0 1.5px color-mix(in srgb,${c} 28%,#fff)"${o.label?` title="${esc(o.label)}"`:''}>${ph?'':esc(cmIni(p&&p.name))}</span>`}
 const hsFirst=n=>String(n||'').split(' ')[0];
 function hsCdTxt(at){const ms=Date.parse(at)-Date.now();if(ms<=0)return'Starting now';if(ms<=15*60e3){const t=Math.floor(ms/1e3);return'Doors open in '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
-  const m=Math.round(ms/6e4),h=Math.floor(m/60);return'Starts in '+(h>=24?Math.floor(h/24)+'d '+(h%24)+'h':h?h+'h '+(m%60)+'m':m+'m')}
+  const m=Math.round(ms/6e4),h=Math.floor(m/60);return'in '+(h>=24?Math.floor(h/24)+'d '+(h%24)+'h':h?h+'h '+(m%60)+'m':m+'m')}
 function hsElTxt(at){const t=Math.max(0,Math.floor((Date.now()-Date.parse(at))/1e3)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
-function hsLiveHTML(L){const c=hsCoach(L),P=(L.people||[]).filter(p=>p.id!==L.coach),me=hudIn===L.id;
-  let g=P.slice(0,P.length>4?3:4).map(p=>hsTile(p,{label:p.id===HS.me?'You':hsFirst(p.name)}));if(P.length>4)g.push(`<div class="hs-t more"><span class="hs-f">+${P.length-3}</span></div>`);
-  return`<p class="hs-k2"><span style="color:#b5520f;font-weight:600">${esc(L.title)}</span><span class="hs-lt"><i></i>Live · <b id="hsEl" data-at="${esc(L.started_at||L.starts_at)}">${hsElTxt(L.started_at||L.starts_at)}</b></span></p>
-  <div class="hs-g top">${hsTile(c,{sp:1,wide:1,label:hsFirst(c.name)+' · Coach'})}</div>${g.length?`<div class="hs-g" style="margin-top:5px">${g.join('')}</div>`:''}
-  ${me?`<button type="button" class="hs-join" data-hs="show">Back to the huddle</button>`:`<button type="button" class="hs-join" data-hs="join" data-id="${L.id}"${hudBusy?' disabled':''}>${hudBusy?'Joining…':P.length?`Join ${P.length} ${P.length===1?'hero':'heroes'} live`:'Join the huddle'}</button>`}
+function hsGrid(list,s,more){const t=list.slice();if(more>0)t.push(`<span class="more">+${more}</span>`);
+  while(t.length<8)t.push(s&&!s.mine&&s.status==='scheduled'?`<button type="button" class="seat" data-hs="res" data-id="${s.id}" aria-label="Save a seat">+</button>`:`<span class="seat" aria-hidden="true">+</span>`);return`<div class="hs2-g">${t.slice(0,8).join('')}</div>`}
+function hsLiveHTML(L){const c=hsCoach(L),P=(L.people||[]).filter(p=>p.id!==L.coach),me=hudIn===L.id,shown=P.slice(0,P.length>7?6:7);
+  return`<div class="hs2-h"><div class="lbl">Live now</div><span class="hs-lt"><i></i><b id="hsEl" data-at="${esc(L.started_at||L.starts_at)}">${hsElTxt(L.started_at||L.starts_at)}</b></span></div>
+  <h3 class="hs2-t">${esc(L.title)}</h3><p class="hs2-b">with ${esc(hsFirst(c.name))}${P.length?` · ${P.length} ${P.length===1?'hero':'heroes'} on now`:''}</p>
+  ${hsGrid([hsTile(c,{coach:1,label:c.name})].concat(shown.map(p=>hsTile(p,{me:p.id===HS.me,label:p.name}))),null,P.length-shown.length)}
+  ${me?`<button type="button" class="hs2-go hot" data-hs="show">Back to the call</button>`:`<button type="button" class="hs2-go hot" data-hs="join" data-id="${L.id}"${hudBusy?' disabled':''}>${hudBusy?'Joining…':'Join the call'}</button>`}
   ${L.run?`<button type="button" class="hd-end" data-hs="end" data-id="${L.id}">End huddle for everyone</button>`:''}`}
 function hsSeatsHTML(s){const c=hsCoach(s),G=(s.going||[]).filter(p=>p.id!==s.coach),shown=G.slice(0,s.regs>6?5:6),extra=s.regs-shown.length;
-  const t=[hsTile(c,{sp:1,label:'Coach'})].concat(shown.map(p=>hsTile(p,{label:p.id===HS.me?'You':hsFirst(p.name)})));if(extra>0)t.push(`<div class="hs-t more"><span class="hs-f">+${extra}</span></div>`);
-  if(t.length<8&&!s.mine)t.push(`<button type="button" class="hs-t seat" data-hs="res" data-id="${s.id}" aria-label="Save my seat"><span class="hs-f">+</span></button>`);
-  const d=hsK(s.starts_at),tm=new Date();tm.setDate(tm.getDate()+1);const dl=d===dKey(new Date())?'Today':d===dKey(tm)?'Tomorrow':new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short'});
-  return`<p class="hs-k2">${esc(dl)} ${hsT(s.starts_at)} · with ${esc(hsFirst(c.name))}<span id="hsCd" data-at="${esc(s.starts_at)}">${hsCdTxt(s.starts_at)}</span></p>
-  <p class="hs-ti">${esc(s.title)}</p>${s.blurb?`<p class="hs-bl">${esc(s.blurb)}</p>`:''}
-  <div class="hs-g">${t.join('')}</div>
-  <p class="hs-cap">${s.mine?`Your seat is saved.${s.regs>1?` ${s.regs} heroes are coming.`:''}`:s.regs?`${s.regs} ${s.regs===1?'hero is':'heroes are'} coming. Save your seat.`:'Be the first to save a seat.'}</p>
-  <div class="hs-bar">${hsBtn(s)}<button type="button" class="hs-dots" data-hs="menu" data-id="${s.id}" aria-label="More options">•••</button></div>`}
+  const d=hsK(s.starts_at),tm=new Date();tm.setDate(tm.getDate()+1);const dl=d===dKey(new Date())?'':d===dKey(tm)?'Tomorrow':new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'long'});
+  const btn=hsCanStart(s)?`<button type="button" class="hs2-go hot" data-hs="start" data-id="${s.id}"${hudBusy?' disabled':''}>Start the call</button>`:s.mine?`<button type="button" class="hs2-go on" data-hs="unres" data-id="${s.id}" aria-label="Reserved. Tap to cancel">Reserved ✓</button>`:`<button type="button" class="hs2-go" data-hs="res" data-id="${s.id}">Save my seat</button>`;
+  return`<div class="hs2-h"><div class="lbl">${dl?'Next live call · '+esc(dl):'Next live call'}</div><span id="hsCd" data-at="${esc(s.starts_at)}">${hsCdTxt(s.starts_at)}</span></div>
+  <h3 class="hs2-t">${hsT(s.starts_at)} ${esc(s.title)}</h3>${s.blurb?`<p class="hs2-b">${esc(s.blurb)}</p>`:''}
+  ${hsGrid([hsTile(c,{coach:1,label:c.name+' · Coach'})].concat(shown.map(p=>hsTile(p,{me:p.id===HS.me,label:p.name}))),s,extra)}
+  ${s.regs||hsStreak()>=2?`<p class="hs2-cap">${hsStreak()>=2?`<b style="color:#b5520f">${hsStreak()} huddle streak</b> · `:''}${s.mine?'Your seat is saved'+(s.regs>1?` with ${s.regs-1} other ${s.regs===2?'hero':'heroes'}`:''):s.regs?`${s.regs} ${s.regs===1?'hero is':'heroes are'} coming`:''}</p>`:''}
+  <div class="hs2-bar">${btn}<button type="button" class="hs-dots" data-hs="menu" data-id="${s.id}" aria-label="More options">•••</button></div>`}
 function hsPaint(){try{const el=$('hudSec');if(!el)return;const L=HS.sessions.filter(s=>s.status!=='ended'),live=hsLive(),up=L.filter(s=>s.status!=='live');
   const days=[...new Set(up.map(s=>hsK(s.starts_at)))];if(!days.includes(hsDay))hsDay=days[0]||'';const dayS=up.filter(s=>hsK(s.starts_at)===hsDay);if(!dayS.some(s=>s.id===hsSel))hsSel=(dayS[0]||{}).id||'';const sel=dayS.find(s=>s.id===hsSel);
-  let h=`<div class="hs-h"><div><div class="lbl" style="margin:0">Morning Huddles</div></div>${HS.coach?'<button type="button" class="hs-host" data-hs="host">+ Host</button>':''}</div>`;
+  let h='';
   if(live)h+=hsLiveHTML(live);
   if(sel){if(live)h+=`<div style="height:1px;background:#f1efea;margin:18px 0 2px"></div>`;h+=hsSeatsHTML(sel)}
   if(days.length>1||dayS.length>1){h+=`<div class="hs-days" role="tablist">${days.map(k=>{const d=new Date(k+'T12:00');return`<button type="button" role="tab" data-hsday="${k}" aria-pressed="${k===hsDay}">${k===dKey(new Date())?'Today':d.toLocaleDateString('en-US',{weekday:'short'})}<b>${d.getDate()}</b><i class="${up.some(s=>s.mine&&hsK(s.starts_at)===k)?'':'off'}"></i></button>`}).join('')}</div>`;
     if(dayS.length>1)h+=`<div class="hs-tms">${dayS.map(s=>`<button type="button" data-hssel="${s.id}" aria-pressed="${s.id===hsSel}">${hsT(s.starts_at)} · ${esc(hsFirst(hsCoach(s).name))}</button>`).join('')}</div>`}
-  if(!live&&!sel)h+=`<p class="hs-none">${HS.at?'No huddles on the schedule yet':'Loading the schedule…'}</p>`;
+  if(HS.coach)h+=`<div style="text-align:center;margin-top:10px"><button type="button" class="hs-host" data-hs="host">+ Host a huddle</button></div>`;
+  if(!live&&!sel)h=`<div class="hs2-h"><div class="lbl">Live calls</div></div><h3 class="hs2-t">Morning Huddle</h3>`+h+`<p class="hs-none">${HS.at?'No huddles on the schedule yet':'Loading the schedule…'}</p>`;
   if(HS.coach&&!HS.ready)h+=`<p class="hd-note">Video isn’t set up yet. Add the Daily key in Supabase.</p>`;
-  el.innerHTML=h;
+  el.innerHTML=h;hsClose();
   const t=$('hudT');if(t){const mine=L.find(s=>s.mine&&s.status==='scheduled'&&Date.parse(s.starts_at)-Date.now()<15*60e3&&Date.parse(s.starts_at)-Date.now()>-30*60e3);let x='';
     if(live&&hudIn!==live.id){const n=(live.people||[]).length;x=`<button type="button" class="hd-strip" data-hs="join" data-id="${live.id}"><span class="hd-live" aria-hidden="true"><i></i></span><span><b>${esc(live.title)} is live</b><small>${n?`${n} ${n===1?'hero':'heroes'} on now`:'with '+esc(hsFirst(hsCoach(live).name))}</small></span><em>Join</em></button>`}
     else if(mine){const m=Math.max(0,Math.round((Date.parse(mine.starts_at)-Date.now())/6e4));x=`<button type="button" class="hd-strip" data-hs="go"><span><b>Your huddle ${m?'starts in '+m+' min':'is about to start'}</b><small>${esc(mine.title)} with ${esc(hsFirst(hsCoach(mine).name))}</small></span><em>Open</em></button>`}
     if(t.innerHTML!==x)t.innerHTML=x}}catch(e){}}
 setInterval(()=>{try{const c=$('hsCd');if(c&&!document.hidden){const at=c.dataset.at;c.textContent=hsCdTxt(at);if(Date.parse(at)-Date.now()<=15*60e3&&!c.dataset.soon){c.dataset.soon=1;hsPaint()}}const e=$('hsEl');if(e&&!document.hidden)e.textContent=hsElTxt(e.dataset.at)}catch(e){}},1000);
+function hsNext(){return(HS.sessions||[]).find(s=>s.status==='scheduled'&&hsK(s.starts_at)>dKey(new Date()))}
+function hsClose(){try{const el=$('clHud');if(!el)return;const s=hsNext();if(!s){el.innerHTML='';return}const c=hsCoach(s),day=hsK(s.starts_at),tm=new Date();tm.setDate(tm.getDate()+1);const dl=day===dKey(tm)?'tomorrow’s':hsDayLbl(day).split(',')[0]+'’s';
+  el.innerHTML=`<div class="cl-hd">${hsAv(c)}<span><b>${s.mine?'You’re in for '+dl+' huddle':'See you at '+dl+' huddle?'}</b><small>${hsT(s.starts_at)} · ${esc(s.title)} with ${esc(hsFirst(c.name))}</small></span>${s.mine?'<span class="hs-btn on" style="flex:none">Reserved ✓</span>':`<button type="button" class="hs-btn" style="flex:none" data-hs="res" data-id="${s.id}">Reserve</button>`}</div>`}catch(e){}}
 function hsMenu(id){const s=HS.sessions.find(x=>x.id===id);if(!s)return;const dw=new Date(s.starts_at).toLocaleDateString('en-US',{weekday:'long'});
   const d=hsSheet(`<p class="hss-k">${esc(hsDayLbl(hsK(s.starts_at)))} at ${hsT(s.starts_at)}</p><h3 style="margin-bottom:8px">${esc(s.title)}</h3>
   <button type="button" class="hss-mi" data-k="cal">Add to my calendar</button>
@@ -3230,6 +3271,9 @@ async function hsRegs(id){const s=HS.sessions.find(x=>x.id===id);const d=hsSheet
   const r=await hsApi('regs',{id});const P=(r&&r.people)||[];const el=d.querySelector('#hsR');if(el)el.innerHTML=P.length?P.map(p=>`<div class="hss-row">${hsAv(p)}<span>${esc(p.name)}</span></div>`).join(''):'<p class="hss-sub">No one has reserved yet.</p>'}
 async function hsCancel(id){const s=HS.sessions.find(x=>x.id===id);if(!s)return;const d=hsSheet(`<h3>Cancel this huddle?</h3><p class="hss-sub">${esc(hsDayLbl(hsK(s.starts_at)))} at ${hsT(s.starts_at)}${s.regs?` · ${s.regs} reserved`:''}</p><button type="button" class="hss-b dk" data-k="one">Cancel this one</button>${s.series?'<button type="button" class="hss-b" data-k="all">Stop the whole weekday series</button>':''}<button type="button" class="hss-x">Keep it</button>`);
   d.addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b)return;b.disabled=true;const r=await hsApi('cancel',{id,series:b.dataset.k==='all'});d.remove();toast(r&&r.ok?'Huddle canceled':'Couldn’t cancel it');hsLoad()})}
+function hsShowedUp(){try{S.hudDays=S.hudDays||{};if(S.hudDays[TK])return;S.hudDays[TK]=1;S.hudPts=S.hudPts||{};S.hudPts[TK]=100;save();setTimeout(()=>toast('+100 points for showing up'),2500);try{syncRank()}catch(_){}}catch(e){}}
+function hsStreak(){const D=S.hudDays||{};let n=0;const d=new Date();if(!D[dKey(d)]){do{d.setDate(d.getDate()-1)}while(d.getDay()===0||d.getDay()===6)}
+  while(D[dKey(d)]){n++;do{d.setDate(d.getDate()-1)}while(d.getDay()===0||d.getDay()===6)}return n}
 function hudDaily(){return new Promise((ok,no)=>{if(window.DailyIframe)return ok(window.DailyIframe);const sc=document.createElement('script');sc.src='https://unpkg.com/@daily-co/daily-js';sc.crossOrigin='anonymous';sc.onload=()=>window.DailyIframe?ok(window.DailyIframe):no(new Error('daily'));sc.onerror=no;document.head.appendChild(sc)})}
 function hudBox(){let d=$('hud');if(d)return d;d=document.createElement('div');d.id='hud';d.className='full';d.setAttribute('role','dialog');d.setAttribute('aria-label','Morning Huddle');
   d.innerHTML=`<div class="hud-f" id="hudF"></div><span class="hud-live" aria-hidden="true"><i></i>LIVE</span><button type="button" class="hud-tap" aria-label="Open the huddle"></button><button type="button" class="hud-min">Minimize</button><button type="button" class="hud-x">Leave</button>`;
@@ -3241,7 +3285,7 @@ async function hudGo(action,id){if(hudBusy)return;if(hudIn){hudBox().classList.a
     if(HUD_STUB||r.url==='stub'){d.classList.add('stub');$('hudF').innerHTML='<div class="hud-ph"><b>Morning Huddle</b><small>Live video shows here in the real app</small></div>'}
     else{const DI=await hudDaily();hudFrame=DI.createFrame($('hudF'),{showLeaveButton:true,showFullscreenButton:false,iframeStyle:{width:'100%',height:'100%',border:'0'}});
       hudFrame.on('left-meeting',e=>{hudLeave(true);setTimeout(hsLoad,600)});hudFrame.on('meeting-session-state-updated',()=>{});hudFrame.on('error',()=>{toast('The video call hit a problem');hudLeave(true)});await hudFrame.join({url:r.url,token:r.token})}
-    buzz&&buzz([20,30])}
+    buzz&&buzz([20,30]);hsShowedUp()}
   catch(e){toast('Couldn’t start the video. Check camera and mic access');hudLeave(true)}
   hudBusy=false;setTimeout(hsLoad,1500);hsPaint()}
 async function hudLeave(quiet){const f=hudFrame;hudFrame=null;hudIn=null;try{if(f){try{await f.leave()}catch(_){}f.destroy()}}catch(e){}const d=$('hud');if(d)d.remove();hsPaint();if(!quiet)setTimeout(hsLoad,800)}
@@ -3284,7 +3328,7 @@ function renderAside(){const a=$('dAside');if(!a||!DESK.matches)return;
   const up=tribeUp().filter(x=>!x.me&&x.up);
   const rows=boardRows('tribe').slice(0,5);
   const feed=allPosts().slice(0,4);
-  const line=x=>x.type==='am'?'won the morning.':x.type==='five'?'had a five star day.':x.type==='badge'?'earned the '+esc(x.text||'')+' badge.':x.type==='rank'?'reached '+esc(x.text||'')+'.':esc(x.text||'shared a win.');
+  const line=x=>x.type==='am'?'won the morning.':x.type==='five'?'had a five star day.':x.type==='badge'?'earned the '+esc(x.text||'')+' badge.':x.type==='huddle'?'led the huddle with '+(x.streak||0)+' heroes.':x.type==='rank'?'reached '+esc(x.text||'')+'.':esc(x.text||'shared a win.');
   a.innerHTML=`<section class="dCall"><div class="dTiles">${['You'].concat(up.map(x=>x.n.split(' ')[0])).slice(0,6).map((n,i)=>`<span style="background:${['#5a3d2b','#2f4a5c','#4a3b5c','#3b5240','#5c4a2f','#3a3a46'][i]}">${esc(n)}</span>`).join('')}</div>
    <div class="dCb"><div class="dLive">MORNING HUDDLE</div><b>Live calls coming soon</b>
    <button type="button" class="dJoin" data-dgo="tribe">See the Tribe</button></div></section>
@@ -3306,6 +3350,8 @@ function postCard(x){const TH=threadHTML(x);const on=x.real?!!x.cheered:!!S.chee
   else if(x.type==='win')body=`<p class="pc-h">${w.me?'Your':esc(w.n.split(' ')[0])+'’s'} win today</p><blockquote class="pc-q">${esc(x.text)}</blockquote>${x.stars?`<div class="pc-stars">${'★'.repeat(x.stars)}<i>${'★'.repeat(5-x.stars)}</i></div>`:''}`;
   else if(x.type==='five')body=`<p class="pc-h">${w.me?'You':esc(w.n.split(' ')[0])} had a five star day</p><div class="pc-stars">★★★★★</div>`;
   else if(x.type==='badge'){const bid=String(x.key||x.id||'').replace(/^p-\d{4}-\d\d-\d\d-/,'').replace(/^bd-/,'');body=`<p class="pc-h">${w.me?'You':esc(w.n.split(' ')[0])} earned a badge</p><div class="pc-bdg">${BDI[bid]?bdSVG(bid,52):''}<b>${esc(x.text||'')}</b></div>`}
+  else if(x.type==='huddle'){const ids=Array.isArray(x.acts)?x.acts:[],n=x.streak||ids.length,M=(CM.members||[]);const fp=ids.slice(0,5).map(id=>{const r=M.find(m=>(m.user_id||m.id)===id);const p=r?cmPerson(r):{i:'MH',c:'#f26b1d'};return`<span class="av av2" style="--pc:${p.c}${p.ph?`;background:url(${p.ph}) center/cover;color:transparent`:''}">${esc(p.i)}</span>`}).join('');
+    body=`<p class="pc-h">${n} ${n===1?'hero':'heroes'} showed up to ${w.me?'your':'the'} huddle</p><div class="pc-hd"><span class="fp">${fp}</span><small>${esc(x.text||'Morning Huddle')}</small></div>`}
   else if(x.type==='rank'){const ri=RANKS.findIndex(k=>k[0]===x.text);body=`<p class="pc-h">${w.me?'You':esc(w.n.split(' ')[0])} reached a new rank</p><div class="pc-bdg">${ri>=0?badgeSVG(ri,44):''}<b>${esc(x.text||'')}</b></div>`}
   return `<article class="pc${w.me?' mine':''}"><div class="pc-top"><span class="av av2" style="--pc:${w.c}${phSt(w)}" data-pp="${w.me?'me':esc(w.key||w.n)}" role="button" aria-label="${esc(w.n)}">${esc(w.i)}</span><span class="pc-who" data-pp="${w.me?'me':esc(w.key||w.n)}" role="button">${esc(w.n)}</span><span class="pc-ago">${ago(x.t)}</span></div>${body}<div class="pc-acts2">${TH.btn}${w.me?'<span class="pc-you">Shared with your Tribe</span>':''}<button type="button" class="pc-cheer${on?' on':''}" data-cheer="${esc(x.id)}" aria-pressed="${on}" ${w.me?'hidden':''}><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg><span>${cnt?cnt:''} ${cnt===1?'cheer':'cheers'}</span></button></div>${TH.box}</article>`}
 var OPENC=new Set();
@@ -3397,7 +3443,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)cmLoad()})
 setTimeout(()=>cmLoad(true),2200);
 /* ===== leaderboard model ===== */
 function todayPts(p){return UPAT[p.n]!=null&&minsOf(UPAT[p.n])<=nowMin()?300:0}
-function boardRows(scope){const mePts=weekStats().pts,meToday=(S.xpLog&&S.xpLog[TK])||0;
+function boardRows(scope){const mePts=weekStats().pts,meToday=((S.xpLog&&S.xpLog[TK])||0)+hudP(TK);
   const ppl=(scope==='all'?allPeople():tribePeople()).map((p,k)=>({...p,k,pts:p.real?p.pts:p.s*60,ypts:p.real?p.pts:p.s*60-todayPts(p)}));
   const me={n:'You',i:(U&&U.name?U.name[0].toUpperCase():'Y'),c:'#f26b1d',me:1,st:streakNow(),pts:mePts,ypts:mePts-meToday};
   const rows=ppl.concat([me]);const yr=[...rows].sort((a,b)=>b.ypts-a.ypts);rows.sort((a,b)=>b.pts-a.pts);
@@ -3430,7 +3476,7 @@ function pfNudge(){if(!U||!U.start)return'';const m=pfMiss();if(!m.length||(U.pf
 function pfPaint(){try{const h=pfNudge();['pfNudgeT','pfNudgeR'].forEach(id=>{const el=$(id);if(el&&el.innerHTML!==h)el.innerHTML=h})}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-pfx]')){e.stopPropagation();UP().pfHide=Date.now()+3*864e5;saveU();pfPaint();return}if(e.target.closest('[data-pfgo]'))openRit('me',0)});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-pfgo]')){e.preventDefault();openRit('me',0)}});
-function pfAsk(){if(!U||!U.start||U.pfAsked||(U.p&&U.p.photo)||$('pfAsk'))return;UP().pfAsked=Date.now();saveU();
+function pfAsk(){if(!U||!U.start||U.pfAsked||(U.p&&U.p.photo)||$('pfAsk'))return;if($('bdUn')||$('hud')||$('winFx')){setTimeout(pfAsk,4000);return}UP().pfAsked=Date.now();saveU();
   const d=document.createElement('div');d.id='pfAsk';d.className='cpk';d.setAttribute('role','dialog');d.setAttribute('aria-label','Add your photo');
   d.innerHTML=`<div class="cpk-c pfk"><label class="pfa-av pfk-av"><b>+</b><span>Add photo</span><input type="file" accept="image/*" hidden></label><h3>Let your Tribe see you</h3><p>A face makes every cheer feel real. Add a photo so the heroes cheering you on know who you are.</p><label class="pfk-go">Add my photo<input type="file" accept="image/*" hidden></label><button type="button" class="pfk-no">Not now</button></div>`;
   const close=()=>d.remove();d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.pfk-no'))close()});
@@ -3483,8 +3529,8 @@ function renderChal(){const d=chalDay(),c=$('chal');if(!c)return;if(U&&!U.plan&&
  const cc=$('chalCard');if(!cc)return;if(!U){cc.hidden=true;return}cc.hidden=false;
  if(U.plan&&U.plan!=='coach'){cc.innerHTML=`<div class="lbl" style="margin:0">Your plan</div><b style="font-size:17px">${esc(PLAN[U.plan])}</b><p class="soft" style="font-size:13px;margin-top:4px">Thanks for being a Morning Hero.</p><button type="button" class="txtbtn gray" data-replay>Replay onboarding (demo)</button>`;return}
  const n=Math.min(7,Math.max(0,d));cc.innerHTML=`<div class="lbl" style="margin:0">7 Day Challenge</div><b style="font-size:17px">${d>7?'Challenge complete':'Day '+n+' of 7'}</b><div class="dots" aria-hidden="true">${[1,2,3,4,5,6,7].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</div><button type="button" class="btn sm" data-plans>See plans</button> <button type="button" class="txtbtn gray" data-replay>Replay onboarding (demo)</button>`}
-function obShow(n){['ob1','ob2','obV','ob3','obPf'].forEach((id,k)=>$(id).hidden=k!==n-1);$('obSkip').hidden=n===5;if(n===5)pfObFill();if(n===3)$('obVz').innerHTML=visionHTML();const o=$('onb');o.classList.remove('dark');o.classList.add('light');o.scrollTop=0;
- const f=n===3||n===5?null:$(['obEm','obNm',null,'obGo'][n-1]);if(f)setTimeout(()=>f.focus({preventScroll:true}),50)}
+function obShow(n){['ob1','ob2','obV','ob3','obPf','obHuddle'].forEach((id,k)=>$(id).hidden=k!==n-1);$('obSkip').hidden=n>=5;if(n===5)pfObFill();if(n===3)$('obVz').innerHTML=visionHTML();const o=$('onb');o.classList.remove('dark');o.classList.add('light');o.scrollTop=0;
+ const f=n===3||n>=5?null:$(['obEm','obNm',null,'obGo'][n-1]);if(f)setTimeout(()=>f.focus({preventScroll:true}),50)}
 function openOnb(){const keep=U&&U.email?{email:U.email,name:U.name}:{};U=U&&U.start?U:keep;$('onb').hidden=false;document.body.style.overflow='hidden';if(U.email&&!U.start){if(U.name)$('obNm').value=U.name;obShow(2)}else obShow(1)}
 $('ob1').addEventListener('submit',e=>{e.preventDefault();const v=$('obEm').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){$('obE1').textContent='Enter a valid email so I can send your book.';$('obEm').focus();return}$('obE1').textContent='';U.email=v;saveU();obShow(2)});
 $('ob2').addEventListener('submit',e=>{e.preventDefault();const n=$('obNm').value.trim();if(!n){$('obE2').textContent='Add your first name.';$('obNm').focus();return}if(!$('obSrc').value){$('obE2').textContent='Let me know how you found me.';$('obSrc').focus();return}
@@ -3495,8 +3541,18 @@ function obDone(){$('onb').hidden=true;document.body.style.overflow='';greet();r
 function pfObFill(){const q=UP().p;$('obCity').value=q.city||'';$('obWhy').value=q.about||'';pfObAv()}
 function pfObAv(){const ph=UP().p.photo,a=$('obAv');a.classList.toggle('has',!!ph);a.style.backgroundImage=ph?`url(${ph})`:'';$('obAvC').textContent=ph?'Looking good. Tap to change it':'A clear photo of your face works best'}
 $('obAvF').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)phFile(f).then(u=>{UP().p.photo=u;saveU();pfObAv()}).catch(()=>{$('obAvC').textContent='That photo didn’t load. Try another one'});e.target.value=''});
-$('obPf').addEventListener('submit',e=>{e.preventDefault();const q=UP().p,c=$('obCity').value.trim(),w=$('obWhy').value.trim();if(c)q.city=c.slice(0,60);if(w)q.about=w.slice(0,200);saveU();obDone()});
-$('obPfSkip').addEventListener('click',()=>obDone());
+$('obPf').addEventListener('submit',e=>{e.preventDefault();const q=UP().p,c=$('obCity').value.trim(),w=$('obWhy').value.trim();if(c)q.city=c.slice(0,60);if(w)q.about=w.slice(0,200);saveU();obHuddle()});
+$('obPfSkip').addEventListener('click',()=>obHuddle());
+let obHdS=null;
+async function obHuddle(){try{if(!HS.at)await hsLoad();obHdS=(HS.sessions||[]).find(s=>s.status==='scheduled'&&Date.parse(s.starts_at)>Date.now()+20*60e3)||null}catch(e){obHdS=null}
+  if(!obHdS){obDone();return}const s=obHdS,c=hsCoach(s),G=(s.going||[]).slice(0,6),t=[hsTile(c,{coach:1})].concat(G.map(p=>hsTile(p)));
+  t.push(hsTile({id:HS.me,name:(U&&U.name)||'You',photo:U&&U.p&&U.p.photo},{me:1}));
+  $('obHdSub').textContent=(s.series?'Every weekday at '+hsT(s.starts_at):'Next one: '+hsDayLbl(hsK(s.starts_at))+' at '+hsT(s.starts_at))+', heroes come together on a live Morning Huddle and do the Win the Morning ritual as one.';
+  $('obHdC').innerHTML=`<div class="obHd"><span class="k">Your first huddle · ${esc(hsDayLbl(hsK(s.starts_at)).split(',')[0])} ${hsT(s.starts_at)} with ${esc(hsFirst(c.name))}</span><b>${hsT(s.starts_at)} ${esc(s.title)}</b>${s.blurb?`<small>${esc(s.blurb)}</small>`:''}${hsGrid(t.slice(0,7),null,0)}</div>`;
+  obShow(6)}
+$('obHuddle').addEventListener('submit',async e=>{e.preventDefault();const b=$('obHdGo'),s=obHdS;if(!s){obDone();return}b.disabled=true;b.textContent='Saving…';const r=await hsApi('reserve',{id:s.id});b.disabled=false;b.textContent='Save my seat';
+  if(r&&r.ok){s.mine=true;s.regs++;obDone();setTimeout(()=>{try{toast('Your seat is saved. See you there');hsLoad()}catch(_){}},600)}else{toast('Couldn’t save your seat. You can do it from the Tribe tab');obDone()}});
+$('obHdSkip').addEventListener('click',()=>obDone());
 $('obV').addEventListener('submit',e=>{e.preventDefault();const v=VIS();for(let k=v.length-1;k>=0;k--){if(!v[k].t||!v[k].t.trim()){v.splice(k,1);VOX.splice(k,1)}}if(v.length){S.wantsDay=TK;WH()[TK]=v.map(x=>x.t.trim())}save();saveVox();obShow(4)});
 $('obVskip').addEventListener('click',()=>obShow(4));
 $('obGo').addEventListener('click',()=>{U.start=U.start||TK.split('-').map((x,i)=>i?String(x).padStart(2,'0'):x).join('-');U.joined=U.joined||new Date().toISOString();saveU();$('onb').hidden=true;document.body.style.overflow='';greet();renderChal();go('today');setTimeout(()=>{try{openRit('am',0)}catch(e){}},250)});
@@ -3699,7 +3755,8 @@ var XPSEED=window.MH_LIVE?0:1240;
 var BADGE=[['#f1efea','#bdb9b0','#c9c5bc','#c9c5bc'],['#fdeee3','#e8a172','#f26b1d','#e8a172'],['#eef2f6','#9fb0c2','#f26b1d','#9fb0c2'],['#fdf3d8','#e0b23c','#f26b1d','#e0b23c'],['#f26b1d','#c4520f','#ffffff','#ffe1c8'],['#2a2440','#e0b23c','#ffc94a','#ffc94a']];
 function badgeSVG(r,h,lock){const c=BADGE[r];const n=[0,3,5,7,9,11][r];const rays=[];for(let i=0;i<n;i++){const a=(n===1?0:(-70+140*i/(n-1)))*Math.PI/180;rays.push([12+Math.sin(a)*7,18.2-Math.cos(a)*7,12+Math.sin(a)*9.6,18.2-Math.cos(a)*9.6])}
   return `<svg class="badge${lock?' lock':''}" width="${Math.round(h*24/28)}" height="${h}" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1.5 21.5 5v8c0 6.4-4 11-9.5 13.5C6.5 24 2.5 19.4 2.5 13V5z" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.8 18.2a5.2 5.2 0 0 1 10.4 0z" fill="${c[2]}"/><path d="M5.5 18.2h13" stroke="${c[1]}" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>${rays.map(q=>`<path d="M${q[0].toFixed(2)} ${q[1].toFixed(2)}L${q[2].toFixed(2)} ${q[3].toFixed(2)}" stroke="${c[3]}" stroke-width="1.3" stroke-linecap="round"/>`).join('')}</svg>`}
-function xpTotal(){const L=S.xpLog||{};return XPSEED+Object.keys(L).reduce((a,k)=>a+(L[k]||0),0)}
+const hudP=k=>(S.hudPts&&S.hudPts[k])||0;
+function xpTotal(){const L=S.xpLog||{},P=S.hudPts||{};return XPSEED+Object.keys(L).reduce((a,k)=>a+(L[k]||0),0)+Object.keys(P).reduce((a,k)=>a+(P[k]||0),0)}
 function rankOf(x){let r=0;RANKS.forEach((k,i)=>{if(x>=k[1])r=i});return r}
 function wonOn(d){const k=dKey(d);if(S.amPts&&S.amPts[k])return !!S.amPts[k].won;if(k===TK||d>T0)return false;return sample(d).done.length>=3}
 /* streak: any day you did the morning routine, even partly */
@@ -3712,7 +3769,7 @@ function multFor(st){return st>=30?2:st>=7?1.5:1}
 function fiveDays(from,to){let n=0;const d=new Date(from);while(d<=to){const x=data(d);if(x&&(x.done||[]).length>=5)n++;d.setDate(d.getDate()+1)}return n}
 function weekStart(off){const d=new Date(T0);d.setDate(d.getDate()-((d.getDay()+6)%7)-7*(off||0));d.setHours(0,0,0,0);return d}
 function bestStreak(){let best=0,cur=0;const d=new Date(T0);d.setDate(d.getDate()-365);const st=U&&U.start?new Date(U.start+'T00:00'):null;while(d<=T0){if(!st||d>=st){if(amOn(d)){cur++;best=Math.max(best,cur)}else if(dKey(d)!==TK)cur=0}d.setDate(d.getDate()+1)}return Math.max(best,streakNow())}
-function weekStats(){let won=0,pts=0;const d=new Date(T0);const nd=((T0.getDay()+6)%7)+1;for(let i=0;i<nd;i++){const k=dKey(d);const w=wonOn(d);if(w)won++;pts+=(S.xpLog&&S.xpLog[k]!=null)?S.xpLog[k]:(w&&k!==TK?300:0);d.setDate(d.getDate()-1)}return{won,pts}}
+function weekStats(){let won=0,pts=0;const d=new Date(T0);const nd=((T0.getDay()+6)%7)+1;for(let i=0;i<nd;i++){const k=dKey(d);const w=wonOn(d);if(w)won++;pts+=((S.xpLog&&S.xpLog[k]!=null)?S.xpLog[k]:(w&&k!==TK?300:0))+hudP(k);d.setDate(d.getDate()-1)}return{won,pts}}
 function rankBox(tot){const r=rankOf(tot),nx=RANKS[r+1];const base=RANKS[r][1];const pct=nx?Math.min(100,(tot-base)/(nx[1]-base)*100):100;
   return{r,name:RANKS[r][0],next:nx?nx[0]:null,nextAt:nx?nx[1]:null,pct,toNext:nx?nx[1]-tot:0,reward:nx?nx[2]:''}}
 function syncRank(){try{const tot=xpTotal(),rb=rankBox(tot);$('rankN').innerHTML=badgeSVG(rb.r,26);$('rankN').setAttribute('aria-label','Rank: '+rb.name);$('rankN').title=rb.name;$('streak').textContent=streakNow();
@@ -3741,12 +3798,13 @@ function winVoice(){if(!VOX_WIN.length||!S.sound)return;try{const au=new Audio(V
 const BDG=[['s3','3 day streak','streak',3,'Win the morning 3 days in a row'],['s7','7 day streak','streak',7,'Win the morning 7 days in a row'],['s14','14 day streak','streak',14,'Win the morning 14 days in a row'],['s30','30 day streak','streak',30,'Win the morning 30 days in a row'],['s50','50 day streak','streak',50,'Win the morning 50 days in a row'],['s100','100 day streak','streak',100,'Win the morning 100 days in a row'],['s365','365 day streak','streak',365,'A full year of mornings won'],
  ['f1','First five star day','star',1,'Earn all 5 stars in one day'],['fw','Five star week','star',5,'Five 5 star days in one week'],['f100','100 stars','star',100,'Earn 100 stars in total'],
  ['t1','First post','tribe',1,'Share a win with your Tribe'],['c1','First comment','tribe',1,'Comment on a hero’s post'],['t25','Cheered 25 heroes','tribe',25,'Send 25 cheers to your Tribe'],
- ['w30','Wants for 30 days','habit',30,'Write your wants on 30 days'],['p10','Planned 10 days','habit',10,'Give every hour a purpose on 10 days'],['e10','Early riser','sun',10,'Win the morning before 6 AM 10 times']];
+ ['w30','Wants for 30 days','habit',30,'Write your wants on 30 days'],['p10','Planned 10 days','habit',10,'Give every hour a purpose on 10 days'],['e10','Early riser','sun',10,'Win the morning before 6 AM 10 times'],
+ ['hd1','First huddle','huddle',1,'Show up to a live Morning Huddle'],['hdw','Full huddle week','huddle',5,'Show up to 5 huddles in one week'],['hd10','10 huddles','huddle',10,'Show up to 10 Morning Huddles']];
 const BDI=Object.fromEntries(BDG.map(b=>[b[0],b]));
-const BDC={streak:['#ffa25a','#e0560c','#b8420a'],star:['#ffd66e','#eda21a','#c07c08'],tribe:['#ffa3b5','#de5677','#b73a5a'],habit:['#a9d8ad','#57a063','#3e7d48'],sun:['#ffcf8f','#f5852e','#d35e12']};
-const BDICO={streak:'<path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z"/>',star:'<path d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9L3.4 9.4l6-.7z"/>',tribe:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',habit:'<path d="M5 12.5l4.3 4.3L19 7.2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',sun:'<path d="M4 16h16M7.5 16a4.5 4.5 0 0 1 9 0z"/><path d="M12 5v3M5.6 8.6l1.8 1.8M18.4 8.6l-1.8 1.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'};
+const BDC={streak:['#ffa25a','#e0560c','#b8420a'],star:['#ffd66e','#eda21a','#c07c08'],tribe:['#ffa3b5','#de5677','#b73a5a'],habit:['#a9d8ad','#57a063','#3e7d48'],sun:['#ffcf8f','#f5852e','#d35e12'],huddle:['#c9b8ff','#8a63e6','#6343c2']};
+const BDICO={huddle:'<path d="M8.5 8.5a2.6 2.6 0 1 1 0 .01M15.5 8.5a2.6 2.6 0 1 1 0 .01"/><path d="M3.5 18c.6-3 2.6-4.6 5-4.6s4.4 1.6 5 4.6zM12.6 15.2c.8-1.1 1.8-1.8 2.9-1.8 2.4 0 4.4 1.6 5 4.6h-6.5"/>',streak:'<path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z"/>',star:'<path d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9L3.4 9.4l6-.7z"/>',tribe:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',habit:'<path d="M5 12.5l4.3 4.3L19 7.2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',sun:'<path d="M4 16h16M7.5 16a4.5 4.5 0 0 1 9 0z"/><path d="M12 5v3M5.6 8.6l1.8 1.8M18.4 8.6l-1.8 1.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'};
 let bdUid=0;
-function bdSVG(id,z,lock){const b=BDI[id];if(!b)return'';const c=lock?['#efece6','#ddd9d1','#c9c4ba']:BDC[b[2]],g='bg'+(++bdUid),num=/^s|^f100|^t25|^w30|^p10|^e10/.test(id)?String(b[3]):'';const ic=lock?BDICO[b[2]].replace(/#fff/g,'#b9b3a8'):BDICO[b[2]];
+function bdSVG(id,z,lock){const b=BDI[id];if(!b)return'';const c=lock?['#efece6','#ddd9d1','#c9c4ba']:BDC[b[2]],g='bg'+(++bdUid),num=/^s|^f100|^t25|^w30|^p10|^e10|^hd10/.test(id)?String(b[3]):'';const ic=lock?BDICO[b[2]].replace(/#fff/g,'#b9b3a8'):BDICO[b[2]];
   const icon=num?`<g transform="translate(20 10) scale(1)" fill="${lock?'#b9b3a8':'#fff'}">${ic}</g><text x="32" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="${num.length>2?12:14}" fill="${lock?'#b9b3a8':'#fff'}">${num}</text>`:`<g transform="translate(14 14) scale(1.5)" fill="${lock?'#b9b3a8':'#fff'}">${ic}</g>`;
   const sc=Array.from({length:16},(_,i)=>{const a=i/16*6.2832;return`${32+31*Math.cos(a)},${32+31*Math.sin(a)} ${32+28*Math.cos(a+.196)},${32+28*Math.sin(a+.196)}`}).join(' ');
   return`<svg class="bdm" width="${z}" height="${z}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><polygon points="${sc}" fill="${c[2]}"/><circle cx="32" cy="32" r="25" fill="url(#${g})"/><circle cx="32" cy="32" r="21.5" fill="none" stroke="#fff" stroke-opacity="${lock?.7:.45}" stroke-width="1.4"/>${lock?'':'<path d="M14 24a20 20 0 0 1 26-13" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>'}${icon}</svg>`}
@@ -3756,8 +3814,8 @@ function bdStats(){const days={};const put=(k,n)=>{if(k&&k<=TK&&n>0)days[k]=Math
   if(S.waited===TK){S.wantDays=S.wantDays||{};S.wantDays[TK]=1}
   try{const a=amScore();if(a.n&&a.tot){S.fullDays=S.fullDays||{};S.fullDays[TK]=1}}catch(e){}
   let stk=0;try{stk=streakNow()}catch(e){}S.bestStk=Math.max(S.bestStk||0,stk);
-  const n=o=>Object.keys(o||{}).length;
-  return{streak:S.bestStk,f1:five.length,fw:Math.max(0,...Object.values(wk)),f100:Object.values(days).reduce((a,b)=>a+b,0),t1:Math.max(S.postN||0,(S.posts||[]).length),c1:S.cmtN||0,t25:S.cheerN||0,w30:n(S.wantDays),p10:n(S.fullDays),e10:n(S.earlyDays)}}
+  const n=o=>Object.keys(o||{}).length;const hw={};Object.keys(S.hudDays||{}).forEach(k=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()-((d.getDay()+6)%7));const m=dKey(d);hw[m]=(hw[m]||0)+1});
+  return{streak:S.bestStk,f1:five.length,fw:Math.max(0,...Object.values(wk)),f100:Object.values(days).reduce((a,b)=>a+b,0),t1:Math.max(S.postN||0,(S.posts||[]).length),c1:S.cmtN||0,t25:S.cheerN||0,w30:n(S.wantDays),p10:n(S.fullDays),e10:n(S.earlyDays),hd1:n(S.hudDays),hd10:n(S.hudDays),hdw:Math.max(0,...Object.values(hw))}}
 function bdProg(st,b){const cur=b[2]==='streak'?st.streak:st[b[0]]||0;return[Math.min(cur,b[3]),b[3]]}
 let bdBusy=0;
 function badgeCheck(){if(bdBusy||window.MH_DEMO)return[];bdBusy=1;try{S.badges=S.badges||{};const st=bdStats(),nw=[];BDG.forEach(b=>{const[c,g]=bdProg(st,b);if(c>=g&&!S.badges[b[0]]){S.badges[b[0]]=TK;nw.push(b[0])}});
@@ -4286,7 +4344,7 @@ const CROWN_SVG='<svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><path d
 function recapDue(){const d=new Date(),dw=d.getDay(),h=d.getHours();if(!((dw===0&&h>=17)||(dw===1&&h<12)))return null;const ws=dw===0?weekStart(0):weekStart(1);const key=dKey(ws);if(S.recapSeen===key)return null;if(U&&U.start&&U.start>=dKey(T0)&&dw===0)return null;return ws}
 function showRecap(){const ws=recapDue();if(!ws||!$('rit').hidden||!$('onb').hidden||!$('upg').hidden)return;S.recapSeen=dKey(ws);save();
   const we=new Date(ws);we.setDate(we.getDate()+6);const end=we>T0?T0:we;const days=[];let won=0,pts=0,five=0,best=null;
-  for(let i=0;i<7;i++){const d=new Date(ws);d.setDate(d.getDate()+i);const k=dKey(d),fut=d>T0,w=!fut&&wonOn(d),x=fut?null:data(d),n=x?(x.done||[]).length:0;if(w)won++;if(n>=5)five++;const p=(S.xpLog&&S.xpLog[k]!=null)?S.xpLog[k]:(w&&k!==TK?300:0);pts+=p;if(!fut&&(!best||n>best.n))best={n,d};days.push({w,fut,n,l:'MTWTFSS'[i]})}
+  for(let i=0;i<7;i++){const d=new Date(ws);d.setDate(d.getDate()+i);const k=dKey(d),fut=d>T0,w=!fut&&wonOn(d),x=fut?null:data(d),n=x?(x.done||[]).length:0;if(w)won++;if(n>=5)five++;const p=((S.xpLog&&S.xpLog[k]!=null)?S.xpLog[k]:(w&&k!==TK?300:0))+hudP(k);pts+=p;if(!fut&&(!best||n>best.n))best={n,d};days.push({w,fut,n,l:'MTWTFSS'[i]})}
   const stk=streakNow(),ld=boardRows('tribe'),me=ld.find(r=>r.me),rk=ld.indexOf(me)+1;
   const el=document.createElement('div');el.className='cfx rcp';el.setAttribute('role','dialog');el.setAttribute('aria-label','Your week');
   el.innerHTML=`<div class="cf-in"><div class="cf-k">Your week</div><h2 class="cf-h" style="font-size:26px">${won} of 7 mornings won</h2>
