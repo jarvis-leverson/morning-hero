@@ -60,7 +60,12 @@ async function tidy() {
   const { data } = await admin.from("huddle_sessions").select("id,room,starts_at,duration,status,started_at").eq("status", "live");
   for (const s of data || []) {
     const end = Math.max(Date.parse(s.starts_at), Date.parse(s.started_at || s.starts_at)) + (s.duration + 90) * 60e3;
-    if (Date.now() > end) {
+    // Everyone left the video: close it out once the call has been open a few minutes.
+    let empty = false;
+    if (s.room && Date.now() - Date.parse(s.started_at || s.starts_at) > 4 * 60e3) {
+      try { const p = await daily("/rooms/" + s.room + "/presence"); empty = !!p && typeof p.total_count === "number" && p.total_count === 0; } catch (_) { empty = false; }
+    }
+    if (Date.now() > end || empty) {
       await admin.from("huddle_sessions").update({ status: "ended", ended_at: new Date().toISOString() }).eq("id", s.id);
       if (s.room) { try { await daily("/rooms/" + s.room, "DELETE"); } catch (_) { /* gone */ } }
       const full = await admin.from("huddle_sessions").select("id,coach,title,starts_at").eq("id", s.id).maybeSingle();

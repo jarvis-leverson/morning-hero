@@ -975,7 +975,7 @@ html.dark .hs-t{filter:invert(1) hue-rotate(180deg)}
 .pl3 p{margin:3px 0 6px;font:400 13.5px Inter,sans-serif;color:#6f6c65}.pl3 ul{list-style:none;margin:0;padding:0}.pl3 li{position:relative;padding:4px 0 4px 22px;font:500 14px/1.35 Inter,sans-serif;color:#2b2925;border:0}
 .pl3 li::before{content:'';position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;background:#e8f4ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%232e8b3a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/9px no-repeat}
 .pl3 .tag{display:inline-block;margin-top:6px;font:700 11px Inter,sans-serif;letter-spacing:1px;color:#2e8b3a;background:#e8f4ea;border-radius:999px;padding:4px 9px}
-.st-plan{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:12px 2px;text-align:left;font:inherit;color:inherit;cursor:pointer}.st-plan span{flex:1}.st-plan b{display:block;font:600 15px Inter,sans-serif}.st-plan small{font:400 12.5px Inter,sans-serif;color:#8a877f}.st-plan i{font-style:normal;color:#b5520f;font-size:20px}
+.pl-row{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:12px 2px;text-align:left;font:inherit;color:inherit;cursor:pointer}.pl-row span{flex:1}.pl-row b{display:block;font:600 15px Inter,sans-serif}.pl-row small{font:400 12.5px Inter,sans-serif;color:#8a877f}.pl-row i{font-style:normal;color:#b5520f;font-size:20px}
 /* calendar sync strip + chooser */
 .gcw .gsy{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin-right:auto;font-weight:600;font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.gcw .gsy i{font-style:normal;color:#b5520f;font-size:16px;line-height:1}
 .gall{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:#8a877f}
@@ -1015,9 +1015,12 @@ html.dark .hs-t{filter:invert(1) hue-rotate(180deg)}
 .hd-note{margin:2px 0 0;font:500 13px Inter,sans-serif;color:#8a877f;text-align:center}
 .hd-strip{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:10px 0 2px;padding:11px 12px 11px 14px;border-radius:16px;border:1px solid #f6d9c4;background:#fff;cursor:pointer;font:inherit;color:inherit;text-align:left}
 .hd-strip span{flex:1;min-width:0}.hd-strip b{display:block;font:600 15px Inter,sans-serif}.hd-strip small{font:400 13px Inter,sans-serif;color:#6f6c65}
+.ri-hd .hd-live{flex:none!important;width:auto}.ri-hd{max-width:360px;margin:0 0 14px;text-align:left;box-shadow:0 6px 18px rgba(181,82,15,.08)}
 .hd-strip em{font-style:normal;background:#fdf1e8;color:#b5520f;border:1px solid #f6d9c4;border-radius:999px;padding:7px 13px;font:600 13px Inter,sans-serif}
-#hud{position:fixed;z-index:95;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));width:128px;height:178px;border-radius:18px;overflow:hidden;background:#1d1b18;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:all .28s cubic-bezier(.2,.9,.3,1)}
-#hud.full{right:0;bottom:0;width:100%;height:100%;border-radius:0}
+#hud{position:fixed;z-index:95;right:var(--hr,12px);bottom:var(--hb,calc(86px + env(safe-area-inset-bottom)));width:var(--hw,128px);height:calc(var(--hw,128px) * 1.39);touch-action:none;border-radius:18px;overflow:hidden;background:#1d1b18;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:all .28s cubic-bezier(.2,.9,.3,1)}
+#hud.full{right:0;bottom:0;width:100%;height:100%;border-radius:0}#hud.drag{transition:none}
+#hud .hud-rs{position:absolute;z-index:4;left:0;top:0;width:34px;height:34px;border:0;background:none;cursor:nwse-resize;touch-action:none;padding:0}#hud .hud-rs::before{content:'';position:absolute;left:7px;top:7px;width:12px;height:12px;border-left:3px solid #fff;border-top:3px solid #fff;border-radius:4px 0 0 0;opacity:.9;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}#hud.full .hud-rs{display:none}
+#hud:not(.full) .hud-live{left:auto;right:8px}
 #hud .hud-f{position:absolute;inset:0}#hud .hud-f iframe{width:100%!important;height:100%!important;border:0}
 #hud .hud-tap{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;z-index:2}#hud.full .hud-tap{display:none}
 #hud .hud-min{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top));left:10px;display:none;border:0;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font:600 13px Inter,sans-serif;padding:8px 13px;cursor:pointer}
@@ -2647,10 +2650,16 @@ function nlSet(k,a,i,v){if(k==='cf'){a[i].t=v;a[i].plan=true}else a[i]=v}
 function nlNew(k){return k==='cf'?{t:'',plan:true}:''}
 const NLPH={cw:'I closed a big deal',cf:'Something to do differently',yw:'A win from yesterday',yf:'Something to do differently'};
 function nlRows(k){const a=nlArr(k);return a.map((x,i)=>`<div class="nl-row"><span class="nl-n">${i+1}</span><input class="nl-in" data-nlk="${k}" data-nli="${i}" value="${esc(nlGet(k,a,i))}" placeholder="${i?'':NLPH[k]}" maxlength="140" autocomplete="off" enterkeyhint="next"></div>`).join('')}
+/* move to the next list (wins to fixes) and bring it above the keyboard */
+function nlJump(k){const el=document.querySelector('[data-nlk="'+k+'"][data-nli="0"]');if(!el)return false;el.focus();nlShow(el);return true}
+function nlShow(el){const sec=el.closest('.nl');const tgt=(sec&&sec.previousElementSibling&&sec.previousElementSibling.classList.contains('ri-sec'))?sec.previousElementSibling:el;[60,350].forEach(ms=>setTimeout(()=>{try{tgt.scrollIntoView({block:'start',behavior:'smooth'})}catch(_){}},ms))}
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.nlk!=null&&t.closest('#rit')){const r=t.getBoundingClientRect(),vh=(window.visualViewport&&visualViewport.height)||innerHeight;setTimeout(()=>{const r2=t.getBoundingClientRect(),vh2=(window.visualViewport&&visualViewport.height)||innerHeight;if(r2.bottom>vh2-90)try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},350)}});
 function nlPaint(k,focus,end){document.querySelectorAll('[data-nl="'+k+'"]').forEach(b=>{b.innerHTML=nlRows(k)});if(focus!=null){const el=document.querySelector('[data-nlk="'+k+'"][data-nli="'+focus+'"]');if(el){el.focus();if(end){const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}}}}
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||t.dataset.nlk==null)return;const k=t.dataset.nlk,a=nlArr(k);nlSet(k,a,+t.dataset.nli,t.value);if(k[0]==='c')save()});
 document.addEventListener('keydown',e=>{const t=e.target;if(!t.dataset||t.dataset.nlk==null)return;const k=t.dataset.nlk,a=nlArr(k),i=+t.dataset.nli;
-  if(e.key==='Enter'){e.preventDefault();if(!t.value.trim()&&i===a.length-1&&a.length>1){t.blur();return}if(!t.value.trim())return;a.splice(i+1,0,nlNew(k));if(k[0]==='c')save();nlPaint(k,i+1)}
+  if(e.key==='Enter'){e.preventDefault();const nx={yw:'yf',cw:'cf'}[k];
+    if(!t.value.trim()&&i===a.length-1){if(nx&&nlJump(nx)){if(a.length>1){a.splice(i,1);if(k[0]==='c')save();nlPaint(k)}return}if(a.length>1)t.blur();return}
+    if(!t.value.trim())return;a.splice(i+1,0,nlNew(k));if(k[0]==='c')save();nlPaint(k,i+1)}
   else if(e.key==='Backspace'&&!t.value&&a.length>1){e.preventDefault();a.splice(i,1);if(k[0]==='c')save();nlPaint(k,Math.max(0,i-1),true)}
 });
 
@@ -3258,7 +3267,15 @@ function hsPaint(){try{const el=$('hudSec');if(!el)return;const L=HS.sessions.fi
   const t=$('hudT');if(t){const mine=L.find(s=>s.mine&&s.status==='scheduled'&&Date.parse(s.starts_at)-Date.now()<15*60e3&&Date.parse(s.starts_at)-Date.now()>-30*60e3);let x='';
     if(live&&hudIn!==live.id){const n=(live.people||[]).length;x=`<button type="button" class="hd-strip" data-hs="join" data-id="${live.id}"><span class="hd-live" aria-hidden="true"><i></i></span><span><b>${esc(live.title)} is live</b><small>${n?`${n} ${n===1?'hero':'heroes'} on now`:'with '+esc(hsFirst(hsCoach(live).name))}</small></span><em>Join</em></button>`}
     else if(mine){const m=Math.max(0,Math.round((Date.parse(mine.starts_at)-Date.now())/6e4));x=`<button type="button" class="hd-strip" data-hs="go"><span><b>Your huddle ${m?'starts in '+m+' min':'is about to start'}</b><small>${esc(mine.title)} with ${esc(hsFirst(hsCoach(mine).name))}</small></span><em>Open</em></button>`}
-    if(t.innerHTML!==x)t.innerHTML=x}}catch(e){}}
+    if(t.innerHTML!==x)t.innerHTML=x}
+  const rh=$('riHud');if(rh){const x=riHudHTML();if(rh.innerHTML!==x)rh.innerHTML=x}}catch(e){}}
+/* Good morning screen: a live or about to start huddle is one tap away */
+function riHudHTML(){try{if(!HS||!HS.sessions)return'';const live=hsLive();
+  if(live&&hudIn!==live.id){const n=(live.people||[]).length;return`<button type="button" class="hd-strip ri-hd" data-hs="join" data-id="${live.id}"><span class="hd-live" aria-hidden="true"><i></i></span><span><b>${esc(live.title)} is live</b><small>${n?`${n} ${n===1?'hero':'heroes'} on now`:'Win the morning together'}</small></span><em>Join</em></button>`}
+  const nx=HS.sessions.find(s=>s.status==='scheduled'&&Date.parse(s.starts_at)-Date.now()<30*60e3&&Date.parse(s.starts_at)-Date.now()>-30*60e3);if(!nx)return'';
+  const m=Math.max(0,Math.round((Date.parse(nx.starts_at)-Date.now())/6e4)),when=m?'starts in '+m+' min':'is about to start';
+  if(nx.run&&m<=15)return`<button type="button" class="hd-strip ri-hd" data-hs="start" data-id="${nx.id}"><span><b>Your huddle ${when}</b><small>${esc(nx.title)} · you’re hosting</small></span><em>Start the call</em></button>`;
+  return`<button type="button" class="hd-strip ri-hd" data-hs="rgo"><span><b>${esc(nx.title)} ${when}</b><small>with ${esc(hsFirst(hsCoach(nx).name))} · ${nx.mine?'your seat is saved':'live on video'}</small></span><em>${nx.mine?'Open':'Save a seat'}</em></button>`}catch(e){return''}}
 setInterval(()=>{try{const c=$('hsCd');if(c&&!document.hidden){const at=c.dataset.at;c.textContent=hsCdTxt(at);if(Date.parse(at)-Date.now()<=15*60e3&&!c.dataset.soon){c.dataset.soon=1;hsPaint()}}const e=$('hsEl');if(e&&!document.hidden)e.textContent=hsElTxt(e.dataset.at)}catch(e){}},1000);
 function hsNext(){return(HS.sessions||[]).find(s=>s.status==='scheduled'&&hsK(s.starts_at)>dKey(new Date()))}
 function hsClose(){try{const el=$('clHud');if(!el)return;const s=hsNext();if(!s){el.innerHTML='';return}const c=hsCoach(s),day=hsK(s.starts_at),tm=new Date();tm.setDate(tm.getDate()+1);const dl=day===dKey(tm)?'tomorrow’s':hsDayLbl(day).split(',')[0]+'’s';
@@ -3308,9 +3325,25 @@ function hsStreak(){const D=S.hudDays||{};let n=0;const d=new Date();if(!D[dKey(
   while(D[dKey(d)]){n++;do{d.setDate(d.getDate()-1)}while(d.getDay()===0||d.getDay()===6)}return n}
 function hudDaily(){return new Promise((ok,no)=>{if(window.DailyIframe)return ok(window.DailyIframe);const sc=document.createElement('script');sc.src='https://unpkg.com/@daily-co/daily-js';sc.crossOrigin='anonymous';sc.onload=()=>window.DailyIframe?ok(window.DailyIframe):no(new Error('daily'));sc.onerror=no;document.head.appendChild(sc)})}
 function hudBox(){let d=$('hud');if(d)return d;d=document.createElement('div');d.id='hud';d.className='full';d.setAttribute('role','dialog');d.setAttribute('aria-label','Morning Huddle');
-  d.innerHTML=`<div class="hud-f" id="hudF"></div><span class="hud-live" aria-hidden="true"><i></i>LIVE</span><button type="button" class="hud-tap" aria-label="Open the huddle"></button><button type="button" class="hud-min">Minimize</button><button type="button" class="hud-x">Leave</button>`;
-  d.querySelector('.hud-tap').addEventListener('click',()=>d.classList.add('full'));d.querySelector('.hud-min').addEventListener('click',()=>d.classList.remove('full'));d.querySelector('.hud-x').addEventListener('click',()=>hudLeave());
-  document.body.appendChild(d);return d}
+  d.innerHTML=`<div class="hud-f" id="hudF"></div><span class="hud-live" aria-hidden="true"><i></i>LIVE</span><button type="button" class="hud-tap" aria-label="Open the huddle. Drag to move"></button><button type="button" class="hud-rs" aria-label="Drag to resize"></button><button type="button" class="hud-min">Minimize</button><button type="button" class="hud-x">Leave</button>`;
+  d.querySelector('.hud-min').addEventListener('click',()=>{d.classList.remove('full');hudPlace(d)});d.querySelector('.hud-x').addEventListener('click',()=>hudLeave());
+  hudDrag(d);document.body.appendChild(d);return d}
+/* mini player: drag to move, drag the corner to resize, remembered between calls */
+let HUDP=(()=>{try{return JSON.parse(localStorage.getItem('mh_hud'))||{}}catch(e){return{}}})();
+function hudPlace(d){const W=innerWidth,H=innerHeight,w=Math.max(110,Math.min(HUDP.w||128,W-24,(H-120)/1.39)),h=w*1.39;
+  const r=Math.max(8,Math.min(HUDP.r??12,W-w-8)),b=Math.max(8,Math.min(HUDP.b??96,H-h-8));
+  d.style.setProperty('--hw',w+'px');d.style.setProperty('--hr',r+'px');d.style.setProperty('--hb',b+'px');return{w,h,r,b}}
+function hudDrag(d){let g=null;hudPlace(d);
+  const down=(e,mode)=>{if(d.classList.contains('full'))return;const p=hudPlace(d);g={mode,x:e.clientX,y:e.clientY,p,moved:false};d.classList.add('drag');try{e.target.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()};
+  const move=e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(Math.abs(dx)+Math.abs(dy)>6)g.moved=true;if(!g.moved)return;
+    if(g.mode==='move'){HUDP.r=g.p.r-dx;HUDP.b=g.p.b-dy}else{HUDP.w=g.p.w-Math.max(dx,dy/1.39);HUDP.r=g.p.r;HUDP.b=g.p.b}hudPlace(d)};
+  const up=e=>{if(!g)return;const was=g;g=null;d.classList.remove('drag');
+    if(!was.moved){if(was.mode==='move')d.classList.add('full');return}
+    const p=hudPlace(d);if(was.mode==='move'){HUDP.r=p.r+p.w/2>innerWidth/2?innerWidth-p.w-12:12;hudPlace(d)}try{localStorage.setItem('mh_hud',JSON.stringify(HUDP))}catch(_){}};
+  const tap=d.querySelector('.hud-tap'),rs=d.querySelector('.hud-rs');
+  tap.addEventListener('pointerdown',e=>down(e,'move'));rs.addEventListener('pointerdown',e=>down(e,'size'));
+  [tap,rs].forEach(el=>{el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
+  addEventListener('resize',()=>{if(!d.classList.contains('full'))hudPlace(d)})}
 async function hudGo(action,id){if(hudBusy)return;if(hudIn){hudBox().classList.add('full');return}hudBusy=true;hsPaint();
   try{const r=await hsApi(action,{id});if(!r||r.error||!r.url){toast(r&&r.error==='not_live'?'That huddle isn’t live right now':r&&r.error==='too_early'?'You can start 15 minutes before':r&&r.error==='not_configured'?'Video isn’t set up yet':'Couldn’t reach the huddle. Try again');hudBusy=false;hsLoad();return}
     const d=hudBox();d.classList.add('full');hudIn=r.id||id;
@@ -3325,11 +3358,12 @@ document.addEventListener('click',async e=>{const dy=e.target.closest('[data-hsd
   const b=e.target.closest('[data-hs]');if(!b)return;e.preventDefault();const a=b.dataset.hs,id=b.dataset.id,s=HS.sessions.find(x=>x.id===id);
   if(a==='join'){const o=$('hsSh');if(o)o.remove();const lv=HS.sessions.find(x=>x.id===id);if(lv&&!lv.run&&!gate('huddle',lv))return;hudGo('join',id)}else if(a==='start'){const o=$('hsSh');if(o)o.remove();hudGo('start',id)}
   else if(a==='show'){const d=$('hud');if(d)d.classList.add('full')}
+  else if(a==='rgo'){try{if(R&&R.mode==='am')S.ritSkip=TK;endRit(false)}catch(_){}setTimeout(()=>{go('tribe');setTimeout(()=>{const el=$('hudSec');if(el)el.scrollIntoView({block:'start'})},250)},250)}
   else if(a==='go'){go('tribe');setTimeout(()=>{const el=$('hudSec');if(el)el.scrollIntoView({block:'start'})},200)}
   else if(a==='res'||a==='unres'){if(!s)return;const on=a==='res';if(s.mine===on)return;hsSetMine(s,on);hsPaint();if($('hsSh'))$('hsSh').remove();const r=await hsApi(on?'reserve':'unreserve',{id});if(!r||!r.ok){hsSetMine(s,!on);hsPaint();toast('Couldn’t save that. Try again');return}if(on)hsReserved(s);else toast(s.series?'You left this huddle':'Reservation canceled');setTimeout(hsLoad,800)}
   else if(a==='menu')hsMenu(id);else if(a==='cal')hsCal('ics',id);else if(a==='coach')hsCoachSheet(id);else if(a==='host')hsHost();else if(a==='regs')hsRegs(id);else if(a==='cancel')hsCancel(id);
   else if(a==='end'){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to end for everyone';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='End huddle for everyone'}},4000);return}
-    hudBusy=true;hsPaint();if(hudFrame&&hudIn===id){try{await hudFrame.updateParticipants({'*':{eject:true}})}catch(_){}}const r=await hsApi('end',{id});hudBusy=false;await hudLeave(true);if(r&&r.ok){const x=HS.sessions.find(y=>y.id===id);if(x)x.status='ended';hsPaint();toast('Huddle ended for everyone')}else toast(r&&r.error==='auth'?'Your sign in expired. Sign out and back in, then end it again':'Couldn’t end the huddle. Try again');hsLoad()}
+    hudBusy=true;hsPaint();let r=null;try{r=await hsApi('end',{id})}catch(_){}hudBusy=false;if(hudFrame&&hudIn===id){try{Promise.race([hudFrame.updateParticipants({'*':{eject:true}}),new Promise(z=>setTimeout(z,1500))]).catch(()=>{})}catch(_){}}await Promise.race([hudLeave(true),new Promise(z=>setTimeout(z,2000))]);if(r&&r.ok){const x=HS.sessions.find(y=>y.id===id);if(x)x.status='ended';hsPaint();toast('Huddle ended for everyone')}else toast(r&&r.error==='auth'?'Your sign in expired. Sign out and back in, then end it again':'Couldn’t end the huddle. Try again');hsLoad()}
   else if(a==='mkcoach'){const on=b.dataset.on==='1';b.disabled=true;const r=await hsApi('set_coach',{user:id,on});if(r&&r.ok){toast(on?'They can host huddles now':'Coach access removed');HS.coach_ids=on?[...HS.coach_ids,id]:HS.coach_ids.filter(x=>x!==id);b.dataset.on=on?'0':'1';b.textContent=on?'Remove coach':'Make coach'}else toast('Couldn’t change that');b.disabled=false}});
 function callTiles(){}
 setTimeout(()=>{hsPaint();hsLoad()},1200);setInterval(()=>{if(!document.hidden&&(hudIn||Date.now()-HS.at>28000))hsLoad()},hudIn?10000:30000);setInterval(()=>{if(hudIn&&!document.hidden&&Date.now()-HS.at>9000)hsLoad()},10000);setInterval(hsPaint,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hsLoad()});
@@ -3722,10 +3756,11 @@ function wtFoot(){const sat=BR.on||BR.done;const fin=R.mode==='wt'?'wtdone':'nex
   return `<button type="button" class="rf-back" data-r="${fin}">Skip</button><button type="button" class="rf-next rf-sit" data-r="wsit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2M9.5 3h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Set timer</button>`}
 let WT_PICK=false;
 function wtFootSync(){const F=$('ritF'),bx=$('brBox');if(F&&bx&&bx.classList.contains('wn-med'))F.innerHTML=wtFoot()}
-function startBreath(){wakeOn();if(BR.left<=0){BR.left=BR.len;BR.fired=null}const fresh=!BR.fired;if(fresh){planVision()}BR.on=true;BR.t0=Date.now()-(BR.len-BR.left)*1000;const bx=$('brBox');if(bx){bx.classList.add('running');bx.classList.remove('paused')}tickBreath();BR.t=setInterval(tickBreath,200);wtFootSync()}
-function pauseBreath(){wakeOff();glow('',1.5);BR.on=false;clearInterval(BR.t);hush();const bx=$('brBox');if(bx){bx.classList.remove('running');if(BR.left>0&&BR.left<BR.len)bx.classList.add('paused')}const tx0=$('brTx');if(tx0)tx0.textContent=tx0.dataset.run||'';{const l2=$('vzLook');if(l2){l2.hidden=true;l2.dataset.k=''}}const o=$('brOrb');if(o)o.className='br-orb'}
+const musicOk=()=>BR.snd&&!(U&&U.pr&&U.pr.music===false);
+function startBreath(){wakeOn();if(musicOk())droneOn();if(BR.left<=0){BR.left=BR.len;BR.fired=null}const fresh=!BR.fired;if(fresh){planVision()}BR.on=true;BR.t0=Date.now()-(BR.len-BR.left)*1000;const bx=$('brBox');if(bx){bx.classList.add('running');bx.classList.remove('paused')}tickBreath();BR.t=setInterval(tickBreath,200);wtFootSync()}
+function pauseBreath(){wakeOff();droneOff();glow('',1.5);BR.on=false;clearInterval(BR.t);hush();const bx=$('brBox');if(bx){bx.classList.remove('running');if(BR.left>0&&BR.left<BR.len)bx.classList.add('paused')}const tx0=$('brTx');if(tx0)tx0.textContent=tx0.dataset.run||'';{const l2=$('vzLook');if(l2){l2.hidden=true;l2.dataset.k=''}}const o=$('brOrb');if(o)o.className='br-orb'}
 function medLen(){return ([1,3,5,10].includes(S.medLen)?S.medLen:3)*60}
-function stopBreath(){wakeOff();glow('',0.3);BR.on=false;clearInterval(BR.t);hush();BR.len=medLen();BR.left=BR.len;BR.fired=null;BR.done=false;BR.started=0}
+function stopBreath(){wakeOff();droneOff();glow('',0.3);BR.on=false;clearInterval(BR.t);hush();BR.len=medLen();BR.left=BR.len;BR.fired=null;BR.done=false;BR.started=0}
 function tickBreath(){
   const el=(Date.now()-BR.t0)/1000;BR.left=Math.max(0,BR.len-el);
   const tm=$('brTime'),tx=$('brTx'),o=$('brOrb');if(!tm){clearInterval(BR.t);return}
@@ -3735,7 +3770,7 @@ function tickBreath(){
     P.ev.forEach((ev,j)=>{if(el>=ev.t&&!BR.fired.has(j)){BR.fired.add(j);ev.fn()}});
     const k=Math.min(P.items.length-1,Math.max(0,Math.floor((el-1.2)/P.dwell)));const lk=$('vzLook');if(lk&&el>=1.2){if(lk.dataset.k!==String(k)){lk.dataset.k=k;lk.textContent=P.items[k].t;lk.hidden=false;lk.classList.remove('show');void lk.offsetWidth;lk.classList.add('show')}}
   }
-  if(BR.left<=0){clearInterval(BR.t);BR.on=false;BR.done=true;S.waited=TK;save();{const l2=$('vzLook');if(l2){l2.hidden=true;l2.dataset.k=''}const wv=$('wtVis');if(wv)wv.classList.remove('away')}glow('done',3);tx.textContent='Open your eyes and say thank you';{const b2=$('brBox');if(b2)b2.classList.add('done')}o.className='br-orb done';const bx=$('brBox');if(bx)bx.classList.remove('running');try{bell(1)}catch(_){}return}
+  if(BR.left<=0){clearInterval(BR.t);BR.on=false;BR.done=true;droneOff();S.waited=TK;save();{const l2=$('vzLook');if(l2){l2.hidden=true;l2.dataset.k=''}const wv=$('wtVis');if(wv)wv.classList.remove('away')}glow('done',3);tx.textContent='Open your eyes and say thank you';{const b2=$('brBox');if(b2)b2.classList.add('done')}o.className='br-orb done';const bx=$('brBox');if(bx)bx.classList.remove('running');try{bell(1)}catch(_){}return}
   const cyc=14,p=el%cyc;let acc=0,ph=PH[0],into=0;for(const x of PH){if(p<acc+x[1]){ph=x;into=p-acc;break}acc+=x[1]}
   tx.textContent=tx.dataset.run||'';o.className='br-orb '+(ph[2]?'big':'small');glow(ph[2]?'on big':'on small',ph[0]==='Hold'?0.4:ph[1]);o.style.transitionDuration=(ph[0]==='Hold'?0.4:ph[1])+'s';
 }
@@ -3800,7 +3835,7 @@ const TSHORT=['How will you exercise today?','How will you eat right today?','Wh
 const TTIPS=[["Move your body. A raised heart rate sharpens your mind for the whole day.", "30 minute run"], ["Fuel decides your energy. Pick one choice that keeps you strong today. You can plan every meal inside the app later.", "Protein breakfast"], ["Feed your mind. Ten pages or one podcast episode a day adds up fast.", "10 pages of Every Damn Day"], ["The one move that pushes your money goal forward. The thing you would be proud to finish by noon.", "Call 5 prospects"], ["Make someone’s day. It comes right back to you.", "Text a friend to say thanks"]];
 function tourHi(){const li=document.querySelector('#list li.nx')||document.querySelector('#list li');if(!li)return;li.scrollIntoView({block:'center',behavior:'smooth'})}
 function openTour(){openRit('am',0);R.steps=['twel','tw','ti','plan','tfin'];R.tour=true;R.k=0;R.ti=0;drawRit()}
-function openRit(mode,k){R={mode,k:k||0,steps:mode==='am'&&needY()?['intro','yday','wait','acts','plan','ready']:mode==='yd'?['yday']:null,ys:0,yt:'win',ydone:null,ysT:false};if(typeof k==='string')R.k=Math.max(0,(R.steps||stepsOf(mode)).indexOf(k));rit.hidden=false;document.body.classList.add('ritopen');if(['am','wt','pm','yd'].includes(mode)&&BR.snd&&!(U&&U.pr&&U.pr.music===false))droneOn();drawRit()}
+function openRit(mode,k){R={mode,k:k||0,steps:mode==='am'&&needY()?['intro','yday','wait','acts','plan','ready']:mode==='yd'?['yday']:null,ys:0,yt:'win',ydone:null,ysT:false};if(typeof k==='string')R.k=Math.max(0,(R.steps||stepsOf(mode)).indexOf(k));rit.hidden=false;document.body.classList.add('ritopen');drawRit()}
 function endRit(done){
   if(!R)return;stopBreath();droneOff();if(activeH!==null)commitSlot();pendPick=null;
   if(R.mode==='am'){if(done||R.k>0){S.amDays=S.amDays||{};S.amDays[TK]=1}if(done){S.ritDay=TK;S.ritAt=null}else if(R.k>0)S.ritAt={day:TK,k:R.k,st:(R.steps||stepsOf(R.mode))[R.k]}}
@@ -3981,7 +4016,7 @@ function drawRit(){
       b=`<div class="ri-k yk">Before we start</div><h2>First, close out ${y.name}</h2><p class="ri-p">Here were your 5. Check off anything you finished. Your stars follow.</p>
       <ul class="ri-yl">${H.map((h,i)=>{const on=R.ydone.includes(i);return `<li><button type="button" class="ri-yi${on?' on':''}" data-ychk="${i}" aria-pressed="${on}" style="--c:${HC[i][0]};--cb:${HC[i][1]}"><span class="ri-yc">${on?'✓':''}</span><span class="ri-tag sm">${h.L}</span><span class="ri-yx">${esc(acts[i]||h.t)}</span></button></li>`}).join('')}</ul>
       ${`<div class="sc-row" aria-label="${N} star${N===1?'':'s'}">${[1,2,3,4,5].map(k=>`<span class="${k<=N?'on':''}">${CSTAR}</span>`).join('')}<b>${N===5?'Five star day':N+' of 5'}</b></div>`}
-      <div class="ri-sec"><b>Wins</b><small>What went well? Press enter for the next one.</small></div>
+      <div class="ri-sec"><b>Wins</b><small>What went well? Press enter for the next one. Enter on a blank line jumps to Fixes.</small></div>
       <div class="nl" data-nl="yw">${nlRows('yw')}</div>
       <div class="ri-sec"><b>Fixes</b><small>What would you do differently?</small></div>
       <div class="nl" data-nl="yf">${nlRows('yf')}</div>
@@ -4017,7 +4052,7 @@ function drawRit(){
       <div class="st-card">${fld('phone','Phone','(619) 555 0123','tel')}${fld('ig','Instagram','yourhandle')}${fld('li','LinkedIn','yourname')}
         ${tog('share','Share contact info with my Tribe','',false)}</div>
       <h2 style="margin:26px 0 12px">Settings</h2>
-      <div class="st-card"><button type="button" class="st-plan" data-plans="1"><span><b>${isFounder()?'Founding Member':'Your plan: '+PLANS[myPlan()].n}</b><small>${isFounder()?'Pro free for life':'See Free, Pro and Elite'}</small></span><i aria-hidden="true">›</i></button><button type="button" class="st-plan" data-founding="1" style="border-top:1px solid #f1efea"><span><b>Invite a friend</b><small>${isFounder()?'Help us reach our first 100':'Become a Founding Member, free for life'}</small></span><i aria-hidden="true">›</i></button></div>
+      <div class="st-card"><button type="button" class="pl-row" data-plans="1"><span><b>${isFounder()?'Founding Member':'Your plan: '+PLANS[myPlan()].n}</b><small>${isFounder()?'Pro free for life':'See Free, Pro and Elite'}</small></span><i aria-hidden="true">›</i></button><button type="button" class="pl-row" data-founding="1" style="border-top:1px solid #f1efea"><span><b>Invite a friend</b><small>${isFounder()?'Help us reach our first 100':'Become a Founding Member, free for life'}</small></span><i aria-hidden="true">›</i></button></div>
       ${a2Standalone()?'':`<div class="st-card"><button type="button" class="a2-row" data-a2gd="1"><img src="${A2IMG}" alt="" width="36" height="36"><span><b>Add to Home Screen</b><small>Open Morning Hero like an app</small></span><i aria-hidden="true">›</i></button></div>`}
       <div class="ri-sec"><b>Appearance</b></div>
       <div class="thm" role="radiogroup" aria-label="Appearance">${[['light','Light'],['dark','Dark'],['two','Two tone'],['system','Auto']].map(([k,l])=>`<button type="button" class="thm-b" data-theme="${k}" aria-pressed="${th===k}"><span class="thm-pv thm-${k}" aria-hidden="true"><i></i><i></i><i></i><i></i>${k==='system'?'<span class="thm-half"><i></i><i></i><i></i><i></i></span>':''}</span><span class="thm-l">${l}</span></button>`).join('')}</div>
@@ -4088,7 +4123,7 @@ function drawRit(){
   }
   else if(R.mode==='am'){
     if(st==='intro'){const h=new Date().getHours();
-      b=`<div class="ri-hero"><div class="ri-rise"><svg class="mh-sun big" width="150" height="80" viewBox="0 0 60 32" aria-hidden="true"><defs><clipPath id="hzbig"><rect width="60" height="32"/></clipPath></defs><g clip-path="url(#hzbig)"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></g></svg></div><h2>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}${nm()}</h2><p>Let’s win the morning.<br>3 steps. About 5 minutes.</p><div class="ri-wins"><span><b>W</b>Wants</span><span><b>I</b>Intentions</span><span><b>N</b>No Blank Space</span></div><button type="button" class="ri-go" data-r="next">Start your morning</button><button type="button" class="ri-skip" data-r="skip">Skip to my day</button></div>`}
+      b=`<div class="ri-hero"><div class="ri-rise"><svg class="mh-sun big" width="150" height="80" viewBox="0 0 60 32" aria-hidden="true"><defs><clipPath id="hzbig"><rect width="60" height="32"/></clipPath></defs><g clip-path="url(#hzbig)"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></g></svg></div><h2>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}${nm()}</h2><p>Let’s win the morning.<br>3 steps. About 5 minutes.</p><div class="ri-wins"><span><b>W</b>Wants</span><span><b>I</b>Intentions</span><span><b>N</b>No Blank Space</span></div><div id="riHud">${riHudHTML()}</div><button type="button" class="ri-go" data-r="next">Start your morning</button><button type="button" class="ri-skip" data-r="skip">Skip to my day</button></div>`}
     else if(st==='goal'){
       b=`<div class="ri-k">I · Set your intentions</div><h2>What would make today a win?</h2><p class="ri-p">One clear goal. Everything else lines up behind it.</p><input class="ri-in big" id="rGoal" value="${esc(S.goal)}" placeholder="Close the Acme deal" maxlength="90" autocomplete="off" enterkeyhint="next">`;f=nav()}
     else if(st==='acts'){const cy=(S.carry||[]).map((x,k)=>({x,k})).filter(o=>!fixSkip(cyT(o.x)));
@@ -4158,8 +4193,9 @@ rit.addEventListener('click',e=>{
   else if(r==='ext'){const mm=+(a.dataset.m||1),sx=mm*60;if(BR.done||(!BR.on&&BR.left<=0)){BR.len=sx;BR.left=sx;BR.done=false;BR.fired=null;const t=$('brTx');if(t)t.textContent='';startBreath()}else{BR.len+=sx;BR.left+=sx;if(!BR.on){const tm=$('brTime');if(tm)tm.textContent=fmtT(Math.ceil(BR.left))}}toast(mm>1?'Added 5 minutes':'Added a minute')}
   else if(r==='wadd'){const L=$('wnList');addWant(L.lastElementChild)}
   else if(r==='ghost'){saveWants();R.ghost=!R.ghost;drawRit()}
-  else if(r==='snd'){BR.snd=!BR.snd;BR.snd?droneOn():droneOff();a.setAttribute('aria-pressed',BR.snd);a.setAttribute('aria-label',BR.snd?'Music on':'Music off');a.innerHTML=SPK(BR.snd)}
+  else if(r==='snd'){BR.snd=!BR.snd;(BR.snd&&BR.on)?droneOn():droneOff();a.setAttribute('aria-pressed',BR.snd);a.setAttribute('aria-label',BR.snd?'Music on':'Music off');a.innerHTML=SPK(BR.snd)}
   else if(r==='ywadd'||r==='yfadd'){const arr=r==='ywadd'?R.ywins:R.yfix;arr.push('');const sc=$('ritB').scrollTop;drawRit();$('ritB').scrollTop=sc;const ins=rit.querySelectorAll(r==='ywadd'?'[data-yw]':'[data-yf]');ins[ins.length-1].focus()}
+  else if(r==='yclose'&&!R.yfixAsk&&!(R.yfix||[]).some(x=>String(x||'').trim())&&nlJump('yf')){R.yfixAsk=1;const n=$('rit').querySelector('.rf-next');if(n)n.textContent='Done, next';return}
   else if(r==='yclose'||r==='yskip'){const wins=(R.ywins||[]).map(x=>x.trim()).filter(Boolean),fixes=(R.yfix||[]).map(x=>x.trim()).filter(Boolean);S.scores=S.scores||{};
     if(r==='yclose'){const yd=yInfo().d;S.hist=S.hist||{};S.hist[YK]={done:(R.ydone||[]).slice(),goal:yd.goal||'',acts:(yd.acts||[]).slice()};S.scores[YK]={stars:(R.ydone||[]).length,wins,fixes,closed:true};fixToActs(fixes).then(a=>{addCarry(a);carryRefresh()});toast('Yesterday closed. Fresh start.')}else S.scores[YK]={skipped:true};
     save();if(R.mode==='yd')endRit(false);else ritGo(1)}
