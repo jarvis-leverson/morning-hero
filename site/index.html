@@ -43,6 +43,8 @@ p{margin:0}
 .band{padding:64px max(6vw,22px)}
 .line{border-top:1px solid var(--line)}
 .nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px max(6vw,22px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navr{display:flex;align-items:center;gap:16px}.navr a.tl{color:var(--soft);font-weight:600;font-size:15px;text-decoration:none}
+@media(max-width:480px){.navr a.tl{display:none}}
 .logo{display:flex;align-items:center;gap:8px;font:700 18px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none}
 .btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 22px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font:600 17px Inter,sans-serif;text-decoration:none;cursor:pointer;width:100%}
 .btn.or{background:var(--or);color:var(--onor)}
@@ -262,7 +264,7 @@ body{background:var(--bg)}
 
 <nav class="nav" aria-label="Main">
   <a class="logo" href="#top"><svg width="36" height="19" viewBox="0 0 60 32" aria-hidden="true" style="margin-top:-4px"><circle cx="30" cy="32" r="28" fill="#f26b1d" opacity=".16"/><circle cx="30" cy="32" r="21.5" fill="#f26b1d" opacity=".32"/><circle cx="30" cy="32" r="15" fill="#f26b1d"/></svg>Morning Hero</a>
-  <a class="btn sm" href="#start" data-signup="home nav">Start free</a>
+  <div class="navr"><a class="tl" href="blog/">Episodes</a><a class="btn sm" href="#start" data-signup="home nav">Start free</a></div>
 </nav>
 
 <header class="band hero" id="top">
