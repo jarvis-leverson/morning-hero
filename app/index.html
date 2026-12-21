@@ -962,6 +962,20 @@ body.slotting .rit-b{padding-bottom:55vh}
 .hss .hss-mi{display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid #f1efea;background:none;padding:14px 4px;font:500 15.5px Inter,sans-serif;color:#1d1b18;cursor:pointer;text-align:left}.hss .hss-mi:first-of-type{border-top:0}.hss .hss-mi.bad{color:#c0392b}
 .hss textarea{font:500 16px Inter,sans-serif;padding:11px 12px;border:1px solid #e6e2db;border-radius:12px;background:#fff;color:#1d1b18;resize:none}
 html.dark .hs-t{filter:invert(1) hue-rotate(180deg)}
+/* Founding 100 + plans */
+.fnd{text-align:center}.fnd-badge{width:104px;height:104px;margin:26px auto 0;border-radius:50%;background:radial-gradient(circle at 50% 35%,#ffb36b,#f26b1d 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 8px #fdf1e8,0 0 0 9px #f6d9c4;animation:bdDrop 1.1s cubic-bezier(.2,.9,.3,1) both}
+.fnd-badge b{font:800 44px/1 "Inter Display",Inter,sans-serif}.fnd-badge span{font:700 11px Inter,sans-serif;letter-spacing:2px}
+.fnd-mv{margin:18px 0 0;text-align:left;background:#fff;border:1px solid #f1e4d8;border-radius:18px;padding:14px 16px}.fnd-mv b{display:block;font:700 16px Inter,sans-serif}.fnd-mv>span{display:block;font:400 14px/1.45 Inter,sans-serif;color:#6f6c65;margin-top:3px}
+.fnd-bar{height:10px;border-radius:9px;background:#f4efe9;margin:12px 0 6px;overflow:hidden}.fnd-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb36b,#f26b1d);border-radius:9px;transition:width 1.2s cubic-bezier(.2,.9,.3,1)}
+.fnd-mv small{font:600 13px Inter,sans-serif;color:#b5520f}
+.fnd-of{margin:12px 0 4px;text-align:left;border:1.5px solid #f2b48c;background:#fdf1e8;border-radius:18px;padding:14px 16px}.fnd-of b{display:block;font:700 16px Inter,sans-serif;color:#1d1b18}.fnd-of span{display:block;font:400 14px/1.45 Inter,sans-serif;color:#6f4a30;margin-top:3px}
+.fnd-of.done{background:#f1f8f2;border-color:#cfe6d2}.fnd-of.done b{color:#2e8b3a}
+.pl3{border:1px solid #ebe5dd;border-radius:18px;padding:14px 16px;margin-top:10px;background:#fff;text-align:left}.pl3.hl{border:1.5px solid #f2b48c;background:#fffaf6}
+.pl3 .ph3{display:flex;justify-content:space-between;align-items:baseline}.pl3 .ph3 b{font:700 18px Inter,sans-serif}.pl3 .ph3 span{font:700 16px Inter,sans-serif;color:#b5520f}.pl3 .ph3 span small{font:500 12px Inter,sans-serif;color:#8a877f}
+.pl3 p{margin:3px 0 6px;font:400 13.5px Inter,sans-serif;color:#6f6c65}.pl3 ul{list-style:none;margin:0;padding:0}.pl3 li{position:relative;padding:4px 0 4px 22px;font:500 14px/1.35 Inter,sans-serif;color:#2b2925;border:0}
+.pl3 li::before{content:'';position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;background:#e8f4ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%232e8b3a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/9px no-repeat}
+.pl3 .tag{display:inline-block;margin-top:6px;font:700 11px Inter,sans-serif;letter-spacing:1px;color:#2e8b3a;background:#e8f4ea;border-radius:999px;padding:4px 9px}
+.st-plan{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:12px 2px;text-align:left;font:inherit;color:inherit;cursor:pointer}.st-plan span{flex:1}.st-plan b{display:block;font:600 15px Inter,sans-serif}.st-plan small{font:400 12.5px Inter,sans-serif;color:#8a877f}.st-plan i{font-style:normal;color:#b5520f;font-size:20px}
 /* calendar sync strip + chooser */
 .gcw .gsy{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin-right:auto;font-weight:600;font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.gcw .gsy i{font-style:normal;color:#b5520f;font-size:16px;line-height:1}
 .gall{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:#8a877f}
@@ -2403,12 +2417,24 @@ html.demo-boot body{visibility:hidden}
 </div>
 <div class="ob light" id="upg" hidden role="dialog" aria-modal="true" aria-labelledby="upgH">
  <div class="obs">
-  <div class="obKick" style="margin-top:6px;color:#c9520e" id="upgK">YOUR 7 DAY CHALLENGE</div>
-  <h1 id="upgH" style="margin-top:8px">You proved you can win the morning. Keep the streak alive.</h1>
-  <div class="plan"><div class="ph"><b>Morning Hero</b><span class="pr"><b>$10</b><span>/mo</span></span></div><ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14a06a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Daily 5 Star Morning and streaks</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14a06a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>A new pep talk from Jarvis every morning</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14a06a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Weekly wins recap</li></ul><button class="obBtn alt" type="button" data-plan="app">Keep my streak</button></div>
-  <div class="plan hl"><span class="pop">MOST POPULAR</span><div class="ph"><b>Tribe</b><span class="pr"><b>$97</b><span>/mo</span></span></div><ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14a06a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Everything in Morning Hero</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14a06a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Live 5 AM calls with Jarvis on weekdays</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14a06a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Private community and accountability partner</li></ul><button class="obBtn" type="button" data-plan="tribe">Join the Tribe</button></div>
-  <div class="coachC"><div style="flex:1"><b>Want 1 on 1 coaching?</b><span>Book a free strategy call with Jarvis</span></div><button type="button" data-plan="coach">Book call</button></div>
-  <button class="obLink" type="button" id="upgX">Stay on the free plan</button>
+  <div class="obKick" style="margin-top:6px;color:#c9520e" id="upgK">MORNING HERO PLANS</div>
+  <h1 id="upgH" style="margin-top:8px">Win the morning your way</h1>
+  <p class="obP" id="upgNote"></p>
+  <div id="upgPlans"></div>
+  <button class="obLink" type="button" id="upgX">Got it</button>
+ </div>
+</div>
+<div class="ob light" id="fnd" hidden role="dialog" aria-modal="true" aria-labelledby="fndH">
+ <div class="obs fnd">
+  <div class="fnd-badge" aria-hidden="true"><b>7</b><span>DAYS</span></div>
+  <div class="obKick" style="margin-top:14px;color:#c9520e" id="fndK">7 DAY CHALLENGE COMPLETE</div>
+  <h1 id="fndH" style="margin-top:8px">Seven mornings. You did it.</h1>
+  <p class="obP">That’s not luck. That’s who you are now: a Morning Hero.</p>
+  <div class="fnd-mv"><b>We’re building a movement</b><span>Our first goal is 100 Morning Heroes winning their mornings together. You’re part of it.</span>
+   <div class="fnd-bar" aria-hidden="true"><i id="fndBar"></i></div><small id="fndCt">Counting heroes…</small></div>
+  <div class="fnd-of" id="fndOf"></div>
+  <button class="obBtn" type="button" id="fndGo">Invite a friend</button>
+  <button class="obLink" type="button" id="fndX">Maybe later</button>
  </div>
 </div>
 <div class="grand" id="grand" hidden>
@@ -2564,7 +2590,7 @@ const fixSkip=t=>/^\s*(no(ne)?|nothing|n\/?a|no fix(es)?|all good|good day|none 
 const FIXP='Turn each evening reflection into ONE concrete action for tomorrow, 2 to 5 words, plain words, starting with a verb or "No", no ending punctuation, no hyphens or dashes (examples: "No sugar after 7", "Walk 30 minutes", "Call Mom tonight"). Category h: 0 Heart rate (exercise, sleep), 1 Eat right (food, drink), 2 Read (learning), 3 One big thing (work, money, key task), 4 Spread joy (family, friends, kindness). Skip reflections with nothing to fix. Reply with only JSON like {"acts":[{"t":"No sugar after 7","h":1}]}. Reflections: ';
 async function fixToActs(list){list=(list||[]).map(x=>String(x||'').trim()).filter(x=>x&&!fixSkip(x)).slice(0,5);if(!list.length)return [];
   const clean=a=>{const seen=new Set();return (Array.isArray(a)?a:[]).map(x=>({t:String(x&&x.t||'').replace(/[\u2010-\u2015-]+/g,' ').replace(/["“”]/g,'').replace(/\s+/g,' ').replace(/[.!,;:]+$/,'').trim().slice(0,40),h:cyH(x)})).filter(x=>x.t&&!seen.has(x.t.toLowerCase())&&seen.add(x.t.toLowerCase()))};
-  try{if(window.MH_LIVE){const tok=await gcalTok();if(tok){const r=await fetch(window.MH_CFG.url+'/functions/v1/fixact',{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key,'Content-Type':'application/json'},body:JSON.stringify({fixes:list})});const j=await r.json();if(Array.isArray(j.acts))return clean(j.acts)}}
+  try{if(window.MH_LIVE&&canUse('ai')){const tok=await gcalTok();if(tok){const r=await fetch(window.MH_CFG.url+'/functions/v1/fixact',{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key,'Content-Type':'application/json'},body:JSON.stringify({fixes:list})});const j=await r.json();if(Array.isArray(j.acts))return clean(j.acts)}}
     else{const sp=await getSample();if(sp){const r=await sp.json(FIXP+JSON.stringify(list),{modelTier:'quick'});if(r&&Array.isArray(r.acts))return clean(r.acts)}}}catch(e){}
   return list.filter(t=>t.length<=40).map(t=>({t,h:-1}))}
 function addCarry(acts){S.carry=S.carry||[];acts.forEach(x=>{if(!S.carry.some(c=>cyT(c).toLowerCase()===x.t.toLowerCase()))S.carry.push(x)})}
@@ -2858,7 +2884,7 @@ async function gcalLoad(force){
   try{const c=gcache();const n=c.day===TK?c:{day:TK};Object.keys(good).forEach(p=>n[p]=good[p]);Object.keys(GCAL.p).forEach(p=>{if(!GCAL.p[p].on)delete n[p]});localStorage.setItem('mh_gcache',JSON.stringify(n))}catch(e){}
   GCAL.ev=ev.sort((x,y)=>x.s-y.s);GCAL.all=all;GCAL.on=calOnList().length>0;GCAL.day=TK;GCAL.at=Date.now();GCAL.busy=false;
   try{render();if(document.querySelector('.gcset'))drawRit()}catch(e){}}
-async function gcalConnect(p){try{if(U){delete U.calAsked;saveU()}}catch(e){}if(!window.MH_LIVE){GCAL.demo[p]=true;gcalLoad();toast('In the live app this opens '+(p==='outlook'?'Microsoft':'Google')+' sign in');return}
+async function gcalConnect(p){if(!gate('cal'))return;try{if(U){delete U.calAsked;saveU()}}catch(e){}if(!window.MH_LIVE){GCAL.demo[p]=true;gcalLoad();toast('In the live app this opens '+(p==='outlook'?'Microsoft':'Google')+' sign in');return}
   const tok=await gcalTok();if(!tok){toast('Sign in first');return}
   try{const r=await fetch(GFN(p)+'start',{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key}});const j=await r.json();if(j.url){location.href=j.url;return}toast(j.error==='not_configured'?CALN[p]+' is coming soon':'Could not connect right now')}catch(e){toast('Could not connect right now')}}
 async function gcalOff(p){if(!window.MH_LIVE){GCAL.demo[p]=false;gcalLoad();toast(CALN[p]+' disconnected');return}
@@ -3297,7 +3323,7 @@ async function hudGo(action,id){if(hudBusy)return;if(hudIn){hudBox().classList.a
 async function hudLeave(quiet){const f=hudFrame;hudFrame=null;hudIn=null;try{if(f){try{await f.leave()}catch(_){}f.destroy()}}catch(e){}const d=$('hud');if(d)d.remove();hsPaint();if(!quiet)setTimeout(hsLoad,800)}
 document.addEventListener('click',async e=>{const dy=e.target.closest('[data-hsday]');if(dy){hsDay=dy.dataset.hsday;hsSel='';hsPaint();return}const ts=e.target.closest('[data-hssel]');if(ts){hsSel=ts.dataset.hssel;hsPaint();return}
   const b=e.target.closest('[data-hs]');if(!b)return;e.preventDefault();const a=b.dataset.hs,id=b.dataset.id,s=HS.sessions.find(x=>x.id===id);
-  if(a==='join'){const o=$('hsSh');if(o)o.remove();hudGo('join',id)}else if(a==='start'){const o=$('hsSh');if(o)o.remove();hudGo('start',id)}
+  if(a==='join'){const o=$('hsSh');if(o)o.remove();const lv=HS.sessions.find(x=>x.id===id);if(lv&&!lv.run&&!gate('huddle',lv))return;hudGo('join',id)}else if(a==='start'){const o=$('hsSh');if(o)o.remove();hudGo('start',id)}
   else if(a==='show'){const d=$('hud');if(d)d.classList.add('full')}
   else if(a==='go'){go('tribe');setTimeout(()=>{const el=$('hudSec');if(el)el.scrollIntoView({block:'start'})},200)}
   else if(a==='res'||a==='unres'){if(!s)return;const on=a==='res';if(s.mine===on)return;hsSetMine(s,on);hsPaint();if($('hsSh'))$('hsSh').remove();const r=await hsApi(on?'reserve':'unreserve',{id});if(!r||!r.ok){hsSetMine(s,!on);hsPaint();toast('Couldn’t save that. Try again');return}if(on)hsReserved(s);else toast(s.series?'You left this huddle':'Reservation canceled');setTimeout(hsLoad,800)}
@@ -3534,7 +3560,7 @@ function greet(){if(!U||!U.name){$('hello').textContent='Morning Hero';return}co
 function renderChal(){const d=chalDay(),c=$('chal');if(!c)return;if(U&&!U.plan&&d>=1&&d<=7){c.textContent='Day '+d+' of 7';c.hidden=false}else c.hidden=true;
  const cc=$('chalCard');if(!cc)return;if(!U){cc.hidden=true;return}cc.hidden=false;
  if(U.plan&&U.plan!=='coach'){cc.innerHTML=`<div class="lbl" style="margin:0">Your plan</div><b style="font-size:17px">${esc(PLAN[U.plan])}</b><p class="soft" style="font-size:13px;margin-top:4px">Thanks for being a Morning Hero.</p><button type="button" class="txtbtn gray" data-replay>Replay onboarding (demo)</button>`;return}
- const n=Math.min(7,Math.max(0,d));cc.innerHTML=`<div class="lbl" style="margin:0">7 Day Challenge</div><b style="font-size:17px">${d>7?'Challenge complete':'Day '+n+' of 7'}</b><div class="dots" aria-hidden="true">${[1,2,3,4,5,6,7].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</div><button type="button" class="btn sm" data-plans>See plans</button> <button type="button" class="txtbtn gray" data-replay>Replay onboarding (demo)</button>`}
+ const n=Math.min(7,Math.max(0,d));cc.innerHTML=`<div class="lbl" style="margin:0">7 Day Challenge</div><b style="font-size:17px">${d>7?'Challenge complete':'Day '+n+' of 7'}</b><div class="dots" aria-hidden="true">${[1,2,3,4,5,6,7].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</div>${d>7?`<button type="button" class="btn sm" data-founding>${isFounder()?'Invite another friend':'Invite a friend'}</button> `:''}<button type="button" class="${d>7?'txtbtn':'btn sm'}" data-plans>See plans</button> <button type="button" class="txtbtn gray" data-replay>Replay onboarding (demo)</button>`}
 function obShow(n){['ob1','ob2','obV','ob3','obPf','obHuddle'].forEach((id,k)=>$(id).hidden=k!==n-1);$('obSkip').hidden=n>=5;if(n===5)pfObFill();if(n===3)$('obVz').innerHTML=visionHTML();const o=$('onb');o.classList.remove('dark');o.classList.add('light');o.scrollTop=0;
  const f=n===3||n>=5?null:$(['obEm','obNm',null,'obGo'][n-1]);if(f)setTimeout(()=>f.focus({preventScroll:true}),50)}
 function openOnb(){const keep=U&&U.email?{email:U.email,name:U.name}:{};U=U&&U.start?U:keep;$('onb').hidden=false;document.body.style.overflow='hidden';if(U.email&&!U.start){if(U.name)$('obNm').value=U.name;obShow(2)}else obShow(1)}
@@ -3542,7 +3568,7 @@ $('ob1').addEventListener('submit',e=>{e.preventDefault();const v=$('obEm').valu
 $('ob2').addEventListener('submit',e=>{e.preventDefault();const n=$('obNm').value.trim();if(!n){$('obE2').textContent='Add your first name.';$('obNm').focus();return}if(!$('obSrc').value){$('obE2').textContent='Let me know how you found me.';$('obSrc').focus();return}
  const ph=$('obPh').value.replace(/[^\d+]/g,''),pd=ph.replace(/\D/g,'');if(ph&&(pd.length<10||pd.length>15)){$('obE2').textContent='Check your mobile number, or leave it blank.';$('obPh').focus();return}if(ph&&!$('obSms').checked){$('obE2').textContent='Check the box so Jarvis can text you, or leave the number blank.';$('obSms').focus();return}
  if(ph){U.phone=ph.slice(0,20);U.sms=true;U.smsAt=new Date().toISOString()}
- $('obE2').textContent='';U.name=n.slice(0,40);U.wake=$('obWk').value||'05:30';U.end=$('obEnd').value||'21:00';U.src=$('obSrc').value;U.start=U.start||TK.split('-').map((x,i)=>i?String(x).padStart(2,'0'):x).join('-');U.joined=U.joined||new Date().toISOString();saveU();obShow(5)});
+ $('obE2').textContent='';U.name=n.slice(0,40);U.wake=$('obWk').value||'05:30';U.end=$('obEnd').value||'21:00';U.src=$('obSrc').value;U.start=U.start||TK.split('-').map((x,i)=>i?String(x).padStart(2,'0'):x).join('-');U.joined=U.joined||new Date().toISOString();try{const rf=localStorage.getItem('mh_ref');if(rf&&!UP().p.ref)UP().p.ref=rf}catch(_){}saveU();obShow(5)});
 function obDone(){$('onb').hidden=true;document.body.style.overflow='';greet();renderChal();syncMe();go('today');setTimeout(()=>{try{openTour()}catch(e){}},200)}
 function pfObFill(){const q=UP().p;$('obCity').value=q.city||'';$('obWhy').value=q.about||'';pfObAv()}
 function pfObAv(){const ph=UP().p.photo,a=$('obAv');a.classList.toggle('has',!!ph);a.style.backgroundImage=ph?`url(${ph})`:'';$('obAvC').textContent=ph?'Looking good. Tap to change it':'A clear photo of your face works best'}
@@ -3562,11 +3588,47 @@ $('obHdSkip').addEventListener('click',()=>obDone());
 $('obV').addEventListener('submit',e=>{e.preventDefault();const v=VIS();for(let k=v.length-1;k>=0;k--){if(!v[k].t||!v[k].t.trim()){v.splice(k,1);VOX.splice(k,1)}}if(v.length){S.wantsDay=TK;WH()[TK]=v.map(x=>x.t.trim())}save();saveVox();obShow(4)});
 $('obVskip').addEventListener('click',()=>obShow(4));
 $('obGo').addEventListener('click',()=>{U.start=U.start||TK.split('-').map((x,i)=>i?String(x).padStart(2,'0'):x).join('-');U.joined=U.joined||new Date().toISOString();saveU();$('onb').hidden=true;document.body.style.overflow='';greet();renderChal();go('today');setTimeout(()=>{try{openRit('am',0)}catch(e){}},250)});
-function openUpg(){const d=chalDay();$('upgK').textContent=d>7?'7 DAY CHALLENGE COMPLETE':'YOUR 7 DAY CHALLENGE · DAY '+Math.max(1,d)+' OF 7';$('upgH').textContent=d>7?'You proved you can win the morning. Keep the streak alive.':'Ready to make it your daily system?';$('upg').hidden=false;$('upg').scrollTop=0;document.body.style.overflow='hidden'}
+/* ===== Plans: Free, Pro, Elite. Nothing is locked until we reach 100 Morning Heroes. ===== */
+const FOUNDING_GOAL=100;
+const PLANS={free:{n:'Free',p:'$0',r:0,d:'The doors are open. Win your mornings with the Tribe.',f:['The daily Win the Morning ritual','Wants, intentions and No Blank Space','Streaks, badges and the trophy case','The Tribe: see, cheer, comment and post','Monday Morning Huddle']},
+  pro:{n:'Pro',p:'$10',r:1,d:'The power tools for heroes who live in the app.',f:['Everything in Free','Google and Outlook calendar sync','AI that turns your reflections into intentions','Meal calorie estimates','Your full history and weekly recaps','An accountability partner']},
+  elite:{n:'Elite',p:'$97',r:2,d:'Win the morning live, every weekday, with a coach.',f:['Everything in Pro','Every weekday Morning Huddle with a live coach','Huddle streaks and recognition','Priority accountability pairing']}};
+const FEAT={cal:'pro',ai:'pro',meals:'pro',history:'pro',partner:'pro',huddle:'elite'};
+let HCOUNT=null;
+async function heroCount(){if(!window.MH_LIVE)return HCOUNT=HCOUNT??37;try{const r=await window.SB.rpc('hero_count');if(!r.error&&typeof r.data==='number')HCOUNT=r.data}catch(e){}return HCOUNT}
+const isFounder=()=>!!(U&&(U.founder||(U.p&&U.p.founder)));
+const myPlan=()=>U&&PLANS[U.plan]?U.plan:isFounder()?'pro':'free';
+const gatesOn=()=>/[?&]gates=1/.test(location.search)||(HCOUNT!=null&&HCOUNT>=FOUNDING_GOAL&&!!window.MH_PLANS_LIVE);
+function canUse(f,o){if(!gatesOn())return true;if(f==='huddle'&&o&&new Date(o.starts_at).getDay()===1)return true;return PLANS[myPlan()].r>=PLANS[FEAT[f]||'free'].r}
+function gate(f,o){if(canUse(f,o))return true;openPlans(f);return false}
+function openPlans(f){const pl=myPlan(),c=HCOUNT;
+  $('upgK').textContent='MORNING HERO PLANS';$('upgH').textContent=f?'That’s part of '+PLANS[FEAT[f]].n:'Win the morning your way';
+  $('upgNote').textContent=gatesOn()?(isFounder()?'As a Founding Member, Pro is yours free for life.':'Pick the plan that fits how you want to win.'):`Everything is free while we build our first ${FOUNDING_GOAL} Morning Heroes${c!=null?` (${Math.min(c,FOUNDING_GOAL)} so far)`:''}. Plans start after that, and Founding Members keep Pro free for life.`;
+  $('upgPlans').innerHTML=['free','pro','elite'].map(k=>{const P=PLANS[k];return`<div class="pl3${k==='elite'?' hl':''}"><div class="ph3"><b>${P.n}</b><span>${P.p}${k==='free'?'':'<small> /mo</small>'}</span></div><p>${P.d}</p><ul>${P.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${pl===k?`<span class="tag">${k==='pro'&&isFounder()&&!U.plan?'FOUNDING MEMBER · FREE FOR LIFE':'YOUR PLAN'}</span>`:''}</div>`}).join('');
+  $('upg').hidden=false;$('upg').scrollTop=0;document.body.style.overflow='hidden'}
+const openUpg=()=>openPlans();
 function closeUpg(){$('upg').hidden=true;document.body.style.overflow=''}
-$('upg').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(b){const k=b.dataset.plan;if(k!=='coach'){U.plan=k;saveU()}closeUpg();renderChal();toast(k==='coach'?'Opens Jarvis’s booking calendar in the full version':'Stripe checkout for '+PLAN[k]+' opens here in the full version');return}
- if(e.target.closest('#upgX')){U.upgSeen=TK;saveU();closeUpg()}});
-document.addEventListener('click',e=>{if(e.target.closest('[data-plans]'))openUpg();if(e.target.closest('[data-replay]')){if(window.mhSignOut){window.mhSignOut();return}try{localStorage.removeItem('mh_user')}catch(_){}U=null;greet();renderChal();openOnb()}});
+$('upg').addEventListener('click',e=>{if(e.target.closest('#upgX'))closeUpg()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-plans]'))openPlans();if(e.target.closest('[data-founding]'))openFnd(true);if(e.target.closest('[data-replay]')){if(window.mhSignOut){window.mhSignOut();return}try{localStorage.removeItem('mh_user')}catch(_){}U=null;greet();renderChal();openOnb()}});
+/* ===== Founding 100: celebrate the 7 day challenge and invite a friend ===== */
+function fndOffer(){const f=isFounder(),n=(U&&U.invites)||0;$('fndOf').className='fnd-of'+(f?' done':'');
+  $('fndOf').innerHTML=f?`<b>You’re a Founding Member ✓</b><span>Morning Hero Pro is yours free for life. ${n>1?`You’ve sent ${n} invitations. `:''}Keep inviting the people you want to win with.</span>`:`<b>Become a Founding Member</b><span>Invite one person to start winning their mornings with you, and Morning Hero is yours free for life. That’s all we ask.</span>`;
+  $('fndGo').textContent=f?'Invite another friend':'Invite a friend'}
+async function openFnd(force){if(!force&&(!U||!U.start))return;if(!force&&(document.body.classList.contains('ritopen')||$('winFx')||!$('onb').hidden)){setTimeout(()=>openFnd(),2000);return}UP().fndSeen=TK;saveU();
+  const d=chalDay(),stk=(()=>{try{return streakNow()}catch(e){return 0}})();$('fndK').textContent=force&&d<=7?'FOUNDING 100':'7 DAY CHALLENGE COMPLETE';$('fndH').textContent=force&&d<=7?'Help us build the first 100':'Seven mornings. You did it.';
+  fndOffer();$('fnd').hidden=false;$('fnd').scrollTop=0;document.body.style.overflow='hidden';$('fndBar').style.width='0';
+  if(!force||d>7){setTimeout(()=>{try{cannons();claps()}catch(e){}},500)}
+  const c=await heroCount();if(c!=null){$('fndCt').textContent=`${Math.min(c,FOUNDING_GOAL)} of ${FOUNDING_GOAL} Morning Heroes`;requestAnimationFrame(()=>$('fndBar').style.width=Math.min(100,c/FOUNDING_GOAL*100)+'%')}else $('fndCt').textContent='Be one of the first 100'}
+function closeFnd(){$('fnd').hidden=true;document.body.style.overflow=''}
+async function fndLink(){let code='';try{code=String(await CMAPI.uid()||'').slice(0,8)}catch(e){}return'https://app.themorninghero.com/?signup'+(code?'&ref='+code:'')}
+async function fndInvite(){const url=await fndLink(),nm=(U&&U.name)?U.name.split(' ')[0]:'';
+  const text=`I just won 7 mornings in a row with Morning Hero. We’re building a movement of people who win their mornings, and I want you in it with me. Join me here:`;
+  let ok=false;try{if(navigator.share){await navigator.share({title:'Win the morning with me',text,url});ok=true}else{await navigator.clipboard.writeText(text+' '+url);ok=true;toast('Invitation copied. Paste it in a text to a friend')}}catch(e){ok=false}
+  if(!ok)return;const first=!isFounder();UP().founder=UP().founder||new Date().toISOString();UP().p.founder=1;UP().invites=(U.invites||0)+1;saveU();try{syncMe()}catch(_){}fndOffer();
+  if(first){try{cannons();claps();buzz&&buzz([20,40,60])}catch(_){}toast('You’re a Founding Member. Free for life')}else toast('Invitation sent')}
+$('fndGo').addEventListener('click',fndInvite);$('fndX').addEventListener('click',closeFnd);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fnd').hidden)closeFnd()});
+try{const rf=new URLSearchParams(location.search).get('ref');if(rf&&/^[0-9a-f]{8}$/i.test(rf))localStorage.setItem('mh_ref',rf)}catch(e){}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('upg').hidden)closeUpg()});
 $('gClose').addEventListener('click',()=>$('grand').hidden=true);
 $('gScore').addEventListener('click',()=>{$('grand').hidden=true;openRit('pm','score')});if(window.MH_DEMO){$('gScore').hidden=true;document.querySelector('.gsc').hidden=true}
@@ -3574,7 +3636,7 @@ $('gShare').addEventListener('click',()=>{$('grand').hidden=true;go('tribe');toa
 greet();renderChal();
 $('obSkip').addEventListener('click',()=>{U=U||{};U.start=U.start||TK.split('-').map((x,i)=>i?String(x).padStart(2,'0'):x).join('-');U.joined=U.joined||new Date().toISOString();U.name=U.name||'';saveU();$('onb').hidden=true;document.body.style.overflow='';greet();renderChal()});
 let canStore=false;try{localStorage.setItem('mh_t','1');canStore=localStorage.getItem('mh_t')==='1';localStorage.removeItem('mh_t')}catch(e){}
-if((!U||!U.start)&&canStore)openOnb();else if(U&&U.start&&chalDay()>7&&!U.plan&&U.upgSeen!==TK)openUpg();
+if((!U||!U.start)&&canStore)openOnb();else if(U&&U.start&&chalDay()>7&&!isFounder()&&!U.fndSeen)setTimeout(()=>openFnd(),600);
 
 
 
@@ -3699,7 +3761,7 @@ const kT={};
 function paintKcal(k){const m=S.meals[k];document.querySelectorAll('[data-mk="'+k+'"]').forEach(el=>{const v=m?kcalTxt(m):'';if(!v&&m&&el.classList.contains('mtm'))el.innerHTML='<button type="button" class="mest" data-mest="'+k+'">Estimate</button>';else el.textContent=v});const t=document.getElementById('mTot');if(t){const n=mealTotal();t.innerHTML=n?'≈ '+n.toLocaleString()+' cal planned <small>AI estimate</small>':''}const l=document.getElementById('mTotL');if(l){const n=mealTotal();l.innerHTML=n?'≈ '+n.toLocaleString()+' cal today <small>AI estimate</small>':''}const lb=document.getElementById('mLab');if(lb)lb.textContent=mealLab()}
 function queueKcal(k){clearTimeout(kT[k]);kT[k]=setTimeout(()=>estKcal(k),1100)}
 async function estKcal(k){const m=S.meals[k];if(!m)return;const t=(m.t||'').trim();if(!t){m.kcal=null;paintKcal(k);return}if(m.kt===t&&m.kcal)return;
-  if(window.MH_LIVE){m.kload=true;paintKcal(k);
+  if(window.MH_LIVE&&canUse('meals')){m.kload=true;paintKcal(k);
     try{const tok=await gcalTok();if(tok){const r=await fetch(window.MH_CFG.url+'/functions/v1/kcal',{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key,'Content-Type':'application/json'},body:JSON.stringify({meal:t})});const j=await r.json();
       const c=mealAt(k,t);if(c&&'kcal' in j){c.kcal=j.kcal;c.kt=t}}}catch(e){}
     m.kload=false;{const c=mealAt(k,t);if(c)c.kload=false}save();paintKcal(mealIdx(t,k));return}
@@ -3955,6 +4017,7 @@ function drawRit(){
       <div class="st-card">${fld('phone','Phone','(619) 555 0123','tel')}${fld('ig','Instagram','yourhandle')}${fld('li','LinkedIn','yourname')}
         ${tog('share','Share contact info with my Tribe','',false)}</div>
       <h2 style="margin:26px 0 12px">Settings</h2>
+      <div class="st-card"><button type="button" class="st-plan" data-plans="1"><span><b>${isFounder()?'Founding Member':'Your plan: '+PLANS[myPlan()].n}</b><small>${isFounder()?'Pro free for life':'See Free, Pro and Elite'}</small></span><i aria-hidden="true">›</i></button><button type="button" class="st-plan" data-founding="1" style="border-top:1px solid #f1efea"><span><b>Invite a friend</b><small>${isFounder()?'Help us reach our first 100':'Become a Founding Member, free for life'}</small></span><i aria-hidden="true">›</i></button></div>
       ${a2Standalone()?'':`<div class="st-card"><button type="button" class="a2-row" data-a2gd="1"><img src="${A2IMG}" alt="" width="36" height="36"><span><b>Add to Home Screen</b><small>Open Morning Hero like an app</small></span><i aria-hidden="true">›</i></button></div>`}
       <div class="ri-sec"><b>Appearance</b></div>
       <div class="thm" role="radiogroup" aria-label="Appearance">${[['light','Light'],['dark','Dark'],['two','Two tone'],['system','Auto']].map(([k,l])=>`<button type="button" class="thm-b" data-theme="${k}" aria-pressed="${th===k}"><span class="thm-pv thm-${k}" aria-hidden="true"><i></i><i></i><i></i><i></i>${k==='system'?'<span class="thm-half"><i></i><i></i><i></i><i></i></span>':''}</span><span class="thm-l">${l}</span></button>`).join('')}</div>
