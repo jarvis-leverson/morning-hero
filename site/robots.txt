@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /command/
+Disallow: /demo/
+
+Sitemap: https://themorninghero.com/sitemap.xml
