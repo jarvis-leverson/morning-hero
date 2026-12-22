@@ -971,6 +971,7 @@ body.slotting .rit-b{padding-bottom:55vh}
 .hss .hss-mi{display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid #f1efea;background:none;padding:14px 4px;font:500 15.5px Inter,sans-serif;color:#1d1b18;cursor:pointer;text-align:left}.hss .hss-mi:first-of-type{border-top:0}.hss .hss-mi.bad{color:#c0392b}
 .hss textarea{font:500 16px Inter,sans-serif;padding:11px 12px;border:1px solid #e6e2db;border-radius:12px;background:#fff;color:#1d1b18;resize:none}
 html.dark .hs-t{filter:invert(1) hue-rotate(180deg)}
+html.dark .hs2-g .ph,html.dark .ph[style*="url("]{filter:hue-rotate(180deg) invert(1) contrast(1.25) saturate(1.4)}
 /* Founding 100 + plans */
 .fnd{text-align:center}.fnd-badge{width:104px;height:104px;margin:26px auto 0;border-radius:50%;background:radial-gradient(circle at 50% 35%,#ffb36b,#f26b1d 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 8px #fdf1e8,0 0 0 9px #f6d9c4;animation:bdDrop 1.1s cubic-bezier(.2,.9,.3,1) both}
 .fnd-badge b{font:800 44px/1 "Inter Display",Inter,sans-serif}.fnd-badge span{font:700 11px Inter,sans-serif;letter-spacing:2px}
@@ -3118,17 +3119,16 @@ $('edit').addEventListener('submit',e=>{e.preventDefault();closeEdit()});
 let AC=null;S.sound=S.sound!==false;
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
 /* meditation bell: a struck bowl with bell overtones and a long ring, rung three times */
-function bell(times){const a=ac();if(!a)return;try{if(a.state==='suspended')a.resume()}catch(e){}times=times||3;
-  const out=a.createDynamicsCompressor();out.threshold.value=-10;out.ratio.value=3;out.connect(a.destination);
-  const P=[[1,1,9],[2.01,.55,7],[2.76,.42,5.5],[4.07,.22,3.5],[5.40,.14,2.6],[8.93,.06,1.4]],F=220;
+function bell(times){const a=ac();if(!a)return;try{if(a.state==='suspended')a.resume()}catch(e){}times=times||1;
+  /* soft bowl: warm, low, eases in with a little room echo, no strike */
+  const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3000;const out=a.createDynamicsCompressor();out.threshold.value=-12;out.ratio.value=3;lp.connect(out).connect(a.destination);
+  const n=a.sampleRate*3|0,rb=a.createBuffer(2,n,a.sampleRate);for(let c=0;c<2;c++){const d=rb.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}
+  const rv=a.createConvolver();rv.buffer=rb;const wet=a.createGain();wet.gain.value=.35;rv.connect(wet).connect(a.destination);
+  const pt=(dst,f,T,v,atk,d)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(v,T+atk);g.gain.exponentialRampToValueAtTime(.0001,T+atk+d);o.connect(g).connect(dst);o.start(T);o.stop(T+atk+d+.1)};
   duck(true);try{if(drone){const t=drone.A.currentTime;drone.g.gain.cancelScheduledValues(t);drone.g.gain.setTargetAtTime(.12,t,.3)}}catch(e){}
-  for(let n=0;n<times;n++){const T=a.currentTime+.05+n*4.5;
-    P.forEach(([r,v,d])=>[0,1.6].forEach(det=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=F*r+det*(r>1?1:.6);
-      const lv=.28*v*(det?.5:1);g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(lv,T+.006);g.gain.exponentialRampToValueAtTime(lv*.35,T+.35);g.gain.exponentialRampToValueAtTime(.0001,T+d);
-      o.connect(g).connect(out);o.start(T);o.stop(T+d+.1)}));
-    const nb=a.createBufferSource(),buf=a.createBuffer(1,a.sampleRate*.04|0,a.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*(1-i/ch.length);
-    const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2400;bp.Q.value=1.2;const ng=a.createGain();ng.gain.value=.18;nb.buffer=buf;nb.connect(bp).connect(ng).connect(out);nb.start(T)}
-  setTimeout(()=>duck(false),(times*4.5+5)*1000)}
+  for(let k=0;k<times;k++){const T=a.currentTime+.05+k*5;
+    [[1,1,8],[2.71,.3,5],[5.1,.08,3]].forEach(([r,v,d])=>[0,.8].forEach(det=>{pt(lp,174.6*r+det,T,.12*v,.25,d);pt(rv,174.6*r+det,T,.05*v,.25,d)}))}
+  setTimeout(()=>duck(false),(times*5+5)*1000)}
 function softChime(){const a=ac();if(!a)return;[[659.25,0,.05],[987.77,.9,.035],[1318.5,.9,.012]].forEach(([f,t0,v])=>{const o=a.createOscillator(),g=a.createGain(),T=a.currentTime+t0;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(v,T+.12);g.gain.exponentialRampToValueAtTime(.0001,T+4.5);o.connect(g).connect(a.destination);o.start(T);o.stop(T+4.6)})}
 function tone(f,t0,d,type,vol){const a=ac();if(!a||!S.sound)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,a.currentTime+t0);g.gain.linearRampToValueAtTime(vol||.16,a.currentTime+t0+.01);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t0+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05)}
 const SCALE=[523.25,659.25,783.99,987.77,1046.5];
@@ -3245,7 +3245,7 @@ function hsBtn(s){if(s.status==='live')return hudIn===s.id?`<button type="button
   return s.mine?`<button type="button" class="hs-btn on" data-hs="unres" data-id="${s.id}" aria-label="Reserved. Tap to cancel">Reserved ✓</button>`:`<button type="button" class="hs-btn" data-hs="res" data-id="${s.id}">Reserve</button>`}
 let hsSel='';
 function hsTile(p,o){o=o||{};const ph=p&&p.photo&&/^data:image\/|^https:\/\//.test(p.photo)?p.photo:'';const c=(o.coach?'#f26b1d':cmColor((p&&p.id)||'x'));
-  return`<span class="${o.me?'me':''}" style="color:${c};background:${ph?`url(${ph}) center/cover`:`color-mix(in srgb,${c} 13%,#fff)`};box-shadow:inset 0 0 0 1.5px color-mix(in srgb,${c} 28%,#fff)"${o.label?` title="${esc(o.label)}"`:''}>${ph?'':esc(cmIni(p&&p.name))}</span>`}
+  return`<span class="${o.me?'me':''}${ph?' ph':''}" style="color:${c};background:${ph?`url(${ph}) center/cover`:`color-mix(in srgb,${c} 13%,#fff)`};box-shadow:inset 0 0 0 1.5px color-mix(in srgb,${c} 28%,#fff)"${o.label?` title="${esc(o.label)}"`:''}>${ph?'':esc(cmIni(p&&p.name))}</span>`}
 const hsFirst=n=>String(n||'').split(' ')[0];
 function hsCdTxt(at){const ms=Date.parse(at)-Date.now();if(ms<=0)return'Starting now';if(ms<=15*60e3){const t=Math.floor(ms/1e3);return'Doors open in '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
   const m=Math.round(ms/6e4),h=Math.floor(m/60);return'in '+(h>=24?Math.floor(h/24)+'d '+(h%24)+'h':h?h+'h '+(m%60)+'m':m+'m')}
