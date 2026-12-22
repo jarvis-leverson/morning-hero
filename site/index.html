@@ -253,8 +253,13 @@ body{background:var(--bg)}
 .week li:not(:last-child):after{content:"";position:absolute;left:23px;top:50px;bottom:4px;width:2px;background:var(--line)}
 .week .d{position:absolute;left:0;top:0;width:48px;height:48px;border-radius:14px;background:#fdf1e8;color:#b5520f;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 10px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;box-shadow:inset 0 0 0 1px #f6d9c4}
 .week .d b{font:700 17px/1.1 "Space Grotesk",sans-serif;letter-spacing:0;text-transform:none;margin-top:2px}.week .d b.sm{font-size:12.5px;white-space:nowrap}
-.week h3{font-size:19px;margin:2px 0 6px}
-.week p{font-size:16px}
+.week li{padding-bottom:26px}
+.week .d{background:color-mix(in srgb,#f26b1d calc(var(--k)*100%),#fdf1e8);color:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,#f26b1d calc(var(--k)*100%),#f6d9c4)}
+.week li:nth-child(-n+3) .d{color:#b5520f}
+.week li:last-child .d{box-shadow:0 8px 22px rgba(242,107,29,.35)}
+.week .bn{display:block;font:700 20px/1.2 "Space Grotesk",sans-serif;margin:3px 0 6px}
+.week p{font-size:16px;color:var(--soft,#55524b);line-height:1.5}
+
 .quiet{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:26px;font-size:15px;color:var(--soft)}
 .quiet a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 .mid{margin-top:28px}
@@ -328,11 +333,15 @@ body{background:var(--bg)}
   <div class="wrap">
     <div class="kick">The 7 Day Challenge</div>
     <h2>Win 7 mornings in a <span class="win draw">row</span>.</h2>
-    <p class="soft" style="margin-top:14px">Seven mornings is all it takes to feel the difference. It’s free, it lives in the Morning Hero app, and it takes about 5 minutes a day. Here’s how your week goes.</p>
+    <p class="soft" style="margin-top:14px">Seven mornings is all it takes to feel the difference. It’s free, it lives in the Morning Hero app, and it takes about 5 minutes a day. Here’s what your next 7 days look like.</p>
     <ol class="week">
-      <li><span class="d">Day<b>1</b></span><h3>Win your first morning</h3><p class="soft">A guided walkthrough of W, I and N. Write your wants, choose your top 5, and give each one a time.</p></li>
-      <li><span class="d">Days<b class="sm">2 to 6</b></span><h3>Stack your wins</h3><p class="soft">Check off your top 5, earn your stars, and build your streak. Listen to the free audiobook in your Library and join a live Tribe morning call.</p></li>
-      <li><span class="d">Day<b>7</b></span><h3>See how you lived</h3><p class="soft">Your weekly recap shows your wins across health, wealth, relationships, growth and joy. Then keep the streak going.</p></li>
+      <li style="--k:0.143"><span class="d">Day<b>1</b></span><span class="bn">Your first big win</span><p>Before breakfast you’ve already won something. That feeling of being ahead of your day? It starts this morning.</p></li>
+      <li style="--k:0.286"><span class="d">Day<b>2</b></span><span class="bn">More time</span><p>Every hour has a job now. You start noticing the time you used to lose, and you take it back.</p></li>
+      <li style="--k:0.429"><span class="d">Day<b>3</b></span><span class="bn">Sharper focus</span><p>You know your top 5 before the world wakes up, so distractions stop running your day.</p></li>
+      <li style="--k:0.571"><span class="d">Day<b>4</b></span><span class="bn">More productive</span><p>Things get done faster. The stars stack up, and so does your momentum.</p></li>
+      <li style="--k:0.714"><span class="d">Day<b>5</b></span><span class="bn">More energy</span><p>Wins create energy. You wake up ready to go instead of rushing to catch up.</p></li>
+      <li style="--k:0.857"><span class="d">Day<b>6</b></span><span class="bn">Motivated and clear</span><p>Your wants feel real now. You know where you’re going and why you’re getting up.</p></li>
+      <li style="--k:1.000"><span class="d">Day<b>7</b></span><span class="bn">You’re winning at life</span><p>Your weekly recap shows wins across your health, wealth and relationships. This is what a five star life feels like.</p></li>
     </ol>
     <div class="stack">
       <a class="btn or" href="https://app.themorninghero.com/?signup" data-signup="home challenge">Start the free 7 Day Challenge</a>
