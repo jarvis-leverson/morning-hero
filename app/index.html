@@ -836,6 +836,9 @@ html.two body.ritopen{background:#dfdedc}
 .rit-x[hidden]{display:none}
 .rit-b{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 20px 24px}
 body.slotting .rit-b{padding-bottom:55vh}
+/* Wants: keep Set timer right under the list instead of pinned to the bottom */
+.rit:has(#ritF .rf-sit) .rit-b,.rit:has(#ritF .wt-pick) .rit-b{flex:0 1 auto;padding-bottom:4px}
+.rit:has(#ritF .rf-sit) #ritF,.rit:has(#ritF .wt-pick) #ritF{background:none;padding-top:4px}
 .rit-f{flex:none;display:flex;gap:10px;padding:10px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--rbg,#f6f5f2) 30%)}
 .rit-f[hidden]{display:none}
 .rf-back{flex:none;border:1px solid #e0ddd6;background:#fff;border-radius:14px;padding:14px 18px;font-weight:600;font-size:15px;color:var(--ink)}
@@ -1792,11 +1795,13 @@ html.two :is(.av2,.st-av,.me-btn)[style*="url("]:not(:is(.wc,.card,.upstrip) *),
 .cf-go{border:1px solid #f6d9c4;background:#fdf1e8;color:#b5520f;border-radius:14px;padding:15px;font:650 16px Inter,sans-serif;width:100%}
 
 /* Wants step */
-.wn-list{list-style:none;margin:0 0 6px;padding:0;background:#fff;border:1px solid #e7e5df;border-radius:14px;overflow:hidden}
-.wn-list li{display:flex;align-items:center;gap:10px;padding:2px 14px;border-bottom:1px solid #f0eee9}
-.wn-list li:last-child{border-bottom:0}
-.wn-n{width:22px;height:22px;border-radius:50%;background:#fdf1e8;color:#b5520f;font:600 11.5px "Space Grotesk",sans-serif;display:flex;align-items:center;justify-content:center;flex:none}
-.wn-list input{flex:1;min-width:0;border:0;background:none;font:16px Inter,sans-serif;color:var(--ink);padding:12px 0;outline:none}
+.wn-list{list-style:none;margin:0 0 6px;padding:4px 12px;background:#fff;border:1px solid #e7e5df;border-radius:14px}
+.wn-list:focus-within{border-color:#f2a476;box-shadow:0 0 0 3px rgba(242,107,29,.10)}
+.wn-list li{display:flex;align-items:center;gap:10px;min-height:42px;padding:0}
+.wn-list li+li{border-top:1px solid #f1efea}
+.wn-n{flex:none;width:18px;font:600 13px "Space Grotesk",sans-serif;color:#b3b0a8;text-align:right}
+.wn-list input{flex:1;min-width:0;border:0;background:none;font:400 15.5px/1.3 Inter,sans-serif;color:var(--ink);padding:8px 0;outline:none!important;box-shadow:none!important}
+.wn-list input::placeholder{color:#b3b0a8}
 .wn-add{border:0;background:none;color:#b5520f;font-weight:600;font-size:14px;padding:6px 2px 14px}
 .wn-tm{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px;background:#fff;border:1px solid #e7e5df;border-radius:16px;padding:12px 14px;position:sticky;bottom:0}
 .wn-c{display:flex;flex-direction:column;align-items:flex-start}
