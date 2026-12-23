@@ -1040,7 +1040,24 @@ html.dark .hs2-g .ph,html.dark .ph[style*="url("]{filter:hue-rotate(180deg) inve
 #hud .hud-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;font:600 14px Inter,sans-serif;background:radial-gradient(circle at 50% 30%,#5a3d2b,#1d1b18 70%);text-align:center;padding:16px}
 #hud .hud-ph small{font-weight:400;opacity:.75}#hud:not(.full) .hud-ph{font-size:11px}#hud:not(.full) .hud-ph small{display:none}
 #hud .hud-x{position:absolute;z-index:3;right:10px;bottom:calc(16px + env(safe-area-inset-bottom));display:none;border:0;border-radius:999px;background:#e0412b;color:#fff;font:600 14px Inter,sans-serif;padding:11px 18px;cursor:pointer}
-#hud.full.stub .hud-x{display:block}
+#hud.full.stub .hud-x,#hud.full.live .hud-x{display:block}
+#hud .hv{position:absolute;inset:0;background:#171513;display:flex;flex-direction:column}
+#hud .hv-main{flex:1;min-height:0;position:relative}
+#hud .hv-main .hv-t{position:absolute;inset:0;border-radius:0}
+#hud .hv-strip{flex:none;display:flex;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));overflow-x:auto;height:96px}
+#hud.solo .hv-strip{display:none}
+#hud .hv-strip .hv-t{position:relative;flex:none;width:66px;height:84px;border-radius:12px}
+.hv-t{background:#2a2622;overflow:hidden}.hv-t video{width:100%;height:100%;object-fit:cover;display:block}.hv-t.me video{transform:scaleX(-1)}
+.hv-t .hv-i{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font:700 22px Inter,sans-serif;color:#fff;background:var(--pc,#6b5f55)}.hv-t.off .hv-i{display:flex}.hv-t.off video{visibility:hidden}
+.hv-strip .hv-t .hv-i{font-size:16px}
+.hv-t .hv-n{position:absolute;left:6px;bottom:5px;max-width:calc(100% - 12px);font:600 11px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.45);border-radius:6px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hv-main .hv-n{font-size:13px;left:10px;bottom:10px}
+#hud .hv-ctl{position:absolute;z-index:3;right:112px;bottom:calc(108px + env(safe-area-inset-bottom));display:none;gap:8px}
+#hud.solo .hv-ctl{bottom:calc(16px + env(safe-area-inset-bottom))}
+#hud.full .hv-ctl{display:flex}
+.hv-ctl button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}.hv-ctl button svg{width:21px;height:21px}.hv-ctl button.off{background:#e0412b}
+#hud.full.live .hud-x{bottom:calc(108px + env(safe-area-inset-bottom))}#hud.full.live.solo .hud-x{bottom:calc(16px + env(safe-area-inset-bottom))}
+#hud:not(.full) .hv-strip,#hud:not(.full) .hv-n{display:none}
 #gdBar{display:none}
 body.gd #hud.full{top:0;left:0;right:0;bottom:auto;width:100%;height:42vh;height:42dvh;border-radius:0}
 body.gd #gdBar{display:flex;position:fixed;z-index:96;left:0;right:0;top:42vh;top:42dvh;height:56px;align-items:center;gap:10px;padding:0 12px;background:#fffaf6;border-bottom:1px solid #f6d9c4}
@@ -1070,10 +1087,19 @@ body.gdf #ritF[data-gdn]::before{content:attr(data-gdn);flex:1;align-self:center
 body.gdf #ritF:has(#wtCd)::before,body.gdf #ritF:has(.gd-wait)::before{display:none}
 @media(max-width:899px){
  body.gd.gdkb #hud.full{top:calc(6px + env(safe-area-inset-top));right:6px;left:auto;bottom:auto;width:84px;height:112px;border-radius:14px;z-index:97;box-shadow:0 6px 18px rgba(0,0,0,.25)}
- body.gd.gdkb #hud .hud-min,body.gd.gdkb #hud .hud-end,body.gd.gdkb #hud .hud-x{display:none!important}
+ body.gd.gdkb #hud .hud-min,body.gd.gdkb #hud .hud-end,body.gd.gdkb #hud .hud-x,body.gd.gdkb #hud .hv-ctl,body.gd.gdkb #hud .hv-strip,body.gd.gdkb #hud .hv-n{display:none!important}
  body.gd.gdkb #gdBar{top:0;padding-right:98px}
  body.gd.gdkb #gdBar .gd-solo{display:none}
  body.gd.gdkb #rit{top:56px}
+}
+@media(max-width:899px){
+ body.gd #rit .rit-top{display:none}
+ body.gd #rit .rit-b{padding-top:12px}
+ body.gd #rit .rit-b .ri-k,body.gd #rit .rit-b>h2,body.gd #rit .rit-b h2.wt-h,body.gd #rit .rit-b .ri-p,body.gd #rit .rit-b .wsb,body.gd #rit .rit-b .ri-hint,body.gd #rit .rit-b .ri-sec small{display:none!important}
+ body.gd #rit .rit-b .ri-sec{margin-top:10px}
+ body.gd #hud .hv-strip{height:72px;padding:4px 6px}
+ body.gd #hud .hv-strip .hv-t{width:50px;height:64px;border-radius:10px}
+ body.gd #hud .hv-ctl,body.gd #hud.full.live .hud-x{bottom:80px}
 }
 @media(min-width:900px){
  body.gd #hud.full{right:auto;width:calc(100vw - 460px);height:100vh;height:100dvh}
@@ -3159,7 +3185,7 @@ $('edit').addEventListener('submit',e=>{e.preventDefault();closeEdit()});
 let AC=null;S.sound=S.sound!==false;
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
 /* meditation bell: a struck bowl with bell overtones and a long ring, rung three times */
-function bell(times){const a=ac();if(!a)return;try{if(a.state==='suspended')a.resume()}catch(e){}times=times||1;
+function bell(times){const a=ac();if(!a)return;try{if(a.state==='suspended')a.resume().catch(()=>{})}catch(e){}times=times||1;
   /* soft bowl: warm, low, eases in with a little room echo, no strike */
   const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3000;const out=a.createDynamicsCompressor();out.threshold.value=-12;out.ratio.value=3;lp.connect(out).connect(a.destination);
   const n=a.sampleRate*3|0,rb=a.createBuffer(2,n,a.sampleRate);for(let c=0;c<2;c++){const d=rb.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}
@@ -3376,6 +3402,32 @@ function hsShowedUp(){try{S.hudDays=S.hudDays||{};if(S.hudDays[TK])return;S.hudD
 function hsStreak(){const D=S.hudDays||{};let n=0;const d=new Date();if(!D[dKey(d)]){do{d.setDate(d.getDate()-1)}while(d.getDay()===0||d.getDay()===6)}
   while(D[dKey(d)]){n++;do{d.setDate(d.getDate()-1)}while(d.getDay()===0||d.getDay()===6)}return n}
 function hudDaily(){return new Promise((ok,no)=>{if(window.DailyIframe)return ok(window.DailyIframe);const sc=document.createElement('script');sc.src='https://unpkg.com/@daily-co/daily-js';sc.crossOrigin='anonymous';sc.onload=()=>window.DailyIframe?ok(window.DailyIframe):no(new Error('daily'));sc.onerror=no;document.head.appendChild(sc)})}
+/* ===== our own video stage: the host big, everyone else in a strip, no clutter in the small tile ===== */
+let HV={els:{},aud:{},spk:null};
+const IC_MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  IC_CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10.5l5-3v9l-5-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+function hvBuild(box){HV={els:{},aud:{},spk:null};box.innerHTML=`<div class="hv"><div class="hv-main" id="hvMain"></div><div class="hv-strip" id="hvStrip"></div><div class="hv-ctl"><button type="button" data-hv="mic" aria-label="Mute">${IC_MIC}</button><button type="button" data-hv="cam" aria-label="Turn camera off">${IC_CAM}</button></div><div id="hvAud" hidden></div></div>`}
+function hvTile(p){const id=p.session_id;let t=HV.els[id];if(!t){t=document.createElement('div');t.className='hv-t';t.innerHTML='<video playsinline autoplay muted></video><span class="hv-i"></span><span class="hv-n"></span>';HV.els[id]=t}
+  const v=t.querySelector('video'),tr=p.tracks||{},scr=tr.screenVideo&&tr.screenVideo.state==='playable'&&tr.screenVideo.persistentTrack,vt=scr||(tr.video&&tr.video.state==='playable'&&tr.video.persistentTrack);
+  if(vt){if(!v.srcObject||v.srcObject.getVideoTracks()[0]!==vt){v.srcObject=new MediaStream([vt]);v.play&&v.play().catch(()=>{})}t.classList.remove('off')}else{t.classList.add('off');if(v.srcObject)v.srcObject=null}
+  t.classList.toggle('me',!!p.local&&!scr);const nm=p.local?'You':(p.user_name||'Hero');t.querySelector('.hv-n').textContent=nm;t.querySelector('.hv-i').textContent=cmIni(p.user_name||'H');t.style.setProperty('--pc',cmColor(p.user_name||''));
+  t.classList.toggle('mut',!(tr.audio&&tr.audio.state==='playable')&&!p.local);return t}
+function hvRender(){const co=hudFrame;if(!co||!co.participants||!$('hvMain'))return;let P;try{P=co.participants()}catch(e){return}
+  const all=Object.values(P),me=P.local,others=all.filter(p=>!p.local),s0=HS.sessions.find(x=>x.id===hudIn)||{},coach=s0.coach;
+  const host=all.find(p=>p.user_id===coach),iAmHost=me&&me.user_id===coach;
+  let main=iAmHost?(others.find(p=>p.session_id===HV.spk)||others.find(p=>p.tracks&&p.tracks.screenVideo&&p.tracks.screenVideo.state==='playable')||others[0]||me):(host&&!host.local?host:others.find(p=>p.session_id===HV.spk)||others[0]||me);
+  const shareP=others.find(p=>p.tracks&&p.tracks.screenVideo&&p.tracks.screenVideo.state==='playable');if(shareP&&!iAmHost)main=shareP;
+  const M=$('hvMain'),St=$('hvStrip'),mt=main&&hvTile(main);if(mt&&mt.parentNode!==M){M.innerHTML='';M.appendChild(mt)}
+  const strip=all.filter(p=>p!==main).sort((a,b)=>(a.local?-1:b.local?1:0));const keep=new Set(strip.map(p=>p.session_id));
+  strip.forEach(p=>{const t=hvTile(p);if(t.parentNode!==St)St.appendChild(t)});[...St.children].forEach(c=>{const id=Object.keys(HV.els).find(k=>HV.els[k]===c);if(!keep.has(id))c.remove()});
+  Object.keys(HV.els).forEach(id=>{if(!all.some(p=>p.session_id===id)){HV.els[id].remove();delete HV.els[id]}});
+  $('hud').classList.toggle('solo',!strip.length);
+  /* remote audio */
+  const A=$('hvAud');others.forEach(p=>{const at=p.tracks&&p.tracks.audio&&p.tracks.audio.state==='playable'&&p.tracks.audio.persistentTrack;let a=HV.aud[p.session_id];
+    if(at){if(!a){a=document.createElement('audio');a.autoplay=true;a.playsInline=true;A.appendChild(a);HV.aud[p.session_id]=a}if(!a.srcObject||a.srcObject.getAudioTracks()[0]!==at){a.srcObject=new MediaStream([at]);a.play&&a.play().catch(()=>{})}}else if(a){a.srcObject=null}});
+  Object.keys(HV.aud).forEach(id=>{if(!others.some(p=>p.session_id===id)){HV.aud[id].remove();delete HV.aud[id]}});
+  try{const mic=co.localAudio(),cam=co.localVideo(),b1=document.querySelector('[data-hv=mic]'),b2=document.querySelector('[data-hv=cam]');if(b1){b1.classList.toggle('off',!mic);b1.setAttribute('aria-label',mic?'Mute':'Unmute')}if(b2){b2.classList.toggle('off',!cam);b2.setAttribute('aria-label',cam?'Turn camera off':'Turn camera on')}}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hv]');if(!b||!hudFrame)return;try{if(b.dataset.hv==='mic')hudFrame.setLocalAudio(!hudFrame.localAudio());else hudFrame.setLocalVideo(!hudFrame.localVideo())}catch(_){}setTimeout(hvRender,300)});
 function hudBox(){let d=$('hud');if(d)return d;d=document.createElement('div');d.id='hud';d.className='full';try{new MutationObserver(gdLayout).observe(d,{attributes:true,attributeFilter:['class']})}catch(e){}d.setAttribute('role','dialog');d.setAttribute('aria-label','Morning Huddle');
   d.innerHTML=`<div class="hud-f" id="hudF"></div><span class="hud-live" aria-hidden="true"><i></i>LIVE</span><button type="button" class="hud-tap" aria-label="Open the huddle. Drag to move"></button><button type="button" class="hud-rs" aria-label="Drag to resize"></button><button type="button" class="hud-min">Minimize</button><button type="button" class="hud-x">Leave</button>`;
   d.querySelector('.hud-min').addEventListener('click',()=>{d.classList.remove('full');hudPlace(d)});d.querySelector('.hud-x').addEventListener('click',()=>hudLeave());
@@ -3401,8 +3453,11 @@ async function hudGo(action,id){if(hudBusy)return;if(hudIn){hudBox().classList.a
     const d=hudBox();d.classList.add('full');hudIn=r.id||id;
     const hs0=HS.sessions.find(x=>x.id===hudIn);if((r.host||(hs0&&hs0.run))&&!d.querySelector('.hud-end')){const e=document.createElement('button');e.type='button';e.className='hud-end';e.dataset.hs='end';e.dataset.id=hudIn;e.textContent='End huddle for everyone';d.appendChild(e)}
     if(HUD_STUB||r.url==='stub'){d.classList.add('stub');$('hudF').innerHTML='<div class="hud-ph"><b>Morning Huddle</b><small>Live video shows here in the real app</small></div>'}
-    else{const DI=await hudDaily();hudFrame=DI.createFrame($('hudF'),{showLeaveButton:true,showFullscreenButton:false,iframeStyle:{width:'100%',height:'100%',border:'0'}});
-      hudFrame.on('left-meeting',e=>{hudLeave(true);setTimeout(hsLoad,600)});hudFrame.on('app-message',e=>{try{if(e&&e.data&&e.data.mhgd)gdApply(e.data.mhgd)}catch(_){}});hudFrame.on('error',()=>{toast('The video call hit a problem');hudLeave(true)});await hudFrame.join({url:r.url,token:r.token})}
+    else{const DI=await hudDaily();hvBuild($('hudF'));hudFrame=DI.createCallObject({subscribeToTracksAutomatically:true});
+      ['joined-meeting','participant-joined','participant-updated','participant-left','track-started','track-stopped'].forEach(ev=>hudFrame.on(ev,hvRender));
+      hudFrame.on('active-speaker-change',e=>{try{const id=e.activeSpeaker&&e.activeSpeaker.peerId;const lp=hudFrame.participants().local;if(id&&!(lp&&lp.session_id===id))HV.spk=id}catch(_){}hvRender()});
+      hudFrame.on('left-meeting',e=>{hudLeave(true);setTimeout(hsLoad,600)});hudFrame.on('app-message',e=>{try{if(e&&e.data&&e.data.mhgd)gdApply(e.data.mhgd)}catch(_){}});hudFrame.on('error',()=>{toast('The video call hit a problem');hudLeave(true)});
+      await hudFrame.join({url:r.url,token:r.token});d.classList.add('live');hvRender()}
     {const s1=HS.sessions.find(x=>x.id===hudIn);gdStart(!!(r.host||(s1&&s1.run)))}
     buzz&&buzz([20,30]);hsShowedUp()}
   catch(e){toast('Couldn’t start the video. Check camera and mic access');hudLeave(true)}
@@ -3423,7 +3478,7 @@ function gdStart(host){const s=HS.sessions.find(x=>x.id===hudIn)||{};G={on:true,
   if(!init&&!hudFrame){try{init=JSON.parse(localStorage.getItem('mh_gd_'+G.sid)||'null')}catch(e){}}
   if(G.host){const st=(R.steps||stepsOf(R.mode))[R.k];if(GD_PH.includes(st)){G.ph=st;gdSend()}}else if(init)gdApply(init);
   gdPaint()}
-function gdStop(){try{G.bc&&G.bc.close()}catch(e){}clearInterval(gdIv);G.on=false;G.tAt=0;droneOff();const b=$('gdBar');if(b)b.remove();gdLayout()}
+function gdStop(){try{G.bc&&G.bc.close()}catch(e){}clearInterval(gdIv);G.on=false;G.tAt=0;gdMute();droneOff();const b=$('gdBar');if(b)b.remove();gdLayout()}
 function gdApply(d){if(!G.on||!d||!d.ph||G.host)return;if(d.v&&G.v&&d.v<=G.v)return;if(d.v)G.v=d.v;G.ph=d.ph;
   if((d.tAt||0)!==G.tAt||(d.tLen||0)!==G.tLen){G.tAt=d.tAt||0;G.tLen=d.tLen||0;G.tEnd=0;gdTick()}
   if(!G.host){const mu=!!d.mu;if(mu!==G.mu){G.mu=mu}gdMusic();if(d.bt&&d.bt!==G.bt){G.bt=d.bt;if(G.follow){GB.tab=G.bt;gbPaint()}}}
@@ -3436,7 +3491,11 @@ function gdTimer(){}
 let gdIv=null;
 const gdLeft=()=>G.tAt&&G.tLen?Math.max(0,G.tLen-(Date.now()-G.tAt)/1000):0;
 const gdRun=()=>gdLeft()>0;
-function gdTick(){clearInterval(gdIv);gdMusic();gdTmPaint();if(!gdRun())return;gdIv=setInterval(()=>{gdTmPaint();if(!gdRun()){clearInterval(gdIv);if(G.tEnd!==G.tAt){G.tEnd=G.tAt;gdMusic();try{bell(1)}catch(e){}toast('Time')}gdPaint()}},500)}
+/* everyone (host too) is muted while a timer runs, and unmuted when it ends */
+function gdMute(){const co=hudFrame;if(!co||!co.setLocalAudio)return;const run=gdRun();
+  try{if(run&&!G.tMuted){G.tMuted=true;G.micWas=co.localAudio();co.setLocalAudio(false);toast('Everyone’s muted until the timer ends')}
+  else if(!run&&G.tMuted){G.tMuted=false;if(G.micWas)co.setLocalAudio(true)}}catch(e){}setTimeout(()=>{try{hvRender()}catch(_){}},300)}
+function gdTick(){clearInterval(gdIv);gdMusic();gdMute();gdTmPaint();if(!gdRun())return;gdIv=setInterval(()=>{gdTmPaint();if(!gdRun()){clearInterval(gdIv);gdMute();if(G.tEnd!==G.tAt){G.tEnd=G.tAt;gdMusic();try{bell(1)}catch(e){}toast('Time')}gdPaint()}},500)}
 function gdTmPaint(){const el=$('gdTm');if(!el)return;const l=Math.ceil(gdLeft());el.textContent=fmtT(l);const b=$('gdBar');if(b)b.style.setProperty('--gp',G.tLen?Math.min(1,1-gdLeft()/G.tLen):0)}
 function gdTimerStart(sec){G.tAt=Date.now();G.tLen=sec;G.tEnd=0;gdSend();gdTick();gdPaint()}
 function gdTimerStop(){G.tAt=0;G.tLen=0;gdSend();gdTick();gdPaint()}
@@ -3450,14 +3509,14 @@ function gdLayout(){const h=$('hud');document.body.classList.toggle('gd',!!(G.on
 document.addEventListener('focusin',e=>{const t=e.target;if(document.body.classList.contains('gd')&&t&&t.closest&&t.closest('#rit')&&/^(INPUT|TEXTAREA)$/.test(t.tagName)&&innerWidth<900)document.body.classList.add('gdkb')});
 document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!(a&&a.closest&&a.closest('#rit')&&/^(INPUT|TEXTAREA)$/.test(a.tagName)))document.body.classList.remove('gdkb')},250));
 function gdPaint(){gdLayout();if(!G.on)return;let b=$('gdBar');if(!b){b=document.createElement('div');b.id='gdBar';b.setAttribute('role','region');b.setAttribute('aria-label','Guided ritual');document.body.appendChild(b)}
-  const lbl=GD_LBL[G.ph]||'Getting started';let h;
+  const lbl=GD_LBL[G.ph]||'Getting started';let h,h0=(!G.host&&G.needTap&&drone)?`<button type="button" class="gd-go gd-tapm" data-gd="tapmus">Tap to hear the music</button>`:'';
   const run=gdRun(),tmEl=`<span class="gd-tm" id="gdTm" aria-label="Time left">${fmtT(Math.ceil(gdLeft()))}</span>`;
   b.classList.toggle('tmr',run);
   if(G.host){const i=GD_PH.indexOf(G.ph);
     h=`<button type="button" class="gd-nav" data-gd="back" aria-label="Previous step"${i<=0?' disabled':''}>‹</button><span class="gd-mid"><small>You’re leading</small><b>${lbl}</b></span>${run?`<button type="button" class="gd-tb on" data-gd="tstop" aria-label="Stop the timer for everyone">${tmEl}<i aria-hidden="true">■</i></button>`:`<button type="button" class="gd-tb" data-gd="tpick" aria-expanded="${!!G.pick}" aria-label="Start a timer for everyone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`}${G.pick&&!run?`<div class="gd-pk" role="menu">${[1,2,3,5,10].map(m=>`<button type="button" role="menuitem" data-gdt="${m}">${m} min</button>`).join('')}</div>`:''}<button type="button" class="gd-mu${G.mu?' on':''}" data-gd="music" aria-pressed="${G.mu}" aria-label="${G.mu?'Stop music for everyone':'Play music for everyone'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="gd-nav" data-gd="next" aria-label="Next step"${i>=GD_PH.length-1?' disabled':''}>›</button>`}
   else h=G.follow?`<span class="gd-dot" aria-hidden="true"></span><span class="gd-mid"><small>Following ${gdName()}</small><b>${lbl}</b></span>${run?tmEl:''}<button type="button" class="gd-solo" data-gd="solo">${run?'Own pace':'Go at my own pace'}</button>`
     :`<span class="gd-mid"><small>On your own</small><b>${GD_LBL[(R&&(R.steps||stepsOf(R.mode))[R.k])]||'Your ritual'}</b></span><button type="button" class="gd-go" data-gd="follow">Follow ${gdName()}</button>`;
-  if(b.innerHTML!==h)b.innerHTML=h}
+  if(h0&&!G.host)h=h.replace(/<button type="button" class="gd-solo"[^>]*>[^<]*<\/button>/,h0);if(b.innerHTML!==h)b.innerHTML=h}
 /* ===== Scoreboard step: everyone's stars from yesterday, the week and the month ===== */
 let GB={tab:'day',scope:'call',rows:null,at:0,key:''};
 const gbMonth=()=>YD.getFullYear()+'-'+(YD.getMonth()+1)+'-';
@@ -3483,6 +3542,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-gb]');if(t
 document.addEventListener('click',e=>{const t=e.target.closest('[data-gdt]');if(t&&G.on&&G.host){G.pick=false;gdTimerStart(+t.dataset.gdt*60);toast(t.dataset.gdt+' minute timer started for everyone');return}if(G.pick&&!e.target.closest('.gd-pk,[data-gd=tpick]')){G.pick=false;gdPaint()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gd]');if(!b||!G.on)return;const a=b.dataset.gd;
   if(a==='next'||a==='back'){let i=GD_PH.indexOf(G.ph);i=Math.max(0,Math.min(GD_PH.length-1,i+(a==='next'?1:-1)));gdStep(GD_PH[i])}
+  else if(a==='tapmus'){musUnlock();if(drone)drone.el.play().then(()=>{musTap(false)}).catch(()=>{})}
   else if(a==='tpick'){G.pick=!G.pick;gdPaint()}
   else if(a==='tstop'){gdTimerStop()}
   else if(a==='music'){G.mu=!G.mu;gdMusic();gdSend();gdPaint();toast(G.mu?'Music on for everyone':'Music off for everyone')}
@@ -3864,12 +3924,21 @@ const fmtT=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
 const PH=[['Breathe in',4,1],['Hold',4,1],['Breathe out',6,0]];
 let drone=null;
 let MUS_POS=0;
-function droneOn(){try{if(drone)return;const A=new (window.AudioContext||window.webkitAudioContext)();if(A.state==='suspended')A.resume();
-  const el=new Audio('music.mp3');el.loop=true;el.preload='auto';el.setAttribute('playsinline','');
-  const src=A.createMediaElementSource(el);const g=A.createGain();g.gain.value=0;src.connect(g);g.connect(A.destination);
-  try{el.currentTime=MUS_POS}catch(_){}el.play().catch(()=>{});g.gain.linearRampToValueAtTime(.9,A.currentTime+3);drone={A,g,el}}catch(e){}}
+/* one music player for the whole app. Phones only allow sound that a tap started, so the first tap
+   anywhere unlocks it, and later the host's music can start it remotely. */
+let MUS=null;
+function musInit(){if(MUS)return MUS;try{const A=new (window.AudioContext||window.webkitAudioContext)();const el=new Audio('music.mp3');el.loop=true;el.preload='auto';el.setAttribute('playsinline','');
+  const src=A.createMediaElementSource(el);const g=A.createGain();g.gain.value=0;src.connect(g);g.connect(A.destination);MUS={A,g,el,ok:false}}catch(e){MUS=null}return MUS}
+function musUnlock(){const M=musInit();if(!M||M.ok)return;try{if(M.A.state!=='running')M.A.resume().catch(()=>{})}catch(e){}
+  if(drone){M.el.play().then(()=>{M.ok=true;musTap(false)}).catch(()=>{});return}
+  M.el.play().then(()=>{M.ok=true;if(!drone)M.el.pause()}).catch(()=>{})}
+['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,musUnlock,{capture:true,passive:true}));
+function musTap(on){if(!G.on||G.host)return;G.needTap=!!on;try{gdPaint()}catch(e){}}
+function droneOn(){try{if(drone)return;const M=musInit();if(!M)return;if(M.A.state!=='running')M.A.resume().catch(()=>{});
+  try{M.el.currentTime=MUS_POS}catch(_){}drone=M;const t=M.A.currentTime;M.g.gain.cancelScheduledValues(t);M.g.gain.setValueAtTime(M.g.gain.value,t);M.g.gain.linearRampToValueAtTime(.9,t+3);
+  M.el.play().then(()=>{M.ok=true;musTap(false)}).catch(()=>{musTap(true)})}catch(e){}}
 function duck(on){if(!drone)return;try{const t=drone.A.currentTime;drone.g.gain.cancelScheduledValues(t);drone.g.gain.setTargetAtTime(on?.3:.9,t,.6)}catch(e){}}
-function droneOff(){if(!drone)return;const d=drone;drone=null;try{MUS_POS=d.el.currentTime||0;const t=d.A.currentTime;d.g.gain.cancelScheduledValues(t);d.g.gain.setValueAtTime(d.g.gain.value,t);d.g.gain.linearRampToValueAtTime(0,t+1.6);setTimeout(()=>{try{d.el.pause();d.A.close()}catch(_){}},1800)}catch(e){}}
+function droneOff(){musTap(false);if(!drone)return;const d=drone;drone=null;try{MUS_POS=d.el.currentTime||0;const t=d.A.currentTime;d.g.gain.cancelScheduledValues(t);d.g.gain.setValueAtTime(d.g.gain.value,t);d.g.gain.linearRampToValueAtTime(0,t+1.6);setTimeout(()=>{try{if(!drone)d.el.pause()}catch(_){}},1800)}catch(e){}}
 
 let curAud=null;
 function hush(){try{speechSynthesis.cancel()}catch(e){}if(curAud){try{curAud.pause()}catch(e){}curAud=null}}
