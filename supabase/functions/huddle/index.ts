@@ -171,7 +171,7 @@ Deno.serve(async (req) => {
       await admin.rpc("huddle_fill");
       await tidy();
       const from = new Date(Date.now() - 3 * 3600e3).toISOString(), to = new Date(Date.now() + 8 * 864e5).toISOString();
-      const ses = must(await admin.from("huddle_sessions").select("id,series_id,coach,title,blurb,starts_at,duration,status,room,started_at").gte("starts_at", from).lte("starts_at", to).neq("status", "canceled").order("starts_at"));
+      const ses = must(await admin.from("huddle_sessions").select("id,series_id,coach,title,blurb,starts_at,duration,status,room,started_at,guide").gte("starts_at", from).lte("starts_at", to).neq("status", "canceled").order("starts_at"));
       const list = (ses as any[]).filter((s) => s.status === "live" || Date.parse(s.starts_at) + s.duration * 60e3 > Date.now() - 15 * 60e3 || s.status === "scheduled" && Date.parse(s.starts_at) > Date.now() - 60 * 60e3);
       const ids = list.map((s) => s.id);
       const regs = ids.length ? must(await admin.from("huddle_regs").select("session_id,user_id,created_at").in("session_id", ids).order("created_at")) as any[] : [];
@@ -190,7 +190,7 @@ Deno.serve(async (req) => {
       for (const s of list) {
         const r = regs.filter((x) => x.session_id === s.id);
         const going = r.filter((x) => x.user_id !== s.coach).sort((a, b) => (a.user_id === user.id ? -1 : b.user_id === user.id ? 1 : 0)).slice(0, 8).map((x) => gm[x.user_id]).filter(Boolean);
-        out.push({ id: s.id, series: s.series_id, title: s.title, blurb: s.blurb || "", starts_at: s.starts_at, started_at: s.started_at, duration: s.duration, status: s.status, coach: s.coach, regs: r.filter((x) => x.user_id !== s.coach).length, going, mine: r.some((x) => x.user_id === user.id), run: canRun(s), people: s.status === "live" && s.room ? await presence(s.room) : undefined });
+        out.push({ id: s.id, series: s.series_id, title: s.title, blurb: s.blurb || "", starts_at: s.starts_at, started_at: s.started_at, duration: s.duration, status: s.status, coach: s.coach, regs: r.filter((x) => x.user_id !== s.coach).length, going, mine: r.some((x) => x.user_id === user.id), run: canRun(s), guide: s.status === "live" ? (s.guide || null) : null, people: s.status === "live" && s.room ? await presence(s.room) : undefined });
       }
       return json({ sessions: out, coaches, coach, admin: isAdmin, me: user.id, ready: !!DAILY, coach_ids: (allCoaches || []).map((x: any) => x.id) });
     }
@@ -270,6 +270,16 @@ Deno.serve(async (req) => {
       } else {
         must(await admin.from("huddle_sessions").update({ title, blurb }).eq("id", s.id));
       }
+      return json({ ok: true });
+    }
+
+    if (action === "guide") {
+      // host shares where the guided ritual is (step, timer, music, scoreboard tab)
+      const s = await sessionOf(body.id);
+      if (!s || !canRun(s)) return json({ error: "not_allowed" }, 403);
+      const g = body.state && typeof body.state === "object" ? body.state : null;
+      if (!g || JSON.stringify(g).length > 2000) return json({ error: "state" }, 400);
+      must(await admin.from("huddle_sessions").update({ guide: g }).eq("id", s.id));
       return json({ ok: true });
     }
 
