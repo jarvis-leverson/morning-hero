@@ -293,7 +293,7 @@ Each short daily episode gives you one idea, habit, or challenge to put to work 
 
 I'm Jarvis Leverson, The Morning Hero, a peak performance coach who has helped over 2,400 entrepreneurs and sales pros win their day.
 
-New episodes every morning. Start free at themorninghero.com"""
+New episodes every morning. Start free at themorninghero.com/pod"""
 
 def archive_items():
     """Episodes moved from Spotify for Creators. blog/podcast-archive.json holds a list, newest first, of

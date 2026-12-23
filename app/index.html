@@ -4506,6 +4506,12 @@ window.mhApply=r=>{if(!r||r.day!==TK)return false;Object.assign(S,r);try{renderC
 </script>
 <script>
 /* ===== Accounts and cloud save (Supabase) ===== */
+/* Which channel sent this visitor (?from=youtube, or the site they came from). Kept 30 days, saved with the signup. */
+(function(){try{var own=/themorninghero\.com$/,q=new URLSearchParams(location.search),c=function(v){return String(v||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)},
+ ch=c(q.get('from')||q.get('utm_source')),ep=c(q.get('ep')||q.get('utm_campaign'));if(!ch&&q.get('ref'))ch='friend';
+ if(!ch&&document.referrer){var h=new URL(document.referrer).hostname;if(!own.test(h)){var m=[[/youtube|youtu\.be/,'youtube'],[/instagram/,'instagram'],[/tiktok/,'tiktok'],[/facebook|fb\.com/,'facebook'],[/linkedin|lnkd/,'linkedin'],[/spotify/,'podcast'],[/podcasts\.apple/,'podcast'],[/mail\./,'email'],[/google|bing|duckduckgo|yahoo/,'search']].filter(function(x){return x[0].test(h)})[0];if(m)ch=m[1]}}
+ if(ch)document.cookie='mh_src='+ch+(ep?'~'+ep:'')+(own.test(location.hostname)?'; domain=.themorninghero.com; secure':'')+'; path=/; max-age=2592000; samesite=lax'}catch(e){}
+ window.mhSrc=function(btn){var m=document.cookie.match(/(?:^|;\s*)mh_src=([a-z0-9~-]+)/);return m?m[1].replace('~',' / ')+' / '+btn:btn}})();
 (function(){
  const C=window.MH_CFG;if(!window.MH_LIVE||!window.supabase)return;
  const sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true}});window.SB=sb;
@@ -4528,7 +4534,7 @@ window.mhApply=r=>{if(!r||r.day!==TK)return false;Object.assign(S,r);try{renderC
   $a('auGo').disabled=true;$a('auErr').textContent='';
   /* test@test.com always makes a brand new practice account (kept out of the community and the command center) */
   if(mode==='up'&&/^test@test\.com$/i.test(em))em='test+'+Date.now().toString(36)+'@test.com';
-  try{let r=mode==='up'?await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm,source:'app'}}}):await sb.auth.signInWithPassword({email:em,password:pw});
+  try{let r=mode==='up'?await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm,source:window.mhSrc?window.mhSrc('app'):'app'}}}):await sb.auth.signInWithPassword({email:em,password:pw});
    if(r.error)throw r.error;if(!r.data.session){$a('auErr').textContent='Check your email to confirm your account, then sign in.';return}
    await onSession(r.data.session)}catch(err){const m=String(err.message||err);$a('auErr').textContent=/registered/i.test(m)?'That email already has an account. Sign in instead.':/invalid/i.test(m)?'That email and password don’t match.':m}
   finally{$a('auGo').disabled=false}};

@@ -1,4 +1,10 @@
 /* Morning Hero: website signup that hands people straight into the app */
+/* Which channel sent this visitor (?from=youtube, or the site they came from). Kept 30 days, saved with the signup. */
+(function(){try{var own=/themorninghero\.com$/,q=new URLSearchParams(location.search),c=function(v){return String(v||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)},
+ ch=c(q.get('from')||q.get('utm_source')),ep=c(q.get('ep')||q.get('utm_campaign'));if(!ch&&q.get('ref'))ch='friend';
+ if(!ch&&document.referrer){var h=new URL(document.referrer).hostname;if(!own.test(h)){var m=[[/youtube|youtu\.be/,'youtube'],[/instagram/,'instagram'],[/tiktok/,'tiktok'],[/facebook|fb\.com/,'facebook'],[/linkedin|lnkd/,'linkedin'],[/spotify/,'podcast'],[/podcasts\.apple/,'podcast'],[/mail\./,'email'],[/google|bing|duckduckgo|yahoo/,'search']].filter(function(x){return x[0].test(h)})[0];if(m)ch=m[1]}}
+ if(ch)document.cookie='mh_src='+ch+(ep?'~'+ep:'')+(own.test(location.hostname)?'; domain=.themorninghero.com; secure':'')+'; path=/; max-age=2592000; samesite=lax'}catch(e){}
+ window.mhSrc=function(btn){var m=document.cookie.match(/(?:^|;\s*)mh_src=([a-z0-9~-]+)/);return m?m[1].replace('~',' / ')+' / '+btn:btn}})();
 (function(){
 var CFG={url:'https://avxwdbjzvwlzzswvihbx.supabase.co',key:'sb_publishable_wcb8BYzW4gzSJyazDWQ8ig_6FWz71Z9',app:'https://app.themorninghero.com'};
 var LIVE=!/^__/.test(CFG.url);
@@ -63,7 +69,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var n=f.suN.value.tri
  if(pw.length<6){er.textContent='Your password needs at least 6 characters.';return}
  var c=client();if(!c){location.href=CFG.app+'/?signup';return}
  bt.disabled=true;bt.textContent='Creating your account…';er.textContent='';
- c.auth.signUp({email:em,password:pw,options:{data:{name:n,source:src}}}).then(function(r){
+ c.auth.signUp({email:em,password:pw,options:{data:{name:n,source:window.mhSrc(src)}}}).then(function(r){
   if(r.error&&/registered/i.test(r.error.message))return c.auth.signInWithPassword({email:em,password:pw}).then(function(r2){if(r2.error)throw new Error('You already have an account with that email. Tap Sign in below.');return r2});
   if(r.error)throw r.error;if(!r.data.session)return c.auth.signInWithPassword({email:em,password:pw}).then(function(r2){return r2.error?r:r2});return r}).then(function(r){var s=r.data.session;
   if(!s){er.textContent='Check your email to confirm your account, then sign in.';return}

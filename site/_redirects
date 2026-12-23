@@ -4,3 +4,8 @@
 /book        /audiobook.html  200
 /speaker     /speaker.html    200
 /coaching    /coaching.html   200
+/yt          /?from=youtube  302
+/ig          /?from=instagram  302
+/tt          /?from=tiktok  302
+/pod         /?from=podcast  302
+/email       /?from=email  302
