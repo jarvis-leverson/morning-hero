@@ -183,6 +183,10 @@ def post_page(p, posts):
         video = '<div class="vid"><span class="ph">The YouTube video plays here</span></div>'
     else:
         video = ""
+    listen = ""
+    if p["audio"]:
+        listen = (f'<div class="pod" style="margin-top:16px"><span class="d">Prefer to listen? {max(1, round(int(p["duration"] or 0) / 60))} min</span>'
+                  f'<audio style="margin-top:10px" controls preload="none" src="{esc(p["audio"].replace(DOMAIN + "/", rel))}" aria-label="{esc(p["title"])}"></audio></div>')
     more = [q for q in posts if q is not p][:3]
     more_html = (f'<section class="band line"><div class="wrap"><div class="kick">Keep going</div><h2>More episodes</h2>'
                  f'<div class="cards">{"".join(card(q, rel) for q in more)}</div></div></section>') if more else ""
@@ -195,12 +199,13 @@ def post_page(p, posts):
     <p class="lede">{esc(p['description'])}</p>
     <div class="meta"><span>By {AUTHOR}</span><time datetime="{p['date'].isoformat()}">{nice_date(p['date'])}</time><span>{p['minutes']} min read</span></div>
     {video}
+    {listen}
     <div class="prose">{p['html']}</div>
     <aside class="cta">
-      <div class="kick">Win tomorrow morning</div>
-      <h2>Don’t just read it. Live it.</h2>
-      <p>Join the Morning Heroes who win their morning every day. Start free, then show up live with us at 5 AM.</p>
-      <div class="stack"><a class="btn or" href="{rel}index.html#start" data-signup="blog {esc(p['slug'])}">Start free</a><a class="btn ghost" href="{rel}tribe.html">Join the live Morning Huddle</a></div>
+      <div class="kick">The free 7 Day Challenge</div>
+      <h2>Win 7 days in a row.</h2>
+      <p>Write your wants. Set your intentions. Leave no blank space. The Morning Hero app walks you through it in about 5 minutes a day.</p>
+      <div class="stack"><a class="btn or" href="https://app.themorninghero.com/?signup" data-signup="blog {esc(p['slug'])}">Start the free 7 Day Challenge</a><a class="btn ghost" href="{rel}tribe.html">Join the live Morning Huddle</a></div>
     </aside>
   </div>
 </article>
