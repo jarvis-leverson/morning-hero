@@ -4,10 +4,9 @@ slug: make-2027-unforgettable-misogi
 date: 2026-12-24
 description: "Do your years all blend together? Use a Misogi, one big year defining event, to make 2027 a year you and your family will always remember."
 keywords: [misogi, misogi challenge, how to make this year different, 2027 goals, family goals, year defining goal, new year challenge]
-audio: https://themorninghero.com/audio/make-2027-unforgettable-misogi.mp3
-audio_bytes: 2760877
-duration: 230
-youtube: 8Qcs96Et0do
+audio: https://themorninghero.com/audio/make-2027-unforgettable-misogi-v2.mp3
+audio_bytes: 2702886
+duration: 225
 ---
 How are you going to make 2027 bigger than before?
 
@@ -37,9 +36,9 @@ I do this every year.
 
 **2026 was the year I wrote and published my book.** At the end of 2025 I said, "You know what? 2026 is finally the year I get this book out." Now I'll always be able to look back and know exactly what happened in 2026.
 
-**2025 was the year we moved into our dream home.**
+**2025 was the year I spoke on my biggest stage.**
 
-**2024 was the year we went to Hawaii.**
+**2024 was the year I ran my first half marathon.**
 
 Every year has a big thing I can point to, and that year stands out because of it.
 
