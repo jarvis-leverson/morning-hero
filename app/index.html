@@ -822,7 +822,7 @@ body.ritopen{overflow:hidden;background:#f6f5f2}
 /* typing in the morning flow: hide Back and Next so the keyboard has room; they come back when you tap done */
 .rit.typing.st-acts .rit-f{display:none}
 /* while the morning flow is open, hide the page underneath so nothing shows through the keyboard bar */
-body.ritopen>*:not(#rit):not(#gdBar):not(#toast):not(#winFx):not(#calPk):not(#pfAsk):not(#a2Gd):not(#bdUn):not(#hud):not(#hsSh):not(.banner):not(canvas):not(script):not(style){visibility:hidden}
+body.ritopen>*:not(#rit):not(#gdBar):not(#sbTint):not(#toast):not(#winFx):not(#calPk):not(#pfAsk):not(#a2Gd):not(#bdUn):not(#hud):not(#hsSh):not(.banner):not(canvas):not(script):not(style){visibility:hidden}
 html.two body.ritopen{background:#dfdedc}
 .rit-top{flex:none;display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 18px 6px;min-height:34px}
 .rit-dots{flex:1;display:flex;gap:6px}
@@ -1826,6 +1826,10 @@ body{min-height:100vh;min-height:100dvh}
 /* the page background is flipped by the dark filter too, so it starts light and ends up dark (it showed as a white bar behind the iPhone status bar) */
 html.dark{filter:invert(.9) hue-rotate(180deg);background:#f6f5f2!important}
 html.dark body{background:#f6f5f2;min-height:100vh}
+/* iPhone colors the strip behind the clock from the page's real colors, before dark mode flips them.
+   A thin bar at the very top with a truly dark color (flipped back so it still looks dark) gives it the right color from the start. */
+#sbTint{display:none}
+html.dark #sbTint{display:block;position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top),2px);background:#22211f;filter:invert(1) hue-rotate(180deg);z-index:2147483000;pointer-events:none}
 html.dark .av2[style*="url("],html.dark .st-av[style*="url("],html.dark .up-av[style*="url("],html.dark .pfa-av[style*="url("],html.dark .me-btn[style*="url("],html.dark img,html.dark video,html.dark .bdm{filter:invert(1) hue-rotate(180deg)}
 /* appearance picker */
 .thm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:2px 0 8px}
@@ -2297,7 +2301,7 @@ html.demo-boot body{visibility:hidden}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23141414%22/%3E%3Cg%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2250%22%20r%3D%2226%22%20fill%3D%22%23f26b1d%22%20opacity%3D%22.18%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2250%22%20r%3D%2219%22%20fill%3D%22%23f26b1d%22%20opacity%3D%22.35%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2250%22%20r%3D%2212%22%20fill%3D%22%23f26b1d%22/%3E%3C/g%3E%3Crect%20y%3D%2250%22%20width%3D%2264%22%20height%3D%2214%22%20fill%3D%22%23141414%22/%3E%3C/svg%3E">
 </head>
-<body>
+<body><div id="sbTint" aria-hidden="true"></div>
 <div class="wrap">
 <section class="screen" id="s-today">
   <div class="mtop">
