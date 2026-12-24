@@ -1823,7 +1823,8 @@ body{min-height:100vh;min-height:100dvh}
 .pfk-no{border:0;background:none;color:#6f6c65;font:600 14px Inter,sans-serif;min-height:44px;cursor:pointer}
 .cpk-c.pfk{text-align:center}
 .pp-since{margin:10px 2px 0;font:400 13px Inter,sans-serif;color:#8a877f;text-align:center}
-html.dark{filter:invert(.9) hue-rotate(180deg);background:#22211f!important}
+/* the page background is flipped by the dark filter too, so it starts light and ends up dark (it showed as a white bar behind the iPhone status bar) */
+html.dark{filter:invert(.9) hue-rotate(180deg);background:#f6f5f2!important}
 html.dark body{background:#f6f5f2;min-height:100vh}
 html.dark .av2[style*="url("],html.dark .st-av[style*="url("],html.dark .up-av[style*="url("],html.dark .pfa-av[style*="url("],html.dark .me-btn[style*="url("],html.dark img,html.dark video,html.dark .bdm{filter:invert(1) hue-rotate(180deg)}
 /* appearance picker */
