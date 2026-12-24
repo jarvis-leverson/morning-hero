@@ -1356,6 +1356,16 @@ html.dark #hud{filter:invert(1) hue-rotate(180deg)}
 
 /* ===== minimal Today after the morning is won ===== */
 body.mini #wcW,body.mini #wcS,body.mini .prog,body.mini #yLine{display:none!important}
+.dRow{display:flex;align-items:center;justify-content:space-between;gap:10px}.dRow .sub{margin-bottom:0}#vwSlot:empty{display:none}
+.vw-t{display:flex;gap:4px;margin:0}.vw-t[hidden]{display:none}.vw-t button{width:30px;height:26px;border:1px solid #ebe5dd;border-radius:9px;background:#fff;color:#9d9a93;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}.vw-t button svg{width:18px;height:18px}.vw-t button.on{background:#fdf1e8;border-color:#f2c7a8;color:#b5520f}
+.swp-t{display:flex;margin:0 0 12px;border-bottom:1px solid #ebe5dd}
+.swp-t button{flex:1;min-width:0;transition:flex .25s,color .2s;border:0;background:none;padding:10px 4px 11px;font:500 15px Inter,sans-serif;color:#a8a49c;display:flex;align-items:baseline;justify-content:center;gap:5px;cursor:pointer;white-space:nowrap;position:relative;transition:color .2s}
+.swp-t button::after{content:'';position:absolute;left:18%;right:18%;bottom:-1px;height:2.5px;border-radius:3px;background:#f26b1d;transform:scaleX(0);transition:transform .25s}
+.swp-t button b{font:inherit;color:inherit}.swp-t button span{font:500 11.5px Inter,sans-serif;color:#b9b5ac}
+.swp-t button.on{color:#1d1b18;font-weight:600;flex:3.2}.swp-t button:not(.on) b{font:600 16px "Space Grotesk",Inter,sans-serif}.swp-t button.on::after{transform:scaleX(1)}.swp-t button.on span{color:#b5520f}
+.swp{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -2px;padding:0 2px 4px;-webkit-overflow-scrolling:touch}.swp::-webkit-scrollbar{display:none}
+.swp>section,.swp>.wc,.swp>*{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;margin-top:0!important;margin-bottom:0!important}
+body.swp .swp .wc-h{display:none}
 body.mini #wcI .wc-L,body.mini #wcN .wc-L{display:none}
 body.mini .wc{margin-top:12px}
 body.mini #wcN .wc-h{padding:12px 14px}
@@ -2253,6 +2263,8 @@ body.drecap #s-today .it:not(.on){opacity:.45}
 @media(max-width:759px){
  body.kb .rit{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%)}
  body.kb .rit-b{padding-bottom:24px}
+/* typing a task into a calendar slot: hide Back / Next so the suggestion chips under it stay visible */
+body.kb .rit:has(#cal input:focus,#cal textarea:focus) #ritF{display:none}
  body.kb .rit-f{padding-bottom:10px}
  body.kb .ob{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%)}
 }
@@ -2293,7 +2305,7 @@ html.demo-boot body{visibility:hidden}
   </div>
 
   <div class="tRow"><h1 id="title">Today</h1><span id="chal" class="chal" hidden></span></div>
-  <p class="sub" id="date"></p>
+  <div class="dRow"><p class="sub" id="date"></p><span id="vwSlot"></span></div>
   <div id="pfNudgeT"></div>
   <div id="hudT"></div>
 
@@ -2732,7 +2744,13 @@ function nlRows(k){const a=nlArr(k);return a.map((x,i)=>`<div class="nl-row"><sp
 function nlJump(k){const el=document.querySelector('[data-nlk="'+k+'"][data-nli="0"]');if(!el)return false;el.focus();nlShow(el);return true}
 function nlShow(el){const sec=el.closest('.nl');const tgt=(sec&&sec.previousElementSibling&&sec.previousElementSibling.classList.contains('ri-sec'))?sec.previousElementSibling:el;[60,350].forEach(ms=>setTimeout(()=>{try{tgt.scrollIntoView({block:'start',behavior:'smooth'})}catch(_){}},ms))}
 document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.nlk!=null&&t.closest('#rit')){const r=t.getBoundingClientRect(),vh=(window.visualViewport&&visualViewport.height)||innerHeight;setTimeout(()=>{const r2=t.getBoundingClientRect(),vh2=(window.visualViewport&&visualViewport.height)||innerHeight;if(r2.bottom>vh2-90)try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},350)}});
-function nlPaint(k,focus,end){document.querySelectorAll('[data-nl="'+k+'"]').forEach(b=>{b.innerHTML=nlRows(k)});if(focus!=null){const el=document.querySelector('[data-nlk="'+k+'"][data-nli="'+focus+'"]');if(el){el.focus();if(end){const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}}}}
+/* update rows in place: replacing the focused box closes the phone keyboard and makes the screen jump */
+function nlPaint(k,focus,end){const a=nlArr(k);document.querySelectorAll('[data-nl="'+k+'"]').forEach(b=>{
+  const rows=[...b.querySelectorAll(':scope>.nl-row')];
+  if(rows.length!==b.children.length){b.innerHTML=nlRows(k);return}
+  a.forEach((x,i)=>{let r=rows[i];if(!r){const tmp=document.createElement('div');tmp.innerHTML=nlRows(k).split('</div>')[i]+'</div>';r=tmp.firstElementChild;b.appendChild(r)}
+    const inp=r.querySelector('input'),v=nlGet(k,a,i);inp.dataset.nli=i;r.querySelector('.nl-n').textContent=i+1;inp.placeholder=i?'':NLPH[k];if(inp.value!==v)inp.value=v});
+  rows.slice(a.length).forEach(r=>r.remove())});if(focus!=null){const el=document.querySelector('[data-nlk="'+k+'"][data-nli="'+focus+'"]');if(el){el.focus();if(end){const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}}}}
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||t.dataset.nlk==null)return;const k=t.dataset.nlk,a=nlArr(k);nlSet(k,a,+t.dataset.nli,t.value);if(k[0]==='c')save()});
 document.addEventListener('keydown',e=>{const t=e.target;if(!t.dataset||t.dataset.nlk==null)return;const k=t.dataset.nlk,a=nlArr(k),i=+t.dataset.nli;
   if(e.key==='Enter'){e.preventDefault();const nx={yw:'yf',cw:'cf'}[k];
@@ -3573,6 +3591,24 @@ const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 function tribeUp(){const ppl=tribePeople();const me={n:'You',i:(U&&U.name?U.name[0].toUpperCase():'Y'),c:'#f26b1d',up:S.waited===TK||amDone(),me:1};return [me,...ppl]}
 function upStrip(){const L=tribeUp();const n=L.filter(x=>x.up).length;
   return `<div class="up-avs">${L.map(x=>`<span class="up-av${x.up?' on':''}${x.me?' me':''}" style="--ac:${x.c}${phOf(x)?`;background:url(${phOf(x)}) center/cover;color:transparent`:''}" title="${esc(x.n)}${x.up?' is up':''}">${esc(x.i)}</span>`).join('')}</div><span class="up-t"><b>${n} of ${L.length}</b> up</span>`}
+/* ===== Today: swipe view (W I N tabs, one page each) or the classic list ===== */
+let SWT={W:'',I:'',N:''},SWI=0;
+const swWant=()=>!DESK.matches&&!!(U&&U.pr&&U.pr.todayView==='swipe');
+function swLayout(){const W=$('wcW');if(!W)return;let g=$('swp'),t=$('swpT'),v=$('vwT');
+  if(!v&&!DESK.matches){v=document.createElement('div');v.id='vwT';v.className='vw-t';v.innerHTML=`<button type="button" data-vw="list" aria-label="List view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" data-vw="swipe" aria-label="Swipe view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="10" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9v6M21 9v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;($('vwSlot')||W).appendChild(v)}
+  if(v){v.hidden=DESK.matches||W.hidden;v.querySelectorAll('[data-vw]').forEach(b=>{const on=(b.dataset.vw==='swipe')===swWant();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+  const on=swWant()&&!W.hidden;
+  if(on&&!g){t=document.createElement('div');t.id='swpT';t.className='swp-t';t.setAttribute('role','tablist');
+    t.innerHTML=['W','I','N'].map((L,i)=>`<button type="button" role="tab" data-swi="${i}"><b>${{W:'Wants',I:'Intentions',N:'Plan'}[L]}</b><span></span></button>`).join('');
+    g=document.createElement('div');g.id='swp';g.className='swp';W.before(t);t.after(g);g.append(W,$('wcI'),$('wcN'));
+    g.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));if(i!==SWI){SWI=i;swTabs()}},{passive:true});
+    requestAnimationFrame(()=>{g.scrollLeft=SWI*g.clientWidth})}
+  else if(!on&&g){g.replaceWith(W,$('wcI'),$('wcN'));if(t)t.remove()}
+  document.body.classList.toggle('swp',on)}
+function swTabs(){const t=$('swpT');if(!t)return;const nm={W:'Wants',I:'Intentions',N:'No Blank Space'};
+  t.querySelectorAll('[data-swi]').forEach((b,i)=>{const L='WIN'[i],on=i===SWI;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.querySelector('b').textContent=on?nm[L]:L;b.querySelector('span').textContent=on?(SWT[L]||''):'';b.setAttribute('aria-label',nm[L]+(SWT[L]?', '+SWT[L]:''))})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-swi]');if(b){const g=$('swp');SWI=+b.dataset.swi;if(g)g.scrollTo({left:SWI*g.clientWidth,behavior:'smooth'});swTabs();return}
+  const v=e.target.closest('[data-vw]');if(v&&U){UP().pr=UP().pr||{};U.pr.todayView=v.dataset.vw;saveU();try{render()}catch(_){swLayout()}}});
 /* ===== desktop layout ===== */
 const DESK=matchMedia('(min-width: 1280px)');
 const DESK3=true;
@@ -4624,15 +4660,16 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-wgo]')){wcwSave
 function syncWC(){
   const st=wcState(),{today}=st;
   const fill={W:st.woke,I:st.nI>0||!today,N:st.nN>0,S:!!(st.c&&(st.c.done||st.c.open))};
-  ['W','N'].forEach(L=>$('wc'+L).hidden=!today);$('wcS').hidden=true;
+  ['W','N'].forEach(L=>$('wc'+L).hidden=!today);$('wcS').hidden=true;swLayout();
   const mini=false;document.body.classList.toggle('mini',mini);if(mini){fill.I=true;fill.N=false}
-  WC.forEach(([L])=>{const sec=$('wc'+L);const exp=L==='W'?(document.body.classList.contains('desk3')||!!wcOpen.W):(document.body.classList.contains('desk')&&(L==='N'||L==='I'))?true:(wcOpen[L]!=null?wcOpen[L]:fill[L]);if(L==='W'&&exp)wantsBody();sec.classList.toggle('exp',!!exp);sec.classList.toggle('filled',!!fill[L]);const b=$('wc'+L+'b');if(b)b.hidden=!exp});
+  WC.forEach(([L])=>{const sec=$('wc'+L);const exp=document.body.classList.contains('swp')&&L!=='S'?true:L==='W'?(document.body.classList.contains('desk3')||!!wcOpen.W):(document.body.classList.contains('desk')&&(L==='N'||L==='I'))?true:(wcOpen[L]!=null?wcOpen[L]:fill[L]);if(L==='W'&&exp)wantsBody();sec.classList.toggle('exp',!!exp);sec.classList.toggle('filled',!!fill[L]);const b=$('wc'+L+'b');if(b)b.hidden=!exp});
   $('wcSW').textContent=st.woke?'Done · written and seen':'Write it, see it, believe it';
   $('wcRW').innerHTML=st.woke?'<span class="wc-ck on">✓</span>':'<span class="wc-go">Begin ›</span>';
   const done=(data(sel)||{done:[]}).done.length;
   $('wcSI').textContent=st.nI?(done===5?'Five star day':`${done} of 5 done`):'Choose your top 5 priorities';{const b=$('wcIb');if(b)b.style.setProperty('--p',(st.nI?done*20:0)+'%')}
   $('wcRI').innerHTML=st.nI===5?'<span class="wc-ck on">✓</span>':st.nI?`<span class="wc-n">${st.nI}/5 set</span>`:'<span class="wc-go">Start ›</span>';
   $('wcSN').textContent=st.nN?(nbsFull(st.nN,st.tot)?'Your day is planned':`${st.nN} of ${st.tot} hours planned`):'Give every priority a time';
+  SWT={W:st.woke?'✓':'',I:st.nI?done+'/5':'',N:st.nN?st.nN+'/'+st.tot+'h':''};swTabs();
   $('wcRN').innerHTML=st.nN&&nbsFull(st.nN,st.tot)?'<span class="wc-ck on">✓</span>':st.nN?`<span class="wc-n">${Math.round(st.nN/st.tot*100)}%</span>`:'<span class="wc-go">Plan ›</span>';
   const c=st.c;
   $('wcSS').textContent=!c?'':c.done?'Day closed · '+'★'.repeat(c.stars)+'☆'.repeat(5-c.stars):'Score it. Wins and fixes.';
