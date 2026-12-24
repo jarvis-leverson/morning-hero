@@ -1829,7 +1829,7 @@ html.dark body{background:#f6f5f2;min-height:100vh}
 /* iPhone colors the strip behind the clock from the page's real colors, before dark mode flips them.
    A thin bar at the very top with a truly dark color (flipped back so it still looks dark) gives it the right color from the start. */
 #sbTint{display:none}
-html.dark #sbTint{display:block;position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top),2px);background:#22211f;filter:invert(1) hue-rotate(180deg);z-index:2147483000;pointer-events:none}
+html.dark #sbTint{display:block;position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top),4px);background:#22211f;filter:invert(1) brightness(1.1);z-index:25}
 html.dark .av2[style*="url("],html.dark .st-av[style*="url("],html.dark .up-av[style*="url("],html.dark .pfa-av[style*="url("],html.dark .me-btn[style*="url("],html.dark img,html.dark video,html.dark .bdm{filter:invert(1) hue-rotate(180deg)}
 /* appearance picker */
 .thm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:2px 0 8px}
