@@ -3602,7 +3602,10 @@ function tribeUp(){const ppl=tribePeople();const me={n:'You',i:(U&&U.name?U.name
 function upStrip(){const L=tribeUp();const n=L.filter(x=>x.up).length;
   return `<div class="up-avs">${L.map(x=>`<span class="up-av${x.up?' on':''}${x.me?' me':''}" style="--ac:${x.c}${phOf(x)?`;background:url(${phOf(x)}) center/cover;color:transparent`:''}" title="${esc(x.n)}${x.up?' is up':''}">${esc(x.i)}</span>`).join('')}</div><span class="up-t"><b>${n} of ${L.length}</b> up</span>`}
 /* ===== Today: swipe view (W I N tabs, one page each) or the classic list ===== */
-let SWT={W:'',I:'',N:''},SWI=0;
+let SWT={W:'',I:'',N:''},SWI=(()=>{try{const v=+localStorage.getItem('mh_swi');return v>=0&&v<=2?v:0}catch(e){return 0}})();
+/* put the tab view back on the tab they were last looking at */
+function swGo(){const g=$('swp');if(!g||!g.clientWidth)return;const x=SWI*g.clientWidth;if(Math.abs(g.scrollLeft-x)>2)g.scrollLeft=x}
+let swHold=0;document.addEventListener('visibilitychange',()=>{if(!document.hidden){swHold=Date.now()+600;requestAnimationFrame(swGo);setTimeout(swGo,300)}});
 const swWant=()=>!DESK.matches&&!!(U&&U.pr&&U.pr.todayView==='swipe');
 function swLayout(){const W=$('wcW');if(!W)return;let g=$('swp'),t=$('swpT'),v=$('vwT');
   if(!v&&!DESK.matches){v=document.createElement('div');v.id='vwT';v.className='vw-t';v.innerHTML=`<button type="button" data-vw="list" aria-label="List view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" data-vw="swipe" aria-label="Swipe view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="10" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9v6M21 9v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;($('vwSlot')||W).appendChild(v)}
@@ -3611,8 +3614,8 @@ function swLayout(){const W=$('wcW');if(!W)return;let g=$('swp'),t=$('swpT'),v=$
   if(on&&!g){t=document.createElement('div');t.id='swpT';t.className='swp-t';t.setAttribute('role','tablist');
     t.innerHTML=['W','I','N'].map((L,i)=>`<button type="button" role="tab" data-swi="${i}"><b>${{W:'Wants',I:'Intentions',N:'Plan'}[L]}</b><span></span></button>`).join('');
     g=document.createElement('div');g.id='swp';g.className='swp';W.before(t);t.after(g);g.append(W,$('wcI'),$('wcN'));
-    g.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));if(i!==SWI){SWI=i;swTabs();if(i===2)setTimeout(swNow,120)}},{passive:true});
-    requestAnimationFrame(()=>{g.scrollLeft=SWI*g.clientWidth})}
+    g.addEventListener('scroll',()=>{if(Date.now()<swHold)return;const i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));if(i!==SWI){SWI=i;swTabs();if(i===2)setTimeout(swNow,120)}},{passive:true});
+    swHold=Date.now()+600;[0,120,400].forEach(ms=>setTimeout(()=>{swGo();swTabs()},ms));['touchstart','pointerdown','wheel'].forEach(ev=>g.addEventListener(ev,()=>{swHold=0},{passive:true}))}
   else if(!on&&g){g.replaceWith(W,$('wcI'),$('wcN'));if(t)t.remove()}
   document.body.classList.toggle('swp',on);requestAnimationFrame(swFit)}
 /* tab view: keep the top of Today still and let each card scroll on its own */
@@ -3627,7 +3630,7 @@ function swNow(now){const c=$('wcN');if(!c||!document.documentElement.classList.
 addEventListener('resize',()=>requestAnimationFrame(swFit));
 document.addEventListener('click',e=>{if(e.target.closest('.tabs .tab,[data-tab]'))setTimeout(swFit,30)});
 {const _r5=render;render=function(){_r5();try{swFit()}catch(e){}}}
-function swTabs(){const t=$('swpT');if(!t)return;const nm={W:'Wants',I:'Intentions',N:'No Blank Space'};
+function swTabs(){try{localStorage.setItem('mh_swi',SWI)}catch(e){}const t=$('swpT');if(!t)return;const nm={W:'Wants',I:'Intentions',N:'No Blank Space'};
   t.querySelectorAll('[data-swi]').forEach((b,i)=>{const L='WIN'[i],on=i===SWI;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.querySelector('b').textContent=on?nm[L]:L;b.querySelector('span').textContent=on?(SWT[L]||''):'';b.setAttribute('aria-label',nm[L]+(SWT[L]?', '+SWT[L]:''))})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-swi]');if(b){const g=$('swp');SWI=+b.dataset.swi;if(g)g.scrollTo({left:SWI*g.clientWidth,behavior:'smooth'});swTabs();if(SWI===2)setTimeout(swNow,350);return}
   const v=e.target.closest('[data-vw]');if(v&&U){UP().pr=UP().pr||{};U.pr.todayView=v.dataset.vw;saveU();try{render()}catch(_){swLayout()}}});
