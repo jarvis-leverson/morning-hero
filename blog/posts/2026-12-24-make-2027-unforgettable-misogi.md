@@ -7,6 +7,7 @@ keywords: [misogi, misogi challenge, how to make this year different, 2027 goals
 audio: https://themorninghero.com/audio/make-2027-unforgettable-misogi-v2.mp3
 audio_bytes: 2702886
 duration: 225
+youtube: YgLewVQnEy0
 ---
 How are you going to make 2027 bigger than before?
 
