@@ -18,8 +18,8 @@
 <meta name="theme-color" content="#f6f5f2">
 <script>/* set theme and the iPhone top bar color before first paint */(function(){try{var u=JSON.parse(localStorage.getItem('mh_user')||'{}'),t=(u.pr&&u.pr.theme)||'light',dk=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches),r=document.documentElement;if(dk)r.classList.add('dark');if(t==='two')r.classList.add('two');document.querySelector('meta[name=theme-color]').content=dk||t==='two'?'#22211f':'#f6f5f2';document.write('<meta name="apple-mobile-web-app-status-bar-style" content="'+(dk||t==='two'?'black-translucent':'default')+'">')}catch(e){document.write('<meta name="apple-mobile-web-app-status-bar-style" content="default">')}})()</script>
 <title>Morning Hero</title>
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" id="mfL" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" id="atiL" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Morning Hero">
@@ -3304,7 +3304,7 @@ function UP(){U=U||{};U.p=U.p||{};U.pr=U.pr||{};return U}
 function phOf(p){if(p&&p.ph)return p.ph;return p&&p.me&&U&&U.p&&U.p.photo?U.p.photo:null}
 function phSt(p){const ph=phOf(p);return ph?`;background:url(${ph}) center/cover;color:transparent;box-shadow:none`:''}
 function thFlash(dk){/* Safari only rereads the top bar color when a full screen layer appears, so show one briefly in the new color */const d=document.createElement('div');d.id='thFx';d.setAttribute('aria-hidden','true');d.style.cssText='position:fixed;inset:0;z-index:2147483000;filter:none;opacity:1;transition:opacity .45s ease;background:'+(dk?'#22221f':'#f6f5f2');document.body.appendChild(d);setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),500)},300)}
-function applyTheme(){const t=(U&&U.pr&&U.pr.theme)||'light';const dk=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);const was=document.documentElement.classList.contains('dark');document.documentElement.classList.toggle('dark',dk);if(was!==dk&&document.body)thFlash(dk);document.documentElement.classList.toggle('two',t==='two');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk||t==='two'?'#22211f':'#f6f5f2'}
+function applyTheme(){const t=(U&&U.pr&&U.pr.theme)||'light';const dk=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);const was=document.documentElement.classList.contains('dark');document.documentElement.classList.toggle('dark',dk);if(was!==dk&&document.body)thFlash(dk);{const a=document.getElementById('atiL'),m=document.getElementById('mfL');if(a)a.href=dk?'/apple-touch-icon-dark.png':'/apple-touch-icon.png';if(m)m.href=dk?'/manifest-dark.webmanifest':'/manifest.webmanifest'}document.documentElement.classList.toggle('two',t==='two');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk||t==='two'?'#22211f':'#f6f5f2'}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}
 function syncMe(){const b=$('meBtn');if(!b)return;const ph=phOf({me:1});b.style.cssText=ph?`background:url(${ph}) center/cover;color:transparent`:'';b.textContent=(U&&U.name?U.name[0]:'Y').toUpperCase()}
 const ALL=[{n:'Renee A.',i:'RA',c:'#5b2d9a',s:35,st:88},{n:'Marcus T.',i:'MT',c:'#7a3e9d',s:34,st:41},{n:'Omar B.',i:'OB',c:'#1f4f9e',s:33,st:62},{n:'Dana K.',i:'DK',c:'#2f5d8a',s:31,st:23},{n:'Jess W.',i:'JW',c:'#1d6a36',s:30,st:30},{n:'Priya S.',i:'PS',c:'#2e7d32',s:27,st:15}];
