@@ -4105,7 +4105,10 @@ function openRit(mode,k){R={mode,k:k||0,steps:mode==='am'&&needY()?['intro','yda
 function endRit(done){
   if(!R)return;setTimeout(gdLayout,0);stopBreath();droneOff();if(activeH!==null)commitSlot();pendPick=null;
   if(R.mode==='am'){if(done||R.k>0){S.amDays=S.amDays||{};S.amDays[TK]=1}if(done){S.ritDay=TK;S.ritAt=null}else if(R.k>0)S.ritAt={day:TK,k:R.k,st:(R.steps||stepsOf(R.mode))[R.k]}}
+  const amFin=R.mode==='am'&&!!done;
   R=null;ritHome();rit.hidden=true;document.body.classList.remove('ritopen');save();render();scrollTo(0,0);
+  /* tab view: land on the plan if they made one, otherwise on the intentions */
+  if(amFin){SWI=SWT.N?2:1;const g=$('swp');if(g)requestAnimationFrame(()=>{g.scrollLeft=SWI*g.clientWidth;swTabs();if(SWI===2)setTimeout(()=>swNow(true),60)});swTabs()}
 }
 function yCloseSave(r,quiet){const wins=(R.ywins||[]).map(x=>x.trim()).filter(Boolean),fixes=(R.yfix||[]).map(x=>x.trim()).filter(Boolean);S.scores=S.scores||{};
   if(r==='yclose'){const yd=yInfo().d;S.hist=S.hist||{};S.hist[YK]={done:(R.ydone||[]).slice(),goal:yd.goal||'',acts:(yd.acts||[]).slice()};S.scores[YK]={stars:(R.ydone||[]).length,wins,fixes,closed:true};fixToActs(fixes).then(a=>{addCarry(a);carryRefresh()});if(!quiet)toast('Yesterday closed. Fresh start.')}else S.scores[YK]={skipped:true};
@@ -4743,9 +4746,11 @@ const _render2=render;render=function(){_render2();try{syncPm();syncMon();syncUp
 try{const c=gcache();if(window.MH_LIVE&&c.day===TK&&!GCAL.ev.length){GCAL.ev=Object.keys(GCAL.p).flatMap(p=>c[p]||[]).sort((x,y)=>x.s-y.s);Object.keys(GCAL.p).forEach(p=>{if(c[p])GCAL.p[p].on=true});GCAL.on=calOnList().length>0;GCAL.day=TK}}catch(e){}setTimeout(()=>gcalLoad(true),1800);setInterval(()=>{if(!document.hidden)gcalLoad()},10*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)gcalLoad()});{let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(Date.now()-hidAt>20*60e3){renderCal.did=0;try{render()}catch(e){}}})}try{DESK.addEventListener('change',deskLayout)}catch(e){}deskLayout();setInterval(()=>{if(DESK.matches)renderAside()},60000);
 
 /* keep full screen flows above the on screen keyboard */
-(function(){const vv=window.visualViewport;if(!vv)return;let raf=0,full=Math.max(window.innerHeight,vv.height);addEventListener('orientationchange',()=>{full=0});
- function fit(){raf=0;const ae=document.activeElement,typing=!!ae&&(/^(INPUT|TEXTAREA)$/.test(ae.tagName)||ae.isContentEditable);if(!typing)full=Math.max(window.innerHeight,vv.height);full=Math.max(full,vv.height);const kb=typing&&(Math.max(full,window.innerHeight)-vv.height)>120;
-  const r=document.documentElement.style;r.setProperty('--vvh',vv.height+'px');r.setProperty('--vvt',vv.offsetTop+'px');const was=document.body.classList.contains('kb');document.body.classList.toggle('kb',kb);
+(function(){const vv=window.visualViewport;if(!vv)return;let kbAt=0,raf=0,full=Math.max(window.innerHeight,vv.height);addEventListener('orientationchange',()=>{full=0});
+ function fit(){raf=0;const ae=document.activeElement,typing=!!ae&&(/^(INPUT|TEXTAREA)$/.test(ae.tagName)||ae.isContentEditable);if(!typing)full=Math.max(window.innerHeight,vv.height);full=Math.max(full,vv.height);let kb=typing&&(Math.max(full,window.innerHeight)-vv.height)>120;const was=document.body.classList.contains('kb');
+  /* moving from field to field the phone can report the keyboard closed for a moment: hold the layout steady instead of jumping */
+  if(kb)kbAt=Date.now();else if(typing&&was&&Date.now()-kbAt<700){setTimeout(q,720);return}
+  const r=document.documentElement.style;r.setProperty('--vvh',vv.height+'px');r.setProperty('--vvt',vv.offsetTop+'px');document.body.classList.toggle('kb',kb);
   if(kb){const a=document.activeElement,b=a&&a.closest&&a.closest('.rit-b,.ob');if(b){const ar=a.getBoundingClientRect(),br=b.getBoundingClientRect();if(ar.bottom>br.bottom-12){b.scrollTop+=ar.bottom-(br.bottom-16)}else if(ar.top<br.top+8){b.scrollTop-=br.top+8-ar.top}}}
   if(kb&&document.body.classList.contains('ritopen')&&(window.scrollY||document.documentElement.scrollTop))scrollTo(0,0)}
  const q=()=>{if(!raf)raf=requestAnimationFrame(fit)};vv.addEventListener('resize',q);vv.addEventListener('scroll',q);document.addEventListener('focusin',()=>setTimeout(q,60));document.addEventListener('focusout',()=>setTimeout(q,60));})();
