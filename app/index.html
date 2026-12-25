@@ -1364,6 +1364,10 @@ body.mini #wcW,body.mini #wcS,body.mini .prog,body.mini #yLine{display:none!impo
 .swp-t button b{font:inherit;color:inherit}.swp-t button span{font:500 11.5px Inter,sans-serif;color:#b9b5ac}
 .swp-t button.on{color:#1d1b18;font-weight:600;flex:3.2}.swp-t button:not(.on) b{font:600 16px "Space Grotesk",Inter,sans-serif}.swp-t button.on::after{transform:scaleX(1)}.swp-t button.on span{color:#b5520f}
 .swp{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -2px;padding:0 2px 4px;-webkit-overflow-scrolling:touch}.swp::-webkit-scrollbar{display:none}
+html.swlock,html.swlock body{overflow:hidden;overscroll-behavior:none}
+html.swlock .swp{padding-bottom:0}
+html.swlock .swp>*{max-height:100%;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+html.swlock .swp>*::-webkit-scrollbar{display:none}
 .swp>section,.swp>.wc,.swp>*{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;margin-top:0!important;margin-bottom:0!important}
 body.swp .swp .wc-h{display:none}
 body.mini #wcI .wc-L,body.mini #wcN .wc-L{display:none}
@@ -3606,13 +3610,24 @@ function swLayout(){const W=$('wcW');if(!W)return;let g=$('swp'),t=$('swpT'),v=$
   if(on&&!g){t=document.createElement('div');t.id='swpT';t.className='swp-t';t.setAttribute('role','tablist');
     t.innerHTML=['W','I','N'].map((L,i)=>`<button type="button" role="tab" data-swi="${i}"><b>${{W:'Wants',I:'Intentions',N:'Plan'}[L]}</b><span></span></button>`).join('');
     g=document.createElement('div');g.id='swp';g.className='swp';W.before(t);t.after(g);g.append(W,$('wcI'),$('wcN'));
-    g.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));if(i!==SWI){SWI=i;swTabs()}},{passive:true});
+    g.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));if(i!==SWI){SWI=i;swTabs();if(i===2)setTimeout(swNow,120)}},{passive:true});
     requestAnimationFrame(()=>{g.scrollLeft=SWI*g.clientWidth})}
   else if(!on&&g){g.replaceWith(W,$('wcI'),$('wcN'));if(t)t.remove()}
-  document.body.classList.toggle('swp',on)}
+  document.body.classList.toggle('swp',on);requestAnimationFrame(swFit)}
+/* tab view: keep the top of Today still and let each card scroll on its own */
+let swNowAt=0;
+function swFit(){const g=$('swp'),sc=$('s-today');const on=!!(g&&sc&&!sc.hidden&&document.body.classList.contains('swp'));const was=document.documentElement.classList.contains('swlock');
+  document.documentElement.classList.toggle('swlock',on);if(!on){if(g)g.style.height='';return}
+  if(scrollY)scrollTo(0,0);const nav=document.querySelector('.tabs');const bot=nav&&nav.offsetParent!==null?nav.getBoundingClientRect().top:innerHeight;
+  const h=Math.max(240,Math.floor(bot-g.getBoundingClientRect().top-10));if(g.style.height!==h+'px')g.style.height=h+'px';if(!was&&SWI===2)swNow(true)}
+function swNow(now){const c=$('wcN');if(!c||!document.documentElement.classList.contains('swlock'))return;const n=c.querySelector('.now2');if(!n||c.scrollHeight<=c.clientHeight+4)return;
+  const d=n.getBoundingClientRect().top-c.getBoundingClientRect().top+c.scrollTop-c.clientHeight*.3;c.scrollTo({top:Math.max(0,d),behavior:now?'auto':'smooth'})}
+addEventListener('resize',()=>requestAnimationFrame(swFit));
+document.addEventListener('click',e=>{if(e.target.closest('.tabs .tab,[data-tab]'))setTimeout(swFit,30)});
+{const _r5=render;render=function(){_r5();try{swFit()}catch(e){}}}
 function swTabs(){const t=$('swpT');if(!t)return;const nm={W:'Wants',I:'Intentions',N:'No Blank Space'};
   t.querySelectorAll('[data-swi]').forEach((b,i)=>{const L='WIN'[i],on=i===SWI;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.querySelector('b').textContent=on?nm[L]:L;b.querySelector('span').textContent=on?(SWT[L]||''):'';b.setAttribute('aria-label',nm[L]+(SWT[L]?', '+SWT[L]:''))})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-swi]');if(b){const g=$('swp');SWI=+b.dataset.swi;if(g)g.scrollTo({left:SWI*g.clientWidth,behavior:'smooth'});swTabs();return}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-swi]');if(b){const g=$('swp');SWI=+b.dataset.swi;if(g)g.scrollTo({left:SWI*g.clientWidth,behavior:'smooth'});swTabs();if(SWI===2)setTimeout(swNow,350);return}
   const v=e.target.closest('[data-vw]');if(v&&U){UP().pr=UP().pr||{};U.pr.todayView=v.dataset.vw;saveU();try{render()}catch(_){swLayout()}}});
 /* ===== desktop layout ===== */
 const DESK=matchMedia('(min-width: 1280px)');
