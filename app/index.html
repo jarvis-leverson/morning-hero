@@ -1366,6 +1366,7 @@ body.mini #wcW,body.mini #wcS,body.mini .prog,body.mini #yLine{display:none!impo
 .swp{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -2px;padding:0 2px 4px;-webkit-overflow-scrolling:touch}.swp::-webkit-scrollbar{display:none}
 html.swlock,html.swlock body{overflow:hidden;overscroll-behavior:none}
 html.swlock .swp{padding-bottom:0}
+html.swlock #view~*{display:none!important}
 html.swlock .swp>*{max-height:100%;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 html.swlock .swp>*::-webkit-scrollbar{display:none}
 .swp>section,.swp>.wc,.swp>*{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;margin-top:0!important;margin-bottom:0!important}
@@ -3618,8 +3619,9 @@ function swLayout(){const W=$('wcW');if(!W)return;let g=$('swp'),t=$('swpT'),v=$
 let swNowAt=0;
 function swFit(){const g=$('swp'),sc=$('s-today');const on=!!(g&&sc&&!sc.hidden&&document.body.classList.contains('swp'));const was=document.documentElement.classList.contains('swlock');
   document.documentElement.classList.toggle('swlock',on);if(!on){if(g)g.style.height='';return}
-  if(scrollY)scrollTo(0,0);const nav=document.querySelector('.tabs');const bot=nav&&nav.offsetParent!==null?nav.getBoundingClientRect().top:innerHeight;
-  const h=Math.max(240,Math.floor(bot-g.getBoundingClientRect().top-10));if(g.style.height!==h+'px')g.style.height=h+'px';if(!was&&SWI===2)swNow(true)}
+  if(scrollY)scrollTo(0,0);const nav=document.querySelector('.tabs');const nr=nav&&getComputedStyle(nav).display!=='none'?nav.getBoundingClientRect():null;const bot=nr&&nr.height?nr.top:innerHeight;
+  let ex=0,e=g.nextElementSibling;while(e){if(e.offsetHeight){const cs=getComputedStyle(e);ex+=e.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)}e=e.nextElementSibling}
+  const h=Math.max(240,Math.floor(bot-g.getBoundingClientRect().top-14-ex));if(g.style.height!==h+'px')g.style.height=h+'px';if(!was&&SWI===2)swNow(true)}
 function swNow(now){const c=$('wcN');if(!c||!document.documentElement.classList.contains('swlock'))return;const n=c.querySelector('.now2');if(!n||c.scrollHeight<=c.clientHeight+4)return;
   const d=n.getBoundingClientRect().top-c.getBoundingClientRect().top+c.scrollTop-c.clientHeight*.3;c.scrollTo({top:Math.max(0,d),behavior:now?'auto':'smooth'})}
 addEventListener('resize',()=>requestAnimationFrame(swFit));
@@ -4710,7 +4712,7 @@ const yl=document.createElement('button');yl.type='button';yl.id='yLine';yl.clas
 yl.addEventListener('click',()=>openRit('yd',0));
 const pml=document.createElement('button');pml.type='button';pml.id='pmLine';pml.className='yline';$('wcN').after(pml);
 pml.addEventListener('click',()=>openRit('pm',0));
-function syncPm(){const c=CL(),five=S.done.length===5,show=dKey(sel)===TK&&!c.done&&(amDone()||S.done.length>0||new Date().getHours()>=17);pml.hidden=!show;pml.classList.toggle('hot',show&&five);if(show)pml.innerHTML=`<span class="yl-m"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="yl-t">${five?'Five star day. Close it out':'Close out your day'}</span><span class="yl-go">Score it ›</span>`}
+function syncPm(){const c=CL(),five=S.done.length===5,show=dKey(sel)===TK&&!c.done&&(amDone()||S.done.length>0||new Date().getHours()>=17);pml.hidden=!show;pml.classList.toggle('hot',show&&five);if(show)pml.innerHTML=`<span class="yl-m"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="yl-t">${five?'Five star day. Close it out':'Close out the day'}</span><span class="yl-go">Score it ›</span>`}
 function syncY(){const show=dKey(sel)===TK&&!yHandled()&&new Date().getHours()<12;yl.hidden=!show;if(show){const y=yInfo();yl.innerHTML=`<span class="yl-m"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="yl-t">${y.name} isn’t scored yet</span><span class="yl-go">Score it ›</span>`}}
 const fab=document.createElement('button');fab.type='button';fab.id='fab';fab.className='fab';document.body.appendChild(fab);
 fab.addEventListener('click',()=>openRit('pm',1));
