@@ -1,6 +1,7 @@
 ---
 title: "How to Use ChatGPT as Your Personal Growth Coach"
 slug: use-chatgpt-as-your-coach
+youtube: "-mZekq6Gsc4"
 date: 2026-12-25
 description: "Most people use ChatGPT to write emails. Here's how to use it as a coach: share where you're stuck, get the right book, and get unstuck in 7 days."
 keywords: [how to use chatgpt as a coach, chatgpt for personal growth, chatgpt book recommendations, best self improvement books, free audiobook, morning routine, get better every day]
