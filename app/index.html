@@ -524,7 +524,11 @@ body{background:linear-gradient(180deg,#ffe3cc 0,#fdf0e4 200px,#f6f4ef 380px) no
 .coachC button{flex:none;height:44px;padding:0 14px;border-radius:12px;border:0;background:#ffc83d;color:#121110;font-weight:700;font-size:14px}
 .obLink{border:0;background:none;font-size:14px;font-weight:600;color:#69635a;min-height:44px;margin-top:8px;width:100%}
 .chal{flex:none;font-size:13px;font-weight:700;color:#7a3a10;background:#fbe6d4;border-radius:99px;padding:4px 10px;margin-top:8px}
-.tRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tRow{display:flex;align-items:center;gap:10px;margin:12px 0 6px}
+.tRow h1{margin:0;flex:none}
+.tRow #date{flex:1;min-width:0;margin:0;padding-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tRow .chal{margin-top:0}
+.tRow #vwSlot{flex:none}
 #hello{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cCard{background:#fff;border-radius:16px;padding:14px;margin-top:14px;border:1px solid var(--line)}
 .cCard .dots{display:flex;gap:6px;margin:10px 0}.cCard .dots i{flex:1;height:8px;border-radius:99px;background:#ebe8e1}.cCard .dots i.on{background:var(--or)}
@@ -1367,6 +1371,20 @@ body.mini #wcW,body.mini #wcS,body.mini .prog,body.mini #yLine{display:none!impo
 html.swlock,html.swlock body{overflow:hidden;overscroll-behavior:none}
 html.swlock .swp{padding-bottom:0}
 html.swlock #view~*{display:none!important}
+html.swlock #pmLine{display:none!important}
+.sc-go{display:none}
+body.swp #wcSb .sc-go{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 18px 22px}
+body.swp #wcSb #cls{display:none}
+.sc-go .sc-m{width:52px;height:52px;border-radius:50%;background:#fdf1e8;color:#b5520f;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.sc-go .sc-m svg{width:26px;height:26px}
+.sc-go h3{font:700 21px/1.2 "Space Grotesk",sans-serif;margin:0 0 6px}
+.sc-go p{margin:0 0 18px;color:var(--soft);font-size:14.5px;line-height:1.45;max-width:260px}
+.sc-go .sc-st{font-size:24px;letter-spacing:3px;color:#f26b1d}
+.sc-go .sc-st i{font-style:normal;color:#e6e1da}
+.sc-go .sc-b{width:100%;max-width:300px;border:1px solid #f6d9c4;background:#fdf1e8;color:#b5520f;font:600 16px Inter,sans-serif;border-radius:14px;padding:13px 16px;cursor:pointer}
+.swp-t button.eve:not(.on){color:#e8803f}
+.swp-t button.eve:not(.on) b{position:relative}
+.swp-t button.eve:not(.on) b::after{content:'';position:absolute;top:-1px;right:-7px;width:6px;height:6px;border-radius:50%;background:#f26b1d}
 html.swlock .swp>*{max-height:100%;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 html.swlock .swp>*::-webkit-scrollbar{display:none}
 .swp>section,.swp>.wc,.swp>*{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;margin-top:0!important;margin-bottom:0!important}
@@ -2107,6 +2125,70 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
 .a2-cp{margin-top:8px;width:100%;border:1px solid #f6d9c4;border-radius:14px;padding:13px;background:#fdf1e8;color:#b5520f;font:600 15px Inter,sans-serif;cursor:pointer}
 .a2g-x{margin-top:10px;width:100%;border:0;border-radius:14px;padding:13px;background:#1d1b18;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
 .a2g-c.yay .a2g-x{background:#fdf1e8;color:#b5520f;border:1px solid #f6d9c4}
+.a2w{padding:18px 16px 12px}
+.a2w h3{margin:2px 0 2px}
+.a2w-sub{margin:0 0 12px!important}
+.a2w-tr{width:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.a2w-tr::-webkit-scrollbar{display:none}
+.a2w-sl{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
+.a2w-tx{display:flex;gap:11px;align-items:flex-start;text-align:left;padding:0 4px;min-height:58px}
+.a2w-tx b{display:block;font:700 17px Inter,sans-serif}
+.a2w-tx small{display:block;color:#6f6c65;font-size:13.5px;line-height:1.4;margin-top:2px}
+.a2w-dots{display:flex;gap:6px;justify-content:center;margin:8px 0 10px}
+.a2w-dots i{width:7px;height:7px;border-radius:50%;background:#e6e1da;cursor:pointer}
+.a2w-dots i.on{background:#f26b1d;width:18px;border-radius:4px}
+.a2w-b{display:flex;gap:10px;width:100%}
+.a2w-b button{flex:1;border-radius:14px;padding:13px;font:600 16px Inter,sans-serif;cursor:pointer}
+.a2w-bk{background:#fff;border:1px solid #ebe5dd;color:#6f6c65}
+.a2w-nx{background:#fdf1e8;border:1px solid #f6d9c4;color:#b5520f}
+.a2w-cl{background:none!important;color:#9d9a93!important;padding:8px!important;margin-top:4px!important;font-weight:500!important}
+.a2m{position:relative;height:238px;border-radius:18px;background:#f4f2ef;border:1px solid #ebe5dd;overflow:hidden;font-family:-apple-system,system-ui,Inter,sans-serif;text-align:left}
+.a2m.dk{background:#2a2a2d;border-color:#2a2a2d;color:#fff;padding:14px 14px 0}
+.m-pg{padding:16px}
+.m-pg b{display:block;height:14px;width:46%;background:#e3ded6;border-radius:6px;margin-bottom:12px}
+.m-pg i{display:block;height:9px;background:#ebe6df;border-radius:5px;margin-bottom:8px}
+.m-pg i.s{width:60%}
+.m-bar{position:absolute;left:10px;right:10px;bottom:12px;display:flex;align-items:center;gap:8px}
+.m-bk{width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;color:#1d1b18;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.m-url{flex:1;height:40px;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;color:#1d1b18;box-shadow:0 2px 8px rgba(0,0,0,.08);white-space:nowrap;overflow:hidden}
+.m-dt{position:relative;width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:1px;color:#1d1b18;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.m-menu{position:absolute;left:14px;right:14px;top:14px;background:rgba(110,110,116,.93);border-radius:20px;padding:6px 0;color:#fff}
+.m-row{position:relative;display:flex;align-items:center;gap:12px;padding:9px 16px;font-size:16px}
+.m-row i{width:22px;height:22px;display:flex}
+.m-row i svg{width:22px;height:22px}
+.m-sh-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.m-sh-h img{width:38px;height:38px;border-radius:9px}
+.m-sh-h b{display:block;font-size:14.5px}
+.m-sh-h small{display:block;font-size:12px;color:#a9a9ae}
+.m-ppl{display:flex;justify-content:space-between;margin:0 4px 12px}
+.m-ppl i{width:44px;height:44px;border-radius:50%;background:#45454a}
+.m-rbs{display:flex;justify-content:space-between}
+.m-rb{position:relative;width:24%;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;text-align:center;color:#e9e9ec}
+.m-rb i{width:48px;height:48px;border-radius:50%;background:#46464b;display:flex;align-items:center;justify-content:center}
+.m-rb i svg{width:24px;height:24px}
+.m-list{background:#3a3a3e;border-radius:16px;padding:4px 0}
+.m-list .m-row{font-size:15px;padding:10px 14px}
+.m-add{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 10px;font-size:14px}
+.m-add span{color:#2f80d1}
+.m-add b{font-size:14px}
+.m-ab{position:relative;font-weight:600;padding:4px 8px;border-radius:10px}
+.m-ai{display:flex;align-items:center;gap:12px;margin:8px 14px;background:#fff;border-radius:14px;padding:12px}
+.m-ai img{width:52px;height:52px;border-radius:12px}
+.m-ai b{display:block;font-size:15px}
+.m-ai small{display:block;font-size:12px;color:#8a877f}
+.m-tg{display:flex;align-items:center;justify-content:space-between;margin:10px 14px;background:#fff;border-radius:14px;padding:12px 14px;font-size:14.5px}
+.m-tg i{width:44px;height:26px;border-radius:13px;background:#34c759;position:relative}
+.m-tg i::after{content:'';position:absolute;right:2px;top:2px;width:22px;height:22px;border-radius:50%;background:#fff}
+.a2m .hl{outline:3px solid #f26b1d;outline-offset:2px;border-radius:14px}
+.a2m .m-dt.hl,.a2m .m-rb.hl i{border-radius:50%}
+.a2m .m-rb.hl{outline:none}
+.a2m .m-rb.hl i{outline:3px solid #f26b1d;outline-offset:3px}
+.a2m .m-row.hl{outline-offset:-3px;background:rgba(242,107,29,.18);border-radius:12px;margin:0 6px;padding-left:10px}
+.a2-tap{position:absolute;right:-6px;bottom:-8px;width:20px;height:20px;border-radius:50%;background:rgba(242,107,29,.85);box-shadow:0 0 0 0 rgba(242,107,29,.5);animation:a2tap 1.4s ease-out infinite;pointer-events:none}
+.m-row .a2-tap{right:14px;bottom:auto;top:50%;margin-top:-10px}
+.m-rb .a2-tap{right:4px;bottom:auto;top:32px}
+.a2m.dk .m-sh-h b{color:#fff}
+@keyframes a2tap{0%{box-shadow:0 0 0 0 rgba(242,107,29,.55)}80%,100%{box-shadow:0 0 0 14px rgba(242,107,29,0)}}
 .a2ar{position:fixed;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));color:#f26b1d;background:#fff;border-radius:50%;padding:6px;display:flex;animation:a2bob 1s ease-in-out infinite;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
 .a2ar.mid{right:auto;left:50%;margin-left:-23px}
 @keyframes a2bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
@@ -2313,8 +2395,7 @@ html.demo-boot body{visibility:hidden}
     <span class="meta"><button type="button" class="htr" id="hTribe" aria-label="Your Tribe"></button><span class="hstk" title="Day streak" role="button" tabindex="0" id="hStk"><svg class="flm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 4.8 5.6 4.8 10.3a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2 2.9-.6-3 .3-6.2.8-8.7z" fill="currentColor"/></svg><b id="streak">12</b></span><button type="button" class="rank-badge" id="rankN" aria-label="Your rank">Riser</button><b id="lvl" hidden>7</b><button type="button" class="me-btn" id="meBtn" aria-label="Profile and settings"></button></span>
   </div>
 
-  <div class="tRow"><h1 id="title">Today</h1><span id="chal" class="chal" hidden></span></div>
-  <div class="dRow"><p class="sub" id="date"></p><span id="vwSlot"></span></div>
+  <div class="tRow"><h1 id="title">Today</h1><p class="sub" id="date"></p><span id="chal" class="chal" hidden></span><span id="vwSlot"></span></div>
   <div id="pfNudgeT"></div>
   <div id="hudT"></div>
 
@@ -2609,7 +2690,7 @@ function render(){try{pfPaint()}catch(e){}
   renderWeek();try{trRace()}catch(e){}try{renderMini()}catch(e){}
   const isToday=dKey(sel)===TK;const dd=data(sel);
   $('title').textContent=isToday?'Today':sel>T0?'Upcoming':sel.toLocaleDateString(undefined,{weekday:'long'});
-  $('date').textContent=sel.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  {const dt=$('date');dt.textContent=sel.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});requestAnimationFrame(()=>{if(dt.scrollWidth>dt.clientWidth+1)dt.textContent=sel.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})})}
   $('todayBtn').hidden=isToday;$('resetBtn').hidden=!isToday;$('editBtn').hidden=true;$('foot').hidden=isToday||!dd||!!S.hist[dKey(sel)];
   const n=dd?dd.done.length:0;
   $('bar').style.width=n*20+'%';$('count').textContent=n===5?'Five star day':n+' of 5';{const b=$('wcIb');if(b)b.style.setProperty('--p',n*20+'%')}
@@ -3602,7 +3683,7 @@ function tribeUp(){const ppl=tribePeople();const me={n:'You',i:(U&&U.name?U.name
 function upStrip(){const L=tribeUp();const n=L.filter(x=>x.up).length;
   return `<div class="up-avs">${L.map(x=>`<span class="up-av${x.up?' on':''}${x.me?' me':''}" style="--ac:${x.c}${phOf(x)?`;background:url(${phOf(x)}) center/cover;color:transparent`:''}" title="${esc(x.n)}${x.up?' is up':''}">${esc(x.i)}</span>`).join('')}</div><span class="up-t"><b>${n} of ${L.length}</b> up</span>`}
 /* ===== Today: swipe view (W I N tabs, one page each) or the classic list ===== */
-let SWT={W:'',I:'',N:''},SWI=(()=>{try{const v=+localStorage.getItem('mh_swi');return v>=0&&v<=2?v:0}catch(e){return 0}})();
+let SWT={W:'',I:'',N:'',S:''},SWE=false,SWI=(()=>{try{const v=+localStorage.getItem('mh_swi');return v>=0&&v<=3?v:0}catch(e){return 0}})();
 /* put the tab view back on the tab they were last looking at */
 function swGo(){const g=$('swp');if(!g||!g.clientWidth)return;const x=SWI*g.clientWidth;if(Math.abs(g.scrollLeft-x)>2)g.scrollLeft=x}
 let swHold=0;document.addEventListener('visibilitychange',()=>{if(!document.hidden){swHold=Date.now()+600;requestAnimationFrame(swGo);setTimeout(swGo,300)}});
@@ -3612,11 +3693,11 @@ function swLayout(){const W=$('wcW');if(!W)return;let g=$('swp'),t=$('swpT'),v=$
   if(v){v.hidden=DESK.matches||W.hidden;v.querySelectorAll('[data-vw]').forEach(b=>{const on=(b.dataset.vw==='swipe')===swWant();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
   const on=swWant()&&!W.hidden;
   if(on&&!g){t=document.createElement('div');t.id='swpT';t.className='swp-t';t.setAttribute('role','tablist');
-    t.innerHTML=['W','I','N'].map((L,i)=>`<button type="button" role="tab" data-swi="${i}"><b>${{W:'Wants',I:'Intentions',N:'Plan'}[L]}</b><span></span></button>`).join('');
-    g=document.createElement('div');g.id='swp';g.className='swp';W.before(t);t.after(g);g.append(W,$('wcI'),$('wcN'));
+    t.innerHTML=['W','I','N','S'].map((L,i)=>`<button type="button" role="tab" data-swi="${i}"><b>${{W:'Wants',I:'Intentions',N:'Plan',S:'Score'}[L]}</b><span></span></button>`).join('');
+    g=document.createElement('div');g.id='swp';g.className='swp';W.before(t);t.after(g);g.append(W,$('wcI'),$('wcN'),$('wcS'));
     g.addEventListener('scroll',()=>{if(Date.now()<swHold)return;const i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));if(i!==SWI){SWI=i;swTabs();if(i===2)setTimeout(swNow,120)}},{passive:true});
     swHold=Date.now()+600;[0,120,400].forEach(ms=>setTimeout(()=>{swGo();swTabs()},ms));['touchstart','pointerdown','wheel'].forEach(ev=>g.addEventListener(ev,()=>{swHold=0},{passive:true}))}
-  else if(!on&&g){g.replaceWith(W,$('wcI'),$('wcN'));if(t)t.remove()}
+  else if(!on&&g){g.replaceWith(W,$('wcI'),$('wcN'),$('wcS'));if(t)t.remove()}
   document.body.classList.toggle('swp',on);requestAnimationFrame(swFit)}
 /* tab view: keep the top of Today still and let each card scroll on its own */
 let swNowAt=0;
@@ -3630,8 +3711,8 @@ function swNow(now){const c=$('wcN');if(!c||!document.documentElement.classList.
 addEventListener('resize',()=>requestAnimationFrame(swFit));
 document.addEventListener('click',e=>{if(e.target.closest('.tabs .tab,[data-tab]'))setTimeout(swFit,30)});
 {const _r5=render;render=function(){_r5();try{swFit()}catch(e){}}}
-function swTabs(){try{localStorage.setItem('mh_swi',SWI)}catch(e){}const t=$('swpT');if(!t)return;const nm={W:'Wants',I:'Intentions',N:'No Blank Space'};
-  t.querySelectorAll('[data-swi]').forEach((b,i)=>{const L='WIN'[i],on=i===SWI;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.querySelector('b').textContent=on?nm[L]:L;b.querySelector('span').textContent=on?(SWT[L]||''):'';b.setAttribute('aria-label',nm[L]+(SWT[L]?', '+SWT[L]:''))})}
+function swTabs(){try{localStorage.setItem('mh_swi',SWI)}catch(e){}const t=$('swpT');if(!t)return;const nm={W:'Wants',I:'Intentions',N:'No Blank Space',S:'Score'};
+  t.querySelectorAll('[data-swi]').forEach((b,i)=>{const L='WINS'[i],on=i===SWI;b.classList.toggle('on',on);b.classList.toggle('eve',L==='S'&&SWE);b.setAttribute('aria-selected',on);b.querySelector('b').textContent=on?nm[L]:L;b.querySelector('span').textContent=on?(SWT[L]||''):'';b.setAttribute('aria-label',nm[L]+(SWT[L]?', '+SWT[L]:''))})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-swi]');if(b){const g=$('swp');SWI=+b.dataset.swi;if(g)g.scrollTo({left:SWI*g.clientWidth,behavior:'smooth'});swTabs();if(SWI===2)setTimeout(swNow,350);return}
   const v=e.target.closest('[data-vw]');if(v&&U){UP().pr=UP().pr||{};U.pr.todayView=v.dataset.vw;saveU();try{render()}catch(_){swLayout()}}});
 /* ===== desktop layout ===== */
@@ -4570,7 +4651,31 @@ function maybeA2HS(){try{if(a2Standalone()){localStorage.setItem('mh_a2hs','inst
   el.addEventListener('click',async e=>{if(e.target.closest('.a2-go')){if(pr&&a2hsEvt){a2hsEvt.prompt();try{const c=await a2hsEvt.userChoice;if(c&&c.outcome==='accepted')localStorage.setItem('mh_a2hs','installed')}catch(x){}a2hsEvt=null}else a2Guide();close()}else if(e.target.closest('.a2-x'))close()})}catch(e){}}
 const A2SH='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const A2PL='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-function a2Guide(){if($('a2Gd'))return;const E=a2Env();const step=(n,t,sub,vis)=>`<li><span class="a2n">${n}</span><span class="a2t"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>${vis?`<span class="a2v">${vis}</span>`:''}</li>`;
+/* new iOS Safari: picture by picture walkthrough, each step shows the exact button to tap */
+const A2BK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>';
+const A2GL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.6 13h2.8M3.4 13H2M22 13h-1.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+const A2BO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c3-1.5 6-1.5 9 .5 3-2 6-2 9-.5v12c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 6.5v12" stroke="currentColor" stroke-width="1.9"/></svg>';
+const A2DN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const A2ST='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+const A2FD='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="12" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="16" r="3" fill="#fff" stroke="currentColor" stroke-width="1.8"/><path d="M17.2 18.2l2.3 2.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+function a2Shots(){const url='app.themorninghero.com',hand='<span class="a2-tap" aria-hidden="true"></span>';
+  const row=(ic,t,on)=>`<div class="m-row${on?' hl':''}"><i>${ic}</i><span>${t}</span>${on?hand:''}</div>`;
+  const rb=(ic,t,on)=>`<div class="m-rb${on?' hl':''}"><i>${ic}</i><span>${t}</span>${on?hand:''}</div>`;
+  const page='<div class="m-pg"><b></b><i></i><i></i><i class="s"></i></div>';
+  const sheetTop=`<div class="m-sh-h"><img src="${A2IMG}" alt=""><span><b>Morning Hero</b><small>${url}</small></span></div>`;
+  return [
+   {t:'Tap ••• at the bottom',s:'It sits next to the web address at the bottom of Safari.',m:`<div class="a2m">${page}<div class="m-bar"><span class="m-bk">‹</span><span class="m-url">${url}</span><span class="m-dt hl">•••${hand}</span></div></div>`},
+   {t:'Tap Share',s:'Near the top of the menu that pops up.',m:`<div class="a2m">${page}<div class="m-menu">${row('<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>','Ask Siri')}${row(A2SH,'Share',1)}${row(A2BK,'Add to Bookmarks')}${row(A2FD,'Find on Page')}</div></div>`},
+   {t:'Tap View More',s:'The down arrow at the end of the round buttons.',m:`<div class="a2m dk">${sheetTop}<div class="m-ppl"><i></i><i></i><i></i><i></i></div><div class="m-rbs">${rb(A2BK,'Add to Bookmarks')}${rb(A2GL,'Reading List')}${rb(A2BO,'Bookmark to')}${rb(A2DN,'View More',1)}</div></div>`},
+   {t:'Tap Add to Home Screen',s:'In the list that opens below. Scroll a little if you need to.',m:`<div class="a2m dk">${sheetTop}<div class="m-list">${row(A2ST,'Add to Favorites')}${row(A2FD,'Find on Page')}${row(A2PL,'Add to Home Screen',1)}</div></div>`},
+   {t:'Tap Add',s:'Leave Open as Web App on. Morning Hero lands next to your other apps.',m:`<div class="a2m"><div class="m-add"><span>Cancel</span><b>Add to Home Screen</b><span class="m-ab hl">Add${hand}</span></div><div class="m-ai"><img src="${A2IMG}" alt=""><span><b>Morning Hero</b><small>${url}</small></span></div><div class="m-tg"><span>Open as Web App</span><i></i></div></div>`}]}
+function a2Walk(d){const S2=a2Shots(),n=S2.length;let k=0;
+  d.innerHTML=`<div class="a2g-c a2w"><h3>Add it to your home screen</h3><p class="a2w-sub">5 quick taps in Safari. Follow the orange circle.</p><div class="a2w-tr" id="a2Tr">${S2.map((x,i)=>`<div class="a2w-sl">${x.m}<div class="a2w-tx"><span class="a2n">${i+1}</span><span><b>${x.t}</b><small>${x.s}</small></span></div></div>`).join('')}</div><div class="a2w-dots">${S2.map((_,i)=>`<i data-a2d="${i}"></i>`).join('')}</div><div class="a2w-b"><button type="button" class="a2w-bk">Back</button><button type="button" class="a2w-nx">Next</button></div><button type="button" class="a2g-x a2w-cl">Close</button></div>`;
+  const tr=d.querySelector('#a2Tr'),paint=()=>{d.querySelectorAll('[data-a2d]').forEach((x,i)=>x.classList.toggle('on',i===k));d.querySelector('.a2w-bk').style.visibility=k?'visible':'hidden';d.querySelector('.a2w-nx').textContent=k===n-1?'Got it':'Next'};
+  const go=i=>{k=Math.max(0,Math.min(n-1,i));tr.scrollTo({left:k*tr.clientWidth,behavior:'smooth'});paint()};
+  tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i!==k){k=i;paint()}},{passive:true});
+  d.addEventListener('click',e=>{if(e.target.closest('.a2w-nx')){if(k===n-1)d.remove();else go(k+1)}else if(e.target.closest('.a2w-bk'))go(k-1);else{const dt=e.target.closest('[data-a2d]');if(dt)go(+dt.dataset.a2d)}});paint()}
+function a2Guide(){if($('a2Gd'))return;const E=a2Env();if(E.kind==='safari'&&!E.old||window.MH_A2WALK){const d=document.createElement('div');d.id='a2Gd';d.className='a2g';d.setAttribute('role','dialog');d.setAttribute('aria-label','Add it to your home screen');a2Walk(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.a2w-cl'))d.remove()});document.body.appendChild(d);return}const step=(n,t,sub,vis)=>`<li><span class="a2n">${n}</span><span class="a2t"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>${vis?`<span class="a2v">${vis}</span>`:''}</li>`;
   let h,body,arrow='';
   if(E.kind==='inapp'){h='Open this in Safari first';body=`<p>You’re inside another app’s browser, and it can’t add to your home screen. Open Morning Hero in Safari, then come back to this guide.</p><ol class="a2s">${step(1,'Tap the ••• or the compass icon','Usually at the top or bottom of this screen')}${step(2,'Tap Open in Safari','Or tap Copy link below and paste it into Safari')}</ol><button type="button" class="a2-cp">Copy link</button>`}
   else if(E.kind==='chrome'){h='Add it from Chrome';body=`<ol class="a2s">${step(1,'Tap Share in the address bar','Top right, next to the web address','<i class="a2c">'+A2SH+'</i>')}${step(2,'Tap Add to Home Screen','Scroll down if you don’t see it','<i class="a2c">'+A2PL+'</i>')}${step(3,'Tap Add','Morning Hero shows up next to your other apps','<i class="a2c a2b">Add</i>')}</ol>`}
@@ -4659,6 +4764,10 @@ $('atList').addEventListener('click',e=>{const row=e.target.closest('.at-row');i
 {const _r4=render;render=function(){_r4();try{syncAT()}catch(e){console.warn(e)}}}
 $('wcNb').appendChild($('cal'));
 $('wcSb').appendChild($('cls'));
+/* tab view Score card: one button into the full screen close out */
+{const g=document.createElement('div');g.id='scGo';g.className='sc-go';$('wcSb').prepend(g);g.addEventListener('click',e=>{if(e.target.closest('[data-scgo]'))openRit('pm',0)})}
+function scGoPaint(c,eve){const g=$('scGo');if(!g)return;const done=!!(c&&c.done),st=done?(c.stars||0):0;
+  g.innerHTML=`<span class="sc-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>${done?'Day closed':'Close out the day'}</h3>${done?`<p class="sc-st">${'★'.repeat(st)}<i>${'★'.repeat(5-st)}</i></p>`:'<p>Score your day, then name your wins and fixes.</p>'}<button type="button" class="sc-b${!done&&eve?' hot':''}" data-scgo>${done?'Open it again':'Start'}</button>`}
 function wcState(){
   const today=dKey(sel)===TK,dd=data(sel)||{acts:[],done:[]};
   const nI=(dd.acts||[]).filter((a,i)=>(a&&a.trim())||(today&&mealOnly(i))).length;
@@ -4688,20 +4797,21 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-wgo]')){wcwSave
 function syncWC(){
   const st=wcState(),{today}=st;
   const fill={W:st.woke,I:st.nI>0||!today,N:st.nN>0,S:!!(st.c&&(st.c.done||st.c.open))};
-  ['W','N'].forEach(L=>$('wc'+L).hidden=!today);$('wcS').hidden=true;swLayout();
+  ['W','N'].forEach(L=>$('wc'+L).hidden=!today);$('wcS').hidden=!(today&&swWant());swLayout();
   const mini=false;document.body.classList.toggle('mini',mini);if(mini){fill.I=true;fill.N=false}
-  WC.forEach(([L])=>{const sec=$('wc'+L);const exp=document.body.classList.contains('swp')&&L!=='S'?true:L==='W'?(document.body.classList.contains('desk3')||!!wcOpen.W):(document.body.classList.contains('desk')&&(L==='N'||L==='I'))?true:(wcOpen[L]!=null?wcOpen[L]:fill[L]);if(L==='W'&&exp)wantsBody();sec.classList.toggle('exp',!!exp);sec.classList.toggle('filled',!!fill[L]);const b=$('wc'+L+'b');if(b)b.hidden=!exp});
+  WC.forEach(([L])=>{const sec=$('wc'+L);const exp=document.body.classList.contains('swp')?true:L==='W'?(document.body.classList.contains('desk3')||!!wcOpen.W):(document.body.classList.contains('desk')&&(L==='N'||L==='I'))?true:(wcOpen[L]!=null?wcOpen[L]:fill[L]);if(L==='W'&&exp)wantsBody();sec.classList.toggle('exp',!!exp);sec.classList.toggle('filled',!!fill[L]);const b=$('wc'+L+'b');if(b)b.hidden=!exp});
   $('wcSW').textContent=st.woke?'Done · written and seen':'Write it, see it, believe it';
   $('wcRW').innerHTML=st.woke?'<span class="wc-ck on">✓</span>':'<span class="wc-go">Begin ›</span>';
   const done=(data(sel)||{done:[]}).done.length;
   $('wcSI').textContent=st.nI?(done===5?'Five star day':`${done} of 5 done`):'Choose your top 5 priorities';{const b=$('wcIb');if(b)b.style.setProperty('--p',(st.nI?done*20:0)+'%')}
   $('wcRI').innerHTML=st.nI===5?'<span class="wc-ck on">✓</span>':st.nI?`<span class="wc-n">${st.nI}/5 set</span>`:'<span class="wc-go">Start ›</span>';
   $('wcSN').textContent=st.nN?(nbsFull(st.nN,st.tot)?'Your day is planned':`${st.nN} of ${st.tot} hours planned`):'Give every priority a time';
-  SWT={W:st.woke?'✓':'',I:st.nI?done+'/5':'',N:st.nN?st.nN+'/'+st.tot+'h':''};swTabs();
+  SWT={W:st.woke?'✓':'',I:st.nI?done+'/5':'',N:st.nN?st.nN+'/'+st.tot+'h':'',S:st.c&&st.c.done?'★'.repeat(st.c.stars||0):''};SWE=!!(st.eve&&st.c&&!st.c.done);swTabs();
   $('wcRN').innerHTML=st.nN&&nbsFull(st.nN,st.tot)?'<span class="wc-ck on">✓</span>':st.nN?`<span class="wc-n">${Math.round(st.nN/st.tot*100)}%</span>`:'<span class="wc-go">Plan ›</span>';
   const c=st.c;
   $('wcSS').textContent=!c?'':c.done?'Day closed · '+'★'.repeat(c.stars)+'☆'.repeat(5-c.stars):'Score it. Wins and fixes.';
   $('wcRS').innerHTML=!c?'':c.done?'<span class="wc-ck on">✓</span>':'<span class="wc-go">Score ›</span>';
+  scGoPaint(c,st.eve);
 }
 $('view').addEventListener('click',e=>{const h=e.target.closest('.wc-h');if(!h)return;const L=h.dataset.wc,sec=$('wc'+L);
   if(L==='S'){const c=CL();if(!sec.classList.contains('exp')&&!c.done&&!c.open){c.open=true;save()}}
