@@ -3367,6 +3367,10 @@ S.cheers=S.cheers||{};S.scope=S.scope||'tribe';
 const tabs=[...document.querySelectorAll('.tab')];
 function go(t){tabs.forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t?'page':'false'));document.querySelectorAll('.screen').forEach(x=>x.hidden=x.id!=='s-'+t);scrollTo(0,0);if(t==='board')renderBoard();if(t==='prog'){renderProg();renderChal()}if(t==='tribe'){renderFeed();S.cSeen=Date.now();S.cmSeen=S.cmSeen||{};realPosts().filter(x=>x.who.me).forEach(x=>S.cmSeen[x.id]=x.ocm);save();try{syncUp()}catch(e){}cmLoad(true)}if(t==='board')cmLoad(true);if(t==='today')render()}
 tabs.forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+/* iPhone sometimes opens the app with the screen laid out short, leaving a gap under the bottom menu. Switching tabs fixed it, so do the same thing quietly on open and on return */
+function vpHeal(){try{const r=$('rit'),ae=document.activeElement;if((r&&!r.hidden)||(ae&&/INPUT|TEXTAREA/.test(ae.tagName))||document.hidden)return;const cur=[...tabs].find(b=>b.getAttribute('aria-current')==='page');if(!cur)return;const y=scrollY;go(cur.dataset.tab);if(cur.dataset.tab!=='today'&&y)scrollTo(0,y)}catch(e){}}
+['pageshow','load'].forEach(ev=>addEventListener(ev,()=>{setTimeout(vpHeal,250);setTimeout(vpHeal,900)}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){setTimeout(vpHeal,250);setTimeout(vpHeal,900)}});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
 const HL=['H','E','R','O','S'];
 const PEOPLE=[
