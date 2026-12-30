@@ -237,7 +237,8 @@ Deno.serve(async (req) => {
         must(await admin.from("huddle_series").insert({ coach: user.id, title, blurb, days: [1, 2, 3, 4, 5], start_local: parts, tz, duration }));
         await admin.rpc("huddle_fill");
       } else {
-        must(await admin.from("huddle_sessions").insert({ coach: user.id, title, blurb, starts_at: st.toISOString(), duration }));
+        const row = must(await admin.from("huddle_sessions").insert({ coach: user.id, title, blurb, starts_at: st.toISOString(), duration }).select("id").single()) as any;
+        return json({ ok: true, id: row && row.id });
       }
       return json({ ok: true });
     }
