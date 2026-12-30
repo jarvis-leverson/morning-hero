@@ -42,7 +42,7 @@ def load_posts(include_drafts):
         posts.append({
             "title": meta["title"], "date": d, "description": meta.get("description", ""),
             "slug": meta.get("slug") or slugify(meta["title"]),
-            "youtube": meta.get("youtube"), "keywords": meta.get("keywords") or [],
+            "youtube": meta.get("youtube"), "cta": meta.get("cta"), "keywords": meta.get("keywords") or [],
             "draft": bool(meta.get("draft")),
             "audio": meta.get("audio"), "audio_bytes": meta.get("audio_bytes"), "duration": meta.get("duration"),
             "html": markdown.markdown(body_md, extensions=["extra", "smarty"]),
@@ -93,6 +93,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:
 .prose blockquote p{margin:0}
 .prose a{color:var(--ortext)}
 .prose strong{font-weight:700}
+.prose img{display:block;width:100%;height:auto;border-radius:18px;margin:22px 0}
 .cta{margin-top:40px;padding:30px 24px;border-radius:24px;background:#141414;color:#f4f4f2}
 .cta .kick{color:#ff9a55}.cta p{color:#c9c9c4;margin:12px 0 22px}
 .cta .stack{display:flex;flex-direction:column;gap:10px}
@@ -190,6 +191,20 @@ def post_page(p, posts):
     more = [q for q in posts if q is not p][:3]
     more_html = (f'<section class="band line"><div class="wrap"><div class="kick">Keep going</div><h2>More episodes</h2>'
                  f'<div class="cards">{"".join(card(q, rel) for q in more)}</div></div></section>') if more else ""
+    if p["cta"] == "coaching":  # posts whose next step is a call with Jarvis
+        cta = f"""<aside class="cta">
+      <div class="kick">Free 30 minute session</div>
+      <h2>Get your blueprint for 2027.</h2>
+      <p>Sit down one on one with Jarvis. Get clear on your vision, turn it into measurable goals, and walk away with your Success Blueprint.</p>
+      <div class="stack"><a class="btn or" href="{rel}coaching.html">Book your free session</a><a class="btn ghost" href="https://app.themorninghero.com/?signup" data-signup="blog {esc(p['slug'])}">Or try the 7 Day Challenge</a></div>
+    </aside>"""
+    else:
+        cta = f"""<aside class="cta">
+      <div class="kick">The free 7 Day Challenge</div>
+      <h2>Win 7 days in a row.</h2>
+      <p>Write your wants. Set your intentions. Leave no blank space. The Morning Hero app walks you through it in about 5 minutes a day.</p>
+      <div class="stack"><a class="btn or" href="https://app.themorninghero.com/?signup" data-signup="blog {esc(p['slug'])}">Start the free 7 Day Challenge</a><a class="btn ghost" href="{rel}tribe.html">Join the live Morning Huddle</a></div>
+    </aside>"""
     body = f"""{'<div class="draft">Preview only. This post is not live.</div>' if p['draft'] else ''}
 <main>
 <article class="band" style="padding-top:30px">
@@ -201,12 +216,7 @@ def post_page(p, posts):
     {video}
     {listen}
     <div class="prose">{p['html']}</div>
-    <aside class="cta">
-      <div class="kick">The free 7 Day Challenge</div>
-      <h2>Win 7 days in a row.</h2>
-      <p>Write your wants. Set your intentions. Leave no blank space. The Morning Hero app walks you through it in about 5 minutes a day.</p>
-      <div class="stack"><a class="btn or" href="https://app.themorninghero.com/?signup" data-signup="blog {esc(p['slug'])}">Start the free 7 Day Challenge</a><a class="btn ghost" href="{rel}tribe.html">Join the live Morning Huddle</a></div>
-    </aside>
+    {cta}
   </div>
 </article>
 {more_html}
