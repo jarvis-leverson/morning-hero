@@ -826,7 +826,7 @@ body.ritopen{overflow:hidden;background:#f6f5f2}
 /* typing in the morning flow: hide Back and Next so the keyboard has room; they come back when you tap done */
 .rit.typing.st-acts .rit-f{display:none}
 /* while the morning flow is open, hide the page underneath so nothing shows through the keyboard bar */
-body.ritopen>*:not(#rit):not(#gdBar):not(#thFx):not(#toast):not(#winFx):not(#calPk):not(#pfAsk):not(#a2Gd):not(#bdUn):not(#hud):not(#hsSh):not(.banner):not(canvas):not(script):not(style){visibility:hidden}
+body.ritopen>*:not(#rit):not(#gdBar):not(#thFx):not(#gWarn):not(#toast):not(#winFx):not(#calPk):not(#pfAsk):not(#a2Gd):not(#bdUn):not(#hud):not(#hsSh):not(.banner):not(canvas):not(script):not(style){visibility:hidden}
 html.two body.ritopen{background:#dfdedc}
 .rit-top{flex:none;display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 18px 6px;min-height:34px}
 .rit-dots{flex:1;display:flex;gap:6px}
@@ -1073,7 +1073,13 @@ body.gd #rit{top:calc(42vh + 56px);top:calc(42dvh + 56px);bottom:0;left:0;right:
 .gd-tm{flex:none;font:700 17px "Space Grotesk",sans-serif;color:#b5520f;font-variant-numeric:tabular-nums}
 .gd-pk{position:absolute;top:calc(100% + 6px);right:12px;z-index:3;display:flex;gap:6px;background:#fff;border:1px solid #f1e4d8;border-radius:14px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.12)}.gd-pk button{border:1px solid #f6d9c4;background:#fdf1e8;color:#b5520f;border-radius:10px;padding:9px 11px;font:600 13.5px Inter,sans-serif;cursor:pointer}
 #gdBar::after{content:'';position:absolute;left:0;bottom:-1px;height:3px;width:calc(var(--gp,0) * 100%);background:#f26b1d;transition:width .5s linear;display:none}#gdBar.tmr::after{display:block}
-.gd-mu{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #f6d9c4;background:#fff;color:#b5520f;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}.gd-mu svg{width:20px;height:20px}.gd-mu.on{background:#b5520f;color:#fff;border-color:#b5520f}
+.gd-mu{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #f6d9c4;background:#fff;color:#b5520f;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}.gd-mu svg{width:20px;height:20px}
+.gd-mic{flex:none;height:42px;min-width:42px;border-radius:21px;border:1px solid #ebe8e2;background:#fff;color:#3d3a35;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 11px;cursor:pointer;font:600 13px Inter,sans-serif}
+.gd-mic svg{width:19px;height:19px}
+.gd-mic.off{background:#e5484d;border-color:#e5484d;color:#fff;position:relative}
+.gd-mic.off svg{position:relative}
+.gd-mic.off::before{content:'';position:absolute;left:11px;top:50%;width:22px;height:2px;background:#fff;transform:translateY(-50%) rotate(-45deg);border-radius:1px}
+.gd-ml:empty{display:none}.gd-mu.on{background:#b5520f;color:#fff;border-color:#b5520f}
 .gb-tabs{display:flex;gap:6px;background:#f1efea;border-radius:12px;padding:4px;margin:14px 0 8px}.gb-tabs button{flex:1;border:0;background:none;border-radius:9px;padding:9px 4px;font:600 13.5px Inter,sans-serif;color:#6f6c65;cursor:pointer}.gb-tabs button.on{background:#fff;color:#1d1b18;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .gb-sc{display:flex;gap:8px;margin:0 0 8px}.gb-sc button{border:1px solid #ebe8e2;background:#fff;border-radius:999px;padding:6px 12px;font:600 12.5px Inter,sans-serif;color:#6f6c65;cursor:pointer}.gb-sc button.on{border-color:#f2b48c;background:#fdf1e8;color:#b5520f}
 .gb-l{list-style:none;margin:0;padding:4px 12px;background:#fff;border:1px solid #e7e5df;border-radius:14px}
@@ -2153,6 +2159,18 @@ body.authwait>*:not(#auth):not(script){visibility:hidden}
 .hss-now{background:#fdf1e8!important;color:#b5520f!important;border:1px solid #f6d9c4!important;margin:6px 0 2px}
 .hss-or{text-align:center;color:#9d9a93;font-size:13px;margin:8px 0 4px}
 .a2w{padding:18px 16px 12px}
+#gWarn{z-index:2147483100}
+.gw p{font-size:14.5px;line-height:1.45;color:#5f5c55;margin:4px 0 12px}
+.gw-m{background:#141414;color:#e8e8e8;border-radius:16px;padding:16px 14px;text-align:left;margin-bottom:14px;font-family:-apple-system,system-ui,sans-serif}
+.gw-m b{display:block;font-size:18px;font-weight:500;margin-bottom:10px}
+.gw-l{display:block;height:8px;background:#3a3a3a;border-radius:4px;margin-bottom:7px}
+.gw-l.s{width:60%}
+.gw-r{background:#8c1c18;border-radius:12px;padding:11px 12px;font-size:12.5px;line-height:1.4;margin:10px 0}
+.gw-hl{position:relative;display:inline-block;margin-top:4px;font-weight:600;outline:3px solid #f26b1d;outline-offset:3px;border-radius:4px}
+.gw-hl .a2-tap{right:-10px;bottom:-12px}
+.gw-bk{display:inline-block;float:right;background:#a8c7fa;color:#0b3a80;border-radius:999px;padding:7px 14px;font-size:12.5px}
+.gw-m::after{content:'';display:block;clear:both}
+.gw-go{width:100%;border-radius:14px;padding:13px;font:600 16px Inter,sans-serif;cursor:pointer}
 .a2w h3{margin:2px 0 2px}
 .a2w-sub{margin:0 0 12px!important}
 .a2w-tr{width:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -3107,7 +3125,13 @@ async function gcalLoad(force){
   try{const c=gcache();const n=c.day===TK?c:{day:TK};Object.keys(good).forEach(p=>n[p]=good[p]);Object.keys(GCAL.p).forEach(p=>{if(!GCAL.p[p].on)delete n[p]});localStorage.setItem('mh_gcache',JSON.stringify(n))}catch(e){}
   GCAL.ev=ev.sort((x,y)=>x.s-y.s);GCAL.all=all;GCAL.on=calOnList().length>0;GCAL.day=TK;GCAL.at=Date.now();GCAL.busy=false;
   try{render();if(document.querySelector('.gcset'))drawRit()}catch(e){}}
-async function gcalConnect(p){if(!gate('cal'))return;try{if(U){delete U.calAsked;saveU()}}catch(e){}if(!window.MH_LIVE){GCAL.demo[p]=true;gcalLoad();toast('In the live app this opens '+(p==='outlook'?'Microsoft':'Google')+' sign in');return}
+/* Google shows an "unverified app" screen until its review is done: show people what to tap first */
+function gWarn(go){const d=document.createElement('div');d.className='a2g';d.id='gWarn';d.setAttribute('role','dialog');d.setAttribute('aria-label','Before you connect Google');
+  d.innerHTML=`<div class="a2g-c gw"><h3>One heads up</h3><p>Google will show a warning because it hasn’t finished reviewing Morning Hero yet. To keep going, tap the link at the bottom of the red box.</p>
+  <div class="gw-m" aria-hidden="true"><b>Google hasn’t verified this app</b><span class="gw-l"></span><span class="gw-l s"></span><div class="gw-r">Continue only if you trust the developer.<u class="gw-hl">Go to themorninghero.com (unsafe)<i class="a2-tap"></i></u></div><span class="gw-bk">Back to safety</span></div>
+  <button type="button" class="a2w-nx gw-go" data-gw="go">Got it, connect Google</button><button type="button" class="a2g-x a2w-cl" data-gw="x">Not now</button></div>`;
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-gw=x]')){d.remove();return}if(e.target.closest('[data-gw=go]')){d.remove();go()}});document.body.appendChild(d)}
+async function gcalConnect(p,ok){if(p!=='outlook'&&!ok&&window.MH_LIVE){if(!gate('cal'))return;gWarn(()=>gcalConnect(p,true));return}if(!gate('cal'))return;try{if(U){delete U.calAsked;saveU()}}catch(e){}if(!window.MH_LIVE){GCAL.demo[p]=true;gcalLoad();toast('In the live app this opens '+(p==='outlook'?'Microsoft':'Google')+' sign in');return}
   const tok=await gcalTok();if(!tok){toast('Sign in first');return}
   try{const r=await fetch(GFN(p)+'start',{method:'POST',headers:{Authorization:'Bearer '+tok,apikey:window.MH_CFG.key}});const j=await r.json();if(j.url){location.href=j.url;return}toast(j.error==='not_configured'?CALN[p]+' is coming soon':'Could not connect right now')}catch(e){toast('Could not connect right now')}}
 async function gcalOff(p){if(!window.MH_LIVE){GCAL.demo[p]=false;gcalLoad();toast(CALN[p]+' disconnected');return}
@@ -3577,8 +3601,8 @@ function hvRender(){const co=hudFrame;if(!co||!co.participants||!$('hvMain'))ret
   const A=$('hvAud');others.forEach(p=>{const at=p.tracks&&p.tracks.audio&&p.tracks.audio.state==='playable'&&p.tracks.audio.persistentTrack;let a=HV.aud[p.session_id];
     if(at){if(!a){a=document.createElement('audio');a.autoplay=true;a.playsInline=true;A.appendChild(a);HV.aud[p.session_id]=a}if(!a.srcObject||a.srcObject.getAudioTracks()[0]!==at){a.srcObject=new MediaStream([at]);a.play&&a.play().catch(()=>{})}}else if(a){a.srcObject=null}});
   Object.keys(HV.aud).forEach(id=>{if(!others.some(p=>p.session_id===id)){HV.aud[id].remove();delete HV.aud[id]}});
-  try{const mic=co.localAudio(),cam=co.localVideo(),b1=document.querySelector('[data-hv=mic]'),b2=document.querySelector('[data-hv=cam]');if(b1){b1.classList.toggle('off',!mic);b1.setAttribute('aria-label',mic?'Mute':'Unmute')}if(b2){b2.classList.toggle('off',!cam);b2.setAttribute('aria-label',cam?'Turn camera off':'Turn camera on')}}catch(e){}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-hv]');if(!b||!hudFrame)return;try{if(b.dataset.hv==='mic')hudFrame.setLocalAudio(!hudFrame.localAudio());else hudFrame.setLocalVideo(!hudFrame.localVideo())}catch(_){}setTimeout(hvRender,300)});
+  try{const mic=co.localAudio(),cam=co.localVideo(),b2=document.querySelector('[data-hv=cam]');document.querySelectorAll('[data-hv=mic]').forEach(b1=>{b1.classList.toggle('off',!mic);b1.setAttribute('aria-label',mic?'Mute':'Unmute');const l=b1.querySelector('.gd-ml');if(l)l.textContent=mic||G.host?'':'Muted'});if(b2){b2.classList.toggle('off',!cam);b2.setAttribute('aria-label',cam?'Turn camera off':'Turn camera on')}}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hv]');if(!b||!hudFrame)return;try{if(b.dataset.hv==='mic'){const on=!hudFrame.localAudio();hudFrame.setLocalAudio(on);if(on&&G.tMuted)G.micWas=true}else hudFrame.setLocalVideo(!hudFrame.localVideo())}catch(_){}setTimeout(()=>{hvRender();try{gdPaint()}catch(_){}},300)});
 function hudBox(){let d=$('hud');if(d)return d;d=document.createElement('div');d.id='hud';d.className='full';try{new MutationObserver(gdLayout).observe(d,{attributes:true,attributeFilter:['class']})}catch(e){}d.setAttribute('role','dialog');d.setAttribute('aria-label','Morning Huddle');
   d.innerHTML=`<div class="hud-f" id="hudF"></div><span class="hud-live" aria-hidden="true"><i></i>LIVE</span><button type="button" class="hud-tap" aria-label="Open the huddle. Drag to move"></button><button type="button" class="hud-rs" aria-label="Drag to resize"></button><button type="button" class="hud-min">Minimize</button><button type="button" class="hud-x">Leave</button>`;
   d.querySelector('.hud-min').addEventListener('click',()=>{d.classList.remove('full');hudPlace(d)});d.querySelector('.hud-x').addEventListener('click',()=>hudLeave());
@@ -3645,7 +3669,7 @@ const gdRun=()=>gdLeft()>0;
 /* everyone (host too) is muted while a timer runs, and unmuted when it ends */
 function gdMute(){const co=hudFrame;if(!co||!co.setLocalAudio)return;const run=gdRun();
   try{if(run&&!G.tMuted){G.tMuted=true;G.micWas=co.localAudio();co.setLocalAudio(false);toast('Everyone’s muted until the timer ends')}
-  else if(!run&&G.tMuted){G.tMuted=false;if(G.micWas)co.setLocalAudio(true)}}catch(e){}setTimeout(()=>{try{hvRender()}catch(_){}},300)}
+  else if(!run&&G.tMuted){G.tMuted=false;if(G.micWas!==false)co.setLocalAudio(true);else toast('You’re muted. Tap the mic to talk')}}catch(e){}setTimeout(()=>{try{hvRender();gdPaint()}catch(_){}},300)}
 function gdTick(){clearInterval(gdIv);gdMusic();gdMute();gdTmPaint();if(!gdRun())return;gdIv=setInterval(()=>{gdTmPaint();if(!gdRun()){clearInterval(gdIv);gdMute();if(G.tEnd!==G.tAt){G.tEnd=G.tAt;gdMusic();try{bell(1)}catch(e){}toast('Time')}gdPaint()}},500)}
 function gdTmPaint(){const el=$('gdTm');if(!el)return;const l=Math.ceil(gdLeft());el.textContent=fmtT(l);const b=$('gdBar');if(b)b.style.setProperty('--gp',G.tLen?Math.min(1,1-gdLeft()/G.tLen):0)}
 function gdTimerStart(sec){G.tAt=Date.now();G.tLen=sec;G.tEnd=0;gdSend();gdTick();gdPaint()}
@@ -3663,10 +3687,12 @@ function gdPaint(){gdLayout();if(!G.on)return;let b=$('gdBar');if(!b){b=document
   const lbl=GD_LBL[G.ph]||'Getting started';let h,h0=(!G.host&&G.needTap&&drone)?`<button type="button" class="gd-go gd-tapm" data-gd="tapmus">Tap to hear the music</button>`:'';
   const run=gdRun(),tmEl=`<span class="gd-tm" id="gdTm" aria-label="Time left">${fmtT(Math.ceil(gdLeft()))}</span>`;
   b.classList.toggle('tmr',run);
+  let mic=true;try{mic=!hudFrame||!hudFrame.localAudio||hudFrame.localAudio()}catch(_){}
+  const micB=`<button type="button" class="gd-mic${mic?'':' off'}" data-hv="mic" aria-label="${mic?'Mute':'Unmute'}">${IC_MIC}<span class="gd-ml">${mic||G.host?'':'Muted'}</span></button>`;
   if(G.host){const i=GD_PH.indexOf(G.ph);
-    h=`<button type="button" class="gd-nav" data-gd="back" aria-label="Previous step"${i<=0?' disabled':''}>‹</button><span class="gd-mid"><small>You’re leading</small><b>${lbl}</b></span>${run?`<button type="button" class="gd-tb on" data-gd="tstop" aria-label="Stop the timer for everyone">${tmEl}<i aria-hidden="true">■</i></button>`:`<button type="button" class="gd-tb" data-gd="tpick" aria-expanded="${!!G.pick}" aria-label="Start a timer for everyone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`}${G.pick&&!run?`<div class="gd-pk" role="menu">${[1,2,3,5,10].map(m=>`<button type="button" role="menuitem" data-gdt="${m}">${m} min</button>`).join('')}</div>`:''}<button type="button" class="gd-mu${G.mu?' on':''}" data-gd="music" aria-pressed="${G.mu}" aria-label="${G.mu?'Stop music for everyone':'Play music for everyone'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="gd-nav" data-gd="next" aria-label="Next step"${i>=GD_PH.length-1?' disabled':''}>›</button>`}
-  else h=G.follow?`<span class="gd-dot" aria-hidden="true"></span><span class="gd-mid"><small>Following ${gdName()}</small><b>${lbl}</b></span>${run?tmEl:''}<button type="button" class="gd-solo" data-gd="solo">${run?'Own pace':'Go at my own pace'}</button>`
-    :`<span class="gd-mid"><small>On your own</small><b>${GD_LBL[(R&&(R.steps||stepsOf(R.mode))[R.k])]||'Your ritual'}</b></span><button type="button" class="gd-go" data-gd="follow">Follow ${gdName()}</button>`;
+    h=`<button type="button" class="gd-nav" data-gd="back" aria-label="Previous step"${i<=0?' disabled':''}>‹</button><span class="gd-mid"><small>You’re leading</small><b>${lbl}</b></span>${run?`<button type="button" class="gd-tb on" data-gd="tstop" aria-label="Stop the timer for everyone">${tmEl}<i aria-hidden="true">■</i></button>`:`<button type="button" class="gd-tb" data-gd="tpick" aria-expanded="${!!G.pick}" aria-label="Start a timer for everyone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`}${G.pick&&!run?`<div class="gd-pk" role="menu">${[1,2,3,5,10].map(m=>`<button type="button" role="menuitem" data-gdt="${m}">${m} min</button>`).join('')}</div>`:''}<button type="button" class="gd-mu${G.mu?' on':''}" data-gd="music" aria-pressed="${G.mu}" aria-label="${G.mu?'Stop music for everyone':'Play music for everyone'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>${micB}<button type="button" class="gd-nav" data-gd="next" aria-label="Next step"${i>=GD_PH.length-1?' disabled':''}>›</button>`}
+  else h=G.follow?`<span class="gd-dot" aria-hidden="true"></span><span class="gd-mid"><small>Following ${gdName()}</small><b>${lbl}</b></span>${run?tmEl:''}${micB}<button type="button" class="gd-solo" data-gd="solo">${run?'Own pace':'Go at my own pace'}</button>`
+    :`<span class="gd-mid"><small>On your own</small><b>${GD_LBL[(R&&(R.steps||stepsOf(R.mode))[R.k])]||'Your ritual'}</b></span>${micB}<button type="button" class="gd-go" data-gd="follow">Follow ${gdName()}</button>`;
   if(h0&&!G.host)h=h.replace(/<button type="button" class="gd-solo"[^>]*>[^<]*<\/button>/,h0);if(b.innerHTML!==h)b.innerHTML=h}
 /* ===== Scoreboard step: everyone's stars from yesterday, the week and the month ===== */
 let GB={tab:'day',scope:'call',rows:null,at:0,key:''};
